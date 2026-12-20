@@ -2,7 +2,7 @@
 
 A Windows desktop app that helps EverQuest players earn the **Artisan's Prize** by planning the post-cap tradeskill grind (skills 300-350, Fishing 200-250).
 
-Once a character has reached the tradeskill cap and bought the New Tanaan Crafting Mastery AAs, every further skill point comes from learning new recipes. The tracker reads the files EverQuest writes with `/outputfile recipes` and `/outputfile inventory`, compares them against a bundled recipe database, and shows what to do next.
+Once a character has reached the tradeskill cap and bought the New Tanaan Crafting Mastery AAs, every further skill point comes from learning new recipes. The tracker reads the files EverQuest writes with `/outputfile recipes all` and `/outputfile inventory`, compares them against a bundled recipe database, and shows what to do next.
 
 ## What it does
 
