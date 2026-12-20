@@ -84,6 +84,9 @@ int main() {
         ImGui::NewFrame();
 
         app.Draw();
+        if (app.WantsQuit()) {
+            glfwSetWindowShouldClose(window, GLFW_TRUE);
+        }
 
         ImGui::Render();
         int width = 0;

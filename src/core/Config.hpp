@@ -36,6 +36,7 @@ struct AppConfig {
     std::string databasePath;
 
     bool autoReload = true;
+    bool checkForUpdates = true; // Ask GitHub for a newer release on startup.
 
     // Restricted tradeskills only show when the character can use them.
     bool isShaman = false;      // Alchemy
@@ -92,6 +93,7 @@ struct AppConfig {
         character = j.value("character", character);
         databasePath = j.value("databasePath", databasePath);
         autoReload = j.value("autoReload", autoReload);
+        checkForUpdates = j.value("checkForUpdates", checkForUpdates);
         isShaman = j.value("isShaman", isShaman);
         isRogue = j.value("isRogue", isRogue);
         isGnome = j.value("isGnome", isGnome);
@@ -146,6 +148,7 @@ struct AppConfig {
         j["character"] = character;
         j["databasePath"] = databasePath;
         j["autoReload"] = autoReload;
+        j["checkForUpdates"] = checkForUpdates;
         j["isShaman"] = isShaman;
         j["isRogue"] = isRogue;
         j["isGnome"] = isGnome;

@@ -6,6 +6,7 @@
 #include <vector>
 
 #include "core/Config.hpp"
+#include "core/UpdateChecker.hpp"
 #include "db/DatabaseManager.hpp"
 #include "logic/RecipeEngine.hpp"
 #include "models/CharacterState.hpp"
@@ -26,6 +27,8 @@ public:
     void Shutdown();
 
     const std::string& IniPath() const { return iniPath_; }
+    // Set once the update installer has started; the app should close so it can replace the exe.
+    bool WantsQuit() const { return wantsQuit_; }
 
 private:
     enum class PlanSource { Queue = 0, VisibleList = 1 };
@@ -49,6 +52,8 @@ private:
     void BuildDefaultLayout(unsigned int dockspaceId);
     void DrawToolbar();
     void DrawSettingsPopup();
+    void DrawUpdateSettings();
+    void DrawUpdatePopup();
     void DrawStatusBar();
     // A panel on one edge of the window that slides toward that edge to hide. A thin
     // tab stays on the edge to toggle it; dragging the inner edge resizes it.
@@ -136,6 +141,11 @@ private:
     std::string lookupText_;
     int lookupItem_ = 0;
     std::vector<const Item*> lookupResults_;
+
+    UpdateChecker updater_;
+    bool updatePromptPending_ = false; // Open the update popup when the running check finds a release.
+    bool installAttempted_ = false;
+    bool wantsQuit_ = false;
 
     bool layoutChecked_ = false;
     // How far each edge panel is slid in: 0 hidden, 1 fully shown.

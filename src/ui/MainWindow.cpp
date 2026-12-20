@@ -35,6 +35,11 @@ using ui::kGrey;
 using ui::kOrange;
 using ui::kYellow;
 
+#ifndef EQ_APP_VERSION
+#define EQ_APP_VERSION "0.0.0"
+#endif
+constexpr const char* kAppVersion = EQ_APP_VERSION;
+
 constexpr const char* kRecipesWindow = "Recipes";
 constexpr int kAllTradeskills = 0; // selectedTradeskill value that lists every shown tradeskill.
 
@@ -200,6 +205,13 @@ std::string BrowseForFolder(const std::string& startDir) {
 }
 #endif
 
+// Where update installers are downloaded: the Windows temp folder, or next to the exe if that is unavailable.
+fs::path UpdateDownloadDir(const fs::path& appDir) {
+    std::error_code ec;
+    const fs::path temp = fs::temp_directory_path(ec);
+    return ec || temp.empty() ? appDir / "updates" : temp / "EQArtisansPrizeTracker";
+}
+
 std::string DefaultEverQuestDir() {
     const char* candidates[] = {
         "C:/Users/Public/Daybreak Game Company/Installed Games/EverQuest",
@@ -235,6 +247,10 @@ void MainWindow::Initialize() {
     RefreshCharacterList();
     if (!cfg_.character.empty()) {
         LoadCharacter();
+    }
+    if (cfg_.checkForUpdates) {
+        updater_.StartCheck(kAppVersion);
+        updatePromptPending_ = true;
     }
 }
 
@@ -729,6 +745,7 @@ void MainWindow::Draw() {
     DrawCraftGuide();
     DrawMissingBooks();
     DrawBookPopup();
+    DrawUpdatePopup();
 
     AutoSaveConfig();
 }
@@ -882,6 +899,153 @@ void MainWindow::DrawSettingsPopup() {
                    "Only show recipes whose missing components are all sold in Plane of Knowledge, and "
                    "only shop at PoK vendors. Anything else moves to the Missing tab.");
     OptionCheckbox("Hide maxed skills", &cfg_.hideMaxed, "Hide tradeskills already at 350 (250 for Fishing).");
+
+    DrawUpdateSettings();
+    ImGui::EndPopup();
+}
+
+void MainWindow::DrawUpdateSettings() {
+    using State = UpdateChecker::State;
+    ImGui::Spacing();
+    ui::Heading("Updates");
+    ImGui::TextDisabled("You have version %s.", kAppVersion);
+    ImGui::Checkbox("Check for updates on startup", &cfg_.checkForUpdates);
+    ImGui::SameLine();
+    ImGui::BeginDisabled(updater_.Busy());
+    if (ImGui::Button(ui::WithIcon(Icon::Refresh, "Check now").c_str())) {
+        updater_.StartCheck(kAppVersion);
+        updatePromptPending_ = true;
+    }
+    ImGui::EndDisabled();
+
+    switch (updater_.GetState()) {
+    case State::Idle: break;
+    case State::Checking: ImGui::TextDisabled("Checking GitHub..."); break;
+    case State::UpToDate: ImGui::TextColored(kGreen, "You have the latest version."); break;
+    case State::CheckFailed:
+        ImGui::PushTextWrapPos(ImGui::GetFontSize() * 30.0f);
+        ImGui::TextColored(kOrange, "Could not check for updates: %s", updater_.Error().c_str());
+        ImGui::PopTextWrapPos();
+        break;
+    case State::UpdateAvailable:
+    case State::Downloading:
+    case State::Downloaded:
+    case State::DownloadFailed:
+        ImGui::AlignTextToFramePadding();
+        ImGui::TextColored(kGold, "Version %s is available.", updater_.Release().version.c_str());
+        ImGui::SameLine();
+        if (ImGui::SmallButton("Show")) {
+            updatePromptPending_ = true;
+        }
+        break;
+    }
+}
+
+void MainWindow::DrawUpdatePopup() {
+    using State = UpdateChecker::State;
+    constexpr const char* kPopup = "Update available";
+    const State state = updater_.GetState();
+    if (updatePromptPending_ && !updater_.Busy()) {
+        updatePromptPending_ = false;
+        if (state != State::Idle && state != State::UpToDate && state != State::CheckFailed) {
+            installAttempted_ = false;
+            ImGui::OpenPopup(kPopup);
+        }
+    }
+
+    const float font = ImGui::GetFontSize();
+    ImGui::SetNextWindowPos(ImGui::GetMainViewport()->GetCenter(), ImGuiCond_Appearing, ImVec2(0.5f, 0.5f));
+    if (!ImGui::BeginPopupModal(kPopup, nullptr, ImGuiWindowFlags_AlwaysAutoResize)) {
+        return;
+    }
+    const ReleaseInfo release = updater_.Release();
+    const std::string title = "Version " + release.version + " is available";
+    ui::Heading(title.c_str(), 1.2f);
+    ImGui::TextDisabled("You have version %s.", kAppVersion);
+    if (!release.notes.empty()) {
+        ImGui::SeparatorText("What's new");
+        if (ImGui::BeginChild("notes", ImVec2(font * 36.0f, font * 12.0f), ImGuiChildFlags_Borders)) {
+            ImGui::TextWrapped("%s", release.notes.c_str());
+        }
+        ImGui::EndChild();
+    }
+    if (!release.pageUrl.empty()) {
+        ImGui::TextLinkOpenURL("View the release on GitHub", release.pageUrl.c_str());
+    }
+    ImGui::Spacing();
+
+    switch (state) {
+    case State::Downloading: {
+        const float progress = updater_.Progress();
+        char overlay[32];
+        if (progress >= 0.0f) {
+            std::snprintf(overlay, sizeof(overlay), "%.0f%%", progress * 100.0f);
+        } else {
+            std::snprintf(overlay, sizeof(overlay), "Downloading...");
+        }
+        // A negative fraction draws an animated bar for downloads of unknown size.
+        ImGui::ProgressBar(progress >= 0.0f ? progress : -static_cast<float>(ImGui::GetTime()),
+                           ImVec2(font * 36.0f, 0.0f), overlay);
+        if (ImGui::Button("Cancel")) {
+            updater_.CancelDownload();
+        }
+        break;
+    }
+    case State::Downloaded: {
+        const fs::path msi = updater_.InstallerPath();
+        if (!installAttempted_) {
+            installAttempted_ = true;
+            if (LaunchInstaller(msi)) {
+                cfg_.Save(configPath_);
+                wantsQuit_ = true;
+            }
+        }
+        if (wantsQuit_) {
+            ImGui::TextUnformatted("Starting the installer. The app will close now.");
+        } else {
+            ImGui::PushTextWrapPos(font * 36.0f);
+            ImGui::TextColored(kOrange, "Could not start the installer. Run it yourself from:\n%s",
+                               msi.string().c_str());
+            ImGui::PopTextWrapPos();
+            if (ImGui::Button("Close")) {
+                ImGui::CloseCurrentPopup();
+            }
+        }
+        break;
+    }
+    case State::DownloadFailed:
+        ImGui::PushTextWrapPos(font * 36.0f);
+        ImGui::TextColored(kOrange, "Download failed: %s", updater_.Error().c_str());
+        ImGui::PopTextWrapPos();
+        if (!release.installerUrl.empty() && ui::PrimaryButton("Try again")) {
+            updater_.StartDownload(UpdateDownloadDir(appDir_));
+        }
+        ImGui::SameLine();
+        if (ImGui::Button("Not now")) {
+            ImGui::CloseCurrentPopup();
+        }
+        break;
+    default:
+        if (release.installerUrl.empty()) {
+            ImGui::TextColored(kYellow, "This release has no installer attached. Get it from the release page.");
+            if (ImGui::Button("Close")) {
+                ImGui::CloseCurrentPopup();
+            }
+            break;
+        }
+        ImGui::PushTextWrapPos(font * 36.0f);
+        ImGui::TextDisabled("Do you want to download and install it now? The app closes while the installer runs. "
+                            "Your settings, queue and layout are kept.");
+        ImGui::PopTextWrapPos();
+        if (ui::PrimaryButton(ui::WithIcon(Icon::Download, "Download and install").c_str())) {
+            updater_.StartDownload(UpdateDownloadDir(appDir_));
+        }
+        ImGui::SameLine();
+        if (ImGui::Button("Not now")) {
+            ImGui::CloseCurrentPopup();
+        }
+        break;
+    }
     ImGui::EndPopup();
 }
 

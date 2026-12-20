@@ -31,9 +31,13 @@ add_library(eq_core STATIC
     src/parsers/EQFileParser.cpp
     src/db/DatabaseManager.cpp
     src/logic/RecipeEngine.cpp
+    src/core/UpdateChecker.cpp
 )
 target_include_directories(eq_core PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/src)
 target_link_libraries(eq_core PUBLIC unofficial::sqlite3::sqlite3 nlohmann_json::nlohmann_json)
+if(WIN32)
+    target_link_libraries(eq_core PUBLIC winhttp shell32)
+endif()
 eq_set_warnings(eq_core)
 
 add_executable(EQArtisansPrizeTracker
@@ -42,6 +46,8 @@ add_executable(EQArtisansPrizeTracker
     src/ui/Theme.cpp
 )
 target_link_libraries(EQArtisansPrizeTracker PRIVATE eq_core imgui::imgui glfw OpenGL::GL)
+# Compared against the GitHub release tag to find updates.
+target_compile_definitions(EQArtisansPrizeTracker PRIVATE EQ_APP_VERSION="${PROJECT_VERSION}")
 eq_set_warnings(EQArtisansPrizeTracker)
 if(WIN32)
     # Embed the app icon (assets/icon.ico) into the exe.
@@ -71,7 +77,12 @@ add_executable(eq_verify tests/verify_sample.cpp)
 target_link_libraries(eq_verify PRIVATE eq_core)
 eq_set_warnings(eq_verify)
 
+add_executable(eq_verify_update tests/verify_update.cpp)
+target_link_libraries(eq_verify_update PRIVATE eq_core)
+eq_set_warnings(eq_verify_update)
+
 enable_testing()
+add_test(NAME verify_update COMMAND eq_verify_update)
 add_test(NAME verify_sample
     COMMAND eq_verify
             --db ${CMAKE_CURRENT_SOURCE_DIR}/data/eq_tradeskills.db

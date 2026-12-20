@@ -1,0 +1,89 @@
+// Checks version comparison and GitHub release parsing used by the update check.
+// Pass --live to also ask GitHub for the latest release over the network.
+
+#include <chrono>
+#include <cstdio>
+#include <string>
+#include <thread>
+
+#include "core/UpdateChecker.hpp"
+
+namespace {
+
+int failures = 0;
+
+void Check(bool ok, const char* what) {
+    std::printf("%s  %s\n", ok ? "PASS" : "FAIL", what);
+    if (!ok) {
+        ++failures;
+    }
+}
+
+const char* StateName(eq::UpdateChecker::State s) {
+    using S = eq::UpdateChecker::State;
+    switch (s) {
+    case S::Idle: return "Idle";
+    case S::Checking: return "Checking";
+    case S::UpToDate: return "UpToDate";
+    case S::UpdateAvailable: return "UpdateAvailable";
+    case S::CheckFailed: return "CheckFailed";
+    case S::Downloading: return "Downloading";
+    case S::Downloaded: return "Downloaded";
+    case S::DownloadFailed: return "DownloadFailed";
+    }
+    return "?";
+}
+
+} // namespace
+
+int main(int argc, char** argv) {
+    using eq::IsNewerVersion;
+    Check(IsNewerVersion("v0.2.0", "0.1.0"), "v0.2.0 is newer than 0.1.0");
+    Check(IsNewerVersion("0.1.1", "0.1.0"), "0.1.1 is newer than 0.1.0");
+    Check(IsNewerVersion("0.10.0", "0.9.0"), "0.10.0 is newer than 0.9.0 (numeric, not text)");
+    Check(IsNewerVersion("1.0", "0.9.9"), "1.0 is newer than 0.9.9");
+    Check(!IsNewerVersion("v0.1.0", "0.1.0"), "same version is not newer");
+    Check(!IsNewerVersion("0.1", "0.1.0"), "0.1 equals 0.1.0");
+    Check(!IsNewerVersion("0.0.9", "0.1.0"), "older version is not newer");
+    Check(!IsNewerVersion("latest", "0.1.0"), "a tag without numbers is ignored");
+    Check(!IsNewerVersion("v0.1.0-beta", "0.1.0"), "suffix after the numbers is ignored");
+
+    const std::string json = R"({
+        "tag_name": "v0.2.0",
+        "html_url": "https://github.com/Neclub/EQArtisansPrizeTracker/releases/tag/v0.2.0",
+        "body": "Adds update checking.",
+        "assets": [
+            {"name": "notes.txt", "browser_download_url": "https://example.com/notes.txt"},
+            {"name": "EQArtisansPrizeTracker-0.2.0.MSI", "browser_download_url": "https://example.com/a.msi"}
+        ]
+    })";
+    const auto release = eq::ParseLatestRelease(json);
+    Check(release.has_value(), "release JSON parses");
+    if (release) {
+        Check(release->version == "0.2.0", "leading v is removed from the version");
+        Check(release->notes == "Adds update checking.", "release notes are read");
+        Check(release->installerName == "EQArtisansPrizeTracker-0.2.0.MSI", "the .msi asset is found (any case)");
+        Check(release->installerUrl == "https://example.com/a.msi", "the installer URL is read");
+    }
+    const auto noInstaller = eq::ParseLatestRelease(R"({"tag_name": "v0.3.0", "assets": []})");
+    Check(noInstaller && noInstaller->installerUrl.empty(), "a release without an .msi has no installer URL");
+    Check(!eq::ParseLatestRelease("not json"), "bad JSON is rejected");
+    Check(!eq::ParseLatestRelease(R"({"message": "Not Found"})"), "a reply without a tag is rejected");
+
+    if (argc > 1 && std::string(argv[1]) == "--live") {
+        eq::UpdateChecker checker;
+        checker.StartCheck("0.0.1");
+        while (checker.Busy()) {
+            std::this_thread::sleep_for(std::chrono::milliseconds(50));
+        }
+        const auto state = checker.GetState();
+        std::printf("LIVE  state=%s version=%s installer=%s error=%s\n", StateName(state),
+                    checker.Release().version.c_str(), checker.Release().installerName.c_str(),
+                    checker.Error().c_str());
+        Check(state == eq::UpdateChecker::State::UpToDate || state == eq::UpdateChecker::State::UpdateAvailable,
+              "live check reached GitHub");
+    }
+
+    std::printf("%s\n", failures == 0 ? "All update checks passed." : "Some update checks FAILED.");
+    return failures == 0 ? 0 : 1;
+}

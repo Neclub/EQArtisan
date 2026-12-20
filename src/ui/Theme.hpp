@@ -26,6 +26,7 @@ enum class Icon : unsigned {
     Delete = 0xE74D,
     Save = 0xE74E,
     Folder = 0xE8B7,
+    Download = 0xE896,
     Copy = 0xE8C8,
     Library = 0xE8F1,
     Star = 0xE734,

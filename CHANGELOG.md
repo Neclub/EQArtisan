@@ -8,6 +8,13 @@ version starts with `0.`, anything may change between releases.
 
 ## [Unreleased]
 
+### Added
+
+- Update check: on startup the app asks GitHub for the latest release. If it is newer,
+  it offers to download the installer and install it (the app closes while the
+  installer runs). Settings has a "Check for updates on startup" toggle and a
+  "Check now" button.
+
 ## [0.1.0] - 2026-12-19
 
 First packaged build.
