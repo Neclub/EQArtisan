@@ -1,0 +1,17 @@
+# EQ Artisan's Prize Tracker
+
+A Windows desktop app that helps EverQuest players earn the **Artisan's Prize** by planning the post-cap tradeskill grind (skills 300-350, Fishing 200-250).
+
+Once a character has reached the tradeskill cap and bought the New Tanaan Crafting Mastery AAs, every further skill point comes from learning new recipes. The tracker reads the files EverQuest writes with `/outputfile recipes` and `/outputfile inventory`, compares them against a bundled recipe database, and shows what to do next.
+
+## What it does
+
+- **Tracks progress** for every tradeskill and for the 420-point Artisan's Prize total, including how many more recipes each skill needs for its next point.
+- **Finds the recipes you still need** and shows which ones you can craft right now, which only need purchases, and which need farming.
+- **Checks your inventory** across bags, bank, shared bank, guild depot and keyring, and reserves items so one stack is never counted for several recipes.
+- **Builds a shopping list** with vendors, zones, locations, base prices and totals. It can limit shopping to Plane of Knowledge vendors, copy `/waypoint` commands, and export CSV files.
+- **Plans sub-combines**, and walks you through each queued recipe in a step-by-step crafting guide.
+- **Points out recipe books** you are missing, with where to buy them and what they cost.
+- **Reloads automatically** when you run `/outputfile` in game.
+
+For installation and a full guide to using the app, see the [wiki](https://github.com/Neclub/EQArtisansPrizeTracker/wiki).
