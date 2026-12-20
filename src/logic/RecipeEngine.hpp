@@ -1,0 +1,245 @@
+#pragma once
+
+#include <cstdint>
+#include <map>
+#include <string>
+#include <unordered_map>
+#include <unordered_set>
+#include <vector>
+
+#include "core/Config.hpp"
+#include "db/DatabaseManager.hpp"
+#include "models/CharacterState.hpp"
+#include "models/Recipe.hpp"
+#include "models/Tradeskill.hpp"
+
+namespace eq {
+
+enum class Craftability {
+    CanCraft,   // Everything needed is already owned.
+    BuyMissing, // Only vendor-bought items are missing.
+    NeedsFarm,  // Something must be farmed, foraged, quested or crafted elsewhere.
+    NoData,     // The catalog has no component list for this recipe.
+    ScribeBook, // Learned by scribing a recipe book instead of crafting.
+};
+
+const char* CraftabilityLabel(Craftability c);
+
+struct RecipeRow {
+    const Recipe* recipe = nullptr;
+    Craftability status = Craftability::NoData;
+    std::int64_t missingCostCp = 0;
+    int itemsToBuy = 0;
+    int itemsToFarm = 0;
+    bool usesOwnedNonVendorItem = false; // Hint: an owned rare/dropped item is used here.
+    bool allPurchasesInPok = true;
+};
+
+// A learned recipe from the character's dump, matched against the catalog.
+struct KnownRow {
+    int recipeId = 0;
+    int tradeskillId = 0;
+    std::string name;
+    const Recipe* recipe = nullptr; // nullptr when the catalog does not know it.
+    bool counts = true;
+};
+
+struct ShoppingLine {
+    int itemId = 0;
+    std::string itemName;
+    int count = 0;
+    std::int64_t priceEachCp = 0;
+    std::int64_t totalCp = 0;
+    int vendorId = 0;
+    std::string vendorName;
+    std::string zoneShort;
+    std::string zoneFull;
+    std::string loc; // "Y, X, Z" or empty.
+    std::string vendorNotes;
+};
+
+struct PullLine {
+    int itemId = 0;
+    std::string itemName;
+    int count = 0;
+    InventoryBucket bucket = InventoryBucket::Bank;
+};
+
+struct MissingLine {
+    int itemId = 0;
+    std::string itemName;
+    int need = 0;
+    int inventory = 0;
+    int bank = 0;
+    int depot = 0;
+    std::string action;
+    std::string zone;
+    std::string mob;
+};
+
+struct SubCombineLine {
+    int recipeId = 0;
+    std::string recipeName;
+    std::string tradeskill;
+    int combines = 0;
+};
+
+// A recipe book that teaches recipes in the plan, so they need no crafting.
+struct BookNeed {
+    std::string key;    // Raw catalog value, e.g. "PoK_Scribe Zikett_Magical Treats".
+    std::string zone;   // "PoK"
+    std::string vendor; // "Scribe Zikett"
+    std::string title;  // "Magical Treats"
+    std::vector<int> recipeIds;
+};
+
+// Splits "Zone_Vendor_Title" at the first two underscores.
+BookNeed ParseBookSource(const std::string& source);
+
+struct Plan {
+    std::vector<int> recipeIds;
+    std::vector<int> recipesWithoutData;
+    std::vector<BookNeed> books; // Recipes to scribe from books, kept out of the shopping list.
+    std::vector<ShoppingLine> shopping; // Sorted by zone (PoK first), vendor, item.
+    std::vector<PullLine> bank;         // Bank and shared bank pulls.
+    std::vector<PullLine> depot;
+    std::vector<MissingLine> missing;
+    std::vector<SubCombineLine> subCombines;
+    std::int64_t totalCostCp = 0;
+
+    bool Empty() const { return shopping.empty() && bank.empty() && depot.empty() && missing.empty(); }
+};
+
+// How one component of a crafting step gets covered.
+struct StepPart {
+    const RecipeComponent* component = nullptr;
+    long long need = 0;       // For all combines of the step. Returned tools need one.
+    long long fromStock = 0;  // Owned, including interchangeable items.
+    long long toBuy = 0;
+    long long toCraft = 0;    // Made by an earlier step.
+    long long missing = 0;    // Farm, forage, quest...
+    int craftRecipeId = 0;
+    bool toolCovered = false; // A returned tool already planned by an earlier step or recipe.
+};
+
+struct CraftStep {
+    const Recipe* recipe = nullptr;
+    int combines = 0;
+    int depth = 0; // 0 for the recipe being learned.
+    std::vector<StepPart> parts;
+};
+
+// Everything needed to craft one recipe, sub-combines included.
+struct CraftGuide {
+    const Recipe* recipe = nullptr;
+    Craftability status = Craftability::NoData;
+    std::vector<CraftStep> steps; // Deepest sub-combines first; the recipe itself is last.
+    std::int64_t buyCostCp = 0;
+    int itemsToFarm = 0;
+};
+
+// Crafting guides for a whole queue.
+struct QueueGuides {
+    std::vector<CraftGuide> pages;      // Recipes that need their own combine, in queue order.
+    std::vector<int> bookRecipes;       // Learned by scribing a book instead.
+    std::map<int, int> learnedInSteps;  // Queued recipe -> page whose sub-combine step teaches it.
+};
+
+struct SourceReminder {
+    std::string label; // Book name or "Zone_NPC".
+    bool isBook = true;
+    int unknownRecipes = 0;
+};
+
+// A recipe book that still teaches recipes the character has not learned.
+struct MissingBook {
+    BookNeed book;               // recipeIds: the unlearned recipes it teaches.
+    int prizeRecipes = 0;        // Of those, how many count toward Artisan's Prize.
+    std::vector<int> tradeskillIds;
+    int itemId = 0;              // 0 when the book is not in the item catalog.
+    std::int64_t priceCp = 0;    // 0 when no vendor price is known.
+    int owned = 0;               // Copies held anywhere (bags, bank, depot...).
+};
+
+class RecipeEngine {
+public:
+    void SetCatalog(const Catalog* catalog);
+    void SetCharacter(const CharacterState* character);
+
+    const Catalog* GetCatalog() const { return catalog_; }
+    const CharacterState* GetCharacter() const { return character_; }
+
+    // Progress and visibility.
+    static bool IsSkillAvailable(const Tradeskill& skill, const AppConfig& cfg);
+    SkillProgress Progress(int tradeskillId) const;
+    int ArtisanPrizePoints(const AppConfig& cfg) const;
+    bool IsKnown(int recipeId) const { return known_.count(recipeId) > 0; }
+    // Counts toward Artisan's Prize.
+    static bool Qualifies(const Recipe& recipe);
+
+    // Recipe lists for one tradeskill.
+    std::vector<KnownRow> KnownRecipes(int tradeskillId) const;
+    std::vector<RecipeRow> UnknownRecipes(int tradeskillId, const AppConfig& cfg) const;
+    RecipeRow Evaluate(const Recipe& recipe, const AppConfig& cfg) const;
+    // Catalog expansions, newest release first.
+    std::vector<std::string> Expansions() const;
+    // Position in release order (0 = Original). Unlisted names rank after all known ones.
+    static int ExpansionRank(const std::string& name);
+    std::vector<SourceReminder> Reminders(int tradeskillId, const AppConfig& cfg) const;
+    // Every recipe book that teaches at least one recipe the character can learn
+    // but has not. Sorted by zone, vendor, then title.
+    std::vector<MissingBook> MissingBooks(const AppConfig& cfg) const;
+
+    // Planning.
+    Plan BuildPlan(const std::vector<int>& recipeIds, const AppConfig& cfg) const;
+    std::vector<int> SelectNextSkillPoint(int tradeskillId, const AppConfig& cfg) const;
+    // Step-by-step crafting guides, one per recipe, in the given order. Sub-combines
+    // are always expanded. With batch reservation on, owned items are shared out
+    // across the recipes the same way BuildPlan does.
+    std::vector<CraftGuide> BuildCraftGuides(const std::vector<int>& recipeIds, const AppConfig& cfg) const;
+    // Guides for a queue. A queued recipe that another queued recipe makes as a
+    // sub-combine is learned there, so it gets no page of its own.
+    QueueGuides BuildQueueGuides(const std::vector<int>& recipeIds, const AppConfig& cfg) const;
+
+    // Inventory helpers.
+    ItemHoldings Holdings(int itemId) const;
+    int Available(int itemId, const AppConfig& cfg) const;
+    const VendorOffer* BestOffer(int itemId, const AppConfig& cfg) const;
+
+    // Item lookup.
+    std::vector<const Item*> SearchItems(const std::string& text, size_t limit) const;
+    std::vector<const Recipe*> RecipesUsing(int itemId) const;
+    std::vector<const Recipe*> RecipesMaking(int itemId) const;
+
+    // Exports.
+    static std::string ShoppingCsv(const Plan& plan);
+    static std::string PullCsv(const std::vector<PullLine>& lines);
+    static std::string MissingCsv(const Plan& plan);
+    std::string ShoppingText(const Plan& plan) const;
+private:
+    struct Ledger;
+    void RebuildKnown();
+    bool PassesFilters(const Recipe& recipe, const AppConfig& cfg) const;
+    static bool LearnFromBook(const Recipe& recipe, const AppConfig& cfg);
+    StepPart Require(int itemId, long long quantity, int subRecipeHint, int depth, const AppConfig& cfg,
+                     Ledger& ledger) const;
+    StepPart RequireComponent(const RecipeComponent& comp, long long combines, int depth, const AppConfig& cfg,
+                              Ledger& ledger) const;
+    static void AddPart(StepPart& total, const StepPart& part);
+    long long TakeFromPools(int itemId, long long quantity, const AppConfig& cfg, Ledger& ledger) const;
+    long long PoolAvailable(int itemId, const AppConfig& cfg, const Ledger& ledger) const;
+    const Recipe* BestSubRecipe(int itemId, int preferredRecipeId) const;
+    void PlanRecipe(const Recipe& recipe, const AppConfig& cfg, Ledger& ledger) const;
+    Plan FinishPlan(const Ledger& ledger, const AppConfig& cfg) const;
+
+    const Catalog* catalog_ = nullptr;
+    const CharacterState* character_ = nullptr;
+    std::unordered_map<int, std::vector<const Recipe*>> recipesBySkill_;
+    std::unordered_set<int> known_;                    // Catalog recipe ids the character knows.
+    std::unordered_map<int, int> knownCountBySkill_;   // Learned recipes that count, per skill.
+    std::unordered_map<int, int> qualifyingBySkill_;   // Qualifying catalog recipes, per skill.
+    std::unordered_map<int, int> unknownBySkill_;      // Qualifying catalog recipes not yet learned.
+    std::unordered_map<int, std::vector<KnownRow>> knownRowsBySkill_;
+};
+
+} // namespace eq

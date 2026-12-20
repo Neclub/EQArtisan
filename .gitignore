@@ -1,0 +1,10 @@
+build/
+dist/
+exports/
+data/*.tmp
+data/*.before_fixes.db
+data/eqtraders_cache/
+eq_artisan_tracker.json
+imgui_layout.ini
+__pycache__/
+Project Design INFO/

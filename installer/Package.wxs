@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Per-user MSI for EQ Artisan's Prize Tracker.
+  Build it with package.bat in the project root; it passes in:
+    ProductVersion  version from CMakeLists.txt
+    BuildDir        folder holding EQArtisansPrizeTracker.exe
+    SourceDir       project root (for data\ and assets\)
+
+  The app writes its settings, layout and exports next to the exe, so it is
+  installed under %LocalAppData%\Programs where the user can write, not
+  under Program Files.
+-->
+<Wix xmlns="http://wixtoolset.org/schemas/v4/wxs"
+     xmlns:ui="http://wixtoolset.org/schemas/v4/wxs/ui">
+  <Package Id="EQArtisansPrizeTracker"
+           Name="EQ Artisan's Prize Tracker"
+           Manufacturer="EQ Artisan's Prize Tracker"
+           Version="$(var.ProductVersion)"
+           Scope="perUser"
+           Language="1033">
+
+    <!-- Rebuilds of the same version replace the installed copy instead of failing. -->
+    <MajorUpgrade AllowSameVersionUpgrades="yes"
+                  DowngradeErrorMessage="A newer version of [ProductName] is already installed." />
+    <MediaTemplate EmbedCab="yes" />
+
+    <Icon Id="AppIcon.ico" SourceFile="$(var.SourceDir)\assets\icon.ico" />
+    <Property Id="ARPPRODUCTICON" Value="AppIcon.ico" />
+    <WixVariable Id="WixUILicenseRtf" Value="$(sys.SOURCEFILEDIR)License.rtf" />
+    <ui:WixUI Id="WixUI_Minimal" />
+
+    <StandardDirectory Id="LocalAppDataFolder">
+      <Directory Id="ProgramsFolder" Name="Programs">
+        <Directory Id="INSTALLFOLDER" Name="EQ Artisan's Prize Tracker">
+          <Directory Id="DATAFOLDER" Name="data" />
+        </Directory>
+      </Directory>
+    </StandardDirectory>
+
+    <!-- Per-user components use an HKCU value as their key path (MSI rule ICE38),
+         so they need fixed GUIDs. Never change them. -->
+    <Component Id="AppExe" Directory="INSTALLFOLDER" Guid="3494CC0A-159C-4FD6-BE1C-F6DD2895C37D">
+      <RegistryValue Root="HKCU" Key="Software\EQArtisansPrizeTracker"
+                     Name="InstallDir" Type="string" Value="[INSTALLFOLDER]" KeyPath="yes" />
+      <File Id="AppExeFile" Source="$(var.BuildDir)\EQArtisansPrizeTracker.exe">
+        <Shortcut Id="StartMenuShortcut" Directory="ProgramMenuFolder"
+                  Name="EQ Artisan's Prize Tracker" WorkingDirectory="INSTALLFOLDER"
+                  Icon="AppIcon.ico" />
+        <Shortcut Id="DesktopShortcut" Directory="DesktopFolder"
+                  Name="EQ Artisan's Prize Tracker" WorkingDirectory="INSTALLFOLDER"
+                  Icon="AppIcon.ico" />
+      </File>
+      <RemoveFolder Id="RemoveInstallFolder" Directory="INSTALLFOLDER" On="uninstall" />
+      <RemoveFolder Id="RemoveProgramsFolder" Directory="ProgramsFolder" On="uninstall" />
+    </Component>
+
+    <Component Id="AppData" Directory="DATAFOLDER" Guid="43D936B1-3F68-4B07-9328-3350CD8DE429">
+      <RegistryValue Root="HKCU" Key="Software\EQArtisansPrizeTracker"
+                     Name="DataInstalled" Type="integer" Value="1" KeyPath="yes" />
+      <File Id="TradeskillsDb" Source="$(var.SourceDir)\data\eq_tradeskills.db" />
+      <File Id="SeedSample" Source="$(var.SourceDir)\data\seed_sample.json" />
+      <RemoveFolder Id="RemoveDataFolder" Directory="DATAFOLDER" On="uninstall" />
+    </Component>
+  </Package>
+</Wix>

@@ -1,0 +1,68 @@
+#pragma once
+
+#include <filesystem>
+#include <string>
+#include <unordered_map>
+#include <vector>
+
+#include "models/Recipe.hpp"
+#include "models/Tradeskill.hpp"
+
+struct sqlite3;
+
+namespace eq {
+
+// Everything the planner needs from the database, loaded into memory once.
+struct Catalog {
+    std::vector<Tradeskill> tradeskills;
+    std::unordered_map<int, Recipe> recipes;
+    std::unordered_map<int, Item> items;
+    std::unordered_map<int, Vendor> vendors;
+    std::unordered_map<int, std::vector<VendorOffer>> offersByItem;
+    std::unordered_map<int, std::vector<ItemConversion>> conversionsByTarget;
+    std::unordered_map<int, std::vector<int>> recipesByOutput;    // item id -> recipes that make it
+    std::unordered_map<int, std::vector<int>> recipesUsingItem;   // item id -> recipes that use it
+    std::unordered_map<std::string, int> recipeIdBySkillAndName;  // "<skill id>|<normalized name>"
+    std::string source;
+
+    const Tradeskill* FindTradeskill(int id) const;
+    const Tradeskill* FindTradeskillByName(const std::string& name) const;
+    const Item* FindItem(int id) const;
+    std::string ItemName(int id) const;
+
+    static std::string SkillNameKey(int tradeskillId, const std::string& recipeName);
+};
+
+class DatabaseManager {
+public:
+    DatabaseManager() = default;
+    ~DatabaseManager();
+    DatabaseManager(const DatabaseManager&) = delete;
+    DatabaseManager& operator=(const DatabaseManager&) = delete;
+
+    // Opens (or creates) the database and makes sure the schema and the
+    // tradeskill table exist.
+    bool Open(const std::filesystem::path& path);
+    void Close();
+    bool IsOpen() const { return db_ != nullptr; }
+    const std::string& LastError() const { return lastError_; }
+
+    bool InitializeSchema();
+    int CountRecipes();
+
+    // Loads items, vendors, recipes and conversions from a seed JSON file
+    // (same format as scripts/seed_db.py).
+    bool ImportSeedJson(const std::filesystem::path& jsonPath);
+
+    std::vector<Tradeskill> LoadTradeskills();
+    bool LoadCatalog(Catalog& out);
+
+private:
+    bool Exec(const char* sql);
+    bool Fail(const std::string& what);
+
+    sqlite3* db_ = nullptr;
+    std::string lastError_;
+};
+
+} // namespace eq
