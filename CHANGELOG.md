@@ -8,6 +8,10 @@ version starts with `0.`, anything may change between releases.
 
 ## [Unreleased]
 
+## [0.2.0] - 2026-12-19
+
+First build that can update itself.
+
 ### Added
 
 - Update check: on startup the app asks GitHub for the latest release. If it is newer,
