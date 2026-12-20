@@ -498,13 +498,42 @@ void MainWindow::RefreshPlanIfNeeded() {
     }
 }
 
+void MainWindow::DrawBookVendor(const BookNeed& book, bool fitText) {
+    const ImVec2 size = fitText ? ImGui::CalcTextSize(book.vendor.c_str()) : ImVec2(0.0f, 0.0f);
+    ImGui::PushID(book.key.c_str());
+    if (ImGui::Selectable(book.vendor.c_str(), false, ImGuiSelectableFlags_None, size) && !book.loc.empty()) {
+        CopyWaypoint(book.loc, book.vendor);
+        bookWaypointCopied_ = "Copied \"/waypoint " + book.loc + "\" for " + book.vendor +
+                              ". Paste it into EverQuest chat.";
+        bookWaypointCopiedAt_ = ImGui::GetTime();
+    }
+    ImGui::PopID();
+    if (book.loc.empty()) {
+        ImGui::SetItemTooltip("No location known for %s", book.vendor.c_str());
+    } else {
+        ImGui::SetItemTooltip("Click to copy: /waypoint %s\nPaste it into EverQuest chat to get a marker to follow.",
+                              book.loc.c_str());
+    }
+}
+
+void MainWindow::DrawBookWaypointNote() {
+    if (ImGui::GetTime() - bookWaypointCopiedAt_ < 5.0) {
+        ImGui::TextColored(kGreen, "%s", bookWaypointCopied_.c_str());
+    } else {
+        ImGui::TextDisabled("Click a vendor name to copy its /waypoint.");
+    }
+}
+
 void MainWindow::DrawBookList() {
     for (const auto& book : plan_.books) {
         ImGui::BulletText("%s", book.title.c_str());
         ImGui::SameLine();
-        ImGui::TextDisabled("- %s, %s - teaches %zu recipe%s in this plan", book.vendor.c_str(),
-                            BookZoneName(book.zone).c_str(), book.recipeIds.size(),
-                            book.recipeIds.size() == 1 ? "" : "s");
+        ImGui::TextDisabled("-");
+        ImGui::SameLine();
+        DrawBookVendor(book, true);
+        ImGui::SameLine(0.0f, 0.0f);
+        ImGui::TextDisabled(", %s - teaches %zu recipe%s in this plan", BookZoneName(book.zone).c_str(),
+                            book.recipeIds.size(), book.recipeIds.size() == 1 ? "" : "s");
         if (ImGui::BeginItemTooltip()) {
             for (int id : book.recipeIds) {
                 const auto it = catalog_.recipes.find(id);
@@ -532,6 +561,7 @@ void MainWindow::DrawBookPopup() {
     ImGui::Spacing();
     DrawBookList();
     ImGui::Spacing();
+    DrawBookWaypointNote();
     ImGui::TextColored(kYellow, "Scribe the books, then run /outputfile recipes in game.");
     ImGui::TextColored(kGrey, "Book recipes stay out of the shopping list either way.");
     ImGui::Spacing();
@@ -606,7 +636,11 @@ void MainWindow::DrawMissingBooks() {
             }
             if (b->book.vendor != vendor) {
                 vendor = b->book.vendor;
-                text << vendor << " (" << BookZoneName(b->book.zone) << "):\n";
+                text << vendor << " (" << BookZoneName(b->book.zone) << ")";
+                if (!b->book.loc.empty()) {
+                    text << " /waypoint " << b->book.loc;
+                }
+                text << ":\n";
             }
             text << "  " << b->book.title << " - "
                  << (b->priceCp > 0 ? FormatCopper(b->priceCp) : std::string("price unknown")) << '\n';
@@ -640,6 +674,7 @@ void MainWindow::DrawMissingBooks() {
         ImGui::End();
         return;
     }
+    DrawBookWaypointNote();
 
     const ImGuiTableFlags flags = ImGuiTableFlags_RowBg | ImGuiTableFlags_BordersOuter | ImGuiTableFlags_BordersInnerV |
                                   ImGuiTableFlags_Resizable | ImGuiTableFlags_ScrollY;
@@ -657,7 +692,8 @@ void MainWindow::DrawMissingBooks() {
             ImGui::PushID(b->book.key.c_str());
             ImGui::TableNextRow();
             ImGui::TableNextColumn();
-            ImGui::Selectable(b->book.title.c_str(), false, ImGuiSelectableFlags_SpanAllColumns);
+            ImGui::Selectable(b->book.title.c_str(), false,
+                              ImGuiSelectableFlags_SpanAllColumns | ImGuiSelectableFlags_AllowOverlap);
             if (ImGui::BeginItemTooltip()) {
                 ImGui::TextUnformatted("Teaches:");
                 for (int id : b->book.recipeIds) {
@@ -689,7 +725,7 @@ void MainWindow::DrawMissingBooks() {
                 ImGui::TextDisabled("unknown");
             }
             ImGui::TableNextColumn();
-            ImGui::TextUnformatted(b->book.vendor.c_str());
+            DrawBookVendor(b->book, false);
             ImGui::TableNextColumn();
             ImGui::TextUnformatted(BookZoneName(b->book.zone).c_str());
             ImGui::TableNextColumn();
@@ -1240,8 +1276,15 @@ void MainWindow::DrawDashboard() {
                 cfg_.selectedTradeskill = skill.id;
             }
             if (ImGui::BeginItemTooltip()) {
-                ImGui::Text("%s: %d known recipes (%d per point)", skill.name.c_str(), p.knownCount,
-                            skill.recipesPerPoint);
+                if (const ProgressionCurve* curve = FindProgressionCurve(skill.name)) {
+                    ImGui::Text("%s: %d known recipes (front loaded, ~%.1f per point after %d)",
+                                skill.name.c_str(), p.knownCount, curve->lateRecipesPerPoint,
+                                skill.baseCap + curve->frontPoints);
+                    ImGui::TextDisabled("Estimated: the game does not publish this skill's recipe curve.");
+                } else {
+                    ImGui::Text("%s: %d known recipes (%d per point)", skill.name.c_str(), p.knownCount,
+                                skill.recipesPerPoint);
+                }
                 ImGui::Text("%d more recipes to reach %d", p.recipesToMaxCap, skill.maxCap);
                 ImGui::Text("Catalog: %d qualifying, %d not learned", p.catalogQualifying, p.catalogUnknown);
                 ImGui::EndTooltip();
@@ -2567,7 +2610,7 @@ void MainWindow::DrawShoppingTab() {
     ImGui::SameLine();
     ImGui::BeginDisabled(!selected || selected->loc.empty());
     if (ImGui::Button(ui::WithIcon(Icon::Copy, "Copy /waypoint").c_str()) && selected) {
-        CopyWaypoint(*selected);
+        CopyWaypoint(selected->loc, selected->vendorName);
     }
     ImGui::EndDisabled();
     if (selected && !selected->loc.empty()) {
@@ -2652,7 +2695,7 @@ void MainWindow::DrawShoppingTab() {
                 ImGui::SameLine();
                 if (ImGui::SmallButton("/waypoint")) {
                     waypointVendorId_ = s.vendorId;
-                    CopyWaypoint(s);
+                    CopyWaypoint(s.loc, s.vendorName);
                 }
                 ImGui::SetItemTooltip("Copy /waypoint %s", s.loc.c_str());
             }
@@ -2683,10 +2726,10 @@ void MainWindow::DrawShoppingTab() {
     ImGui::EndTable();
 }
 
-void MainWindow::CopyWaypoint(const ShoppingLine& stop) {
-    const std::string command = "/waypoint " + stop.loc;
+void MainWindow::CopyWaypoint(const std::string& loc, const std::string& vendorName) {
+    const std::string command = "/waypoint " + loc;
     ImGui::SetClipboardText(command.c_str());
-    SetStatus("Copied \"" + command + "\" for " + stop.vendorName + ". Paste it into EverQuest chat.");
+    SetStatus("Copied \"" + command + "\" for " + vendorName + ". Paste it into EverQuest chat.");
 }
 
 void MainWindow::DrawPullTab(const std::vector<PullLine>& lines, const char* kind) {

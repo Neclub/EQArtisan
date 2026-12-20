@@ -1,6 +1,7 @@
 #pragma once
 
 #include <algorithm>
+#include <cmath>
 #include <string>
 #include <string_view>
 
@@ -31,16 +32,60 @@ struct SkillProgress {
     bool isMaxed = false;
 };
 
+// Front-loaded skills: the first `frontPoints` post-cap points share one large block of
+// recipes evenly, and every later point costs `lateRecipesPerPoint`, ending at
+// `recipesFor350`. The game does not publish these numbers (a developer only confirmed that
+// Smithing is front loaded), so the late rates are community measurements tuned to
+// match observed in-game skill. Skills without a curve use the flat recipes_per_point.
+struct ProgressionCurve {
+    std::string_view skillName;
+    int recipesFor350 = 0;
+    double lateRecipesPerPoint = 0.0;
+    int frontPoints = 0;
+};
+
+inline constexpr ProgressionCurve kProgressionCurves[] = {
+    {"Blacksmithing", 1939, 28.5, 12},
+    {"Pottery", 2014, 21.0, 12},
+    {"Tailoring", 2078, 16.6, 12},
+};
+
+inline const ProgressionCurve* FindProgressionCurve(std::string_view skillName) {
+    for (const auto& curve : kProgressionCurves) {
+        if (curve.skillName == skillName) {
+            return &curve;
+        }
+    }
+    return nullptr;
+}
+
+// Total learned recipes needed to own `points` post-cap points.
+inline int RecipesForPoints(const Tradeskill& skill, int points) {
+    if (points <= 0) {
+        return 0;
+    }
+    if (const ProgressionCurve* curve = FindProgressionCurve(skill.name)) {
+        const double frontBlock =
+            curve->recipesFor350 - (kMaxPostCapPoints - curve->frontPoints) * curve->lateRecipesPerPoint;
+        const double needed = points <= curve->frontPoints
+                                  ? frontBlock * points / curve->frontPoints
+                                  : curve->recipesFor350 - (kMaxPostCapPoints - points) * curve->lateRecipesPerPoint;
+        return static_cast<int>(std::ceil(needed - 1e-9));
+    }
+    return points * std::max(1, skill.recipesPerPoint);
+}
+
 inline SkillProgress ComputeProgress(const Tradeskill& skill, int knownCount) {
     SkillProgress p;
     p.tradeskillId = skill.id;
     p.knownCount = std::max(0, knownCount);
-    const int rpp = std::max(1, skill.recipesPerPoint);
-    p.postCapPoints = std::min(kMaxPostCapPoints, p.knownCount / rpp);
+    while (p.postCapPoints < kMaxPostCapPoints && RecipesForPoints(skill, p.postCapPoints + 1) <= p.knownCount) {
+        ++p.postCapPoints;
+    }
     p.effectiveSkill = skill.baseCap + p.postCapPoints;
     p.isMaxed = p.postCapPoints >= kMaxPostCapPoints;
-    p.recipesToNextPoint = p.isMaxed ? 0 : rpp - (p.knownCount % rpp);
-    p.recipesToMaxCap = std::max(0, kMaxPostCapPoints * rpp - p.knownCount);
+    p.recipesToNextPoint = p.isMaxed ? 0 : RecipesForPoints(skill, p.postCapPoints + 1) - p.knownCount;
+    p.recipesToMaxCap = std::max(0, RecipesForPoints(skill, kMaxPostCapPoints) - p.knownCount);
     return p;
 }
 

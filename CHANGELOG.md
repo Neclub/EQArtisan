@@ -8,6 +8,22 @@ version starts with `0.`, anything may change between releases.
 
 ## [Unreleased]
 
+## [0.2.1] - 2026-12-20
+
+### Added
+
+- Recipe book vendors can be clicked in the Missing Recipe Books window (and the
+  "Buy these recipe books first" popup) to copy their `/waypoint` command. The window
+  shows a confirmation line, and "Copy list" now includes each vendor's `/waypoint`.
+- Locations for the four recipe book vendors the database lacked: Garik Nogflop,
+  Useful Automated Vendor, a cultural tinkering historian and a tradeskill armor
+  historian (from EQ Traders).
+
+### Changed
+
+- Blacksmithing, Pottery and Tailoring use an estimated front-loaded recipe curve for
+  post-cap points instead of a flat recipes-per-point rate.
+
 ## [0.2.0] - 2026-12-19
 
 First build that can update itself.

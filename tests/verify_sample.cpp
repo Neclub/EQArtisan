@@ -76,6 +76,19 @@ int main(int argc, char** argv) {
     eq::Tradeskill fishing{1, "Fishing", 200, 250, 2, false};
     Check(eq::ComputeProgress(fishing, 2).effectiveSkill == 201, "Fishing with 2 known = 201");
 
+    // Front-loaded skills, checked against in-game skill on a live character.
+    eq::Tradeskill smithing{9, "Blacksmithing", 300, 350, 39, false};
+    eq::Tradeskill pottery{10, "Pottery", 300, 350, 40, false};
+    eq::Tradeskill tailoringSkill{11, "Tailoring", 300, 350, 42, false};
+    Check(eq::ComputeProgress(smithing, 833).effectiveSkill == 311, "Blacksmithing with 833 known = 311");
+    Check(eq::ComputeProgress(pottery, 1229).effectiveSkill == 312, "Pottery with 1229 known = 312");
+    Check(eq::ComputeProgress(tailoringSkill, 1451).effectiveSkill == 312, "Tailoring with 1451 known = 312");
+    const eq::SkillProgress smithMax = eq::ComputeProgress(smithing, 1939);
+    Check(smithMax.isMaxed && smithMax.recipesToMaxCap == 0 && eq::ComputeProgress(smithing, 1938).postCapPoints == 49,
+          "Blacksmithing reaches 350 at exactly 1939 known");
+    Check(eq::ComputeProgress(smithing, 0).effectiveSkill == 300 && eq::RecipesForPoints(smithing, 1) > 0,
+          "Blacksmithing with 0 known = 300");
+
     // Database.
     eq::DatabaseManager db;
     const bool opened = db.Open(dbPath);
@@ -257,6 +270,9 @@ int main(int argc, char** argv) {
         std::printf("       %zu missing books\n", books.size());
         Check(!books.empty() && allUnknown && priced, "Missing books list only unlearned recipes and finds prices");
         Check(allPriced, "Every missing book has an item id and a vendor price");
+        const bool allLocated = std::all_of(books.begin(), books.end(),
+                                            [](const eq::MissingBook& b) { return !b.book.loc.empty(); });
+        Check(allLocated, "Every missing book vendor has a /waypoint location");
     }
 
     const eq::Recipe* bookRecipe = nullptr;

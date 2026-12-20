@@ -157,10 +157,13 @@ If `data/eq_tradeskills.db` is missing or empty on launch, the app falls back to
 ### C. Filtering & Calculation Engine (`RecipeEngine`)
 1. **Skill & Recipe Deficit Calculation:**
    - `KnownCount` = Learned recipes for the skill where `Qualifies(recipe)` is true.
-   - `PostCapPoints` = `min(50, KnownCount / recipes_per_point)`.
+   - `RecipesForPoints(k)` = recipes needed to own `k` post-cap points:
+     - **Linear skills:** `k * recipes_per_point`.
+     - **Front-loaded skills** (Blacksmithing, Pottery, Tailoring; `kProgressionCurves` in `Tradeskill.hpp`): the first 12 points share one block evenly, and each later point costs a fixed late rate (28.5 / 21 / 16.6), reaching 350 at 1,939 / 2,014 / 2,078 recipes. These are estimates tuned to observed in-game skill; Daybreak only confirmed that Smithing is front loaded.
+   - `PostCapPoints` = largest `k <= 50` with `RecipesForPoints(k) <= KnownCount`.
    - `EffectiveSkill` = `base_cap + PostCapPoints`.
-   - `RecipesToNextPoint` = `recipes_per_point - (KnownCount % recipes_per_point)` (`0` when maxed).
-   - `RecipesToMaxCap` = `max(0, (50 * recipes_per_point) - KnownCount)`.
+   - `RecipesToNextPoint` = `RecipesForPoints(PostCapPoints + 1) - KnownCount` (`0` when maxed).
+   - `RecipesToMaxCap` = `max(0, RecipesForPoints(50) - KnownCount)`.
 2. **Filters & Selection:**
    - **Have Materials Only:** Requires owned stock (`>= 1` for returned tools, `>= quantity_required` for consumables).
    - **PoK Only:** Requires every missing component to be sold by a vendor in `poknowledge`, and restricts shopping list vendor selection to `poknowledge`.

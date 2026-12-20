@@ -74,10 +74,14 @@ private:
     void ShowInLookup(int itemId, const std::string& name);
     void DrawResults();
     void DrawShoppingTab();
-    void CopyWaypoint(const ShoppingLine& stop);
+    void CopyWaypoint(const std::string& loc, const std::string& vendorName);
     void DrawPullTab(const std::vector<PullLine>& lines, const char* kind);
     void DrawMissingTab();
     void DrawQueueTab();
+    // The book's vendor name; clicking it copies a /waypoint when the location is known.
+    void DrawBookVendor(const BookNeed& book, bool fitText);
+    // Hint line that confirms the last copied book vendor /waypoint for a few seconds.
+    void DrawBookWaypointNote();
     void DrawBookList();
     void DrawBookPopup();
     void DrawMissingBooks();
@@ -130,6 +134,8 @@ private:
     bool missingBooksHideOwned_ = false;
     std::vector<MissingBook> missingBooks_;
     std::string missingBooksKey_;
+    std::string bookWaypointCopied_;
+    double bookWaypointCopiedAt_ = -100.0;
 
     int selectedRecipe_ = 0;
     bool guideOpen_ = false;

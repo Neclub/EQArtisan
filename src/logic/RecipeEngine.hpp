@@ -90,6 +90,7 @@ struct BookNeed {
     std::string zone;   // "PoK"
     std::string vendor; // "Scribe Zikett"
     std::string title;  // "Magical Treats"
+    std::string loc;    // Vendor "Y, X, Z" from the vendor table, or empty.
     std::vector<int> recipeIds;
 };
 

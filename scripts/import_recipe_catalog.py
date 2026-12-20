@@ -87,6 +87,17 @@ ZONES = {
     818: ("stratos", "Stratos: Zephyr's Flight"),
 }
 
+# Recipe-book vendors not in the component vendor table (locations from EQTraders).
+BOOK_VENDORS = [
+    ("Useful Automated Vendor", "brellsrest", "Brell's Rest", 465.0, 9.0, 154.0,
+     "Near the entrance to Brell's Temple"),
+    ("a cultural tinkering historian", "poknowledge", "The Plane of Knowledge", -145.0, 735.0, 3.0,
+     "Outside the library"),
+    ("a tradeskill armor historian", "poknowledge", "The Plane of Knowledge", -80.0, 737.0, 4.0,
+     "Outside the library"),
+    ("Garik Nogflop", "neighborhood", "Sunrise Hills", -2792.0, 2043.0, 7.0, ""),
+]
+
 CLASS_CODES = {
     "WAR", "CLR", "PAL", "RNG", "SHD", "DRU", "MNK", "BRD",
     "ROG", "SHM", "NEC", "WIZ", "MAG", "ENC", "BST", "BER",
@@ -379,6 +390,17 @@ class Importer:
             self.sold.add(item_id)
             if price > 0 and (item_id not in self.cheapest or price < self.cheapest[item_id]):
                 self.cheapest[item_id] = price
+
+        existing_names = {name for (name, _) in vendor_ids}
+        for name, short, full, loc_y, loc_x, loc_z, notes in BOOK_VENDORS:
+            if name.lower() not in existing_names:
+                self.out.execute(
+                    "INSERT INTO vendors (name, zone_short_name, zone_full_name, loc_y, loc_x, loc_z, notes) "
+                    "VALUES (?, ?, ?, ?, ?, ?, ?)",
+                    (name, short, full, loc_y, loc_x, loc_z, notes),
+                )
+                existing_names.add(name.lower())
+                self.stats["vendors"] += 1
 
     def write_items(self) -> None:
         farm = {}

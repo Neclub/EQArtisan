@@ -93,6 +93,16 @@ std::string FormatLoc(const Vendor& v) {
     return buffer;
 }
 
+// Book sources only name the vendor, so match it against the vendor table by name.
+std::string BookVendorLoc(const Catalog& catalog, const std::string& vendorName) {
+    for (const auto& [id, v] : catalog.vendors) {
+        if (v.hasLoc && v.name == vendorName) {
+            return FormatLoc(v);
+        }
+    }
+    return {};
+}
+
 int Clamp(long long value) {
     return static_cast<int>(std::clamp<long long>(value, 0, 2147483647LL));
 }
@@ -732,6 +742,7 @@ std::vector<MissingBook> RecipeEngine::MissingBooks(const AppConfig& cfg) const 
         MissingBook& entry = byKey[r.recipeBook];
         if (entry.book.key.empty()) {
             entry.book = ParseBookSource(r.recipeBook);
+            entry.book.loc = BookVendorLoc(*catalog_, entry.book.vendor);
         }
         entry.book.recipeIds.push_back(id);
         entry.prizeRecipes += Qualifies(r) ? 1 : 0;
@@ -812,6 +823,7 @@ Plan RecipeEngine::FinishPlan(const Ledger& ledger, const AppConfig& cfg) const 
     plan.recipesWithoutData = ledger.noData;
     for (const auto& [source, ids] : ledger.books) {
         BookNeed book = ParseBookSource(source);
+        book.loc = BookVendorLoc(*catalog_, book.vendor);
         book.recipeIds = ids;
         plan.books.push_back(std::move(book));
     }
