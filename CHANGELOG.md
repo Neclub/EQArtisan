@@ -14,6 +14,9 @@ version starts with `0.`, anything may change between releases.
   it offers to download the installer and install it (the app closes while the
   installer runs). Settings has a "Check for updates on startup" toggle and a
   "Check now" button.
+- Update verification tool (`eq_verify_update`) covering version comparison, release
+  JSON parsing, and live GitHub API checks.
+- Project `README.md` and 15-page GitHub Wiki user guide.
 
 ## [0.1.0] - 2026-12-19
 
@@ -25,7 +28,7 @@ First packaged build.
   Installs per user to `%LocalAppData%\Programs\EQ Artisan's Prize Tracker` with
   Start Menu and Desktop shortcuts; no admin rights needed. Settings, layout and
   exports are kept across upgrades and uninstalls.
-- Reads `/outputfile recipes` and `/outputfile inventory` dumps for any character
+- Reads `/outputfile recipes all` and `/outputfile inventory` dumps for any character
   found in the EverQuest folder, and reloads them automatically when they change.
 - Post-cap progress for every tradeskill (300-350, Fishing 200-250) and the
   420-point Artisan's Prize total. Alchemy, Poisonmaking and Tinkering only show

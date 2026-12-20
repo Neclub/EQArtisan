@@ -8,10 +8,11 @@ Once a character has reached the tradeskill cap and bought the New Tanaan Crafti
 
 - **Tracks progress** for every tradeskill and for the 420-point Artisan's Prize total, including how many more recipes each skill needs for its next point.
 - **Finds the recipes you still need** and shows which ones you can craft right now, which only need purchases, and which need farming.
-- **Checks your inventory** across bags, bank, shared bank, guild depot and keyring, and reserves items so one stack is never counted for several recipes.
+- **Checks your inventory** across bags, bank, shared bank, tradeskill depot and keyring, and reserves items so one stack is never counted for several recipes.
 - **Builds a shopping list** with vendors, zones, locations, base prices and totals. It can limit shopping to Plane of Knowledge vendors, copy `/waypoint` commands, and export CSV files.
 - **Plans sub-combines**, and walks you through each queued recipe in a step-by-step crafting guide.
 - **Points out recipe books** you are missing, with where to buy them and what they cost.
 - **Reloads automatically** when you run `/outputfile` in game.
+- **Checks for updates** on GitHub and offers to download and install new builds.
 
 For installation and a full guide to using the app, see the [wiki](https://github.com/Neclub/EQArtisansPrizeTracker/wiki).
