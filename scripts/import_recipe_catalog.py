@@ -198,6 +198,16 @@ SWAPPED_RECIPE_DATA = [
 OUTPUT_ITEM_FIXES = {
     1066: 21614,  # Unfired Idol (Tunare); the catalog gives the Tribunal idol's id
 }
+# Recipe id -> correct yield. The source catalog cut off a trailing zero on the Research Thickeners
+# (4 instead of 40, 3 instead of 30) and lists 1 for a few multi-yield recipes (EQ Traders, checked 2026-12-21).
+YIELD_FIXES = {
+    12140: 40, 12141: 40, 33173: 40, 33174: 40, 33175: 40, 33176: 40, 33177: 40, 33178: 40, 33179: 40,
+    33180: 40, 33181: 30, 33182: 40, 33183: 40, 33184: 40, 33185: 40, 33220: 30,  # Research Thickeners
+    13452: 10,  # Silvered Shuriken
+    13453: 5,   # Silvered Throwing Axe
+    49514: 10,  # Ethernere Energy Chowder
+    74357: 2,   # Fossilized Kismet Powder
+}
 # Recipe id -> note added to recipes.notes (EQ Traders, checked 2026-12-20).
 RECIPE_NOTE_FIXES = {
     63662: "Karana worshippers only (needs a Mark of Karana)",  # Steel Arrowshafts
@@ -373,7 +383,7 @@ class Importer:
                     trivial,
                     clean(row["Container"]),
                     output_id,
-                    max(1, to_int(row["Yield"]) or 1),
+                    YIELD_FIXES.get(recipe_id, max(1, to_int(row["Yield"]) or 1)),
                     int(counts),
                     expansion_name(row["Expansion"]),
                     clean(row["ReqClass"]),

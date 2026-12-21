@@ -28,6 +28,14 @@ version starts with `0.`, anything may change between releases.
   new `/outputfile inventory`. Only items the catalog knows are added; other players' loot is ignored.
   Like purchases, they are dropped once a newer inventory dump loads.
 
+### Fixed
+
+- **Wrong yields on 20 recipes**, found by comparing against EQ Traders' full recipe lists. The 16 Research
+  Thickeners made 4 (or 3) instead of 40 (or 30), so shopping lists asked for about 10 times too many
+  ingredients when a spell scroll used one. Silvered Shuriken (10), Silvered Throwing Axe (5), Ethernere
+  Energy Chowder (10) and Fossilized Kismet Powder (2) also made too few. Rebuilds keep the fix
+  (`YIELD_FIXES` in `scripts/import_recipe_catalog.py`).
+
 ### Changed
 
 - Steel Fletch, Steel Arrowshafts and Steel Working Knife (Blacksmithing) now note in their recipe

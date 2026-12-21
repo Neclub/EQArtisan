@@ -63,6 +63,7 @@ If an item changes behavior, add a matching check to `tests/verify_sample.cpp`, 
 | 28 | Sort queue and guide by container | P2 | Feature | M |
 | 29 | Save and load named queues | P4 | Feature | M |
 | 30 | Foraged, fished and looted items from the log | P5 | Feature | M |
+| 31 | Fix data found by the EQ Traders full recipe lists | P1 | Data | M |
 
 Sizes: **S** = an hour or two, **M** = an afternoon, **L** = a day or more.
 
@@ -304,6 +305,34 @@ Sizes: **S** = an hour or two, **M** = an afternoon, **L** = a day or more.
   Test: "Race setting: Iksar sees the 6 unknown Iksar robes and no Dark Elf ones; Not set shows every race".
   Not changed: the dashboard's "catalog unknown" count is computed without settings, so it still includes
   other races' robes (at most 24 extra in Tailoring).
+
+### - [ ] 31. Fix data found by the EQ Traders full recipe lists
+
+- **Why:** a cross-check of the database against EQ Traders' printer-friendly "All" pages for 11 skills
+  (`Project Design INFO/EQtraders/Full Recipe list/`, 44,852 rows; Fishing is not downloaded yet) found
+  real mistakes. Matching is by `EQ Recipe ID`, so about 9,900 counting recipes were compared.
+- **Done:** 20 wrong yields fixed (`YIELD_FIXES` in `scripts/import_recipe_catalog.py`, 2026-12-21).
+- **Still open:**
+  - **Consumed vs returned:** 48 Blacksmithing "Sharpened" recipes mark the Sharpening Stone as returned
+    (EQ Traders says it is not), also Faceted Hyacinth's Gem Cutter, Collapsed Spit's Skewers, and
+    about 10 more tools (Embroidering Needle, Planing Tool, Simple Sewing Needle...). Going the other
+    way, about 28 recipes return items we count as used (Vegetable Oil 39, Cask 13, Absinthe Spoon 11,
+    Casserole Dish 7, Mark of Karana 4).
+  - **Wrong ingredient lists:** Mana Battery - Class One 65787/65788 and 65799/65800 (single and 5-pack
+    parts are swapped), 16249 Consigned Bite of the Shissar IV (Grade C Mamba Venom), 3424 Unfired
+    Obsidian Scale Crescent Shield Ornament (Dream Infused Clay 3 vs 2). EQ Traders has its own typos
+    (e.g. 4425), so check each one before changing.
+  - **Real recipe IDs:** Acolyte's Fortification of Unspoken Odds = 11054 and Acolyte's Enhancement of
+    Unspoken Odds = 11069 (we use made-up 800000000+ IDs). This likely explains the -2 against EQRecipes.
+  - **Missing recipe books:** Glorious Charms (78707, 78631, 78676), Stalwart Weapon Smithing (13800),
+    Elegant Charms (37298, 37318), Simple Charms (36837, 36873), Cured Bacon Recipe (78126).
+  - **Notes:** Steel Arrowheads (63661) is also Karana-only; 73228 is not learned after making; Flake of
+    Lodestone and Dew Clover no longer drop (12483, 40324, 40261); six Blacksmithing `* Fill` recipes are
+    broken when experimenting (6648, 13789, 13795, 13798, 13801, 49360).
+  - **Checker:** compare the database against these pages from `verify_recipes.py` when the folder exists.
+  - Recipes in EQ Traders but not our database: 5157, 12809, 14999, 22111, 23735, 23771, 23773, 37956,
+    57833 (none count today), and 23772 is in the database but not counted (trivial 150).
+- **Done when:** each group above is fixed or ruled out, and `verify_recipes.py` totals are rechecked.
 
 ---
 
