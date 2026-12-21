@@ -367,6 +367,8 @@ void MainWindow::LoadCharacter() {
         logCharacter_ = cfg_.character;
         sessionLearned_.clear();
         sessionMade_.clear();
+        guideStepsDone_.clear();
+        guideStepToOpen_.clear();
         sessionPurchases_.clear();
         sessionGains_.clear();
     }
@@ -3209,6 +3211,22 @@ void MainWindow::DrawGuideStep(const CraftStep& step, int number, int count, con
     ImGui::PushID(r.id);
     if (isFinal) {
         ImGui::PushStyleColor(ImGuiCol_Header, ImVec4(kAccent.x, kAccent.y, kAccent.z, 0.35f));
+    }
+    // When the log shows a step's combines are all made, collapse it once and expand the next unfinished step.
+    const std::string guideKey = std::to_string(steps.back().recipe->id) + ":";
+    const std::string stepKey = guideKey + std::to_string(r.id);
+    const auto stepDone = [&](const CraftStep& s) { return s.combines > 0 && MadeThisSession(*s.recipe) >= s.combines; };
+    if (stepKey == guideStepToOpen_) {
+        ImGui::SetNextItemOpen(true);
+        guideStepToOpen_.clear();
+    } else if (stepDone(step) && guideStepsDone_.insert(stepKey).second) {
+        ImGui::SetNextItemOpen(false);
+        for (size_t i = static_cast<size_t>(number); i < steps.size(); ++i) {
+            if (!stepDone(steps[i])) {
+                guideStepToOpen_ = guideKey + std::to_string(steps[i].recipe->id);
+                break;
+            }
+        }
     }
     // Only the first step starts expanded; the rest start collapsed.
     const bool open = ImGui::CollapsingHeader(label, number == 1 ? ImGuiTreeNodeFlags_DefaultOpen : 0);

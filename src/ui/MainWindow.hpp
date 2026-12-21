@@ -179,6 +179,9 @@ private:
     std::string logCharacter_;           // Character the session log data below belongs to.
     std::set<int> sessionLearned_;       // Recipes learned in game (per the log) since the last dump.
     std::map<std::string, int> sessionMade_; // NormalizeName(item) -> combines seen in the log.
+    // Guide steps ("guide recipe:step recipe") already collapsed once because the log showed them done.
+    std::set<std::string> guideStepsDone_;
+    std::string guideStepToOpen_; // Step key to expand on the next draw.
     // Count as bag stock until an inventory dump written after the purchase is loaded.
     std::vector<SessionPurchase> sessionPurchases_;
     std::vector<SessionGain> sessionGains_; // Same rule as purchases.
