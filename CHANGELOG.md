@@ -14,6 +14,10 @@ version starts with `0.`, anything may change between releases.
 - Crafting Guide: an "EQResource" link next to EQTC/ZAM opens the finished item's EQResource page (in the guide header and in each step).
 - Crafting Guide: when the EverQuest log shows all of a step's combines are made, that step collapses and the next unfinished step expands (once; you can reopen it).
 
+### Removed
+
+- The cyan "owned" chip next to recipe names (it was misleading). The **Uses my drops** filter still finds those recipes.
+
 ### Fixed
 
 - Craftable items deep in a recipe chain (e.g. Cream for Animal Shaped Chewie Chewie, 5 sub-combines down) showed "Find - unknown source" instead of a crafting step. The planner now follows sub-combines up to 10 deep (was 4), and `eq_verify` checks every counting recipe so no craftable item is cut off by the limit.

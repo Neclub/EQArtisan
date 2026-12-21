@@ -2491,12 +2491,6 @@ void MainWindow::DrawUnknownTable() {
                 ImGui::SameLine();
                 ui::Pill("learned", kGreen);
             }
-            if (row.usesOwnedNonVendorItem) {
-                ImGui::SameLine();
-                ui::Pill("owned", kCyan);
-                ImGui::SetItemTooltip("Uses a non-merchant item you already own - a good way to use up "
-                                      "drops or farmed items.");
-            }
             if (r.isCultural) {
                 ImGui::SameLine();
                 const std::string cultural = "cultural " + r.reqRace;
