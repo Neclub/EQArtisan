@@ -9,7 +9,7 @@ date and version under **Completed** when an item ships. Each item lists why it 
 idea came from, what exists today, which files to touch, a suggested approach, and how to know it
 is done.
 
-Last reviewed: 2026-12-21 (app version 0.3.1). A second scan of `Project Design INFO/` added items 26–31.
+Last reviewed: 2026-12-21 (app version 0.3.2). A second scan of `Project Design INFO/` added items 26–31.
 
 ---
 
@@ -948,6 +948,9 @@ broken sub-combine links, zero quantities, empty recipes.
   away and drop off the Missing list. (2026-12-20, 0.3.1)
 - [x] **#31 Fix data found by the EQ Traders full recipe lists** — 20 yields, about 100 returned/used-up
   tools, 3 ingredient lists, 2 real recipe IDs, 6 books and 14 notes, plus a checker. (2026-12-21, 0.3.1)
+- [x] Sub-combines followed 10 deep (was 4) plus an `eq_verify` check that no craftable item is cut off;
+  Crafting Guide vendor `/waypoint` copy, EQResource item link and auto-advancing steps; **Mark scribed**
+  on the Missing Books list; Vanadium Studs book link removed. (2026-12-21, 0.3.2)
 - [x] Dragon's Hoard, Collection Depot and socketed augments classified correctly in the inventory parser
 - [x] Leftover sub-combine output reused by later recipes
 - [x] Recipes learned as sub-combines of other queued recipes pruned from the queue

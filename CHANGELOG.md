@@ -8,12 +8,13 @@ version starts with `0.`, anything may change between releases.
 
 ## [Unreleased]
 
+## [0.3.2] - 2026-12-21
+
 ### Added
 
 - Crafting Guide: click a "Buy ... - vendor (zone)" line to copy that vendor's `/waypoint` to the clipboard (the hover tooltip shows the command).
 - Crafting Guide: an "EQResource" link next to EQTC/ZAM opens the finished item's EQResource page (in the guide header and in each step).
 - Crafting Guide: when the EverQuest log shows all of a step's combines are made, that step collapses and the next unfinished step expands (once; you can reopen it).
-
 - Missing Books list: a "Mark scribed" button on each row, for a book you already scribed before your recipe dump was refreshed. It counts the book's recipes as learned until you run `/outputfile recipes` (or restart the app).
 
 ### Removed

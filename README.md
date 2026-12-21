@@ -10,9 +10,9 @@ Once a character has reached the tradeskill cap and bought the New Tanaan Crafti
 - **Finds the recipes you still need** (filtering out class- or race-locked recipes your character cannot make) and shows which ones you can craft right now, which only need purchases, and which need farming.
 - **Checks your inventory** across bags, bank, shared bank, tradeskill depot, keyring, Dragon's Hoard, housing crates, the guild bank and your alts' inventories, and reserves items so one stack is never counted for several recipes.
 - **Builds a shopping list** with vendors, zones, locations, base prices and totals, in its own window with tick boxes. It can limit shopping to Plane of Knowledge vendors, copy `/waypoint` commands, show the route from PoK, and export CSV files. Items no vendor sells link to their ZAM page.
-- **Plans sub-combines**, walks you through each queued recipe in a step-by-step crafting guide (optionally grouped station by station), and lets you save and load named queues or ShareCraft CSV craft lists.
+- **Plans sub-combines** however deep the chain goes, walks you through each queued recipe in a step-by-step crafting guide (optionally grouped station by station; a step folds away and the next one opens once the log shows it made; click a vendor to copy its `/waypoint`; EQTC, ZAM and EQResource links), and lets you save and load named queues or ShareCraft CSV craft lists.
 - **Crafting mode** plans any recipe, known or not, for as many items as you want to make.
-- **Points out recipe books** you are missing, with where to buy them and what they cost.
+- **Points out recipe books** you are missing, with where to buy them and what they cost, plus **Mark scribed** for a book you scribed before your last recipe dump.
 - **Reloads automatically** when you run `/outputfile` in game, and can follow your EverQuest log for recipes learned, combines made, items bought or looted/foraged/fished, and skill-ups.
 - **Checks its skill estimate** against the skill the game shows, so the recipe curves can be tuned.
 - **Checks for updates** on GitHub and offers to download and install new builds.
