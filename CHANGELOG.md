@@ -8,6 +8,8 @@ version starts with `0.`, anything may change between releases.
 
 ## [Unreleased]
 
+## [0.3.1] - 2026-12-21
+
 ### Added
 
 - **Race** setting (Settings > General, next to the class toggles). Recipes only another race can make

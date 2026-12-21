@@ -9,8 +9,7 @@ date and version under **Completed** when an item ships. Each item lists why it 
 idea came from, what exists today, which files to touch, a suggested approach, and how to know it
 is done.
 
-Last reviewed: 2026-12-20 (app version 0.3.0). A second scan of `Project Design INFO/` on the same day
-added items 26–30.
+Last reviewed: 2026-12-21 (app version 0.3.1). A second scan of `Project Design INFO/` added items 26–31.
 
 ---
 
@@ -299,7 +298,7 @@ Sizes: **S** = an hour or two, **M** = an afternoon, **L** = a day or more.
   `recipe.reqRace.empty() || recipe.reqRace == cfg.race`. Choosing Gnome turns on Tinkering as today.
 - **Done when:** with Race = Iksar, the 24 non-Iksar robes are hidden and the 6 Iksar robes show;
   "Not set" behaves exactly as before; a test covers both.
-- **Outcome (2026-12-20, 0.3.0+):** `AppConfig::race` (saved as `race`) and `RecipeEngine::RaceAllows`
+- **Outcome (2026-12-20, 0.3.1):** `AppConfig::race` (saved as `race`) and `RecipeEngine::RaceAllows`
   replace the four Gnome-only checks (`IsRecipeAllowed`, `PassesFilters`, `Reminders`, `MissingBooks`).
   Settings > General has a **Race** dropdown (16 races + Not set) kept in step with **Gnome (Tinkering)**.
   Test: "Race setting: Iksar sees the 6 unknown Iksar robes and no Dark Elf ones; Not set shows every race".
@@ -332,7 +331,7 @@ Sizes: **S** = an hour or two, **M** = an afternoon, **L** = a day or more.
   - Recipes in EQ Traders but not our database: 5157, 12809, 14999, 22111, 23735, 23771, 23773, 37956,
     57833 (none count today), and 23772 is in the database but not counted (trivial 150).
 - **Done when:** each group above is fixed or ruled out, and `verify_recipes.py` totals are rechecked.
-- **Outcome (2026-12-21):** all fixes live in `scripts/eqtc_fixes.py` (one table per kind of fix and an
+- **Outcome (2026-12-21, 0.3.1):** all fixes live in `scripts/eqtc_fixes.py` (one table per kind of fix and an
   `apply()` that is safe to run more than once). `import_recipe_catalog.py` calls it at the end of every
   rebuild; `py -3 scripts/eqtc_fixes.py` fixes an existing database. Tests: three "EQ Traders fixes"
   checks in `tests/verify_sample.cpp`.
@@ -493,7 +492,7 @@ Sizes: **S** = an hour or two, **M** = an afternoon, **L** = a day or more.
 - **Done when:** with the option on, all pages for one container are next to each other, no page comes
   before a page it depends on, and the plan and shopping list are unchanged (test: a queue mixing Forge
   and Kiln recipes).
-- **Outcome (2026-12-20):** correction to "Current state": the guide and plan already used
+- **Outcome (2026-12-20, 0.3.1):** correction to "Current state": the guide and plan already used
   `MainWindow::QueueOrder` (skill, trivial, name), not recipe ID order. New `RecipeEngine::OrderByContainer`
   + `StationName` regroup that order by station (" (Placeable)" merged with the normal station, no container
   last) and keep a recipe after any queued recipe that makes one of its components (on a loop, the first
@@ -663,7 +662,7 @@ Sizes: **S** = an hour or two, **M** = an afternoon, **L** = a day or more.
   `Runs` is ignored. In Crafting mode it becomes the Make amount (`Runs × yield`).
 - **Done when:** a saved queue loads back identically in both modes, a ShareCraft-style CSV loads, and
   unknown rows are reported instead of silently dropped.
-- **Outcome (2026-12-20):** `RecipeEngine::QueueCsv` / `ParseQueueCsv` (`QueueImport`: matched rows plus
+- **Outcome (2026-12-20, 0.3.1):** `RecipeEngine::QueueCsv` / `ParseQueueCsv` (`QueueImport`: matched rows plus
   unmatched lines; quoted fields, optional BOM, header columns in any order). Queue tab **Save as...**
   (name box, warns before replacing) and **Load...** (saved files with **Replace queue** / **Add to queue**
   / **Delete**, and the result with up to 10 unmatched rows). Files go in `queues/` next to the exe
@@ -723,7 +722,7 @@ Sizes: **S** = an hour or two, **M** = an afternoon, **L** = a day or more.
 - **Done when:** looting an item on the Missing list lowers its count within a few seconds, it stays
   counted through reloads until a newer inventory dump, and tests cover each line format (including
   `a` / `an` / a number, and ignoring other players' loot).
-- **Outcome:** four new `LogEvent` kinds (`Looted`, `Foraged`, `Fished`, `PickedUp`). Gains are kept in
+- **Outcome (2026-12-20, 0.3.1):** four new `LogEvent` kinds (`Looted`, `Foraged`, `Fished`, `PickedUp`). Gains are kept in
   a separate `MainWindow::sessionGains_` (not merged into purchases, so the Shopping List's "Bought this
   session" total stays purchases only) and added as "<How> (EverQuest log)" stacks with the same
   newer-dump rule. Names the catalog doesn't know (most loot) are skipped. `ResolveItemByName` now also
@@ -938,15 +937,15 @@ broken sub-combine links, zero quantities, empty recipes.
   Jewelcrafting +28 is the 30 EQ Traders-only Unspoken Odds recipes (−2 left unexplained).
   (2026-12-20, 0.3.0)
 - [x] **#26 Race setting for race-only recipes** — **Race** dropdown in Settings hides recipes only
-  another race can make (30 counting Tailoring robes). (2026-12-20)
+  another race can make (30 counting Tailoring robes). (2026-12-20, 0.3.1)
 - [x] **#28 Sort queue and guide by container** — **Group by container** on the Queue tab orders the
-  queue, plan and guide station by station. (2026-12-20)
+  queue, plan and guide station by station. (2026-12-20, 0.3.1)
 - [x] **#29 Save and load named queues** — **Save as...** / **Load...** on the Queue tab, ShareCraft
-  `Runs,RecipeID,Recipe` CSV format. (2026-12-20)
+  `Runs,RecipeID,Recipe` CSV format. (2026-12-20, 0.3.1)
 - [x] **#30 Foraged, fished and looted items from the log** — gained items count as in your bags right
-  away and drop off the Missing list. (2026-12-20)
+  away and drop off the Missing list. (2026-12-20, 0.3.1)
 - [x] **#31 Fix data found by the EQ Traders full recipe lists** — 20 yields, about 100 returned/used-up
-  tools, 3 ingredient lists, 2 real recipe IDs, 6 books and 14 notes, plus a checker. (2026-12-21)
+  tools, 3 ingredient lists, 2 real recipe IDs, 6 books and 14 notes, plus a checker. (2026-12-21, 0.3.1)
 - [x] Dragon's Hoard, Collection Depot and socketed augments classified correctly in the inventory parser
 - [x] Leftover sub-combine output reused by later recipes
 - [x] Recipes learned as sub-combines of other queued recipes pruned from the queue

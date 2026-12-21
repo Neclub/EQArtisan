@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.21)
 
-project(EQArtisansPrizeTracker VERSION 0.3.0 LANGUAGES CXX)
+project(EQArtisansPrizeTracker VERSION 0.3.1 LANGUAGES CXX)
 
 if(WIN32)
     enable_language(RC)
