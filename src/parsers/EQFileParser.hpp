@@ -15,10 +15,11 @@ namespace eq {
 
 // One interesting line from the EverQuest chat log (eqlog_<Name>_<server>.txt).
 struct LogEvent {
-    enum class Kind { LearnedRecipe, Fashioned, Purchased, SkillUp };
+    // Looted, Foraged, Fished and PickedUp: the character got `count` of item `name`.
+    enum class Kind { LearnedRecipe, Fashioned, Purchased, SkillUp, Looted, Foraged, Fished, PickedUp };
     Kind kind = Kind::LearnedRecipe;
-    std::string name;      // Recipe name (LearnedRecipe), item made / bought, or skill name as the game writes it.
-    int count = 1;         // Purchased: how many. SkillUp: the new skill value.
+    std::string name;      // Recipe name (LearnedRecipe), item made / bought / gained, or skill name as the game writes it.
+    int count = 1;         // Purchased and gained items: how many. SkillUp: the new skill value.
     std::string merchant;  // Purchased: who sold it.
     std::int64_t priceCp = 0; // Purchased: total paid, in copper.
 };

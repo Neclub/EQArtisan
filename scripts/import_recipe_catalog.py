@@ -142,7 +142,7 @@ LIMITED_VENDOR_ITEMS = {
     33262,  # Block of Refined High Quality Ore (50 per reset)
 }
 
-# Additional limited-stock Plane of Knowledge offers omitted from TCN VendorTable because an unlimited
+# Additional limited-stock Plane of Knowledge offers omitted from the catalog's VendorTable because an unlimited
 # vendor exists outside PoK (Smith Yahya in Crescent Reach). Including them with is_limited = 1 lets
 # PoK-only mode buy in PoK with a "limited" warning while non-PoK mode prefers Smith Yahya's unlimited stock.
 EXTRA_LIMITED_VENDOR_OFFERS = [
@@ -155,7 +155,7 @@ EXTRA_LIMITED_VENDOR_OFFERS = [
     ("yeril imsin", "poknowledge", 10480, "Block of High Quality Ore", 83490),
 ]
 
-# Vendor sell prices (in copper) from EQResource for recipe books whose vendors are not in TCN VendorTable.
+# Vendor sell prices (in copper) from EQResource for recipe books whose vendors are not in the catalog's VendorTable.
 BOOK_ITEM_PRICES = {
     35711: 105,     # The Basics of Smithed Armor
     35712: 210,     # Smithed Armor the Next Step
@@ -198,6 +198,12 @@ SWAPPED_RECIPE_DATA = [
 OUTPUT_ITEM_FIXES = {
     1066: 21614,  # Unfired Idol (Tunare); the catalog gives the Tribunal idol's id
 }
+# Recipe id -> note added to recipes.notes (EQ Traders, checked 2026-12-20).
+RECIPE_NOTE_FIXES = {
+    63662: "Karana worshippers only (needs a Mark of Karana)",  # Steel Arrowshafts
+    63664: "Karana worshippers only (needs a Mark of Karana)",  # Steel Fletch
+    63665: "Karana worshippers only (needs a Mark of Karana)",  # Steel Working Knife
+}
 # (recipe id, catalog component item id) -> correct component item id.
 COMPONENT_ITEM_FIXES = {
     # Reworked Muramite Helm and Greaves ids are swapped for these classes.
@@ -210,7 +216,7 @@ COMPONENT_ITEM_FIXES = {
     (108050, 15209): 47924, (108049, 15210): 47925,
 }
 
-# Drop sources for enchantment inputs absent from TCN FarmTable.
+# Drop sources for enchantment inputs absent from the catalog's FarmTable.
 EXTRA_FARM_SOURCES = {
     152449: ("Farm", "The Overthere [RoS]", ""),  # Conflagrant Platinum
 }
@@ -353,7 +359,9 @@ class Importer:
             counts = in_artisan_list and (trivial is None or trivial >= PRIZE_MIN_TRIVIAL)
             output_id = OUTPUT_ITEM_FIXES.get(recipe_id, to_int(row["ItemID"]) or 0)
             req_race = clean(row["ReqRace"])
-            notes = "; ".join(n for n in (clean(row["Requirement"]), clean(row["Notes"])) if n)
+            notes = "; ".join(
+                n for n in (clean(row["Requirement"]), clean(row["Notes"]), RECIPE_NOTE_FIXES.get(recipe_id)) if n
+            )
             self.out.execute(
                 "INSERT INTO recipes (recipe_id, tradeskill_id, name, trivial, container_name, output_item_id, "
                 "output_quantity, counts_toward_350, expansion, req_class, req_race, is_cultural, is_skipped, "

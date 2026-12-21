@@ -279,6 +279,93 @@ int main(int argc, char** argv) {
               "Tailoring counts cultural recipes (" + std::to_string(known) + " of " +
                   std::to_string(tailoringLearned->second.size()) + " learned)");
     }
+    if (tailoring) {
+        const auto raceRows = [&](const std::string& race, const std::string& reqRace) {
+            eq::AppConfig raceCfg = cfg;
+            raceCfg.race = race;
+            raceCfg.isGnome = race.empty() || race == "GNM";
+            int n = 0;
+            for (const auto& row : engine.UnknownRecipes(tailoring->id, raceCfg)) {
+                n += row.recipe->reqRace == reqRace ? 1 : 0;
+            }
+            return n;
+        };
+        const int iksarAnyRace = raceRows("", "IKS");
+        const int elfAnyRace = raceRows("", "DEF");
+        Check(iksarAnyRace > 0 && elfAnyRace > 0 && raceRows("IKS", "IKS") == iksarAnyRace &&
+                  raceRows("IKS", "DEF") == 0 && raceRows("GNM", "IKS") == 0,
+              "Race setting: Iksar sees the " + std::to_string(iksarAnyRace) +
+                  " unknown Iksar robes and no Dark Elf ones; Not set shows every race");
+    }
+    {
+        std::vector<int> forge;
+        std::vector<int> kiln;
+        for (const auto& [id, r] : catalog.recipes) {
+            if (id > 0 && r.HasComponentData() && r.countsToward350) {
+                if (r.container == "Forge" && forge.size() < 3) {
+                    forge.push_back(id);
+                } else if (r.container == "Kiln" && kiln.size() < 3) {
+                    kiln.push_back(id);
+                }
+            }
+        }
+        const std::vector<int> mixed = {kiln[0], forge[0], kiln[1], forge[1], kiln[2], forge[2]};
+        const std::vector<int> grouped = engine.OrderByContainer(mixed);
+        const std::vector<int> expectGrouped = {forge[0], forge[1], forge[2], kiln[0], kiln[1], kiln[2]};
+        const eq::Plan before = engine.BuildPlan(mixed, cfg);
+        const eq::Plan after = engine.BuildPlan(grouped, cfg);
+        Check(grouped == expectGrouped && before.totalCostCp == after.totalCostCp,
+              "Group by container: Forge recipes then Kiln recipes, same plan cost");
+
+        // A recipe whose component a queued recipe at a later-sorting station makes.
+        int parent = 0;
+        int maker = 0;
+        for (const auto& [id, r] : catalog.recipes) {
+            for (const auto& comp : r.components) {
+                if (comp.subRecipeId <= 0 || comp.subRecipeId == id) {
+                    continue;
+                }
+                const auto sub = catalog.recipes.find(comp.subRecipeId);
+                if (sub != catalog.recipes.end() && !r.container.empty() &&
+                    eq::RecipeEngine::StationName(r) < eq::RecipeEngine::StationName(sub->second)) {
+                    parent = id;
+                    maker = comp.subRecipeId;
+                    break;
+                }
+            }
+            if (parent != 0) {
+                break;
+            }
+        }
+        {
+            const eq::Recipe& multi =
+                std::find_if(catalog.recipes.begin(), catalog.recipes.end(), [](const auto& e) {
+                    return e.first > 0 && e.second.outputQuantity > 1;
+                })->second;
+            const std::vector<int> saved = {forge[0], multi.id, kiln[0]};
+            const eq::RecipeEngine::Quantities wanted = {{multi.id, multi.outputQuantity * 3}};
+            const std::string csv = engine.QueueCsv(saved, wanted);
+            const eq::QueueImport back = engine.ParseQueueCsv(csv);
+            const bool roundTrip = back.unmatched.empty() && back.rows.size() == 3 && back.rows[0].first == forge[0] &&
+                                   back.rows[0].second == 1 && back.rows[1].first == multi.id &&
+                                   back.rows[1].second == 3 && back.rows[2].first == kiln[0];
+            Check(csv.starts_with("Runs,RecipeID,Recipe\n") && roundTrip,
+                  "Saved queue CSV loads back the same recipes and runs (3 runs of " + multi.name + ")");
+
+            const eq::Recipe& byName = catalog.recipes.at(kiln[1]);
+            const std::string shareCraft = "Recipe,RecipeID,Runs\n\"" + byName.name + "\",,2\n" +
+                                           "\"Not a recipe, at all\",999999999,1\n" +
+                                           catalog.recipes.at(forge[1]).name + "," + std::to_string(forge[1]) + ",x\n";
+            const eq::QueueImport sc = engine.ParseQueueCsv(shareCraft);
+            Check(sc.rows.size() == 2 && sc.rows[0].second == 2 && catalog.recipes.at(sc.rows[0].first).name == byName.name &&
+                      sc.rows[1] == std::make_pair(forge[1], 1) && sc.unmatched.size() == 1,
+                  "Queue CSV: header in any order, match by name, bad runs = 1, unknown rows reported");
+        }
+        const std::vector<int> deps = engine.OrderByContainer({parent, maker});
+        Check(parent != 0 && deps == std::vector<int>{maker, parent},
+              "Group by container keeps a recipe after the queued recipe that makes its component (" +
+                  std::to_string(maker) + " before " + std::to_string(parent) + ")");
+    }
 
     const eq::Tradeskill* bakingSkill = catalog.FindTradeskillByName("Baking");
     Check(bakingSkill != nullptr, "Baking exists in catalog");
@@ -1231,6 +1318,28 @@ int main(int argc, char** argv) {
         Check(!eq::EQFileParser::ParseLogLine("[Sun Dec 20 17:31:06 2026] You lacked the skills to fashion the items together.") &&
                   !eq::EQFileParser::ParseLogLine("[Sun Dec 20 17:31:07 2026] Bob tells you, 'You have learned the recipe Foo!'"),
               "Log: failures and chat that quote the message are ignored");
+        const auto gain = [](const char* line, LogEvent::Kind kind, const char* name, int count) {
+            const auto e = eq::EQFileParser::ParseLogLine(line);
+            return e && e->kind == kind && e->name == name && e->count == count;
+        };
+        Check(gain("[Sun Dec 20 13:12:48 2026] --You have looted a Cloth Bolt from a hungry predator's corpse.--",
+                   LogEvent::Kind::Looted, "Cloth Bolt", 1) &&
+                  gain("[Sun Dec 20 13:13:23 2026] --You have looted an Urticaceae from a hungry predator's corpse.--",
+                       LogEvent::Kind::Looted, "Urticaceae", 1) &&
+                  gain("[Sun Dec 20 13:23:43 2026] --You have looted 3 Gigyn Eye from a fledgling gigyn's corpse.--",
+                       LogEvent::Kind::Looted, "Gigyn Eye", 3),
+              "Log: '--You have looted a / an / 3 <item> from ...--' parses item and count");
+        Check(!eq::EQFileParser::ParseLogLine(
+                  "[Wed Dec 16 21:03:26 2026] --Zasanas has looted a Glowing Mirrorshard of Relic from a wax-covered chest .--"),
+              "Log: another player's loot is ignored");
+        Check(gain("[Sun Dec 20 13:30:00 2026] You have scrounged up a Roots.", LogEvent::Kind::Foraged, "Roots", 1) &&
+                  gain("[Sun Dec 20 13:30:01 2026] You have luckily scrounged up some Vegetables.", LogEvent::Kind::Foraged,
+                       "Vegetables", 1) &&
+                  gain("[Sun Dec 20 13:30:02 2026] You caught a Fresh Fish!", LogEvent::Kind::Fished, "Fresh Fish", 1) &&
+                  gain("[Sun Dec 20 13:30:03 2026] You luckily caught 2 Tuna!", LogEvent::Kind::Fished, "Tuna", 2) &&
+                  gain("[Sun Dec 20 13:30:04 2026] You picked up an Aged Sebilisian Marble.", LogEvent::Kind::PickedUp,
+                       "Aged Sebilisian Marble", 1),
+              "Log: forage, fishing and ground-spawn lines parse item and count");
         // Purchase lines copied from a real eqlog (note EverQuest's double space after "for").
         const auto bought = eq::EQFileParser::ParseLogLine(
             "[Sun Dec 20 17:58:25 2026] You purchased 2 Angelica from Alchemist Redsa for  20 platinum 9 gold 9 silver 8 copper.");

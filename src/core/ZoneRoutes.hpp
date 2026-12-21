@@ -8,9 +8,8 @@
 namespace eq {
 
 // How to get from the Plane of Knowledge to zones that vendors or farm sources send players to.
-// Hops come from the tested TCN MacroQuest travel scripts (tcn_movement.lua): PoK book doors,
-// Guild Lobby teleporter NPCs, and zone-to-zone walks. Bazaar, Feerrott and Barren Coast are inferred
-// (the scripts reach them with /travelto or a helper named barren_tox) and should be checked in game.
+// Hops are tested travel steps: PoK book doors, Guild Lobby teleporter NPCs, and zone-to-zone walks.
+// Bazaar, Feerrott and Barren Coast are inferred and should be checked in game.
 // Add zones here as routes are confirmed.
 struct ZoneRoute {
     const char* shortName; // EverQuest short zone name, as in vendors.zone_short_name.

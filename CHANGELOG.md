@@ -8,6 +8,31 @@ version starts with `0.`, anything may change between releases.
 
 ## [Unreleased]
 
+### Added
+
+- **Race** setting (Settings > General, next to the class toggles). Recipes only another race can make
+  are hidden, such as the 30 race-only Tailoring robes that count toward 350 and the many cultural
+  recipes in Crafting mode. "Not set" keeps the old behavior. Choosing Gnome also ticks
+  **Gnome (Tinkering)**, and ticking that box sets the race to Gnome.
+- **Group by container** on the Queue tab: the queue, shopping plan and Crafting Guide go station by
+  station (all Forge recipes, then the Kiln, then the Loom...) so you don't walk back and forth. A recipe
+  still comes after any queued recipe that makes one of its parts. "(Placeable)" stations count as the
+  normal one. The Queue tab has a new **Container** column and lists recipes in guide order.
+- **Saved queues**: **Save as...** on the Queue tab saves the queue under a name
+  (`queues\<name>.csv`), and **Load...** lists saved queues to replace or add to the current one (or
+  delete). Files use ShareCraft's `Runs,RecipeID,Recipe` columns, so ShareCraft craft lists load too.
+  Rows match by recipe ID, or by name when the ID is missing, and rows that match nothing are listed.
+  In Crafting mode, Runs becomes the Make amount (runs × yield).
+- **Looted, foraged, fished and picked-up items** from the EverQuest log now count as in your bags
+  right away (shown as "Looted (EverQuest log)" and so on), so they drop off the Missing list without a
+  new `/outputfile inventory`. Only items the catalog knows are added; other players' loot is ignored.
+  Like purchases, they are dropped once a newer inventory dump loads.
+
+### Changed
+
+- Steel Fletch, Steel Arrowshafts and Steel Working Knife (Blacksmithing) now note in their recipe
+  details that only Karana worshippers can make them (each needs a Mark of Karana).
+
 ## [0.3.0] - 2026-12-20
 
 ### Added
@@ -77,7 +102,7 @@ version starts with `0.`, anything may change between releases.
   item ID). Plain searches work exactly as before. Hover the search box for a reminder.
 - **Travel routes**: hovering a non-PoK zone on the Shopping or Missing tab (or a vendor in the Crafting
   Guide) shows how to get there from the Plane of Knowledge, e.g. "PoK: Blightfire Moors book -> Blightfire
-  Moors -> Crescent Reach". Routes are taken from the TCN travel scripts (Bazaar, Feerrott and Barren Coast are
+  Moors -> Crescent Reach". Routes are built from tested travel hops (Bazaar, Feerrott and Barren Coast are
   inferred) and cover every non-PoK zone that sells something, plus common farm zones.
 - **Recent tab** next to Favorites: recipes you open, ordered by how recently and how often you opened them
   (ShareCraft's frecency score). Saved between runs; a **Clear** button empties it.

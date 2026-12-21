@@ -570,6 +570,54 @@ std::optional<LogEvent> EQFileParser::ParseLogLine(std::string_view line) {
         }
         return event;
     }
+
+    // "a Glowgem", "an Urticaceae", "3 Gigyn Eye", "some Roots" -> name and count.
+    auto gained = [](LogEvent::Kind kind, std::string text) -> std::optional<LogEvent> {
+        LogEvent event{kind, {}};
+        for (const char* article : {"a ", "an ", "some "}) {
+            if (StartsWith(text, article)) {
+                text = text.substr(std::string_view(article).size());
+                break;
+            }
+        }
+        const size_t space = text.find(' ');
+        if (space != std::string::npos && space > 0 &&
+            std::all_of(text.begin(), text.begin() + static_cast<std::ptrdiff_t>(space),
+                        [](unsigned char c) { return std::isdigit(c) != 0; })) {
+            event.count = std::max(1, ParseIntOr(text.substr(0, space), 1));
+            text = text.substr(space + 1);
+        }
+        event.name = Trim(text);
+        if (event.name.empty()) {
+            return std::nullopt;
+        }
+        return event;
+    };
+    // "--You have looted 3 Gigyn Eye from a fledgling gigyn's corpse.--" (other players: "--Name has looted").
+    if (StartsWith(line, "--You have looted ")) {
+        std::string_view rest = line.substr(18);
+        while (!rest.empty() && (rest.back() == '-' || rest.back() == '.' || rest.back() == ' ')) {
+            rest.remove_suffix(1);
+        }
+        const size_t from = rest.rfind(" from ");
+        if (from == std::string_view::npos) {
+            return std::nullopt;
+        }
+        return gained(LogEvent::Kind::Looted, std::string(rest.substr(0, from)));
+    }
+    for (const char* prefix : {"You have scrounged up ", "You have luckily scrounged up "}) {
+        if (auto rest = tail(prefix)) {
+            return gained(LogEvent::Kind::Foraged, std::move(*rest));
+        }
+    }
+    for (const char* prefix : {"You caught ", "You luckily caught "}) {
+        if (auto rest = tail(prefix)) {
+            return gained(LogEvent::Kind::Fished, std::move(*rest));
+        }
+    }
+    if (auto rest = tail("You picked up ")) {
+        return gained(LogEvent::Kind::PickedUp, std::move(*rest));
+    }
     return std::nullopt;
 }
 

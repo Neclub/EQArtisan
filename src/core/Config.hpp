@@ -131,6 +131,9 @@ struct AppConfig {
     bool isShaman = false;      // Alchemy
     bool isRogue = false;       // Poisonmaking
     bool isGnome = false;       // Tinkering
+    // Race code as in recipes.req_race ("IKS", "HUM", ...). Empty: not set, so recipes for every
+    // race but Gnome show (Gnome-only recipes follow isGnome).
+    std::string race;
     bool canCastEnchant = false; // Enchanter metal/clay enchantment spells & abilities.
 
     // Recipe filters.
@@ -150,6 +153,7 @@ struct AppConfig {
     bool includeGuildBank = false; // Guild property, so off until the player opts in; used last.
     bool batchReservation = true;
     bool craftBookRecipes = false; // Off: recipes taught by a recipe book are scribed, not crafted.
+    bool groupByContainer = false; // Queue and crafting guide ordered by station instead of by skill.
     SubCombineMode subCombineMode = SubCombineMode::Recursive; // On by default; can be turned off in Planning options.
     int minTrivial = 0;
     int maxTrivial = 1000;
@@ -199,6 +203,7 @@ struct AppConfig {
         isShaman = j.value("isShaman", isShaman);
         isRogue = j.value("isRogue", isRogue);
         isGnome = j.value("isGnome", isGnome);
+        race = j.value("race", race);
         canCastEnchant = j.value("canCastEnchant", canCastEnchant);
         haveMaterialsOnly = j.value("haveMaterialsOnly", haveMaterialsOnly);
         usesMyDrops = j.value("usesMyDrops", usesMyDrops);
@@ -216,6 +221,7 @@ struct AppConfig {
         includeGuildBank = j.value("includeGuildBank", includeGuildBank);
         batchReservation = j.value("batchReservation", batchReservation);
         craftBookRecipes = j.value("craftBookRecipes", craftBookRecipes);
+        groupByContainer = j.value("groupByContainer", groupByContainer);
         subCombineMode = j.value("recursiveSubCombines", subCombineMode == SubCombineMode::Recursive)
                              ? SubCombineMode::Recursive
                              : SubCombineMode::Direct;
@@ -313,6 +319,7 @@ struct AppConfig {
         j["isShaman"] = isShaman;
         j["isRogue"] = isRogue;
         j["isGnome"] = isGnome;
+        j["race"] = race;
         j["canCastEnchant"] = canCastEnchant;
         j["haveMaterialsOnly"] = haveMaterialsOnly;
         j["usesMyDrops"] = usesMyDrops;
@@ -330,6 +337,7 @@ struct AppConfig {
         j["includeGuildBank"] = includeGuildBank;
         j["batchReservation"] = batchReservation;
         j["craftBookRecipes"] = craftBookRecipes;
+        j["groupByContainer"] = groupByContainer;
         j["recursiveSubCombines"] = subCombineMode == SubCombineMode::Recursive;
         j["minTrivial"] = minTrivial;
         j["maxTrivial"] = maxTrivial;

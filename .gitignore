@@ -1,6 +1,7 @@
 build/
 dist/
 exports/
+queues/
 data/*.tmp
 data/*.before_fixes.db
 data/eqtraders_cache/

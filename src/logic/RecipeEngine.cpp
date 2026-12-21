@@ -85,6 +85,35 @@ std::string CsvField(const std::string& value) {
     return out;
 }
 
+// One CSV line split into fields; "a ""b""" style quoting.
+std::vector<std::string> SplitCsvLine(std::string_view line) {
+    std::vector<std::string> fields(1);
+    bool quoted = false;
+    for (size_t i = 0; i < line.size(); ++i) {
+        const char c = line[i];
+        if (quoted) {
+            if (c == '"' && i + 1 < line.size() && line[i + 1] == '"') {
+                fields.back() += '"';
+                ++i;
+            } else if (c == '"') {
+                quoted = false;
+            } else {
+                fields.back() += c;
+            }
+        } else if (c == '"') {
+            quoted = true;
+        } else if (c == ',') {
+            fields.emplace_back();
+        } else if (c != '\r') {
+            fields.back() += c;
+        }
+    }
+    for (auto& f : fields) {
+        f = Trim(f);
+    }
+    return fields;
+}
+
 std::string FormatLoc(const Vendor& v) {
     if (!v.hasLoc) {
         return {};
@@ -316,6 +345,11 @@ int RecipeEngine::ResolveItemByName(const std::string& name, const Plan* plan) c
                 return line.itemId;
             }
         }
+        for (const auto& line : plan->missing) {
+            if (NormalizeName(line.itemName) == key) {
+                return line.itemId;
+            }
+        }
     }
     if (!catalog_) {
         return 0;
@@ -343,6 +377,16 @@ bool RecipeEngine::IsSkillAvailable(const Tradeskill& skill, const AppConfig& cf
         return cfg.isGnome;
     }
     return true;
+}
+
+bool RecipeEngine::RaceAllows(const std::string& reqRace, const AppConfig& cfg) {
+    if (reqRace.empty()) {
+        return true;
+    }
+    if (reqRace == "GNM") {
+        return cfg.isGnome;
+    }
+    return cfg.race.empty() || cfg.race == reqRace;
 }
 
 SkillProgress RecipeEngine::Progress(int tradeskillId) const {
@@ -432,7 +476,7 @@ bool RecipeEngine::IsRecipeAllowed(const Recipe& recipe, const AppConfig& cfg) c
     if (recipe.reqClass == "ROG" && !cfg.isRogue) {
         return false;
     }
-    if (recipe.reqRace == "GNM" && !cfg.isGnome) {
+    if (!RaceAllows(recipe.reqRace, cfg)) {
         return false;
     }
     if (catalog_) {
@@ -455,7 +499,7 @@ bool RecipeEngine::PassesFilters(const Recipe& recipe, const AppConfig& cfg) con
     if (recipe.reqClass == "ROG" && !cfg.isRogue) {
         return false;
     }
-    if (recipe.reqRace == "GNM" && !cfg.isGnome) {
+    if (!RaceAllows(recipe.reqRace, cfg)) {
         return false;
     }
     if (cfg.skipBugged && recipe.isBugged) {
@@ -1124,7 +1168,7 @@ std::vector<SourceReminder> RecipeEngine::Reminders(int tradeskillId, const AppC
                 continue;
             }
             if ((r->reqClass == "SHM" && !cfg.isShaman) || (r->reqClass == "ROG" && !cfg.isRogue) ||
-                (r->reqRace == "GNM" && !cfg.isGnome)) {
+                !RaceAllows(r->reqRace, cfg)) {
                 continue;
             }
             if (!r->recipeBook.empty()) {
@@ -1163,7 +1207,7 @@ std::vector<MissingBook> RecipeEngine::MissingBooks(const AppConfig& cfg) const 
             continue;
         }
         if ((r.reqClass == "SHM" && !cfg.isShaman) || (r.reqClass == "ROG" && !cfg.isRogue) ||
-            (r.reqRace == "GNM" && !cfg.isGnome)) {
+            !RaceAllows(r.reqRace, cfg)) {
             continue;
         }
         MissingBook& entry = byKey[r.recipeBook];
@@ -1739,6 +1783,174 @@ QueueGuides RecipeEngine::BuildQueueGuides(const std::vector<int>& recipeIds, co
             out.bookRecipes.push_back(guide.recipe->id);
         } else {
             out.pages.push_back(std::move(guide));
+        }
+    }
+    return out;
+}
+
+std::string RecipeEngine::StationName(const Recipe& recipe) {
+    constexpr std::string_view kPlaceable = " (Placeable)";
+    std::string name = recipe.container;
+    if (name.size() > kPlaceable.size() && name.ends_with(kPlaceable)) {
+        name.resize(name.size() - kPlaceable.size());
+    }
+    return name;
+}
+
+std::vector<int> RecipeEngine::OrderByContainer(const std::vector<int>& ids) const {
+    if (!catalog_) {
+        return ids;
+    }
+    std::vector<const Recipe*> recipes;
+    for (int id : ids) {
+        const auto it = catalog_->recipes.find(id);
+        if (it != catalog_->recipes.end()) {
+            recipes.push_back(&it->second);
+        }
+    }
+    std::vector<std::string> stations;
+    for (const Recipe* r : recipes) {
+        stations.push_back(StationName(*r));
+    }
+    std::vector<size_t> order(recipes.size());
+    for (size_t i = 0; i < order.size(); ++i) {
+        order[i] = i;
+    }
+    std::stable_sort(order.begin(), order.end(), [&](size_t a, size_t b) {
+        if (stations[a].empty() != stations[b].empty()) {
+            return stations[b].empty();
+        }
+        return stations[a] < stations[b];
+    });
+
+    // Queued recipe -> queued recipes that make one of its components.
+    std::unordered_map<int, std::vector<size_t>> makers;
+    for (size_t i = 0; i < recipes.size(); ++i) {
+        if (recipes[i]->outputItemId > 0) {
+            makers[recipes[i]->outputItemId].push_back(i);
+        }
+    }
+    std::vector<std::vector<size_t>> needs(recipes.size());
+    for (size_t i = 0; i < recipes.size(); ++i) {
+        for (const RecipeComponent& comp : recipes[i]->components) {
+            const auto m = makers.find(comp.itemId);
+            if (m == makers.end()) {
+                continue;
+            }
+            for (size_t maker : m->second) {
+                if (maker != i) {
+                    needs[i].push_back(maker);
+                }
+            }
+        }
+    }
+
+    // Take the first recipe in station order whose makers are all placed; on a loop, take it anyway.
+    std::vector<bool> placed(recipes.size(), false);
+    std::vector<int> out;
+    while (out.size() < recipes.size()) {
+        size_t pick = recipes.size();
+        size_t firstLeft = recipes.size();
+        for (size_t i : order) {
+            if (placed[i]) {
+                continue;
+            }
+            if (firstLeft == recipes.size()) {
+                firstLeft = i;
+            }
+            if (std::all_of(needs[i].begin(), needs[i].end(), [&](size_t n) { return placed[n]; })) {
+                pick = i;
+                break;
+            }
+        }
+        if (pick == recipes.size()) {
+            pick = firstLeft;
+        }
+        placed[pick] = true;
+        out.push_back(recipes[pick]->id);
+    }
+    return out;
+}
+
+std::string RecipeEngine::QueueCsv(const std::vector<int>& recipeIds, const Quantities& itemsWanted) const {
+    std::ostringstream out;
+    out << "Runs,RecipeID,Recipe\n";
+    for (int id : recipeIds) {
+        const Recipe* r = catalog_ ? catalog_->FindRecipe(id) : nullptr;
+        if (r) {
+            out << CombinesFor(*r, itemsWanted) << ',' << id << ',' << CsvField(r->name) << '\n';
+        }
+    }
+    return out.str();
+}
+
+QueueImport RecipeEngine::ParseQueueCsv(const std::string& text) const {
+    QueueImport out;
+    if (!catalog_) {
+        return out;
+    }
+    int runsCol = 0;
+    int idCol = 1;
+    int nameCol = 2;
+    std::set<int> seen;
+    std::istringstream in(text);
+    std::string line;
+    bool first = true;
+    while (std::getline(in, line)) {
+        if (first && line.starts_with("\xEF\xBB\xBF")) {
+            line.erase(0, 3);
+        }
+        const std::vector<std::string> fields = SplitCsvLine(line);
+        if (first) {
+            first = false;
+            const auto col = [&](const char* name) {
+                for (size_t i = 0; i < fields.size(); ++i) {
+                    if (ToLower(fields[i]) == name) {
+                        return static_cast<int>(i);
+                    }
+                }
+                return -1;
+            };
+            if (col("recipeid") >= 0 || col("recipe") >= 0) {
+                runsCol = col("runs");
+                idCol = col("recipeid");
+                nameCol = col("recipe");
+                continue;
+            }
+        }
+        const auto field = [&](int i) { return i >= 0 && i < static_cast<int>(fields.size()) ? fields[i] : std::string(); };
+        const std::string idText = field(idCol);
+        const std::string name = field(nameCol);
+        if (idText.empty() && name.empty()) {
+            continue;
+        }
+        int id = 0;
+        try {
+            id = idText.empty() ? 0 : std::stoi(idText);
+        } catch (...) {
+            id = 0;
+        }
+        if (!catalog_->FindRecipe(id) && !name.empty()) {
+            const std::string key = NormalizeName(name);
+            id = 0;
+            for (const auto& [rid, r] : catalog_->recipes) {
+                if (rid > 0 && (id == 0 || rid < id) && NormalizeName(r.name) == key) {
+                    id = rid;
+                }
+            }
+        }
+        if (!catalog_->FindRecipe(id)) {
+            out.unmatched.push_back(Trim(line));
+            continue;
+        }
+        int runs = 1;
+        try {
+            runs = std::max(1, std::stoi(field(runsCol)));
+        } catch (...) {
+            runs = 1;
+        }
+        if (seen.insert(id).second) {
+            out.rows.emplace_back(id, runs);
         }
     }
     return out;

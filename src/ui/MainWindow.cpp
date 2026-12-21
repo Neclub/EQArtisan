@@ -244,6 +244,18 @@ fs::path UpdateDownloadDir(const fs::path& appDir) {
     return ec || temp.empty() ? appDir / "updates" : temp / "EQArtisansPrizeTracker";
 }
 
+// Playable races by the codes the catalog uses in recipes.req_race.
+struct RaceOption {
+    const char* code;
+    const char* name;
+};
+constexpr RaceOption kRaces[] = {
+    {"BAR", "Barbarian"}, {"DEF", "Dark Elf"}, {"DRK", "Drakkin"},  {"DWF", "Dwarf"},
+    {"ERU", "Erudite"},   {"FRG", "Froglok"},  {"GNM", "Gnome"},    {"HEF", "Half Elf"},
+    {"HFL", "Halfling"},  {"HIE", "High Elf"}, {"HUM", "Human"},    {"IKS", "Iksar"},
+    {"OGR", "Ogre"},      {"TRL", "Troll"},    {"VAH", "Vah Shir"}, {"ELF", "Wood Elf"},
+};
+
 std::string DefaultEverQuestDir() {
     const char* candidates[] = {
         "C:/Users/Public/Daybreak Game Company/Installed Games/EverQuest",
@@ -356,19 +368,24 @@ void MainWindow::LoadCharacter() {
         sessionLearned_.clear();
         sessionMade_.clear();
         sessionPurchases_.clear();
+        sessionGains_.clear();
     }
-    // Purchases stay in the bags until an inventory dump written after them is loaded.
-    if (character_.hasInventory && !sessionPurchases_.empty()) {
+    // Purchases and gains stay in the bags until an inventory dump written after them is loaded.
+    if (character_.hasInventory && (!sessionPurchases_.empty() || !sessionGains_.empty())) {
         std::error_code ec;
         const auto written = fs::last_write_time(EQFileParser::InventoryPath(cfg_.eqDirectory, cfg_.character), ec);
         if (!ec) {
             const auto dumpTime = std::chrono::clock_cast<std::chrono::system_clock>(written);
             std::erase_if(sessionPurchases_, [&](const SessionPurchase& p) { return p.when <= dumpTime; });
+            std::erase_if(sessionGains_, [&](const SessionGain& g) { return g.when <= dumpTime; });
         }
     }
-    if (!sessionPurchases_.empty()) {
+    if (!sessionPurchases_.empty() || !sessionGains_.empty()) {
         for (const auto& purchase : sessionPurchases_) {
             ApplyPurchase(purchase);
+        }
+        for (const auto& gain : sessionGains_) {
+            ApplyGain(gain);
         }
         character_.RebuildHoldings();
     }
@@ -436,15 +453,22 @@ void MainWindow::ApplyPurchase(const SessionPurchase& purchase) {
         InventoryEntry{"Bought (EverQuest log)", purchase.itemName, purchase.itemId, purchase.count, InventoryBucket::Inventory});
 }
 
+void MainWindow::ApplyGain(const SessionGain& gain) {
+    character_.inventory.push_back(
+        InventoryEntry{gain.how + " (EverQuest log)", gain.itemName, gain.itemId, gain.count, InventoryBucket::Inventory});
+}
+
 void MainWindow::PollLog() {
     if (!characterLoaded_ || !cfg_.watchLog) {
         return;
     }
     std::string learnedNames;
     std::string boughtNames;
+    std::string gainedNames;
     std::string skillNotes;
     bool changed = false;
     bool bought = false;
+    bool gotItems = false;
     bool countsStale = false; // Recipes learned in this batch are not in the engine's counts yet.
     for (const auto& event : logWatcher_.Poll(kReloadIntervalSeconds)) {
         if (event.kind == LogEvent::Kind::SkillUp) {
@@ -480,6 +504,26 @@ void MainWindow::PollLog() {
             boughtNames += (boughtNames.empty() ? "" : ", ") + std::to_string(event.count) + " " + event.name;
             continue;
         }
+        if (event.kind == LogEvent::Kind::Looted || event.kind == LogEvent::Kind::Foraged ||
+            event.kind == LogEvent::Kind::Fished || event.kind == LogEvent::Kind::PickedUp) {
+            const int itemId = engine_.ResolveItemByName(event.name, &plan_);
+            if (itemId == 0) {
+                continue; // Not a tradeskill item the catalog knows.
+            }
+            const char* how = event.kind == LogEvent::Kind::Looted    ? "Looted"
+                              : event.kind == LogEvent::Kind::Foraged ? "Foraged"
+                              : event.kind == LogEvent::Kind::Fished  ? "Fished"
+                                                                      : "Picked up";
+            SessionGain gain{itemId, catalog_.ItemName(itemId), event.count, how, std::chrono::system_clock::now()};
+            if (gain.itemName.empty()) {
+                gain.itemName = event.name;
+            }
+            ApplyGain(gain);
+            sessionGains_.push_back(std::move(gain));
+            gotItems = true;
+            gainedNames += (gainedNames.empty() ? "" : ", ") + std::to_string(event.count) + " " + event.name;
+            continue;
+        }
         std::set<int> preferred(cfg_.queuedRecipes.begin(), cfg_.queuedRecipes.end());
         for (const auto& [id, qty] : cfg_.craftQueue) {
             preferred.insert(id);
@@ -496,10 +540,10 @@ void MainWindow::PollLog() {
         countsStale = true;
         learnedNames += (learnedNames.empty() ? "" : ", ") + event.name;
     }
-    if (bought) {
+    if (bought || gotItems) {
         character_.RebuildHoldings();
     }
-    if (changed || bought) {
+    if (changed || bought || gotItems) {
         engine_.SetCharacter(&character_);
         ++dataGeneration_;
     }
@@ -507,6 +551,8 @@ void MainWindow::PollLog() {
         SetStatus("Learned " + learnedNames + " (from the EverQuest log)");
     } else if (bought) {
         SetStatus("Bought " + boughtNames + " (from the EverQuest log); the shopping list is updated");
+    } else if (gotItems) {
+        SetStatus("Got " + gainedNames + " (from the EverQuest log); now counted as in your bags");
     } else if (!skillNotes.empty()) {
         SetStatus("Skill check from the EverQuest log: " + skillNotes);
     }
@@ -718,7 +764,7 @@ void MainWindow::RefreshRowsIfNeeded() {
         << cfg_.pokOnly
         << cfg_.skipBugged << cfg_.skipUserSkipped << cfg_.includeBank << cfg_.includeSharedBank
         << cfg_.includeDepot << cfg_.includeHoard << cfg_.includeKeyring << cfg_.includeAlts << cfg_.includeRealEstate
-        << cfg_.includeGuildBank << cfg_.isShaman << cfg_.isRogue << cfg_.isGnome
+        << cfg_.includeGuildBank << cfg_.isShaman << cfg_.isRogue << cfg_.isGnome << cfg_.race << '|'
         << cfg_.canCastEnchant
         << static_cast<int>(cfg_.subCombineMode) << static_cast<int>(cfg_.sourceFilter) << '|' << cfg_.minTrivial
         << '|' << cfg_.maxTrivial << '|' << cfg_.expansionFilter << '|' << cfg_.searchText << '|'
@@ -792,7 +838,7 @@ std::vector<int> MainWindow::QueueOrder() const {
     for (const Recipe* r : recipes) {
         ids.push_back(r->id);
     }
-    return ids;
+    return cfg_.groupByContainer ? engine_.OrderByContainer(ids) : ids;
 }
 
 std::vector<int> MainWindow::PlanRecipeIds() const {
@@ -1098,7 +1144,8 @@ void MainWindow::Draw() {
     RefreshGuidesIfNeeded();
     RefreshPlanIfNeeded();
     std::ostringstream booksKey;
-    booksKey << dataGeneration_ << '|' << cfg_.isShaman << cfg_.isRogue << cfg_.isGnome << cfg_.pokOnly;
+    booksKey << dataGeneration_ << '|' << cfg_.isShaman << cfg_.isRogue << cfg_.isGnome << cfg_.race << '|'
+             << cfg_.pokOnly;
     if (booksKey.str() != missingBooksKey_) {
         missingBooksKey_ = booksKey.str();
         missingBooks_ = engine_.MissingBooks(cfg_);
@@ -1295,6 +1342,16 @@ void MainWindow::DrawSettingsPopup() {
                 settingsPage_ = i;
             }
         }
+        // Close button pinned to the bottom of the category list.
+        const float closeHeight = ImGui::GetFrameHeight();
+        const float bottomY = ImGui::GetWindowHeight() - closeHeight - ImGui::GetStyle().WindowPadding.y;
+        if (bottomY > ImGui::GetCursorPosY()) {
+            ImGui::SetCursorPosY(bottomY);
+        }
+        if (ui::TintedButton("Close", kGold, ImVec2(-FLT_MIN, 0.0f))) {
+            ImGui::CloseCurrentPopup();
+        }
+        ImGui::SetItemTooltip("Close settings (Esc also works).");
     }
     ImGui::EndChild();
     ImGui::PopStyleVar();
@@ -1343,7 +1400,39 @@ void MainWindow::DrawGeneralSettings() {
     ImGui::SameLine();
     ImGui::Checkbox("Rogue (Poison)", &cfg_.isRogue);
     ImGui::SameLine();
-    ImGui::Checkbox("Gnome (Tinkering)", &cfg_.isGnome);
+    if (ImGui::Checkbox("Gnome (Tinkering)", &cfg_.isGnome)) {
+        if (cfg_.isGnome) {
+            cfg_.race = "GNM";
+        } else if (cfg_.race == "GNM") {
+            cfg_.race.clear();
+        }
+    }
+
+    const char* raceName = "Not set";
+    for (const auto& r : kRaces) {
+        if (cfg_.race == r.code) {
+            raceName = r.name;
+        }
+    }
+    ImGui::AlignTextToFramePadding();
+    ImGui::TextUnformatted("Race");
+    ImGui::SameLine();
+    ImGui::SetNextItemWidth(ImGui::GetFontSize() * 10.0f);
+    if (ImGui::BeginCombo("##race", raceName)) {
+        if (ImGui::Selectable("Not set", cfg_.race.empty())) {
+            cfg_.race.clear();
+        }
+        for (const auto& r : kRaces) {
+            if (ImGui::Selectable(r.name, cfg_.race == r.code)) {
+                cfg_.race = r.code;
+                cfg_.isGnome = cfg_.race == "GNM";
+            }
+        }
+        ImGui::EndCombo();
+    }
+    ImGui::SameLine();
+    HelpMarker("Hides cultural recipes only another race can make (for example the race-only robes in\n"
+               "Tailoring). Not set: every race's recipes show, except Gnome-only ones (see Gnome).");
     OptionCheckbox("I can cast enchant spells", &cfg_.canCastEnchant,
                    "Plan Enchanter metal and clay enchantment spells/abilities (Enchant Silver, Enchant Clay, etc.)\n"
                    "from their unenchanted bars instead of marking the enchanted bar missing. Never changes 350 counts.");
@@ -4190,6 +4279,151 @@ void MainWindow::DrawMissingTab() {
     ImGui::EndTable();
 }
 
+void MainWindow::LoadQueueFile(const fs::path& file, bool replace) {
+    std::ifstream in(file, std::ios::binary);
+    if (!in) {
+        queueFileMessage_ = "Could not read " + file.string();
+        return;
+    }
+    std::ostringstream text;
+    text << in.rdbuf();
+    const QueueImport loaded = engine_.ParseQueueCsv(text.str());
+    if (replace) {
+        QueueClear();
+    }
+    for (const auto& [id, runs] : loaded.rows) {
+        if (Crafting()) {
+            const Recipe* r = catalog_.FindRecipe(id);
+            cfg_.craftQueue[id] = runs * std::max(1, r ? r->outputQuantity : 1);
+        } else {
+            cfg_.queuedRecipes.insert(id);
+        }
+    }
+    const std::string name = file.stem().string();
+    queueFileMessage_ = (replace ? "Loaded " : "Added ") + std::to_string(loaded.rows.size()) + " recipe" +
+                        (loaded.rows.size() == 1 ? "" : "s") + " from " + name + ".";
+    if (!loaded.unmatched.empty()) {
+        queueFileMessage_ += " " + std::to_string(loaded.unmatched.size()) + " row" +
+                             (loaded.unmatched.size() == 1 ? " was" : "s were") + " not found:";
+        for (size_t i = 0; i < loaded.unmatched.size() && i < 10; ++i) {
+            queueFileMessage_ += "\n  " + loaded.unmatched[i];
+        }
+        if (loaded.unmatched.size() > 10) {
+            queueFileMessage_ += "\n  ...";
+        }
+    }
+    SetStatus(queueFileMessage_.substr(0, queueFileMessage_.find('\n')));
+}
+
+void MainWindow::DrawQueueFileButtons() {
+    ImGui::BeginDisabled(QueueSize() == 0);
+    if (ImGui::Button("Save as...")) {
+        ImGui::OpenPopup("saveQueue");
+    }
+    ImGui::EndDisabled();
+    ImGui::SetItemTooltip("Save this queue under a name (queues\\<name>.csv) to load again later or share.");
+    ImGui::SameLine();
+    if (ImGui::Button("Load...")) {
+        queueFileMessage_.clear();
+        ImGui::OpenPopup("loadQueue");
+    }
+    ImGui::SetItemTooltip("Load a saved queue. ShareCraft craft lists (Runs,RecipeID,Recipe) load too.");
+
+    if (ImGui::BeginPopup("saveQueue")) {
+        ImGui::TextUnformatted("Queue name");
+        ImGui::SetNextItemWidth(ImGui::GetFontSize() * 16.0f);
+        if (ImGui::IsWindowAppearing()) {
+            ImGui::SetKeyboardFocusHere();
+        }
+        InputString("##queueName", "e.g. Tailoring PoK only", queueFileName_);
+        const bool enter = ImGui::IsItemDeactivated() && ImGui::IsKeyPressed(ImGuiKey_Enter);
+        std::string clean;
+        for (char c : queueFileName_) {
+            if (std::string_view("<>:\"/\\|?*").find(c) == std::string_view::npos && static_cast<unsigned char>(c) >= 32) {
+                clean += c;
+            }
+        }
+        clean = Trim(clean);
+        const fs::path file = QueuesDir() / (clean + ".csv");
+        std::error_code ec;
+        if (!clean.empty() && fs::exists(file, ec)) {
+            ImGui::TextColored(kOrange, "Replaces the saved queue \"%s\".", clean.c_str());
+        }
+        ImGui::BeginDisabled(clean.empty());
+        if (ui::PrimaryButton("Save") || (enter && !clean.empty())) {
+            fs::create_directories(QueuesDir(), ec);
+            std::vector<int> ids = QueueOrder();
+            for (int id : QueuedIds()) {
+                if (std::find(ids.begin(), ids.end(), id) == ids.end()) {
+                    ids.push_back(id);
+                }
+            }
+            std::ofstream out(file, std::ios::binary);
+            out << engine_.QueueCsv(ids, QueueQuantities());
+            SetStatus(out ? "Saved queue " + file.string() : "Could not write " + file.string());
+            ImGui::CloseCurrentPopup();
+        }
+        ImGui::EndDisabled();
+        ImGui::SameLine();
+        if (ImGui::Button("Cancel")) {
+            ImGui::CloseCurrentPopup();
+        }
+        ImGui::EndPopup();
+    }
+
+    if (ImGui::BeginPopup("loadQueue")) {
+        std::vector<fs::path> files;
+        std::error_code ec;
+        for (fs::directory_iterator it(QueuesDir(), ec), end; !ec && it != end; it.increment(ec)) {
+            if (it->is_regular_file(ec) && ToLower(it->path().extension().string()) == ".csv") {
+                files.push_back(it->path());
+            }
+        }
+        std::sort(files.begin(), files.end());
+        if (files.empty()) {
+            ImGui::TextDisabled("No saved queues yet. Save one, or put a .csv file in:\n%s",
+                                QueuesDir().string().c_str());
+        }
+        fs::path toDelete;
+        if (!files.empty() && ImGui::BeginTable("queueFiles", 4, ImGuiTableFlags_RowBg | ImGuiTableFlags_SizingFixedFit)) {
+            for (const auto& file : files) {
+                ImGui::PushID(file.string().c_str());
+                ImGui::TableNextRow();
+                ImGui::TableNextColumn();
+                ImGui::TextUnformatted(file.stem().string().c_str());
+                ImGui::TableNextColumn();
+                if (ImGui::SmallButton("Replace queue")) {
+                    LoadQueueFile(file, true);
+                }
+                ImGui::SetItemTooltip("Clear the current queue, then load this one.");
+                ImGui::TableNextColumn();
+                if (ImGui::SmallButton("Add to queue")) {
+                    LoadQueueFile(file, false);
+                }
+                ImGui::SetItemTooltip("Add this queue's recipes to the current queue.");
+                ImGui::TableNextColumn();
+                if (ImGui::SmallButton("Delete")) {
+                    toDelete = file;
+                }
+                ImGui::PopID();
+            }
+            ImGui::EndTable();
+        }
+        if (!toDelete.empty()) {
+            fs::remove(toDelete, ec);
+            queueFileMessage_ = "Deleted " + toDelete.stem().string() + ".";
+        }
+        if (!queueFileMessage_.empty()) {
+            ImGui::Separator();
+            ImGui::TextUnformatted(queueFileMessage_.c_str());
+        }
+        if (ImGui::Button("Close")) {
+            ImGui::CloseCurrentPopup();
+        }
+        ImGui::EndPopup();
+    }
+}
+
 void MainWindow::DrawQueueTab() {
     ImGui::BeginDisabled(QueueSize() == 0);
     if (ui::PrimaryButton("Crafting guide")) {
@@ -4203,11 +4437,17 @@ void MainWindow::DrawQueueTab() {
     }
     ImGui::EndDisabled();
     ImGui::SameLine();
+    DrawQueueFileButtons();
+    ImGui::SameLine();
+    ImGui::Checkbox("Group by container", &cfg_.groupByContainer);
+    ImGui::SetItemTooltip("Order the queue and crafting guide by station (Forge, Kiln, Loom...) so you finish\n"
+                          "everything at one station before walking to the next. Off: by skill, then trivial.");
+    ImGui::SameLine();
     ImGui::TextDisabled("%s", Crafting() ? "Set how many of each item to make; the shopping list and guide follow."
                                          : "Learned recipes drop out of the plan automatically after a reload.");
     const ImGuiTableFlags flags = ImGuiTableFlags_RowBg | ImGuiTableFlags_BordersOuter | ImGuiTableFlags_BordersV |
                                   ImGuiTableFlags_Resizable | ImGuiTableFlags_ScrollY;
-    if (!ImGui::BeginTable("queue", Crafting() ? 6 : 5, flags)) {
+    if (!ImGui::BeginTable("queue", Crafting() ? 7 : 6, flags)) {
         return;
     }
     ImGui::TableSetupScrollFreeze(0, 1);
@@ -4216,12 +4456,20 @@ void MainWindow::DrawQueueTab() {
         ImGui::TableSetupColumn("Make");
     }
     ImGui::TableSetupColumn("Skill");
+    ImGui::TableSetupColumn("Container");
     ImGui::TableSetupColumn("Trivial");
     ImGui::TableSetupColumn("Status");
     ImGui::TableSetupColumn("##remove");
     ImGui::TableHeadersRow();
-    int removeId = 0;
+    // Guide order first; recipes already learned (left out of the guide) after them.
+    std::vector<int> rows = QueueOrder();
     for (int id : QueuedIds()) {
+        if (std::find(rows.begin(), rows.end(), id) == rows.end()) {
+            rows.push_back(id);
+        }
+    }
+    int removeId = 0;
+    for (int id : rows) {
         const auto it = catalog_.recipes.find(id);
         if (it == catalog_.recipes.end()) {
             continue;
@@ -4240,6 +4488,8 @@ void MainWindow::DrawQueueTab() {
         ImGui::TableNextColumn();
         const Tradeskill* skill = catalog_.FindTradeskill(r.tradeskillId);
         ImGui::TextUnformatted(skill ? skill->name.c_str() : "");
+        ImGui::TableNextColumn();
+        ImGui::TextUnformatted(r.container.c_str());
         ImGui::TableNextColumn();
         ImGui::TextUnformatted(TrivialText(r.trivial).c_str());
         ImGui::TableNextColumn();

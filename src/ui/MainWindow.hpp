@@ -27,6 +27,15 @@ struct SessionPurchase {
     std::chrono::system_clock::time_point when;
 };
 
+// An item looted, foraged, fished or picked up, per the EverQuest log.
+struct SessionGain {
+    int itemId = 0;
+    std::string itemName;
+    int count = 0;
+    std::string how; // "Looted", "Foraged", "Fished", "Picked up"
+    std::chrono::system_clock::time_point when;
+};
+
 // The whole desktop UI. Owns the settings, database, catalog and engine.
 class MainWindow {
 public:
@@ -56,6 +65,7 @@ private:
     bool ApplyLearned(int recipeId);
     // Adds a logged purchase to character_'s bags (call RebuildHoldings afterwards).
     void ApplyPurchase(const SessionPurchase& purchase);
+    void ApplyGain(const SessionGain& gain);
     // Combines of this recipe's item the log reported this session.
     int MadeThisSession(const Recipe& recipe) const;
     void SetStatus(const std::string& text);
@@ -120,6 +130,10 @@ private:
     void DrawPullTab(const std::vector<PullLine>& lines, const char* kind);
     void DrawMissingTab();
     void DrawQueueTab();
+    // Save as... / Load... popups for named queue files in queues/.
+    void DrawQueueFileButtons();
+    std::filesystem::path QueuesDir() const { return appDir_ / "queues"; }
+    void LoadQueueFile(const std::filesystem::path& file, bool replace);
     // The book's vendor name; clicking it copies a /waypoint when the location is known.
     void DrawBookVendor(const BookNeed& book, bool fitText);
     // Hint line that confirms the last copied book vendor /waypoint for a few seconds.
@@ -167,6 +181,7 @@ private:
     std::map<std::string, int> sessionMade_; // NormalizeName(item) -> combines seen in the log.
     // Count as bag stock until an inventory dump written after the purchase is loaded.
     std::vector<SessionPurchase> sessionPurchases_;
+    std::vector<SessionGain> sessionGains_; // Same rule as purchases.
     std::vector<std::string> characters_;
     std::vector<std::string> altCandidates_; // Same-server characters with an inventory file.
     std::vector<std::string> expansions_;
@@ -187,6 +202,8 @@ private:
     int waypointVendorId_ = 0;
     int pendingMakeRecipe_ = 0; // Crafting Guide "Make" amount for a recipe not queued yet.
     int pendingMake_ = 1;
+    std::string queueFileName_;    // Name typed in the Save queue popup.
+    std::string queueFileMessage_; // Result of the last queue load, shown in the Load popup.
     bool shoppingOpen_ = false;
     bool shoppingFocus_ = false;
     int shoppingSetOpen_ = -1; // Expand all (1) / collapse all (0) on the next frame.

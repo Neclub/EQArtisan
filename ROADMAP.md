@@ -1,7 +1,7 @@
 # AP Level Up — Work Tracker
 
 Checklist of everything left to do, based on a review of every example in `Project Design INFO/`
-(ShareCraft analysis, EQRecipes website, TCN MacroQuest scripts and `Artisan.db`, Soulbanshee's
+(ShareCraft analysis, EQRecipes website, the source recipe catalog `Artisan.db`, Soulbanshee's
 Parsers, the old `TS-Template.xlsm`, Adetia's Path to 350 spreadsheets, and the EQTraders notes).
 
 **How to use this file:** work top to bottom, one item at a time. Tick the box (`- [x]`) and add the
@@ -9,7 +9,8 @@ date and version under **Completed** when an item ships. Each item lists why it 
 idea came from, what exists today, which files to touch, a suggested approach, and how to know it
 is done.
 
-Last reviewed: 2026-12-20 (app version 0.3.0).
+Last reviewed: 2026-12-20 (app version 0.3.0). A second scan of `Project Design INFO/` on the same day
+added items 26–30.
 
 ---
 
@@ -57,6 +58,11 @@ If an item changes behavior, add a matching check to `tests/verify_sample.cpp`, 
 | 23 | Checker: pass sub-combine errors up to parents | P6 | Tooling | S |
 | 24 | Checker: compare totals against other catalogs | P6 | Tooling | S |
 | 25 | Confirm per-point recipe spread in game | P7 | Research | S |
+| 26 | Race setting for race-only recipes | P1 | Code | S |
+| 27 | Confirm disputed recipes in game | P7 | Research + data | S |
+| 28 | Sort queue and guide by container | P2 | Feature | M |
+| 29 | Save and load named queues | P4 | Feature | M |
+| 30 | Foraged, fished and looted items from the log | P5 | Feature | M |
 
 Sizes: **S** = an hour or two, **M** = an afternoon, **L** = a day or more.
 
@@ -73,8 +79,8 @@ Sizes: **S** = an hour or two, **M** = an afternoon, **L** = a day or more.
   Tailoring 318, Poisonmaking 221, Pottery 168, Alchemy 146, Fletching 58, Baking 45, Fishing 37,
   Brewing 25, Jewelcrafting 9. Examples: recipes 190–194 (Fishing dry flies such as
   "Fire Wing Dry Fly").
-- **Important:** Soulbanshee's `RecipeFiles/*.txt` (column 6 = Expansion) and TCN's
-  `MasterRecipeTable.Expansion` were already imported by `scripts/import_recipe_catalog.py`. Both
+- **Important:** Soulbanshee's `RecipeFiles/*.txt` (column 6 = Expansion) and the source
+  catalog's `MasterRecipeTable.Expansion` were already imported by `scripts/import_recipe_catalog.py`. Both
   are blank for these same recipes, so they **cannot** fill this gap.
 - **Files:** `scripts/fetch_eqtraders.py` (already scrapes and caches EQTraders pages into
   `data/eqtraders_cache/`), `scripts/import_recipe_catalog.py` (`EXPANSION_NAMES` map),
@@ -112,8 +118,8 @@ Sizes: **S** = an hour or two, **M** = an afternoon, **L** = a day or more.
   `farm_zone` (650 after excluding 88 items with `is_craftable = 1` resolved via `output_item_id`),
   so the **Missing** tab can't tell players where to get them.
 - **Found in:** ShareCraft's sources view (`Sharecraft/system.md` §2 `frmSources.cs`, §8G log
-  patterns); TCN `FarmTable` (zone, action, mob, nav).
-- **Current state:** TCN `FarmTable` and `ItemTable` were already imported; neither has data for
+  patterns); the source catalog's `FarmTable` (zone, action, mob, nav).
+- **Current state:** the source catalog's `FarmTable` and `ItemTable` were already imported; neither has data for
   these 738 items. Examples: 2787 High Quality Rockhopper Hide, 3457 Boiled Rockhopper Egg,
   3633 Grimling Blood, 3641 Finely Crafted Runequill Set, 6178 Flawless Rockhopper Hide,
   8893 Etching Tools.
@@ -146,7 +152,7 @@ Sizes: **S** = an hour or two, **M** = an afternoon, **L** = a day or more.
   the wrong vendor.
 - **Found in:** `verify_recipes.py` info check "Vendor offer has no price"; ShareCraft separates
   "unknown price" from "Free" (`Sharecraft/system.md` §8F).
-- **Current state:** TCN `VendorTable` has no price for any of these either. Examples (all in PoK):
+- **Current state:** the source catalog's `VendorTable` has no price for any of these either. Examples (all in PoK):
   Audri Deepfacet — 67704 Vaifan's Clockwork Gemcutter Tools; Bookbrowser Talika — 18444/18445
   Great Wall of Cetelt Vol. I/2; Caden Zharik, Chef Denrun, Culkin Ironstove — 18516 Planar Steins;
   Fletcher Lenvale — 45168 Rough Sandpaper, 45169 Coarse Sandpaper.
@@ -181,7 +187,7 @@ Sizes: **S** = an hour or two, **M** = an afternoon, **L** = a day or more.
   | 180 | Galarono McHalorsos | bazaar |
   | 182 | Smith Yahya | crescent |
 
-- **Found in:** TCN `VendorLocations.VendorNAV` (check whether it has these); version 0.2.1 already
+- **Found in:** the source catalog's `VendorLocations.VendorNAV` (check whether it has these); version 0.2.1 already
   did the same fix for four recipe book vendors.
 - **Files:** `vendors.loc_y/loc_x/loc_z`; `VENDOR_LOCATION_FIXES` in `scripts/import_recipe_catalog.py`;
   `scripts/verify_recipes.py`; `tests/verify_sample.cpp`.
@@ -204,7 +210,7 @@ Sizes: **S** = an hour or two, **M** = an afternoon, **L** = a day or more.
 - **Current state:** all are Jewelcrafting (`tradeskill_id = 8`), "Unspoken Odds" items, with
   EQTraders-only recipe IDs 800081870–800081951 (for example 800081870 Acolyte's Defending Ice of
   Unspoken Odds, 800081906 Devotee's Assault of Unspoken Odds). Their EQResource pages are cached as
-  `data/eqtraders_cache/eqresource_*_of_unspoken_odds.html`, and TCN has no item ID for them.
+  `data/eqtraders_cache/eqresource_*_of_unspoken_odds.html`, and the source catalog has no item ID for them.
 - **Files:** `scripts/fetch_eqtraders.py` (EQResource name lookup + `KNOWN_EQTC_ITEM_IDS`),
   `data/eqtraders_recipes.json`, `recipes.output_item_id`, `tests/verify_sample.cpp`.
 - **Approach:** read the cached EQResource pages to find the in-game item IDs; if they aren't in
@@ -252,7 +258,7 @@ Sizes: **S** = an hour or two, **M** = an afternoon, **L** = a day or more.
 - **Why:** some vendors only stock a few of an item per restock; the shopping list may tell
   players to buy 200 of something they can't.
 - **Found in:** ShareCraft `Unit Price` suffix `(limited)` (`Sharecraft/system.md` §3A item 5, §3B item 1, §8F).
-- **Current state:** no data source in `Project Design INFO` has this flag (TCN `VendorTable` does not).
+- **Current state:** no data source in `Project Design INFO` has this flag (the source catalog's `VendorTable` does not).
 - **Files:** `vendor_items.is_limited`, `scripts/seed_db.py`, `src/db/DatabaseManager.cpp`,
   `scripts/import_recipe_catalog.py`, `src/logic/RecipeEngine.hpp/.cpp` (`BestOffer`, shopping lines,
   CSV/text exports), Shopping tab & Crafting Guide in `src/ui/MainWindow.cpp`, `tests/verify_sample.cpp`.
@@ -270,6 +276,34 @@ Sizes: **S** = an hour or two, **M** = an afternoon, **L** = a day or more.
     vendors when **PoK only** is enabled), added an orange `limited` warning pill + tooltip in the **Shopping**
     tab and **Crafting Guide**, added a `Stock` column (`Limited`) in `ShoppingCsv` and `(limited stock)` in
     `ShoppingText`, and added unit tests in `tests/verify_sample.cpp`.
+
+### - [x] 26. Race setting for race-only recipes
+
+- **Why:** 30 counting Tailoring robes can only be made by one race, but every character sees them.
+  **+1 Skill Point** and **Queue all I can make** can pick robes the character can never make.
+- **Found in:** `recipes.req_race` (imported from the source catalog's `MasterRecipeTable.ReqRace`); Adetia's Path to 350
+  sheets flag the same kind of recipe ("WOOD ELF ONLY" on 14 Fletching rows).
+- **Current state:** the only race check is `reqRace == "GNM"` against `cfg.isGnome`
+  (`RecipeEngine::IsRecipeAllowed` and `PassesFilters`, `src/logic/RecipeEngine.cpp` ~lines 435 and 458,
+  plus the sub-recipe checks ~lines 1126 and 1165). Counting recipes with another race: 6 each for
+  `DEF`, `ERU`, `HIE`, `HUM`, `IKS` (recipe IDs 40237–40347, e.g. 40237 Robe of the Cyclone = Dark Elf,
+  40342 Robe of Abatement = Iksar). Non-counting race recipes are far more common (HUM 881, IKS 583,
+  OGR 549, DRK 540, BAR 511, FRG 477, ...), so Crafting mode lists thousands the character can't make.
+- **Files:** `src/core/Config.hpp` (`std::string race`, saved to JSON; keep `isGnome` working by
+  deriving it from the race, or migrating it on load), `RecipeEngine::IsRecipeAllowed` / `PassesFilters`
+  and the sub-recipe checks, Settings **General** page in `src/ui/MainWindow.cpp`, `tests/verify_sample.cpp`,
+  `System.md` §3C.
+- **Approach:** add a **Race** dropdown (the 16 codes in `req_race`, plus "Not set" which keeps today's
+  behavior of showing everything except Gnome-only). Replace the Gnome-only check with
+  `recipe.reqRace.empty() || recipe.reqRace == cfg.race`. Choosing Gnome turns on Tinkering as today.
+- **Done when:** with Race = Iksar, the 24 non-Iksar robes are hidden and the 6 Iksar robes show;
+  "Not set" behaves exactly as before; a test covers both.
+- **Outcome (2026-12-20, 0.3.0+):** `AppConfig::race` (saved as `race`) and `RecipeEngine::RaceAllows`
+  replace the four Gnome-only checks (`IsRecipeAllowed`, `PassesFilters`, `Reminders`, `MissingBooks`).
+  Settings > General has a **Race** dropdown (16 races + Not set) kept in step with **Gnome (Tinkering)**.
+  Test: "Race setting: Iksar sees the 6 unknown Iksar robes and no Dark Elf ones; Not set shows every race".
+  Not changed: the dashboard's "catalog unknown" count is computed without settings, so it still includes
+  other races' robes (at most 24 extra in Tailoring).
 
 ---
 
@@ -368,8 +402,7 @@ Sizes: **S** = an hour or two, **M** = an afternoon, **L** = a day or more.
 
 - **Why:** 8,712 items can be made by more than one recipe. The planner picks one via
   `RecipeEngine::BestSubRecipe`; players may want the cheapest one or a specific one.
-- **Found in:** TCN `MasterMultiTable` and `multi_option_check` in `TCN_MQ/cruncher.lua` and
-  `tcn_recrunch.lua`; Item Lookup already shows "Made by" with several recipes.
+- **Found in:** the source catalog's `MasterMultiTable`; Item Lookup already shows "Made by" with several recipes.
 - **Files:** `src/logic/RecipeEngine.hpp/.cpp` (`BestSubRecipe`, `EstimateSubRecipeCost`,
   `AlternateSubRecipes`), `src/core/Config.hpp` (`preferredSubRecipes`), `src/ui/MainWindow.cpp`
   (`DrawGuideStep` **Sub-recipe** selector), `tests/verify_sample.cpp`.
@@ -387,6 +420,33 @@ Sizes: **S** = an hour or two, **M** = an afternoon, **L** = a day or more.
     spells, and lowest known trivial.
   - Added a **Sub-recipe** dropdown inside **Crafting Guide** steps whenever 2+ recipes make that step's output
     item, persisted in `eq_artisan_tracker.json`, with unit tests in `tests/verify_sample.cpp`.
+
+### - [x] 28. Sort queue and guide by container
+
+- **Why:** a long queue sends the player back and forth between stations (Forge, Kiln, Loom, Oven...).
+  Doing every Forge combine, then every Kiln combine, saves walking.
+- **Found in:** ShareCraft `TK_Recipes.SortOrder` (topological craft order plus container grouping,
+  `Sharecraft/system.md` §3A item 2 and §3B item 3).
+- **Current state:** `AppConfig::queuedRecipes` is a `std::set<int>`, so AP-mode guide pages come out in
+  recipe ID order (`RecipeEngine::BuildQueueGuides`, `src/logic/RecipeEngine.cpp` ~line 1688). Each page
+  already lists its sub-combines deepest first, and the guide header lists the other containers a page
+  uses (`MainWindow.cpp` ~line 2953).
+- **Files:** `src/core/Config.hpp` (`bool groupByContainer`), `RecipeEngine::BuildQueueGuides`,
+  Queue tab and Crafting Guide in `src/ui/MainWindow.cpp`, `tests/verify_sample.cpp`.
+- **Approach:** behind a **Group by container** option, order pages by the queued recipe's container,
+  then trivial. Keep a page after any page whose output it uses (a stable sort that respects those links).
+  Optionally show a container heading in the guide's page list. Sub-combine steps inside a page keep
+  their order, because they depend on each other.
+- **Done when:** with the option on, all pages for one container are next to each other, no page comes
+  before a page it depends on, and the plan and shopping list are unchanged (test: a queue mixing Forge
+  and Kiln recipes).
+- **Outcome (2026-12-20):** correction to "Current state": the guide and plan already used
+  `MainWindow::QueueOrder` (skill, trivial, name), not recipe ID order. New `RecipeEngine::OrderByContainer`
+  + `StationName` regroup that order by station (" (Placeable)" merged with the normal station, no container
+  last) and keep a recipe after any queued recipe that makes one of its components (on a loop, the first
+  waiting recipe goes next). **Group by container** checkbox (`groupByContainer`, off by default) on the
+  Queue tab, which also gained a **Container** column and lists rows in guide order. Tests: interleaved
+  Forge/Kiln recipes come out grouped with the same plan cost; a parent after its sub-combine maker.
 
 ---
 
@@ -479,8 +539,7 @@ Sizes: **S** = an hour or two, **M** = an afternoon, **L** = a day or more.
   `items.farm_zone`, most-used first.
 - **Done when:** hovering a non-PoK zone shows a route such as "Guild Hall portal → Stonebrunt Mountains".
 - **Outcome (2026-12-20, 0.3.0):** `src/core/ZoneRoutes.hpp` (`kZoneRoutes`, `FindZoneRoute`) with 18
-  routes built from hops in the TCN travel scripts (`tcn_movement.lua`: PoK book doors, Guild Lobby Magus
-  NPCs, zone-to-zone walks). The Bazaar (via Guild Lobby), Feerrott and Barren Coast routes are inferred,
+  routes built from tested travel hops (PoK book doors, Guild Lobby Magus NPCs, zone-to-zone walks). The Bazaar (via Guild Lobby), Feerrott and Barren Coast routes are inferred,
   because the scripts use `/travelto` for them, and should be checked in game. Covers every non-PoK zone that sells something (Barren
   Coast, Crescent Reach, Stratos, Bazaar, Thurgadin, Plane of Tranquility, West Freeport) plus farm zones
   such as the Abysmal Sea, Halas, Everfrost and Oggok. Hover tooltips on the Shopping zone header and
@@ -521,7 +580,7 @@ Sizes: **S** = an hour or two, **M** = an afternoon, **L** = a day or more.
 ### - [x] 20. Vendor faction warnings
 
 - **Why:** a few vendors won't sell unless your faction is high enough.
-- **Found in:** TCN `VendorLocations.VendorFaction` / `VendorFactionRequired`.
+- **Found in:** the source catalog's `VendorLocations.VendorFaction` / `VendorFactionRequired`.
 - **Current state (mostly done):** `import_recipe_catalog.py` (~line 363) already writes
   "Faction: X (Y or better)" into `vendors.notes`, and the Shopping tab shows vendor notes. The source
   only has 5 such vendors (Ping Fuzzlecutter — Coalition of Tradefolk, Indifferent; four Thurgadin
@@ -533,6 +592,30 @@ Sizes: **S** = an hour or two, **M** = an afternoon, **L** = a day or more.
   item and "needs Coldain (Apprehensive or better)" next to the vendor; the Crafting Guide buy tooltip says
   it too. `BestOffer` now ranks faction-locked vendors after other vendors (none of the 4 current faction
   vendors' items has another seller yet, so today's plans are unchanged).
+
+### - [x] 29. Save and load named queues
+
+- **Why:** players work on several goals at once (e.g. "Tailoring PoK only", "bank clean-out") and want
+  to switch between them, or share a list with guildmates.
+- **Found in:** ShareCraft `frmCraftListImport.cs` CSV lists with columns `Runs, RecipeID, Recipe`
+  (`Sharecraft/system.md` §2).
+- **Current state:** one queue per mode, saved in `eq_artisan_tracker.json` (`queuedRecipes` for AP mode,
+  `craftQueue` recipe ID → quantity for Crafting mode). No import or export.
+- **Files:** new `queues/` folder next to `exports/`, `RecipeEngine` or a small helper for the CSV
+  (read and write), Queue tab buttons in `src/ui/MainWindow.cpp` (`DrawQueueTab` ~line 4203),
+  `tests/verify_sample.cpp`, `.gitignore`, `System.md` §4.
+- **Approach:** **Save as...** writes `queues/<name>.csv` with `Runs,RecipeID,Recipe` (ShareCraft's format,
+  so their lists load too). **Load** lists the saved files and either replaces or adds to the current queue.
+  Match rows by `RecipeID`, falling back to the recipe name, and report rows that don't match. In AP mode,
+  `Runs` is ignored. In Crafting mode it becomes the Make amount (`Runs × yield`).
+- **Done when:** a saved queue loads back identically in both modes, a ShareCraft-style CSV loads, and
+  unknown rows are reported instead of silently dropped.
+- **Outcome (2026-12-20):** `RecipeEngine::QueueCsv` / `ParseQueueCsv` (`QueueImport`: matched rows plus
+  unmatched lines; quoted fields, optional BOM, header columns in any order). Queue tab **Save as...**
+  (name box, warns before replacing) and **Load...** (saved files with **Replace queue** / **Add to queue**
+  / **Delete**, and the result with up to 10 unmatched rows). Files go in `queues/` next to the exe
+  (added to `.gitignore`). Tests: a round trip with a 3-run multi-yield recipe, and a ShareCraft-style file
+  (header reordered, name-only row, bad Runs, unknown row).
 
 ---
 
@@ -560,6 +643,40 @@ Sizes: **S** = an hour or two, **M** = an afternoon, **L** = a day or more.
   recipe once a fresh recipe dump lists it. "Fashioned" lines are counted per item and shown as an
   "N / M made" pill on Crafting Guide steps. **Watch log** checkbox next to Auto-reload (`watchLog`, on by
   default; needs `/log on` in game).
+
+### - [x] 30. Foraged, fished and looted items from the log
+
+- **Why:** items picked up while playing should drop off the Missing list right away, the same way
+  purchases already drop off the shopping list, without a new `/outputfile inventory`.
+- **Found in:** ShareCraft `LogMiner.cs` patterns (`Sharecraft/system.md` §8G).
+- **Lines to watch:**
+  - Loot (confirmed in `Possible Skillup in log/eqlog_Deflub_bristle.txt`, 72 lines):
+    `--You have looted a Glowgem from a hungry predator's corpse.--`, also `an <Item>` and
+    `<N> <Item>` (e.g. `--You have looted 3 Gigyn Eye from a fledgling gigyn's corpse.--`). Only lines that
+    start with `--You have looted`; `--<Name> has looted ...` is another player.
+  - Forage: `You have scrounged up <Item>.` / `You have luckily scrounged up <Item>.`
+  - Fishing: `You caught <Item>!` / `You luckily caught <Item>!`
+  - Ground spawn: `You picked up <Item>.`
+  - The forage, fishing and ground-spawn lines are not in the sample log, so check their exact wording
+    in game before relying on them.
+- **Current state:** `EQFileParser::ParseLogLine` (`src/parsers/EQFileParser.cpp` ~line 487) handles
+  learned recipes, combines, skill-ups and purchases. Purchases go into `MainWindow::sessionPurchases_`,
+  are added as "Bought (EverQuest log)" stacks, and are dropped once a newer inventory dump loads
+  (`MainWindow.cpp` ~lines 358–370).
+- **Files:** `src/parsers/EQFileParser.hpp/.cpp` (new `LogEvent` kinds), `MainWindow` (generalize
+  `sessionPurchases_` to session gains with a source label: Bought, Looted, Foraged, Fished, Picked up),
+  `RecipeEngine::ResolveItemByName` (prefer items on the Missing list, as it already prefers shopping-list
+  items for purchases), `tests/verify_sample.cpp`, `System.md` §3A.
+- **Done when:** looting an item on the Missing list lowers its count within a few seconds, it stays
+  counted through reloads until a newer inventory dump, and tests cover each line format (including
+  `a` / `an` / a number, and ignoring other players' loot).
+- **Outcome:** four new `LogEvent` kinds (`Looted`, `Foraged`, `Fished`, `PickedUp`). Gains are kept in
+  a separate `MainWindow::sessionGains_` (not merged into purchases, so the Shopping List's "Bought this
+  session" total stays purchases only) and added as "<How> (EverQuest log)" stacks with the same
+  newer-dump rule. Names the catalog doesn't know (most loot) are skipped. `ResolveItemByName` now also
+  prefers Missing-list items. Tests cover `a` / `an` / `3` loot, other players' loot, and the forage,
+  fishing and ground-spawn wording from ShareCraft. The forage / fishing / ground-spawn wording still
+  needs an in-game check.
 
 ---
 
@@ -649,16 +766,61 @@ broken sub-combine links, zero quantities, empty recipes.
   Blacksmithing each fit many curves, so more readings are still wanted for all skills, especially
   mid-range ones.
 
+### - [ ] 27. Confirm disputed recipes in game
+
+- **Why:** a few counting recipes may not count, may not teach a recipe, or may be impossible to make
+  now. The planner could send players after them.
+- **Found in:** Adetia's Path to 350 Master List sheets (`Reciepes Up to CoV/*.xlsx`; legend: "DNC = Does
+  Not Count, DNL = Does Not Learn", plus `EXTINCT`, `KARANA ONLY`), cross-checked by name against our
+  `counts_toward_350` and Soulbanshee's newer `RecipeFiles/*.txt`.
+- **Already settled:** Adetia marks about 96 of our counting recipes DNC (72 Tailoring "Unexpanded
+  Tailored ... Belt Pouch / Tool Belt", 14 Blacksmithing, 6 Pottery, 3 Fletching, 1 Baking). Soulbanshee's
+  2024 list counts 93 of them, so our data is probably right and Adetia's sheets (up to CoV) are out of
+  date. The source catalog's `DNC` note on 44 Research `Rk. II` scrolls is also not "Does Not Count": Soulbanshee counts all 44.
+- **Still disputed:**
+
+  | recipe_id | Recipe | Skill | Source says |
+  | :-- | :--- | :--- | :--- |
+  | 78707 | Glorious Charm of Derived Foundation | Pottery | DNC (Adetia); not in Soulbanshee |
+  | 78631 | Glorious Charm of Physical Foundation | Pottery | DNC (Adetia); not in Soulbanshee |
+  | 78676 | Glorious Charm of Spiritual Foundation | Pottery | DNC (Adetia); not in Soulbanshee |
+  | 64495 | Shrunken Skull Necklace | Jewelcrafting | EXTINCT (Adetia) |
+  | 724 | Faceted Hyacinth | Jewelcrafting | DNL (Adetia) |
+  | 63664 | Steel Fletch | Blacksmithing | KARANA ONLY (Adetia) |
+  | 63662 | Steel Arrowshafts | Blacksmithing | KARANA ONLY (Adetia) |
+  | 63665 | Steel Working Knife | Blacksmithing | KARANA ONLY (Adetia) |
+
+- **How:** check each on EQ Traders / ZAM and, where possible, in game. For confirmed cases, set
+  `counts_toward_350 = 0` or `is_skipped = 1` through a fix list in `scripts/import_recipe_catalog.py` so a
+  rebuild keeps it, and note the reason in `recipes.notes`. "KARANA ONLY" probably means one server and
+  may just need a note.
+- **Done when:** every row above is confirmed or fixed, and `verify_recipes.py` totals are rechecked.
+- **Progress (2026-12-20, online check):**
+  - **Steel Fletch / Arrowshafts / Working Knife — settled.** "KARANA ONLY" means the deity, not the
+    server: EQ Traders says "This combine can only be made by Karana worshipers", and each needs a
+    No Trade *Mark of Karana* from Qaelin Hailstorm in Surefall Glade. They still count; the note
+    "Karana worshippers only (needs a Mark of Karana)" is now in `recipes.notes` (shown in recipe
+    details) through `RECIPE_NOTE_FIXES` in `import_recipe_catalog.py`. The app has no deity setting.
+  - **Glorious Charm of Derived / Physical / Spiritual Foundation — still open.** EQ Traders lists them
+    as normal Pottery 503 combines ("You must purchase and scribe Glorious Charms"); the results are
+    race-locked charms (Derived = DWF), but nothing says the combine doesn't count. Needs an in-game try.
+  - **Shrunken Skull Necklace — still open.** EQ Traders and EQ Nexus still list the Shrunken Skull as
+    a drop (an aneuk ebonspirit in Vxed, An Aneuk Glyphcaller in Riwwi), so "EXTINCT" is not confirmed.
+  - **Faceted Hyacinth — still open.** Listed as a normal Jewelcraft combine (trivial 235, or 255 on
+    some sites); nothing online says whether it teaches a recipe. Needs an in-game try.
+
 ---
 
 ## Intentionally out of scope
 
-- TCN automation (auto-buy, auto-craft, navigation): `tcn_shoplist.lua`, `tcn_craft.lua`, `tcn_movement.lua`.
-  These need MacroQuest and aren't part of a planning tool.
+- In-game automation (auto-buy, auto-craft, navigation): not part of a planning tool.
 - Soulbanshee's other parsers: achievements, collectibles, missing spells, special AAs.
 - ShareCraft's online shared database, crowdsourced drop mining, and Lucy item stat scraping.
-- Tradeskill trophies and quest-container recipes (TCN `TrophyTable`, `Master_Quest_Table`): they don't
+- Tradeskill trophies and quest-container recipes (`TrophyTable`, `Master_Quest_Table`): they don't
   count toward post-cap points.
+- Vendor sell-back prices (`SellTable`): only 129 counting-recipe outputs have one, too few for a
+  net-cost feature. `RVendorTable` (104 extra Tabben Bromal / Saria Bromal offers): every item is
+  already sold by another vendor.
 
 ---
 
@@ -706,7 +868,7 @@ broken sub-combine links, zero quantities, empty recipes.
 - [x] **#16 Better search syntax** — `,` / `AND`, `!` exclude, `OR`, and `#id` in the search box.
   (2026-12-20, 0.3.0)
 - [x] **#17 Travel routes** — PoK routes for every selling non-PoK vendor zone and common farm zones, from
-  the TCN travel scripts, shown as hover tooltips. (2026-12-20, 0.3.0)
+  tested travel hops, shown as hover tooltips. (2026-12-20, 0.3.0)
 - [x] **#18 Recently viewed recipes** — **Recent** tab ordered by ShareCraft's frecency score, saved in config.
   (2026-12-20, 0.3.0)
 - [x] **#19 Export the unknown recipe list** — **Export CSV** button with skill, source, cost and EQTC/ZAM
@@ -720,6 +882,14 @@ broken sub-combine links, zero quantities, empty recipes.
 - [x] **#24 Checker: compare totals against other catalogs** — per-skill diff against EQRecipes; the
   Jewelcrafting +28 is the 30 EQ Traders-only Unspoken Odds recipes (−2 left unexplained).
   (2026-12-20, 0.3.0)
+- [x] **#26 Race setting for race-only recipes** — **Race** dropdown in Settings hides recipes only
+  another race can make (30 counting Tailoring robes). (2026-12-20)
+- [x] **#28 Sort queue and guide by container** — **Group by container** on the Queue tab orders the
+  queue, plan and guide station by station. (2026-12-20)
+- [x] **#29 Save and load named queues** — **Save as...** / **Load...** on the Queue tab, ShareCraft
+  `Runs,RecipeID,Recipe` CSV format. (2026-12-20)
+- [x] **#30 Foraged, fished and looted items from the log** — gained items count as in your bags right
+  away and drop off the Missing list. (2026-12-20)
 - [x] Dragon's Hoard, Collection Depot and socketed augments classified correctly in the inventory parser
 - [x] Leftover sub-combine output reused by later recipes
 - [x] Recipes learned as sub-combines of other queued recipes pruned from the queue

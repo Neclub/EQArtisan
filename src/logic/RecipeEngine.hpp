@@ -174,6 +174,12 @@ struct MissingBook {
     int owned = 0;               // Copies held anywhere (bags, bank, depot...).
 };
 
+// A saved queue read back from `Runs,RecipeID,Recipe` CSV (ShareCraft's craft list format).
+struct QueueImport {
+    std::vector<std::pair<int, int>> rows; // Recipe id, runs (combines). In file order, no repeats.
+    std::vector<std::string> unmatched;    // Rows whose recipe was not found, as written.
+};
+
 // How many combines of one recipe can be made from owned stock alone, or what
 // one combine is short when owned stock cannot cover even a single combine.
 struct MakeCountReadout {
@@ -194,6 +200,8 @@ public:
 
     // Progress and visibility.
     static bool IsSkillAvailable(const Tradeskill& skill, const AppConfig& cfg);
+    // Whether the character's race may make a recipe with this req_race.
+    static bool RaceAllows(const std::string& reqRace, const AppConfig& cfg);
     SkillProgress Progress(int tradeskillId) const;
     int ArtisanPrizePoints(const AppConfig& cfg) const;
     bool IsKnown(int recipeId) const { return known_.count(recipeId) > 0; }
@@ -203,8 +211,9 @@ public:
     // that counts toward 350, then the lowest id. 0 when none matches or all are already known.
     int ResolveLearnedRecipe(const std::string& name, const std::set<int>& preferred) const;
 
-    // The item id for a name from the log ("You purchased 2 Angelica ..."): an item on the
-    // plan's shopping list first, then any catalog item with that name (lowest id). 0 if none.
+    // The item id for a name from the log ("You purchased 2 Angelica ...", "You have looted ..."): an
+    // item on the plan's shopping or missing list first, then any catalog item with that name
+    // (lowest id). 0 if none.
     int ResolveItemByName(const std::string& name, const Plan* plan = nullptr) const;
     // Counts toward Artisan's Prize.
     static bool Qualifies(const Recipe& recipe);
@@ -245,6 +254,12 @@ public:
     // queued recipe makes as a sub-combine is learned there, so it gets no page of its own.
     QueueGuides BuildQueueGuides(const std::vector<int>& recipeIds, const AppConfig& cfg,
                                  const Quantities& itemsWanted = {}) const;
+    // `ids` regrouped by container (stable within a container; no container last), so a queue is
+    // worked one station at a time. A recipe still comes after any queued recipe that makes one of
+    // its components.
+    std::vector<int> OrderByContainer(const std::vector<int>& ids) const;
+    // Station a recipe is made in, for grouping: "Jewelry Making Table (Placeable)" -> "Jewelry Making Table".
+    static std::string StationName(const Recipe& recipe);
     // Combines needed for one queued recipe.
     static int CombinesFor(const Recipe& recipe, const Quantities& itemsWanted);
 
@@ -269,6 +284,11 @@ public:
     // "Book: Magical Treats (Scribe Zikett, PoK)", "NPC: ...", "Cultural combine" or "Combine".
     static std::string RecipeSourceText(const Recipe& recipe);
     std::string ShoppingText(const Plan& plan) const;
+    // Saved queues: `Runs,RecipeID,Recipe`, one row per recipe, runs from CombinesFor.
+    std::string QueueCsv(const std::vector<int>& recipeIds, const Quantities& itemsWanted) const;
+    // Rows match by RecipeID, or by recipe name when the ID is missing or unknown. A header row
+    // (any order of Runs / RecipeID / Recipe) is optional; without one the columns are in that order.
+    QueueImport ParseQueueCsv(const std::string& text) const;
 private:
     struct Ledger;
     struct SubRecipeScore;
