@@ -8,6 +8,10 @@ version starts with `0.`, anything may change between releases.
 
 ## [Unreleased]
 
+### Added
+
+- Crafting Guide: click a "Buy ... - vendor (zone)" line to copy that vendor's `/waypoint` to the clipboard (the hover tooltip shows the command).
+
 ## [0.3.1] - 2026-12-21
 
 ### Added

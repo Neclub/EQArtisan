@@ -3388,8 +3388,20 @@ void MainWindow::DrawGuideStep(const CraftStep& step, int number, int count, con
                 if (offer && v != catalog_.vendors.end()) {
                     const std::string costText =
                         offer->isFree ? "Free" : FormatCopper(offer->priceCp * part.toBuy);
-                    ImGui::TextColored(kYellow, "Buy %lld - %s - %s (%s)", part.toBuy, costText.c_str(),
-                                       v->second.name.c_str(), v->second.zoneShortName.c_str());
+                    char buyText[512];
+                    std::snprintf(buyText, sizeof(buyText), "Buy %lld - %s - %s (%s)", part.toBuy,
+                                  costText.c_str(), v->second.name.c_str(), v->second.zoneShortName.c_str());
+                    ImGui::PushID(static_cast<int>(comp.itemId));
+                    ImGui::PushStyleColor(ImGuiCol_Text, kYellow);
+                    if (ImGui::Selectable(buyText, false, ImGuiSelectableFlags_None, ImGui::CalcTextSize(buyText)) &&
+                        v->second.hasLoc) {
+                        char loc[96];
+                        std::snprintf(loc, sizeof(loc), "%.0f, %.0f, %.0f", v->second.locY, v->second.locX,
+                                      v->second.locZ);
+                        CopyWaypoint(loc, v->second.name);
+                    }
+                    ImGui::PopStyleColor();
+                    ImGui::PopID();
                     if (ImGui::BeginItemTooltip()) {
                         if (offer->isFree) {
                             ImGui::TextUnformatted("Free each");
@@ -3407,6 +3419,11 @@ void MainWindow::DrawGuideStep(const CraftStep& step, int number, int count, con
                         }
                         if (v->second.hasLoc) {
                             ImGui::Text("Loc %.0f, %.0f, %.0f", v->second.locY, v->second.locX, v->second.locZ);
+                            ImGui::TextColored(kGreen, "Click to copy: /waypoint %.0f, %.0f, %.0f", v->second.locY,
+                                               v->second.locX, v->second.locZ);
+                            ImGui::TextDisabled("Paste it into EverQuest chat to get a marker to follow.");
+                        } else {
+                            ImGui::TextDisabled("No location known for this vendor.");
                         }
                         if (!v->second.notes.empty()) {
                             ImGui::TextUnformatted(v->second.notes.c_str());
