@@ -1071,7 +1071,8 @@ void MainWindow::DrawMissingBooks() {
 
     const ImGuiTableFlags flags = ImGuiTableFlags_RowBg | ImGuiTableFlags_BordersOuter | ImGuiTableFlags_BordersInnerV |
                                   ImGuiTableFlags_Resizable | ImGuiTableFlags_ScrollY;
-    if (ImGui::BeginTable("missingBooks", 7, flags)) {
+    int markScribedBook = -1; // Index into `shown` of the row whose "Mark scribed" button was clicked.
+    if (ImGui::BeginTable("missingBooks", 8, flags)) {
         ImGui::TableSetupScrollFreeze(0, 1);
         ImGui::TableSetupColumn("Book", ImGuiTableColumnFlags_WidthStretch, 2.2f);
         ImGui::TableSetupColumn("Skill", ImGuiTableColumnFlags_WidthStretch, 1.0f);
@@ -1080,8 +1081,10 @@ void MainWindow::DrawMissingBooks() {
         ImGui::TableSetupColumn("Vendor", ImGuiTableColumnFlags_WidthStretch, 1.3f);
         ImGui::TableSetupColumn("Location", ImGuiTableColumnFlags_WidthStretch, 1.0f);
         ImGui::TableSetupColumn("Status", ImGuiTableColumnFlags_WidthFixed);
+        ImGui::TableSetupColumn("Scribed already?", ImGuiTableColumnFlags_WidthFixed);
         ImGui::TableHeadersRow();
-        for (const MissingBook* b : shown) {
+        for (size_t row = 0; row < shown.size(); ++row) {
+            const MissingBook* b = shown[row];
             ImGui::PushID(b->book.key.c_str());
             ImGui::TableNextRow();
             ImGui::TableNextColumn();
@@ -1129,9 +1132,30 @@ void MainWindow::DrawMissingBooks() {
             } else {
                 ImGui::TextColored(kYellow, "Buy");
             }
+            ImGui::TableNextColumn();
+            if (ImGui::SmallButton("Mark scribed")) {
+                markScribedBook = static_cast<int>(row);
+            }
+            ImGui::SetItemTooltip("Already scribed this book in game? Click to count its recipes as learned.\n"
+                                  "This lasts until you run /outputfile recipes (or restart the app), so use that\n"
+                                  "for the real list.");
             ImGui::PopID();
         }
         ImGui::EndTable();
+    }
+    if (markScribedBook >= 0) {
+        const MissingBook& b = *shown[static_cast<size_t>(markScribedBook)];
+        int marked = 0;
+        for (int id : b.book.recipeIds) {
+            if (ApplyLearned(id)) {
+                sessionLearned_.insert(id);
+                ++marked;
+            }
+        }
+        engine_.SetCharacter(&character_);
+        ++dataGeneration_;
+        SetStatus("Marked " + b.book.title + " as scribed (" + std::to_string(marked) + " recipe" +
+                  (marked == 1 ? "" : "s") + "). Run /outputfile recipes in game to make it permanent.");
     }
     ImGui::End();
 }
