@@ -6,7 +6,8 @@ Usage:
 Each check prints how many rows have the problem and a few examples.
 Recipes that fail a check are followed up the sub-combine links, so recipes
 that use them are reported too. Counting-recipe totals are compared with
-EQRecipes. Exits with 1 if any error-level check finds a problem.
+EQRecipes, and with EQ Traders' saved full recipe lists when that folder exists.
+Exits with 1 if any error-level check finds a problem.
 """
 
 from __future__ import annotations
@@ -18,6 +19,7 @@ import sys
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import eqtraders_lists  # noqa: E402
 from fetch_eqtraders import EQTC_RECIPE_ID_BASE  # noqa: E402
 from seed_db import DEFAULT_DB  # noqa: E402
 
@@ -246,6 +248,8 @@ def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--db", type=Path, default=DEFAULT_DB, help="Database to check")
     parser.add_argument("--show", type=int, default=5, help="Examples to print per check")
+    parser.add_argument("--eqtraders-lists", type=Path, default=eqtraders_lists.DEFAULT_DIR,
+                        help="Folder of saved EQ Traders full recipe list pages (skipped if absent)")
     args = parser.parse_args()
 
     if not args.db.is_file():
@@ -291,6 +295,8 @@ def main() -> int:
         errors += total < needed
 
     report_catalog_totals(con)
+    if args.eqtraders_lists.is_dir():
+        eqtraders_lists.report(con, args.eqtraders_lists, args.show)
     con.close()
     print(f"\n{'OK' if errors == 0 else 'FAILED'}: {errors} error check(s) found problems")
     return 0 if errors == 0 else 1

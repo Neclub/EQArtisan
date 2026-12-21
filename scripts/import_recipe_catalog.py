@@ -35,6 +35,7 @@ from collections import defaultdict
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+import eqtc_fixes  # noqa: E402
 from fetch_eqtraders_expansions import apply_expansions  # noqa: E402
 from fetch_zam_sources import DEFAULT_LUCY_LIST, apply_item_sources, load_lucy_itemlist  # noqa: E402
 from seed_db import DEFAULT_DB, apply_schema, skill_id_for  # noqa: E402
@@ -198,22 +199,7 @@ SWAPPED_RECIPE_DATA = [
 OUTPUT_ITEM_FIXES = {
     1066: 21614,  # Unfired Idol (Tunare); the catalog gives the Tribunal idol's id
 }
-# Recipe id -> correct yield. The source catalog cut off a trailing zero on the Research Thickeners
-# (4 instead of 40, 3 instead of 30) and lists 1 for a few multi-yield recipes (EQ Traders, checked 2026-12-21).
-YIELD_FIXES = {
-    12140: 40, 12141: 40, 33173: 40, 33174: 40, 33175: 40, 33176: 40, 33177: 40, 33178: 40, 33179: 40,
-    33180: 40, 33181: 30, 33182: 40, 33183: 40, 33184: 40, 33185: 40, 33220: 30,  # Research Thickeners
-    13452: 10,  # Silvered Shuriken
-    13453: 5,   # Silvered Throwing Axe
-    49514: 10,  # Ethernere Energy Chowder
-    74357: 2,   # Fossilized Kismet Powder
-}
-# Recipe id -> note added to recipes.notes (EQ Traders, checked 2026-12-20).
-RECIPE_NOTE_FIXES = {
-    63662: "Karana worshippers only (needs a Mark of Karana)",  # Steel Arrowshafts
-    63664: "Karana worshippers only (needs a Mark of Karana)",  # Steel Fletch
-    63665: "Karana worshippers only (needs a Mark of Karana)",  # Steel Working Knife
-}
+# Yield, returned-tool, component, book and note fixes found on EQ Traders live in eqtc_fixes.py.
 # (recipe id, catalog component item id) -> correct component item id.
 COMPONENT_ITEM_FIXES = {
     # Reworked Muramite Helm and Greaves ids are swapped for these classes.
@@ -369,9 +355,7 @@ class Importer:
             counts = in_artisan_list and (trivial is None or trivial >= PRIZE_MIN_TRIVIAL)
             output_id = OUTPUT_ITEM_FIXES.get(recipe_id, to_int(row["ItemID"]) or 0)
             req_race = clean(row["ReqRace"])
-            notes = "; ".join(
-                n for n in (clean(row["Requirement"]), clean(row["Notes"]), RECIPE_NOTE_FIXES.get(recipe_id)) if n
-            )
+            notes = "; ".join(n for n in (clean(row["Requirement"]), clean(row["Notes"])) if n)
             self.out.execute(
                 "INSERT INTO recipes (recipe_id, tradeskill_id, name, trivial, container_name, output_item_id, "
                 "output_quantity, counts_toward_350, expansion, req_class, req_race, is_cultural, is_skipped, "
@@ -383,7 +367,7 @@ class Importer:
                     trivial,
                     clean(row["Container"]),
                     output_id,
-                    YIELD_FIXES.get(recipe_id, max(1, to_int(row["Yield"]) or 1)),
+                    max(1, to_int(row["Yield"]) or 1),
                     int(counts),
                     expansion_name(row["Expansion"]),
                     clean(row["ReqClass"]),
@@ -912,6 +896,9 @@ def main() -> int:
             source_stats = apply_item_sources(out, source_entries, lucy_ids)
             print(f"  {source_stats['sources_filled']} sources filled, {source_stats['zam_ids_set']} ZAM ids set, "
                   f"{source_stats['lucy_links_set']} verified Lucy links set")
+        print("Applying EQ Traders data fixes...")
+        fixed = eqtc_fixes.apply(out)
+        print("  " + (", ".join(f"{v} {k}" for k, v in sorted(fixed.items())) or "nothing to fix"))
         out.execute("INSERT OR REPLACE INTO catalog_info (key, value) VALUES ('source', ?)",
                     (f"catalog:{args.catalog.name}",))
         out.execute("INSERT OR REPLACE INTO catalog_info (key, value) VALUES ('imported_at', ?)",

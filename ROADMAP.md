@@ -306,13 +306,12 @@ Sizes: **S** = an hour or two, **M** = an afternoon, **L** = a day or more.
   Not changed: the dashboard's "catalog unknown" count is computed without settings, so it still includes
   other races' robes (at most 24 extra in Tailoring).
 
-### - [ ] 31. Fix data found by the EQ Traders full recipe lists
+### - [x] 31. Fix data found by the EQ Traders full recipe lists
 
 - **Why:** a cross-check of the database against EQ Traders' printer-friendly "All" pages for 11 skills
   (`Project Design INFO/EQtraders/Full Recipe list/`, 44,852 rows; Fishing is not downloaded yet) found
   real mistakes. Matching is by `EQ Recipe ID`, so about 9,900 counting recipes were compared.
-- **Done:** 20 wrong yields fixed (`YIELD_FIXES` in `scripts/import_recipe_catalog.py`, 2026-12-21).
-- **Still open:**
+- **Found:**
   - **Consumed vs returned:** 48 Blacksmithing "Sharpened" recipes mark the Sharpening Stone as returned
     (EQ Traders says it is not), also Faceted Hyacinth's Gem Cutter, Collapsed Spit's Skewers, and
     about 10 more tools (Embroidering Needle, Planing Tool, Simple Sewing Needle...). Going the other
@@ -333,6 +332,31 @@ Sizes: **S** = an hour or two, **M** = an afternoon, **L** = a day or more.
   - Recipes in EQ Traders but not our database: 5157, 12809, 14999, 22111, 23735, 23771, 23773, 37956,
     57833 (none count today), and 23772 is in the database but not counted (trivial 150).
 - **Done when:** each group above is fixed or ruled out, and `verify_recipes.py` totals are rechecked.
+- **Outcome (2026-12-21):** all fixes live in `scripts/eqtc_fixes.py` (one table per kind of fix and an
+  `apply()` that is safe to run more than once). `import_recipe_catalog.py` calls it at the end of every
+  rebuild; `py -3 scripts/eqtc_fixes.py` fixes an existing database. Tests: three "EQ Traders fixes"
+  checks in `tests/verify_sample.cpp`.
+  - Yields: 20 fixed.
+  - Returned items: a tool EQ Traders returns in 90%+ of its other recipes is kept as returned (the
+    missing "Also Returns" is an EQ Traders gap). Only strong cases became consumed: Sharpening Stone
+    (48 recipes; EQ Traders returns it in only 103 of 297) and the Gem Cutter (724, "not returned").
+    47 items EQ Traders fully returns are now returned (Absinthe Spoon 11, Cask 13, Casserole Dish 7,
+    Mark of Karana 4, and 12 single tools). Collapsed Spit's Skewers, the Tae Ew Pie tin and the Bazu
+    bone bows' Whittling Blade are mixed on EQ Traders, so they are unchanged.
+  - Ingredients: Mana Battery swaps fixed; Bite of the Shissar IV (16234) and its Consigned version
+    (16249) had each other's vial (the III and V siblings confirm which is which). 3424's clay (3 vs 2)
+    is unchanged: nothing but EQ Traders' own number backs either value.
+  - Recipe IDs 11054 and 11069 replace the made-up ones; Jewelcrafting now matches EQRecipes exactly.
+  - Books linked for 6 recipes (Glorious Charms, Elegant Charms, Stalwart Weapon Smithing). Simple
+    Charms and Cured Bacon Recipe are not in the item list, so those 3 recipes get a note instead.
+  - Notes added for 14 recipes (Karana, no-longer-drops, broken Fill recipes, 73228 not learned).
+  - Checker: `scripts/eqtraders_lists.py`, run by `verify_recipes.py` when the folder exists (or with
+    `--eqtraders-lists`). Item names are compared without a trailing "(...)", since EQ Traders labels
+    look-alike items. Left over: 0 yield differences, 21 component differences that are all spelling
+    ("Privit"/"Privet", "Filet"/"Fillet", "Luclinite" missing from a name) plus 3424, and 9 EQ Traders
+    IDs not in the database.
+- **Not done:** partial returns (40 recipes, e.g. Vegetable Oil: use 3, get 2 back) need a "returned
+  quantity" column in `recipe_components` and app support; and Fishing's full list isn't downloaded yet.
 
 ---
 
@@ -829,10 +853,12 @@ broken sub-combine links, zero quantities, empty recipes.
     server: EQ Traders says "This combine can only be made by Karana worshipers", and each needs a
     No Trade *Mark of Karana* from Qaelin Hailstorm in Surefall Glade. They still count; the note
     "Karana worshippers only (needs a Mark of Karana)" is now in `recipes.notes` (shown in recipe
-    details) through `RECIPE_NOTE_FIXES` in `import_recipe_catalog.py`. The app has no deity setting.
+    details) through `RECIPE_NOTE_FIXES` in `scripts/eqtc_fixes.py`. The app has no deity setting.
+    Steel Arrowheads (63661) is Karana-only too (found in #31).
   - **Glorious Charm of Derived / Physical / Spiritual Foundation — still open.** EQ Traders lists them
     as normal Pottery 503 combines ("You must purchase and scribe Glorious Charms"); the results are
     race-locked charms (Derived = DWF), but nothing says the combine doesn't count. Needs an in-game try.
+    Since #31 they are linked to the Glorious Charms book, like their siblings.
   - **Shrunken Skull Necklace — still open.** EQ Traders and EQ Nexus still list the Shrunken Skull as
     a drop (an aneuk ebonspirit in Vxed, An Aneuk Glyphcaller in Riwwi), so "EXTINCT" is not confirmed.
   - **Faceted Hyacinth — still open.** Listed as a normal Jewelcraft combine (trivial 235, or 255 on
@@ -919,6 +945,8 @@ broken sub-combine links, zero quantities, empty recipes.
   `Runs,RecipeID,Recipe` CSV format. (2026-12-20)
 - [x] **#30 Foraged, fished and looted items from the log** — gained items count as in your bags right
   away and drop off the Missing list. (2026-12-20)
+- [x] **#31 Fix data found by the EQ Traders full recipe lists** — 20 yields, about 100 returned/used-up
+  tools, 3 ingredient lists, 2 real recipe IDs, 6 books and 14 notes, plus a checker. (2026-12-21)
 - [x] Dragon's Hoard, Collection Depot and socketed augments classified correctly in the inventory parser
 - [x] Leftover sub-combine output reused by later recipes
 - [x] Recipes learned as sub-combines of other queued recipes pruned from the queue

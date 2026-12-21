@@ -34,12 +34,29 @@ version starts with `0.`, anything may change between releases.
   Thickeners made 4 (or 3) instead of 40 (or 30), so shopping lists asked for about 10 times too many
   ingredients when a spell scroll used one. Silvered Shuriken (10), Silvered Throwing Axe (5), Ethernere
   Energy Chowder (10) and Fossilized Kismet Powder (2) also made too few. Rebuilds keep the fix
-  (`YIELD_FIXES` in `scripts/import_recipe_catalog.py`).
+  (`scripts/eqtc_fixes.py`).
+- **Tools and returned items** on about 100 recipes, also from EQ Traders. The Sharpening Stone is used up
+  on the 48 "Sharpened" weapon recipes and the Gem Cutter on Faceted Hyacinth, so shopping lists now buy
+  one per combine. The Absinthe Spoon, Cask, Casserole Dish, Mark of Karana and a dozen other items come
+  back after the combine on 47 recipes, so you only need one.
+- **Wrong ingredients:** Mana Battery - Class One single and 5-pack recipes had their battery casings
+  swapped, and Bite of the Shissar IV and its Consigned version had each other's vial.
+- **Recipe books** now show for the three Glorious Charm Foundation recipes, two Elegant Charms recipes
+  and Vanadium Studs (Stalwart Weapon Smithing).
+- Acolyte's Fortification and Acolyte's Enhancement of Unspoken Odds now use their real game recipe IDs
+  (11054 and 11069), so learning them in game is matched correctly. Jewelcrafting now matches
+  EQRecipes' total exactly.
+- Recipe notes for Steel Arrowheads (Karana worshippers only), items that no longer drop (Flake of
+  Lodestone, Dew Clover), the six Blacksmithing Fill recipes that break when experimenting, and a
+  Fletching arrow EQ Traders says isn't learned after making it.
+- `verify_recipes.py` compares the database with EQ Traders' saved full recipe lists when that folder
+  exists, and warns about yield, ingredient and recipe ID differences.
 
 ### Changed
 
 - Steel Fletch, Steel Arrowshafts and Steel Working Knife (Blacksmithing) now note in their recipe
   details that only Karana worshippers can make them (each needs a Mark of Karana).
+- The yield and note fixes moved from `import_recipe_catalog.py` into `scripts/eqtc_fixes.py`.
 
 ## [0.3.0] - 2026-12-20
 

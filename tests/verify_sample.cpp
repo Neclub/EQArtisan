@@ -140,6 +140,30 @@ int main(int argc, char** argv) {
     std::printf("      %zu recipes, %zu items, %zu vendors\n", catalog.recipes.size(), catalog.items.size(),
                 catalog.vendors.size());
     Check(catalog.tradeskills.size() == 12, "12 tradeskills seeded");
+    {
+        const auto part = [&](int recipeId, int itemId) -> const eq::RecipeComponent* {
+            const auto r = catalog.recipes.find(recipeId);
+            if (r == catalog.recipes.end()) return nullptr;
+            for (const auto& c : r->second.components) {
+                if (c.itemId == itemId) return &c;
+            }
+            return nullptr;
+        };
+        const auto yieldOf = [&](int recipeId) {
+            const auto r = catalog.recipes.find(recipeId);
+            return r == catalog.recipes.end() ? 0 : r->second.outputQuantity;
+        };
+        Check(yieldOf(33173) == 40 && yieldOf(33181) == 30 && yieldOf(13452) == 10,
+              "EQ Traders fixes: Arcane Thickener makes 40, Invigorating 30, Silvered Shuriken 10");
+        const auto* stone = part(1964, 12056);
+        const auto* spoon = part(10089, 37978);
+        Check(stone && !stone->isReturned && spoon && spoon->isReturned,
+              "EQ Traders fixes: Sharpening Stone is used up, Absinthe Spoon is returned");
+        const auto* casings = part(65787, 62493);
+        Check(casings && casings->quantity == 5 && part(65788, 62499) && part(16249, 44779) &&
+                  catalog.recipes.contains(11054) && !catalog.recipes.contains(800081885),
+              "EQ Traders fixes: Mana Battery casings, Shissar IV venom, real Unspoken Odds recipe id");
+    }
 
     // Character dumps.
     const auto characters = eq::EQFileParser::FindCharacters(dir);
