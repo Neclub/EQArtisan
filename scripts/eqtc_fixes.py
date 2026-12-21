@@ -86,7 +86,13 @@ BOOK_FIXES = {
     78676: ("PoK_a cultural tinkering historian_Glorious Charms", 113366),  # ... of Spiritual Foundation
     37298: ("PoK_a tradeskill armor historian_Elegant Charms", 37533),  # Elegant Charm of Physical Adaptation (Metal)
     37318: ("PoK_a tradeskill armor historian_Elegant Charms", 37533),  # Elegant Charm of Mental Invention (Metal)
-    13800: ("PoK_Blacksmith Gerta_Stalwart Weapon Smithing", 48936),  # Vanadium Studs
+}
+
+# Recipe id -> recipe_book to take off again. EQ Traders says Vanadium Studs "can scribe to learn:
+# Stalwart Weapon Smithing", but a character with that book scribed still did not have the recipe, so
+# the website note is wrong and the book must not be listed as missing for it.
+BOOK_REMOVALS = {
+    13800: "PoK_Blacksmith Gerta_Stalwart Weapon Smithing",  # Vanadium Studs
 }
 
 KARANA = "Karana worshippers only (needs a Mark of Karana)"
@@ -172,6 +178,14 @@ def apply(con: sqlite3.Connection) -> dict[str, int]:
                 "AND COALESCE(recipe_book, '') = ''",
                 (book, item_id, recipe_id),
             ).rowcount)
+
+    for recipe_id, book in BOOK_REMOVALS.items():
+        count("books_removed", con.execute(
+            "UPDATE recipes SET recipe_book = '', scribe_item_id = 0, "
+            "notes = CASE WHEN notes = 'Book' THEN '' ELSE notes END "
+            "WHERE recipe_id = ? AND recipe_book = ?",
+            (recipe_id, book),
+        ).rowcount)
 
     for recipe_id, note in RECIPE_NOTE_FIXES.items():
         row = con.execute("SELECT COALESCE(notes, '') FROM recipes WHERE recipe_id = ?", (recipe_id,)).fetchone()

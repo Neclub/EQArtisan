@@ -346,7 +346,9 @@ Sizes: **S** = an hour or two, **M** = an afternoon, **L** = a day or more.
     (16249) had each other's vial (the III and V siblings confirm which is which). 3424's clay (3 vs 2)
     is unchanged: nothing but EQ Traders' own number backs either value.
   - Recipe IDs 11054 and 11069 replace the made-up ones; Jewelcrafting now matches EQRecipes exactly.
-  - Books linked for 6 recipes (Glorious Charms, Elegant Charms, Stalwart Weapon Smithing). Simple
+  - Books linked for 5 recipes (Glorious Charms, Elegant Charms). Stalwart Weapon Smithing / Vanadium
+    Studs (13800) was linked first, then taken off again: a character with the book scribed still did not
+    have the recipe, so EQ Traders' "can scribe to learn" note is wrong (`BOOK_REMOVALS`). Simple
     Charms and Cured Bacon Recipe are not in the item list, so those 3 recipes get a note instead.
   - Notes added for 14 recipes (Karana, no-longer-drops, broken Fill recipes, 73228 not learned).
   - Checker: `scripts/eqtraders_lists.py`, run by `verify_recipes.py` when the folder exists (or with

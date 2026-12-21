@@ -163,6 +163,9 @@ int main(int argc, char** argv) {
         Check(casings && casings->quantity == 5 && part(65788, 62499) && part(16249, 44779) &&
                   catalog.recipes.contains(11054) && !catalog.recipes.contains(800081885),
               "EQ Traders fixes: Mana Battery casings, Shissar IV venom, real Unspoken Odds recipe id");
+        const auto studs = catalog.recipes.find(13800);
+        Check(studs != catalog.recipes.end() && studs->second.recipeBook.empty() && studs->second.scribeItemId == 0,
+              "Vanadium Studs is not tied to the Stalwart Weapon Smithing book (the website note is wrong)");
     }
 
     // Character dumps.

@@ -18,6 +18,7 @@ version starts with `0.`, anything may change between releases.
 
 ### Removed
 
+- Vanadium Studs no longer lists the Stalwart Weapon Smithing book as missing: the book does not teach it (EQ Traders' note is wrong), so the book is gone from the Missing Books list. Kept in `scripts/eqtc_fixes.py` (`BOOK_REMOVALS`) so a catalog rebuild keeps it that way.
 - The cyan "owned" chip next to recipe names (it was misleading). The **Uses my drops** filter still finds those recipes.
 
 ### Fixed
