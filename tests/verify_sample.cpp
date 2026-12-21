@@ -1071,6 +1071,44 @@ int main(int argc, char** argv) {
         Check(countsUnchanged, "Caster enchantments never alter tradeskill 350 counts or Artisan's Prize points");
     }
 
+    // Every craftable component gets a crafting step, however deep the sub-combine chain goes.
+    {
+        eq::RecipeEngine cleanEngine;
+        cleanEngine.SetCatalog(&catalog);
+        std::vector<int> counting;
+        for (const auto& [id, r] : catalog.recipes) {
+            if (id > 0 && r.countsToward350 && r.HasComponentData()) {
+                counting.push_back(id);
+            }
+        }
+        std::vector<std::string> cut;
+        for (const auto& guide : cleanEngine.BuildCraftGuides(counting, cfg)) {
+            for (const auto& step : guide.steps) {
+                for (const auto& part : step.parts) {
+                    if (part.depthLimited && part.component) {
+                        cut.push_back(guide.recipe->name + " (" + std::to_string(guide.recipe->id) + "): item " +
+                                      std::to_string(part.component->itemId));
+                    }
+                }
+            }
+        }
+        for (size_t i = 0; i < cut.size() && i < 10; ++i) {
+            std::printf("    depth limit hit: %s\n", cut[i].c_str());
+        }
+        Check(cut.empty(), "No craftable component is left as 'unknown source' by the sub-combine depth limit (" +
+                               std::to_string(counting.size()) + " counting recipes, " + std::to_string(cut.size()) +
+                               " cut off)");
+
+        // 36574 Animal Shaped Chewie Chewie: Cream (9726) is 5 sub-combines deep.
+        bool creamCrafted = false;
+        for (const auto& guide : cleanEngine.BuildCraftGuides({36574}, cfg)) {
+            for (const auto& step : guide.steps) {
+                creamCrafted = creamCrafted || (step.recipe && step.recipe->outputItemId == 9726);
+            }
+        }
+        Check(creamCrafted, "Animal Shaped Chewie Chewie crafts Cream (5 sub-combines deep) instead of 'unknown source'");
+    }
+
     {
         eq::AppConfig scanAllCfg = cfg;
         scanAllCfg.isShaman = scanAllCfg.isRogue = scanAllCfg.isGnome = true;

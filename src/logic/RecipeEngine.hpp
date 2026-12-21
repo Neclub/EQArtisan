@@ -132,6 +132,7 @@ struct StepPart {
     long long missing = 0;    // Farm, forage, quest...
     int craftRecipeId = 0;
     bool toolCovered = false; // A returned tool already planned by an earlier step or recipe.
+    bool depthLimited = false; // Missing only because the sub-combine chain hit the depth limit.
 };
 
 struct CraftStep {

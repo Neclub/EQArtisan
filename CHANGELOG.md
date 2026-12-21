@@ -11,6 +11,11 @@ version starts with `0.`, anything may change between releases.
 ### Added
 
 - Crafting Guide: click a "Buy ... - vendor (zone)" line to copy that vendor's `/waypoint` to the clipboard (the hover tooltip shows the command).
+- Crafting Guide: an "EQResource" link next to EQTC/ZAM opens the finished item's EQResource page (in the guide header and in each step).
+
+### Fixed
+
+- Craftable items deep in a recipe chain (e.g. Cream for Animal Shaped Chewie Chewie, 5 sub-combines down) showed "Find - unknown source" instead of a crafting step. The planner now follows sub-combines up to 10 deep (was 4), and `eq_verify` checks every counting recipe so no craftable item is cut off by the limit.
 
 ## [0.3.1] - 2026-12-21
 

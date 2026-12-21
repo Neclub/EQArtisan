@@ -2114,7 +2114,7 @@ void MainWindow::DrawSkillReadingsWindow() {
     ImGui::End();
 }
 
-void MainWindow::DrawRecipeLinks(const Recipe& recipe) {
+void MainWindow::DrawRecipeLinks(const Recipe& recipe, bool withItemLink) {
     char url[160];
     bool any = false;
     if (recipe.eqtcItemId > 0) {
@@ -2129,6 +2129,17 @@ void MainWindow::DrawRecipeLinks(const Recipe& recipe) {
         std::snprintf(url, sizeof(url), "https://everquest.allakhazam.com/db/recipe.html?recipe=%d",
                       recipe.zamRecipeId);
         ImGui::TextLinkOpenURL("ZAM", url);
+        any = true;
+    }
+    // The finished item's EQResource page. Real EverQuest item ids are below 400,000; a few
+    // catalog placeholders are far above that and have no page.
+    if (withItemLink && recipe.outputItemId > 0 && recipe.outputItemId < 400000) {
+        if (any) {
+            ImGui::SameLine();
+        }
+        std::snprintf(url, sizeof(url), "https://items.eqresource.com/items.php?id=%d", recipe.outputItemId);
+        ImGui::TextLinkOpenURL("EQResource", url);
+        ImGui::SetItemTooltip("Open the finished item on EQResource");
         any = true;
     }
     if (!any) {
@@ -3026,7 +3037,7 @@ void MainWindow::DrawGuideHeader(const CraftGuide& guide, bool inQueue) {
         ui::Pill("Bugged", kOrange);
     }
     ImGui::SameLine(0.0f, ImGui::GetFontSize());
-    DrawRecipeLinks(r);
+    DrawRecipeLinks(r, true);
     ImGui::Spacing();
 
     // The containers are what you need to have on hand, so make them stand out.
@@ -3261,7 +3272,7 @@ void MainWindow::DrawGuideStep(const CraftStep& step, int number, int count, con
     }
     if (!isEnchant) {
         ImGui::SameLine(0.0f, ImGui::GetFontSize());
-        DrawRecipeLinks(r);
+        DrawRecipeLinks(r, true);
     }
 
     if (!isFinal && r.outputItemId > 0) {

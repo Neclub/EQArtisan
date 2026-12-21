@@ -144,7 +144,7 @@ private:
     void DrawItemLookup();
     void DrawLookupRecipeTable(const char* id, const std::vector<const Recipe*>& recipes, float height);
     void DrawComponentTooltip(const Recipe& recipe);
-    void DrawRecipeLinks(const Recipe& recipe);
+    void DrawRecipeLinks(const Recipe& recipe, bool withItemLink = false);
     bool IsSkillShown(const Tradeskill& skill) const;
     std::string SkillName(int tradeskillId) const;
     std::vector<KnownRow> KnownRows() const;

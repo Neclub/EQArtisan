@@ -14,7 +14,8 @@ namespace eq {
 
 namespace {
 
-constexpr int kMaxSubCombineDepth = 4;
+// Deepest counting recipe chain in the catalog is 7 (Purified Velium-Platinum Bar).
+constexpr int kMaxSubCombineDepth = 10;
 constexpr const char* kPokZone = "poknowledge";
 
 long long CeilDiv(long long a, long long b) {
@@ -885,6 +886,7 @@ void RecipeEngine::AddPart(StepPart& total, const StepPart& part) {
     total.missing += part.missing;
     total.craftRecipeId = part.craftRecipeId > 0 ? part.craftRecipeId : total.craftRecipeId;
     total.toolCovered = total.toolCovered || part.toolCovered;
+    total.depthLimited = total.depthLimited || part.depthLimited;
 }
 
 StepPart RecipeEngine::Require(int itemId, long long quantity, int subRecipeHint, int depth, const AppConfig& cfg,
@@ -976,6 +978,10 @@ StepPart RecipeEngine::Require(int itemId, long long quantity, int subRecipeHint
             }
             return result;
         }
+    }
+    if (cfg.subCombineMode == SubCombineMode::Recursive && depth >= kMaxSubCombineDepth &&
+        !ledger.activeOutputs.count(itemId)) {
+        result.depthLimited = BestSubRecipe(itemId, subRecipeHint, cfg, &ledger.activeOutputs, depth) != nullptr;
     }
     if (ledger.journal) {
         ledger.journal->hadMissing = true;
