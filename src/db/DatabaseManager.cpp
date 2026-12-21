@@ -32,7 +32,8 @@ CREATE TABLE IF NOT EXISTS items (
     is_craftable BOOLEAN DEFAULT 0,
     farm_action TEXT,
     farm_zone TEXT,
-    farm_mob TEXT
+    farm_mob TEXT,
+    zam_item_id INTEGER DEFAULT 0
 );
 
 CREATE TABLE IF NOT EXISTS vendors (
@@ -50,6 +51,8 @@ CREATE TABLE IF NOT EXISTS vendor_items (
     vendor_id INTEGER NOT NULL,
     item_id INTEGER NOT NULL,
     price_cp INTEGER DEFAULT 0,
+    is_free BOOLEAN DEFAULT 0,
+    is_limited BOOLEAN DEFAULT 0,
     PRIMARY KEY (vendor_id, item_id),
     FOREIGN KEY (vendor_id) REFERENCES vendors(vendor_id),
     FOREIGN KEY (item_id) REFERENCES items(item_id)
@@ -68,6 +71,7 @@ CREATE TABLE IF NOT EXISTS recipes (
     eqtc_item_id INTEGER DEFAULT 0,
     zam_recipe_id INTEGER DEFAULT 0,
     recipe_book TEXT,
+    scribe_item_id INTEGER DEFAULT 0,
     freebie_npc TEXT,
     req_class TEXT,
     req_race TEXT,
@@ -95,6 +99,24 @@ CREATE TABLE IF NOT EXISTS item_conversions (
     source_quantity INTEGER NOT NULL DEFAULT 1,
     target_quantity INTEGER NOT NULL DEFAULT 1,
     PRIMARY KEY (target_item_id, source_item_id)
+);
+
+CREATE TABLE IF NOT EXISTS enchantments (
+    enchant_id INTEGER PRIMARY KEY,
+    output_item_id INTEGER NOT NULL UNIQUE,
+    name TEXT NOT NULL,
+    spell_name TEXT NOT NULL,
+    output_quantity INTEGER NOT NULL DEFAULT 1,
+    FOREIGN KEY (output_item_id) REFERENCES items(item_id)
+);
+
+CREATE TABLE IF NOT EXISTS enchantment_components (
+    enchant_id INTEGER NOT NULL,
+    item_id INTEGER NOT NULL,
+    quantity_required INTEGER NOT NULL DEFAULT 1,
+    PRIMARY KEY (enchant_id, item_id),
+    FOREIGN KEY (enchant_id) REFERENCES enchantments(enchant_id),
+    FOREIGN KEY (item_id) REFERENCES items(item_id)
 );
 
 CREATE TABLE IF NOT EXISTS catalog_info (
@@ -221,6 +243,16 @@ const Item* Catalog::FindItem(int id) const {
     return it == items.end() ? nullptr : &it->second;
 }
 
+const Recipe* Catalog::FindRecipe(int id) const {
+    if (const auto it = recipes.find(id); it != recipes.end()) {
+        return &it->second;
+    }
+    if (const auto it = enchantments.find(id); it != enchantments.end()) {
+        return &it->second;
+    }
+    return nullptr;
+}
+
 std::string Catalog::ItemName(int id) const {
     const Item* item = FindItem(id);
     return item ? item->name : "Item " + std::to_string(id);
@@ -281,7 +313,54 @@ bool DatabaseManager::InitializeSchema() {
     if (!db_) {
         return Fail("Database is not open");
     }
-    return Exec(kSchemaSql);
+    if (!Exec(kSchemaSql)) {
+        return false;
+    }
+    // Upgrade databases built before zam_item_id existed on items.
+    bool hasZamItemId = false;
+    {
+        Statement st(db_, "PRAGMA table_info(items)");
+        while (st.Ok() && st.Step()) {
+            if (st.Text(1) == "zam_item_id") {
+                hasZamItemId = true;
+            }
+        }
+    }
+    if (!hasZamItemId && !Exec("ALTER TABLE items ADD COLUMN zam_item_id INTEGER DEFAULT 0")) {
+        return false;
+    }
+    bool hasIsFree = false;
+    bool hasIsLimited = false;
+    {
+        Statement st(db_, "PRAGMA table_info(vendor_items)");
+        while (st.Ok() && st.Step()) {
+            const std::string col = st.Text(1);
+            if (col == "is_free") {
+                hasIsFree = true;
+            } else if (col == "is_limited") {
+                hasIsLimited = true;
+            }
+        }
+    }
+    if (!hasIsFree && !Exec("ALTER TABLE vendor_items ADD COLUMN is_free BOOLEAN DEFAULT 0")) {
+        return false;
+    }
+    if (!hasIsLimited && !Exec("ALTER TABLE vendor_items ADD COLUMN is_limited BOOLEAN DEFAULT 0")) {
+        return false;
+    }
+    bool hasScribeItemId = false;
+    {
+        Statement st(db_, "PRAGMA table_info(recipes)");
+        while (st.Ok() && st.Step()) {
+            if (st.Text(1) == "scribe_item_id") {
+                hasScribeItemId = true;
+            }
+        }
+    }
+    if (!hasScribeItemId && !Exec("ALTER TABLE recipes ADD COLUMN scribe_item_id INTEGER DEFAULT 0")) {
+        return false;
+    }
+    return true;
 }
 
 int DatabaseManager::CountRecipes() {
@@ -324,7 +403,7 @@ bool DatabaseManager::ImportSeedJson(const std::filesystem::path& jsonPath) {
 
     {
         Statement st(db_, "INSERT OR REPLACE INTO items (item_id, name, is_vendor_sold, base_cost_cp, is_craftable, "
-                          "farm_action, farm_zone, farm_mob) VALUES (?, ?, ?, ?, ?, ?, ?, ?)");
+                          "farm_action, farm_zone, farm_mob, zam_item_id) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)");
         if (!st.Ok()) {
             return rollback("Prepare items failed");
         }
@@ -337,6 +416,7 @@ bool DatabaseManager::ImportSeedJson(const std::filesystem::path& jsonPath) {
             st.Bind(6, JsonString(item, "farm_action"));
             st.Bind(7, JsonString(item, "farm_zone"));
             st.Bind(8, JsonString(item, "farm_mob"));
+            st.Bind(9, JsonInt(item, "zam_item_id", 0));
             if (!st.Run()) {
                 return rollback("Insert item failed");
             }
@@ -365,7 +445,8 @@ bool DatabaseManager::ImportSeedJson(const std::filesystem::path& jsonPath) {
         }
     }
     {
-        Statement st(db_, "INSERT OR REPLACE INTO vendor_items (vendor_id, item_id, price_cp) VALUES (?, ?, ?)");
+        Statement st(db_, "INSERT OR REPLACE INTO vendor_items (vendor_id, item_id, price_cp, is_free, is_limited) "
+                          "VALUES (?, ?, ?, ?, ?)");
         if (!st.Ok()) {
             return rollback("Prepare vendor_items failed");
         }
@@ -373,6 +454,8 @@ bool DatabaseManager::ImportSeedJson(const std::filesystem::path& jsonPath) {
             st.Bind(1, JsonInt(o, "vendor_id", 0));
             st.Bind(2, JsonInt(o, "item_id", 0));
             st.Bind(3, JsonInt(o, "price_cp", 0));
+            st.Bind(4, JsonInt(o, "is_free", 0));
+            st.Bind(5, JsonInt(o, "is_limited", 0));
             if (!st.Run()) {
                 return rollback("Insert vendor item failed");
             }
@@ -381,8 +464,9 @@ bool DatabaseManager::ImportSeedJson(const std::filesystem::path& jsonPath) {
     {
         Statement rec(db_, "INSERT OR REPLACE INTO recipes (recipe_id, tradeskill_id, name, trivial, container_name, "
                            "output_item_id, output_quantity, counts_toward_350, expansion, eqtc_item_id, "
-                           "zam_recipe_id, recipe_book, freebie_npc, req_class, req_race, is_cultural, is_skipped, "
-                           "is_bugged, notes) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
+                           "zam_recipe_id, recipe_book, scribe_item_id, freebie_npc, req_class, req_race, "
+                           "is_cultural, is_skipped, is_bugged, notes) "
+                           "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)");
         Statement comp(db_, "INSERT OR REPLACE INTO recipe_components (recipe_id, item_id, quantity_required, "
                             "is_returned, sub_recipe_id) VALUES (?, ?, ?, ?, ?)");
         if (!rec.Ok() || !comp.Ok()) {
@@ -411,13 +495,14 @@ bool DatabaseManager::ImportSeedJson(const std::filesystem::path& jsonPath) {
             rec.Bind(10, JsonInt(r, "eqtc_item_id", 0));
             rec.Bind(11, JsonInt(r, "zam_recipe_id", 0));
             rec.Bind(12, JsonString(r, "recipe_book"));
-            rec.Bind(13, JsonString(r, "freebie_npc"));
-            rec.Bind(14, JsonString(r, "req_class"));
-            rec.Bind(15, JsonString(r, "req_race"));
-            rec.Bind(16, JsonInt(r, "cultural", 0));
-            rec.Bind(17, JsonInt(r, "skipped", 0));
-            rec.Bind(18, JsonInt(r, "bugged", 0));
-            rec.Bind(19, JsonString(r, "notes"));
+            rec.Bind(13, JsonInt(r, "scribe_item_id", 0));
+            rec.Bind(14, JsonString(r, "freebie_npc"));
+            rec.Bind(15, JsonString(r, "req_class"));
+            rec.Bind(16, JsonString(r, "req_race"));
+            rec.Bind(17, JsonInt(r, "cultural", 0));
+            rec.Bind(18, JsonInt(r, "skipped", 0));
+            rec.Bind(19, JsonInt(r, "bugged", 0));
+            rec.Bind(20, JsonString(r, "notes"));
             if (!rec.Run()) {
                 return rollback("Insert recipe failed");
             }
@@ -446,6 +531,37 @@ bool DatabaseManager::ImportSeedJson(const std::filesystem::path& jsonPath) {
             st.Bind(4, JsonInt(c, "target_qty", 1));
             if (!st.Run()) {
                 return rollback("Insert conversion failed");
+            }
+        }
+    }
+    {
+        Statement enchSt(db_, "INSERT OR REPLACE INTO enchantments "
+                              "(enchant_id, output_item_id, name, spell_name, output_quantity) VALUES (?, ?, ?, ?, ?)");
+        Statement compSt(db_, "INSERT OR REPLACE INTO enchantment_components "
+                              "(enchant_id, item_id, quantity_required) VALUES (?, ?, ?)");
+        if (!enchSt.Ok() || !compSt.Ok()) {
+            return rollback("Prepare enchantments failed");
+        }
+        for (const auto& e : data.value("enchantments", nlohmann::json::array())) {
+            const long long outId = JsonInt(e, "output_item_id", 0);
+            const long long enchId = JsonInt(e, "id", -outId);
+            const std::string name = JsonString(e, "name");
+            const std::string spell = JsonString(e, "spell_name");
+            enchSt.Bind(1, enchId);
+            enchSt.Bind(2, outId);
+            enchSt.Bind(3, name);
+            enchSt.Bind(4, spell.empty() ? name : spell);
+            enchSt.Bind(5, JsonInt(e, "yield", 1));
+            if (!enchSt.Run()) {
+                return rollback("Insert enchantment failed");
+            }
+            for (const auto& comp : e.value("components", nlohmann::json::array())) {
+                compSt.Bind(1, enchId);
+                compSt.Bind(2, JsonInt(comp, "item_id", 0));
+                compSt.Bind(3, JsonInt(comp, "qty", 1));
+                if (!compSt.Run()) {
+                    return rollback("Insert enchantment component failed");
+                }
             }
         }
     }
@@ -491,7 +607,7 @@ bool DatabaseManager::LoadCatalog(Catalog& out) {
 
     {
         Statement st(db_, "SELECT item_id, name, is_vendor_sold, base_cost_cp, is_craftable, farm_action, "
-                          "farm_zone, farm_mob FROM items");
+                          "farm_zone, farm_mob, COALESCE(zam_item_id, 0) FROM items");
         if (!st.Ok()) {
             return Fail("Load items failed");
         }
@@ -505,6 +621,7 @@ bool DatabaseManager::LoadCatalog(Catalog& out) {
             item.farmAction = st.Text(5);
             item.farmZone = st.Text(6);
             item.farmMob = st.Text(7);
+            item.zamItemId = st.Int(8);
             out.items.emplace(item.id, std::move(item));
         }
     }
@@ -529,7 +646,8 @@ bool DatabaseManager::LoadCatalog(Catalog& out) {
         }
     }
     {
-        Statement st(db_, "SELECT vendor_id, item_id, price_cp FROM vendor_items");
+        Statement st(db_, "SELECT vendor_id, item_id, price_cp, COALESCE(is_free, 0), COALESCE(is_limited, 0) "
+                          "FROM vendor_items");
         if (!st.Ok()) {
             return Fail("Load vendor items failed");
         }
@@ -538,13 +656,16 @@ bool DatabaseManager::LoadCatalog(Catalog& out) {
             o.vendorId = st.Int(0);
             o.itemId = st.Int(1);
             o.priceCp = st.Int64(2);
+            o.isFree = st.Int(3) != 0;
+            o.isLimited = st.Int(4) != 0;
             out.offersByItem[o.itemId].push_back(o);
         }
     }
     {
         Statement st(db_, "SELECT recipe_id, tradeskill_id, name, trivial, container_name, output_item_id, "
                           "output_quantity, counts_toward_350, expansion, eqtc_item_id, zam_recipe_id, recipe_book, "
-                          "freebie_npc, req_class, req_race, is_cultural, is_skipped, is_bugged, notes FROM recipes");
+                          "COALESCE(scribe_item_id, 0), freebie_npc, req_class, req_race, is_cultural, is_skipped, "
+                          "is_bugged, notes FROM recipes");
         if (!st.Ok()) {
             return Fail("Load recipes failed");
         }
@@ -559,16 +680,20 @@ bool DatabaseManager::LoadCatalog(Catalog& out) {
             r.outputQuantity = std::max(1, st.Int(6));
             r.countsToward350 = st.Int(7) != 0;
             r.expansion = st.Text(8);
+            if (r.expansion.empty()) {
+                r.expansion = kExpansionNotSet;
+            }
             r.eqtcItemId = st.Int(9);
             r.zamRecipeId = st.Int(10);
             r.recipeBook = st.Text(11);
-            r.freebieNpc = st.Text(12);
-            r.reqClass = st.Text(13);
-            r.reqRace = st.Text(14);
-            r.isCultural = st.Int(15) != 0;
-            r.isSkipped = st.Int(16) != 0;
-            r.isBugged = st.Int(17) != 0;
-            r.notes = st.Text(18);
+            r.scribeItemId = st.Int(12);
+            r.freebieNpc = st.Text(13);
+            r.reqClass = st.Text(14);
+            r.reqRace = st.Text(15);
+            r.isCultural = st.Int(16) != 0;
+            r.isSkipped = st.Int(17) != 0;
+            r.isBugged = st.Int(18) != 0;
+            r.notes = st.Text(19);
             if (r.outputItemId > 0) {
                 out.recipesByOutput[r.outputItemId].push_back(r.id);
             }
@@ -615,6 +740,49 @@ bool DatabaseManager::LoadCatalog(Catalog& out) {
             c.sourceQuantity = std::max(1, st.Int(2));
             c.targetQuantity = std::max(1, st.Int(3));
             out.conversionsByTarget[c.targetItemId].push_back(c);
+        }
+    }
+    {
+        Statement st(db_, "SELECT enchant_id, output_item_id, name, spell_name, output_quantity FROM enchantments");
+        if (st.Ok()) {
+            while (st.Step()) {
+                Recipe r;
+                r.id = st.Int(0);
+                r.tradeskillId = 0; // Non-counting caster spell/ability pseudo-skill.
+                r.outputItemId = st.Int(1);
+                r.name = st.Text(2);
+                r.container = st.Text(3);
+                r.outputQuantity = std::max(1, st.Int(4));
+                r.trivial = -1;
+                r.countsToward350 = false;
+                r.expansion = kExpansionNotSet;
+                if (r.outputItemId > 0) {
+                    out.enchantmentByOutput[r.outputItemId] = r.id;
+                }
+                out.enchantments.emplace(r.id, std::move(r));
+            }
+        }
+    }
+    {
+        Statement st(db_, "SELECT c.enchant_id, c.item_id, c.quantity_required, COALESCE(i.name, '') "
+                          "FROM enchantment_components c LEFT JOIN items i ON i.item_id = c.item_id "
+                          "ORDER BY c.enchant_id, c.item_id");
+        if (st.Ok()) {
+            while (st.Step()) {
+                const int enchantId = st.Int(0);
+                auto it = out.enchantments.find(enchantId);
+                if (it == out.enchantments.end()) {
+                    continue;
+                }
+                RecipeComponent c;
+                c.itemId = st.Int(1);
+                c.quantity = std::max(1, st.Int(2));
+                c.itemName = st.Text(3);
+                if (c.itemName.empty()) {
+                    c.itemName = "Item " + std::to_string(c.itemId);
+                }
+                it->second.components.push_back(std::move(c));
+            }
         }
     }
     {

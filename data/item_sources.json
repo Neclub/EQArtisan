@@ -1,0 +1,6260 @@
+{
+ "source": "lucy+zam+eqtraders",
+ "items": [
+  {
+   "item_id": 2137,
+   "name": "Raw-Hide Skullcap",
+   "zam_item_id": -2137,
+   "action": "Farm",
+   "zone": "see ZAM",
+   "mob": "Open the ZAM link to see where it drops and pick where to farm it.",
+   "via": "manual"
+  },
+  {
+   "item_id": 2140,
+   "name": "Raw-Hide Tunic",
+   "zam_item_id": -2140,
+   "action": "Farm",
+   "zone": "see ZAM",
+   "mob": "Open the ZAM link to see where it drops and pick where to farm it.",
+   "via": "manual"
+  },
+  {
+   "item_id": 2144,
+   "name": "Raw-Hide Sleeves",
+   "zam_item_id": -2144,
+   "action": "Farm",
+   "zone": "see ZAM",
+   "mob": "Open the ZAM link to see where it drops and pick where to farm it.",
+   "via": "manual"
+  },
+  {
+   "item_id": 2145,
+   "name": "Raw-Hide Wristbands",
+   "zam_item_id": -2145,
+   "action": "Farm",
+   "zone": "see ZAM",
+   "mob": "Open the ZAM link to see where it drops and pick where to farm it.",
+   "via": "manual"
+  },
+  {
+   "item_id": 2146,
+   "name": "Raw-Hide Gloves",
+   "zam_item_id": -2146,
+   "action": "Farm",
+   "zone": "see ZAM",
+   "mob": "Open the ZAM link to see where it drops and pick where to farm it.",
+   "via": "manual"
+  },
+  {
+   "item_id": 2147,
+   "name": "Raw-Hide Leggings",
+   "zam_item_id": -2147,
+   "action": "Farm",
+   "zone": "see ZAM",
+   "mob": "Open the ZAM link to see where it drops and pick where to farm it.",
+   "via": "manual"
+  },
+  {
+   "item_id": 2148,
+   "name": "Raw-Hide Boots",
+   "zam_item_id": -2148,
+   "action": "Farm",
+   "zone": "see ZAM",
+   "mob": "Open the ZAM link to see where it drops and pick where to farm it.",
+   "via": "manual"
+  },
+  {
+   "item_id": 2787,
+   "name": "High Quality Rockhopper Hide",
+   "zam_item_id": 18536,
+   "action": "Farm",
+   "zone": "4 zones",
+   "mob": "An Adult Rockhopper, A Ravenous Rockhopper, A Rockhopper Ravager (+10 more)",
+   "via": "lucy"
+  },
+  {
+   "item_id": 2789,
+   "name": "Shadeling Silk",
+   "zam_item_id": 14334,
+   "action": "Farm",
+   "zone": "Shadeweaver's Thicket",
+   "mob": "a Xakra silkworm, a lesser shade (also Xakra larva in Shar Vahl)",
+   "via": "manual"
+  },
+  {
+   "item_id": 3490,
+   "name": "Xakra Bile",
+   "zam_item_id": -3490,
+   "action": "Farm",
+   "zone": "see ZAM",
+   "mob": "Open the ZAM link to see where it drops and pick where to farm it.",
+   "via": "manual"
+  },
+  {
+   "item_id": 3612,
+   "name": "Lump of Gray Mud",
+   "zam_item_id": -3612,
+   "action": "Farm",
+   "zone": "see ZAM",
+   "mob": "Open the ZAM link to see where it drops and pick where to farm it.",
+   "via": "manual"
+  },
+  {
+   "item_id": 3633,
+   "name": "Grimling Blood",
+   "zam_item_id": -3633,
+   "action": "Farm",
+   "zone": "Shar Vahl",
+   "mob": "grimling runt, located in the pit surrounding the city",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 3635,
+   "name": "Rockhopper Blood",
+   "zam_item_id": -3635,
+   "action": "Farm",
+   "zone": "see ZAM",
+   "mob": "Open the ZAM link to see where it drops and pick where to farm it.",
+   "via": "manual"
+  },
+  {
+   "item_id": 3641,
+   "name": "Finely Crafted Runequill Set",
+   "zam_item_id": -3641,
+   "action": "Quest",
+   "zone": "Shar Vahl",
+   "mob": "Merchant Ayyad @ 246, -4, -188, Tent vendor near Palace Quarter",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 6178,
+   "name": "Flawless Rockhopper Hide",
+   "zam_item_id": 14351,
+   "action": "Farm",
+   "zone": "3 zones",
+   "mob": "An Adult Rockhopper, A Rockhopper Ravager, An Age Old Rockhopper (+9 more)",
+   "via": "lucy"
+  },
+  {
+   "item_id": 6973,
+   "name": "Bamboo Shoot",
+   "zam_item_id": -6973,
+   "action": "Farm",
+   "zone": "see ZAM",
+   "mob": "Open the ZAM link to see where it drops and pick where to farm it.",
+   "via": "manual"
+  },
+  {
+   "item_id": 8893,
+   "name": "Etching Tools",
+   "zam_item_id": 15746,
+   "action": "Vendor",
+   "zone": "7 zones",
+   "mob": "Olwen, Horfitz Dappledink, Chialle (+5 more)",
+   "via": "lucy"
+  },
+  {
+   "item_id": 9471,
+   "name": "Master Sketch",
+   "zam_item_id": 25689,
+   "action": "Quest",
+   "zone": "",
+   "mob": "Rogue Master Sketch",
+   "via": "zam"
+  },
+  {
+   "item_id": 10053,
+   "name": "Jacinth",
+   "zam_item_id": -10053,
+   "action": "Farm",
+   "zone": "see ZAM",
+   "mob": "Open the ZAM link to see where it drops and pick where to farm it.",
+   "via": "manual"
+  },
+  {
+   "item_id": 10300,
+   "name": "Lightstone",
+   "zam_item_id": -10300,
+   "action": "Farm",
+   "zone": "12 zones",
+   "mob": "a willowisp, A Troll Raider, a water moccasin (+2 more)",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 10400,
+   "name": "Greater Lightstone",
+   "zam_item_id": -10400,
+   "action": "Farm",
+   "zone": "10 zones",
+   "mob": "a willowisp, various spiritlings",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 11710,
+   "name": "Faded Salil's Writ Page",
+   "zam_item_id": -11710,
+   "action": "Farm",
+   "zone": "see ZAM",
+   "mob": "Open the ZAM link to see where it drops and pick where to farm it.",
+   "via": "manual"
+  },
+  {
+   "item_id": 12086,
+   "name": "High Quality Cat Pelt",
+   "zam_item_id": 7801,
+   "action": "Farm",
+   "zone": "25 zones",
+   "mob": "a puma - South Ro, a plains cat, a lioness - South Karana (+52 more)",
+   "via": "lucy"
+  },
+  {
+   "item_id": 12633,
+   "name": "Lichenclover",
+   "zam_item_id": -12633,
+   "action": "Farm",
+   "zone": "see ZAM",
+   "mob": "Open the ZAM link to see where it drops and pick where to farm it.",
+   "via": "manual"
+  },
+  {
+   "item_id": 12726,
+   "name": "Jawless Skull",
+   "zam_item_id": -12726,
+   "action": "Farm",
+   "zone": "The Warsliks Woods",
+   "mob": "a rogue shaman",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 12727,
+   "name": "Mandible",
+   "zam_item_id": -12727,
+   "action": "Farm",
+   "zone": "The Field of Bone",
+   "mob": "a rogue shaman",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 12728,
+   "name": "Mendglow Clay",
+   "zam_item_id": -12728,
+   "action": "Forage",
+   "zone": "2 zones",
+   "mob": "Iksar Shaman Quest",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 12786,
+   "name": "Maneater Bud",
+   "zam_item_id": -12786,
+   "action": "Farm",
+   "zone": "see ZAM",
+   "mob": "Open the ZAM link to see where it drops and pick where to farm it.",
+   "via": "manual"
+  },
+  {
+   "item_id": 12788,
+   "name": "Cursed Clover of Viesar",
+   "zam_item_id": -12788,
+   "action": "Farm",
+   "zone": "see ZAM",
+   "mob": "Open the ZAM link to see where it drops and pick where to farm it.",
+   "via": "manual"
+  },
+  {
+   "item_id": 13027,
+   "name": "Blackburrow Gnoll Pelt",
+   "zam_item_id": -13027,
+   "action": "Farm",
+   "zone": "Blackburrow",
+   "mob": "a gnoll brewer, a gnoll commander, an elite gnoll guard",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 13074,
+   "name": "Zombie Skin",
+   "zam_item_id": -13074,
+   "action": "Farm",
+   "zone": "7 zones",
+   "mob": "a fallen spirit, various forgotten zombies, a pestilent troll zombie (+3 more)",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 13161,
+   "name": "Gnawfang's Pelt",
+   "zam_item_id": -13161,
+   "action": "Farm",
+   "zone": "South Karana",
+   "mob": "Gnawfang",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 13398,
+   "name": "Arena Lion Skin",
+   "zam_item_id": -13398,
+   "action": "Farm",
+   "zone": "South Qeynos",
+   "mob": "a young lion, This mob is spawned by the Steel Warriors Initiation quest offered by Brin Stolunger in the Warriors Guild.",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 13749,
+   "name": "Alligator Skin",
+   "zam_item_id": -13749,
+   "action": "Farm",
+   "zone": "Innothule Swamp",
+   "mob": "a fat alligator, uncommon/rare spawn",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 13752,
+   "name": "High Quality Bear Skin",
+   "zam_item_id": 15978,
+   "action": "Farm",
+   "zone": "21 zones",
+   "mob": "a black bear - Nektulos Forest, a young kodiak - Misty Thicket, a kodiak - Commonlands (+39 more)",
+   "via": "lucy"
+  },
+  {
+   "item_id": 13755,
+   "name": "High Quality Wolf Skin",
+   "zam_item_id": 2909,
+   "action": "Farm",
+   "zone": "27 zones",
+   "mob": "a silvermist wolf - East Karana, a war wolf - East Karana, a black wolf - Misty Thicket (+51 more)",
+   "via": "lucy"
+  },
+  {
+   "item_id": 13756,
+   "name": "Thick Grizzly Bear Skin",
+   "zam_item_id": -13756,
+   "action": "Farm",
+   "zone": "7 zones",
+   "mob": "a grizzly bear, kodiak bears, kodiak bears, a young kodiak, a kodiak bear (+2 more)",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 13757,
+   "name": "Puma Skin",
+   "zam_item_id": -13757,
+   "action": "Farm",
+   "zone": "2 zones",
+   "mob": "young puma, a puma, a young plains cat",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 13758,
+   "name": "Black Wolf Skin",
+   "zam_item_id": -13758,
+   "action": "Farm",
+   "zone": "The Greater Faydark",
+   "mob": "a black wolf",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 13787,
+   "name": "Giant Polar Bear Skin",
+   "zam_item_id": -13787,
+   "action": "Farm",
+   "zone": "2 zones",
+   "mob": "a giant polar bear, One report states these do not spawn in Everfrost Peaks., a giant polar bear",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 13788,
+   "name": "Giant Dire Wolf Skin",
+   "zam_item_id": -13788,
+   "action": "Farm",
+   "zone": "Permafrost Caverns",
+   "mob": "a giant dire wolf",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 13856,
+   "name": "Superb Lion Skin",
+   "zam_item_id": -13856,
+   "action": "Farm",
+   "zone": "The Northern Plains of Karana",
+   "mob": "Swiftclaw",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 13912,
+   "name": "Mammoth's Hide",
+   "zam_item_id": -13912,
+   "action": "Farm",
+   "zone": "Surefall Glade",
+   "mob": "Mammoth, named bear in the caves",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 14909,
+   "name": "Owlbear Egg",
+   "zam_item_id": -14909,
+   "action": "Forage",
+   "zone": "2 zones",
+   "mob": "",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 14910,
+   "name": "Silt Slider Egg",
+   "zam_item_id": -14910,
+   "action": "Forage",
+   "zone": "2 zones",
+   "mob": "",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 14921,
+   "name": "Plains Roots",
+   "zam_item_id": -14921,
+   "action": "Farm",
+   "zone": "see ZAM",
+   "mob": "Open the ZAM link to see where it drops and pick where to farm it.",
+   "via": "manual"
+  },
+  {
+   "item_id": 14927,
+   "name": "Ashweed",
+   "zam_item_id": -14927,
+   "action": "Farm",
+   "zone": "see ZAM",
+   "mob": "Open the ZAM link to see where it drops and pick where to farm it.",
+   "via": "manual"
+  },
+  {
+   "item_id": 14970,
+   "name": "Cauldron Prawn",
+   "zam_item_id": -14970,
+   "action": "Farm",
+   "zone": "see ZAM",
+   "mob": "Open the ZAM link to see where it drops and pick where to farm it.",
+   "via": "manual"
+  },
+  {
+   "item_id": 16285,
+   "name": "Strand of Ether",
+   "zam_item_id": -16285,
+   "action": "Farm",
+   "zone": "5 zones",
+   "mob": "a castellan of Air, a confused air elemental, a firewing imitor (+20 more)",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 16904,
+   "name": "Sand of Ro",
+   "zam_item_id": -16904,
+   "action": "Farm",
+   "zone": "2 zones",
+   "mob": "a sand giant, a sand giant elite, Sandgiant Husam (+1 more)",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 19137,
+   "name": "Drake Egg",
+   "zam_item_id": -19137,
+   "action": "Forage",
+   "zone": "6 zones",
+   "mob": "",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 19138,
+   "name": "Wurm Egg",
+   "zam_item_id": -19138,
+   "action": "Forage",
+   "zone": "6 zones",
+   "mob": "",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 21730,
+   "name": "Shattered Crystal",
+   "zam_item_id": -21730,
+   "action": "Farm",
+   "zone": "see ZAM",
+   "mob": "Open the ZAM link to see where it drops and pick where to farm it.",
+   "via": "manual"
+  },
+  {
+   "item_id": 21735,
+   "name": "Emerald Colored Mephit Scales",
+   "zam_item_id": -21735,
+   "action": "Farm",
+   "zone": "see ZAM",
+   "mob": "Open the ZAM link to see where it drops and pick where to farm it.",
+   "via": "manual"
+  },
+  {
+   "item_id": 21740,
+   "name": "Oil of a Frog",
+   "zam_item_id": -21740,
+   "action": "Farm",
+   "zone": "see ZAM",
+   "mob": "Open the ZAM link to see where it drops and pick where to farm it.",
+   "via": "manual"
+  },
+  {
+   "item_id": 21750,
+   "name": "Fiery Granite",
+   "zam_item_id": -21750,
+   "action": "Farm",
+   "zone": "see ZAM",
+   "mob": "Open the ZAM link to see where it drops and pick where to farm it.",
+   "via": "manual"
+  },
+  {
+   "item_id": 21763,
+   "name": "Solidified Magma",
+   "zam_item_id": -21763,
+   "action": "Farm",
+   "zone": "see ZAM",
+   "mob": "Open the ZAM link to see where it drops and pick where to farm it.",
+   "via": "manual"
+  },
+  {
+   "item_id": 22502,
+   "name": "Imbued Amber",
+   "zam_item_id": -22502,
+   "action": "Spell",
+   "zone": "",
+   "mob": "Caster enchantment / imbue spell",
+   "via": "enchant_name"
+  },
+  {
+   "item_id": 22844,
+   "name": "Tigeraptor Hide",
+   "zam_item_id": 4617,
+   "action": "Farm",
+   "zone": "Wakening Land",
+   "mob": "a tigeraptor, a tigesaurous, Rapticor",
+   "via": "lucy"
+  },
+  {
+   "item_id": 22847,
+   "name": "Black Panther Skin",
+   "zam_item_id": 13208,
+   "action": "Farm",
+   "zone": "Wakening Land",
+   "mob": "a panther, a corrupted panther",
+   "via": "lucy"
+  },
+  {
+   "item_id": 22848,
+   "name": "Haze Panther Skin",
+   "zam_item_id": 13210,
+   "action": "Farm",
+   "zone": "Wakening Land",
+   "mob": "a haze panther",
+   "via": "lucy"
+  },
+  {
+   "item_id": 24087,
+   "name": "Plague Mites",
+   "zam_item_id": -24087,
+   "action": "Farm",
+   "zone": "2 zones",
+   "mob": "drakkel dire wolves, a drolvarg bodyguard, a drolvarg captain (+5 more)",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 24089,
+   "name": "Twilight Worms",
+   "zam_item_id": -24089,
+   "action": "Farm",
+   "zone": "4 zones",
+   "mob": "multiple mobs, This item can drop off many mobs in many zones. It is too large of a selection to track and list them all, a council protector, A Centi Dator (+4 more)",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 24091,
+   "name": "Rock Fern",
+   "zam_item_id": -24091,
+   "action": "Farm",
+   "zone": "3 zones",
+   "mob": "frost giants, storm giants, various mobs (+4 more)",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 24092,
+   "name": "Autumn Crocus",
+   "zam_item_id": -24092,
+   "action": "Forage",
+   "zone": "Ssraeshza Temple",
+   "mob": "",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 24093,
+   "name": "Wax Flower",
+   "zam_item_id": -24093,
+   "action": "Forage",
+   "zone": "3 zones",
+   "mob": "",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 24094,
+   "name": "Nodding Blue Lily",
+   "zam_item_id": -24094,
+   "action": "Forage",
+   "zone": "2 zones",
+   "mob": "",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 24095,
+   "name": "Vein Rot Sketch",
+   "zam_item_id": -24095,
+   "action": "Farm",
+   "zone": "see ZAM",
+   "mob": "Open the ZAM link to see where it drops and pick where to farm it.",
+   "via": "manual"
+  },
+  {
+   "item_id": 24096,
+   "name": "Dip Resist Sketch",
+   "zam_item_id": -24096,
+   "action": "Farm",
+   "zone": "see ZAM",
+   "mob": "Open the ZAM link to see where it drops and pick where to farm it.",
+   "via": "manual"
+  },
+  {
+   "item_id": 24097,
+   "name": "Sluggish Sketch",
+   "zam_item_id": -24097,
+   "action": "Quest",
+   "zone": "Halas",
+   "mob": "Ysanna MacGibbon @",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 24098,
+   "name": "Remiss Sketch",
+   "zam_item_id": -24098,
+   "action": "Quest",
+   "zone": "The Greater Faydark",
+   "mob": "Expin @ , Rogue Guildmaster",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 24895,
+   "name": "Velium Hound Fur",
+   "zam_item_id": -24895,
+   "action": "Farm",
+   "zone": "Western Wastes",
+   "mob": "velium hound",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 25306,
+   "name": "Crystalline Silk",
+   "zam_item_id": -25306,
+   "action": "Farm",
+   "zone": "see ZAM",
+   "mob": "Open the ZAM link to see where it drops and pick where to farm it.",
+   "via": "manual"
+  },
+  {
+   "item_id": 25805,
+   "name": "Black Marble",
+   "zam_item_id": -25805,
+   "action": "Farm",
+   "zone": "see ZAM",
+   "mob": "Open the ZAM link to see where it drops and pick where to farm it.",
+   "via": "manual"
+  },
+  {
+   "item_id": 26629,
+   "name": "Tormentor's Hoof",
+   "zam_item_id": -26629,
+   "action": "Farm",
+   "zone": "see ZAM",
+   "mob": "Open the ZAM link to see where it drops and pick where to farm it.",
+   "via": "manual"
+  },
+  {
+   "item_id": 26635,
+   "name": "Putrescent Blood",
+   "zam_item_id": -26635,
+   "action": "Farm",
+   "zone": "Plane of Torment",
+   "mob": "A Construct of Pain, a flayed horror, part of the Baraguj Szuul event, A skinless creature, from `stomach` event",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 26719,
+   "name": "Alabaster Beak",
+   "zam_item_id": -26719,
+   "action": "Farm",
+   "zone": "see ZAM",
+   "mob": "Open the ZAM link to see where it drops and pick where to farm it.",
+   "via": "manual"
+  },
+  {
+   "item_id": 26732,
+   "name": "Ivory Stormrider Canine",
+   "zam_item_id": -26732,
+   "action": "Farm",
+   "zone": "see ZAM",
+   "mob": "Open the ZAM link to see where it drops and pick where to farm it.",
+   "via": "manual"
+  },
+  {
+   "item_id": 26998,
+   "name": "Velium Mastodon Fur",
+   "zam_item_id": -26998,
+   "action": "Farm",
+   "zone": "Western Wastes",
+   "mob": "glacier mastodon, Tantor",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 27754,
+   "name": "Flawless Tae Ew Hide",
+   "zam_item_id": -27754,
+   "action": "Farm",
+   "zone": "see ZAM",
+   "mob": "Open the ZAM link to see where it drops and pick where to farm it.",
+   "via": "manual"
+  },
+  {
+   "item_id": 28165,
+   "name": "Silicorrosive Grease",
+   "zam_item_id": -28165,
+   "action": "Farm",
+   "zone": "see ZAM",
+   "mob": "Open the ZAM link to see where it drops and pick where to farm it.",
+   "via": "manual"
+  },
+  {
+   "item_id": 29194,
+   "name": "Storm Volaas Hair",
+   "zam_item_id": -29194,
+   "action": "Farm",
+   "zone": "see ZAM",
+   "mob": "Open the ZAM link to see where it drops and pick where to farm it.",
+   "via": "manual"
+  },
+  {
+   "item_id": 29419,
+   "name": "War Wraith Blood",
+   "zam_item_id": -29419,
+   "action": "Farm",
+   "zone": "see ZAM",
+   "mob": "Open the ZAM link to see where it drops and pick where to farm it.",
+   "via": "manual"
+  },
+  {
+   "item_id": 29492,
+   "name": "Boruk Hide",
+   "zam_item_id": -29492,
+   "action": "Farm",
+   "zone": "Plane of Torment",
+   "mob": "A Kaniz hide collector, A Kaniz hopedefiler, a Kaniz hunter (+3 more)",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 29493,
+   "name": "Kaniz Hide",
+   "zam_item_id": -29493,
+   "action": "Farm",
+   "zone": "see ZAM",
+   "mob": "Open the ZAM link to see where it drops and pick where to farm it.",
+   "via": "manual"
+  },
+  {
+   "item_id": 29917,
+   "name": "Storm Rider Skin",
+   "zam_item_id": -29917,
+   "action": "Farm",
+   "zone": "2 zones",
+   "mob": "a Koka'Vor krovian, a Koka'Vor senvar, a stormrider, in Courtyard",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 29919,
+   "name": "Stormwatchers Stone",
+   "zam_item_id": -29919,
+   "action": "Farm",
+   "zone": "see ZAM",
+   "mob": "Open the ZAM link to see where it drops and pick where to farm it.",
+   "via": "manual"
+  },
+  {
+   "item_id": 29947,
+   "name": "Putrid Ooze",
+   "zam_item_id": -29947,
+   "action": "Farm",
+   "zone": "see ZAM",
+   "mob": "Open the ZAM link to see where it drops and pick where to farm it.",
+   "via": "manual"
+  },
+  {
+   "item_id": 29957,
+   "name": "Large Shard of Stone",
+   "zam_item_id": -29957,
+   "action": "Farm",
+   "zone": "see ZAM",
+   "mob": "Open the ZAM link to see where it drops and pick where to farm it.",
+   "via": "manual"
+  },
+  {
+   "item_id": 29970,
+   "name": "Foul Smelling Liquid",
+   "zam_item_id": -29970,
+   "action": "Farm",
+   "zone": "see ZAM",
+   "mob": "Open the ZAM link to see where it drops and pick where to farm it.",
+   "via": "manual"
+  },
+  {
+   "item_id": 29982,
+   "name": "Earth Arborean Fibers",
+   "zam_item_id": -29982,
+   "action": "Farm",
+   "zone": "see ZAM",
+   "mob": "Open the ZAM link to see where it drops and pick where to farm it.",
+   "via": "manual"
+  },
+  {
+   "item_id": 30617,
+   "name": "Claw Needle",
+   "zam_item_id": 15755,
+   "action": "Vendor",
+   "zone": "Shadeweaver's Thicket",
+   "mob": "Tiamon Aroo",
+   "via": "lucy"
+  },
+  {
+   "item_id": 30700,
+   "name": "Xakra Kel Cap",
+   "zam_item_id": -30700,
+   "action": "Farm",
+   "zone": "Shadeweaver's Thicket",
+   "mob": "a lesser shade",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 30701,
+   "name": "Xakra Kel Veil",
+   "zam_item_id": -30701,
+   "action": "Farm",
+   "zone": "Shadeweaver's Thicket",
+   "mob": "a lesser shade",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 30702,
+   "name": "Xakra Kel Choker",
+   "zam_item_id": -30702,
+   "action": "Farm",
+   "zone": "Shadeweaver's Thicket",
+   "mob": "a lesser shade",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 30703,
+   "name": "Xakra Kel Shirt",
+   "zam_item_id": -30703,
+   "action": "Farm",
+   "zone": "Shadeweaver's Thicket",
+   "mob": "a lesser shade",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 30704,
+   "name": "Xakra Kel Shawl",
+   "zam_item_id": -30704,
+   "action": "Farm",
+   "zone": "Shadeweaver's Thicket",
+   "mob": "a lesser shade",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 30705,
+   "name": "Xakra Kel Cape",
+   "zam_item_id": -30705,
+   "action": "Farm",
+   "zone": "Shadeweaver's Thicket",
+   "mob": "a lesser shade",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 30706,
+   "name": "Xakra Kel Cord",
+   "zam_item_id": -30706,
+   "action": "Farm",
+   "zone": "Shadeweaver's Thicket",
+   "mob": "a lesser shade",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 30707,
+   "name": "Xakra Kel Sleeves",
+   "zam_item_id": -30707,
+   "action": "Farm",
+   "zone": "Shadeweaver's Thicket",
+   "mob": "a lesser shade",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 30708,
+   "name": "Xakra Kel Wristband",
+   "zam_item_id": -30708,
+   "action": "Farm",
+   "zone": "Shadeweaver's Thicket",
+   "mob": "a lesser shade",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 30709,
+   "name": "Xakra Kel Gloves",
+   "zam_item_id": -30709,
+   "action": "Farm",
+   "zone": "Shadeweaver's Thicket",
+   "mob": "a lesser shade",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 30710,
+   "name": "Xakra Kel Pants",
+   "zam_item_id": -30710,
+   "action": "Farm",
+   "zone": "Shadeweaver's Thicket",
+   "mob": "a lesser shade",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 30711,
+   "name": "Xakra Kel Sandals",
+   "zam_item_id": -30711,
+   "action": "Farm",
+   "zone": "Shadeweaver's Thicket",
+   "mob": "a lesser shade",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 31448,
+   "name": "Earth Mephit Skin",
+   "zam_item_id": -31448,
+   "action": "Farm",
+   "zone": "2 zones",
+   "mob": "a Vekerchiki Soldier, A Vekerchiki Drone, A Vekerchiki Warrior (+2 more)",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 31449,
+   "name": "Air Mephit Skin",
+   "zam_item_id": -31449,
+   "action": "Farm",
+   "zone": "Eryslai, the Kingdom of Wind (Air)",
+   "mob": "a temple guardian",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 31596,
+   "name": "Water Mephit Skin",
+   "zam_item_id": -31596,
+   "action": "Farm",
+   "zone": "The Reef of Coirnav (Plane of Water)",
+   "mob": "a triloun champion, a triloun diviner, a triloun gatherer (+1 more)",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 31597,
+   "name": "Nightmare Mephit Skin",
+   "zam_item_id": -31597,
+   "action": "Farm",
+   "zone": "The Plane of Nightmare",
+   "mob": "a mephit, a misery mephit",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 32239,
+   "name": "Enforcer Stone",
+   "zam_item_id": -32239,
+   "action": "Farm",
+   "zone": "see ZAM",
+   "mob": "Open the ZAM link to see where it drops and pick where to farm it.",
+   "via": "manual"
+  },
+  {
+   "item_id": 32240,
+   "name": "Grallok Quartz",
+   "zam_item_id": -32240,
+   "action": "Farm",
+   "zone": "see ZAM",
+   "mob": "Open the ZAM link to see where it drops and pick where to farm it.",
+   "via": "manual"
+  },
+  {
+   "item_id": 32241,
+   "name": "Living Coal",
+   "zam_item_id": -32241,
+   "action": "Farm",
+   "zone": "see ZAM",
+   "mob": "Open the ZAM link to see where it drops and pick where to farm it.",
+   "via": "manual"
+  },
+  {
+   "item_id": 32519,
+   "name": "Mind Worm Hide",
+   "zam_item_id": 15784,
+   "action": "Farm",
+   "zone": "Akheva Ruins",
+   "mob": "A mind worm, A mind burrower",
+   "via": "lucy"
+  },
+  {
+   "item_id": 32745,
+   "name": "Shimmering Silk",
+   "zam_item_id": -32745,
+   "action": "Farm",
+   "zone": "2 zones",
+   "mob": "a drachnid, a witheran, Silver Claw",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 32746,
+   "name": "Mottled Hide",
+   "zam_item_id": -32746,
+   "action": "Farm",
+   "zone": "5 zones",
+   "mob": "a witheran, a Ragepaw hunter, a Sporali shaman (+4 more)",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 32747,
+   "name": "Magnificent Hide",
+   "zam_item_id": -32747,
+   "action": "Farm",
+   "zone": "3 zones",
+   "mob": "various drachnids, a skinwalker inquisitor, a Deep Orc conjurer (+1 more)",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 32748,
+   "name": "Fine Silk Swatch",
+   "zam_item_id": -32748,
+   "action": "Farm",
+   "zone": "2 zones",
+   "mob": "various mobs, can drop off anything or nearly anything in the zone, a brutish manservant",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 34212,
+   "name": "Rough Silk",
+   "zam_item_id": 68315,
+   "action": "Farm",
+   "zone": "46 zones",
+   "mob": "a goblin whelp - Butcherblock Mountains, a goblin grunt, a rock spiderling (+275 more)",
+   "via": "lucy"
+  },
+  {
+   "item_id": 34213,
+   "name": "Tacky Silk",
+   "zam_item_id": 68320,
+   "action": "Farm",
+   "zone": "55 zones",
+   "mob": "a ghoul - Estate of Unrest, a gorge minotaur, a muddite elder (+342 more)",
+   "via": "lucy"
+  },
+  {
+   "item_id": 34215,
+   "name": "Thick Silk",
+   "zam_item_id": 68296,
+   "action": "Farm",
+   "zone": "77 zones",
+   "mob": "a ghoul - Estate of Unrest, a goblin - Butcherblock Mountains, Glorin Binfurr (+291 more)",
+   "via": "lucy"
+  },
+  {
+   "item_id": 34217,
+   "name": "Natural Silk",
+   "zam_item_id": 68321,
+   "action": "Farm",
+   "zone": "68 zones",
+   "mob": "Durkis Battlemore, Guard Legver, Guard Settine (+167 more)",
+   "via": "lucy"
+  },
+  {
+   "item_id": 34218,
+   "name": "Pristine Silk",
+   "zam_item_id": 68322,
+   "action": "Farm",
+   "zone": "72 zones",
+   "mob": "Guard E`Tru, Dragoon J`Len, Guard Gehnus (+149 more)",
+   "via": "lucy"
+  },
+  {
+   "item_id": 34220,
+   "name": "Excellent Silk",
+   "zam_item_id": 68465,
+   "action": "Farm",
+   "zone": "71 zones",
+   "mob": "Brother Zephyl, an ice burrower, Xin Thall Centien (+171 more)",
+   "via": "lucy"
+  },
+  {
+   "item_id": 34224,
+   "name": "Ruined Animal Pelt",
+   "zam_item_id": 68316,
+   "action": "Farm",
+   "zone": "40 zones",
+   "mob": "a scrawny gnoll - Blackburrow, a goblin whelp - Butcherblock Mountains, a goblin grunt (+178 more)",
+   "via": "lucy"
+  },
+  {
+   "item_id": 34225,
+   "name": "Mangled Animal Pelt",
+   "zam_item_id": 68317,
+   "action": "Farm",
+   "zone": "41 zones",
+   "mob": "a necro neophyte, a scrawny gnoll - Blackburrow, a patrolling gnoll (+269 more)",
+   "via": "lucy"
+  },
+  {
+   "item_id": 34226,
+   "name": "Tattered Animal Pelt",
+   "zam_item_id": 68300,
+   "action": "Farm",
+   "zone": "54 zones",
+   "mob": "a ghoul - Estate of Unrest, an evil eye - Gorge of King Xorbb, a goblin grunt (+298 more)",
+   "via": "lucy"
+  },
+  {
+   "item_id": 34227,
+   "name": "Sullied Animal Pelt",
+   "zam_item_id": 68297,
+   "action": "Farm",
+   "zone": "78 zones",
+   "mob": "a ghoul - Estate of Unrest, a necro acolyte, an evil eye - Gorge of King Xorbb (+336 more)",
+   "via": "lucy"
+  },
+  {
+   "item_id": 34228,
+   "name": "Crude Animal Pelt",
+   "zam_item_id": 68311,
+   "action": "Farm",
+   "zone": "68 zones",
+   "mob": "a goblin - Butcherblock Mountains, Thar Kelgand, aqua goblin tidal lord (+236 more)",
+   "via": "lucy"
+  },
+  {
+   "item_id": 34229,
+   "name": "Rough Animal Pelt",
+   "zam_item_id": 68313,
+   "action": "Farm",
+   "zone": "79 zones",
+   "mob": "Nyzil Bloodforge, Guard Colin, Guard Valon (+214 more)",
+   "via": "lucy"
+  },
+  {
+   "item_id": 34230,
+   "name": "Flawed Animal Pelt",
+   "zam_item_id": 68413,
+   "action": "Farm",
+   "zone": "70 zones",
+   "mob": "Guard Settine, Sir Lucan D`Lere, Crenn Salbet (+142 more)",
+   "via": "lucy"
+  },
+  {
+   "item_id": 34231,
+   "name": "Pristine Animal Pelt",
+   "zam_item_id": 68327,
+   "action": "Farm",
+   "zone": "59 zones",
+   "mob": "a loathling lich, a giant polar bear, froglok ilis shaman (+115 more)",
+   "via": "lucy"
+  },
+  {
+   "item_id": 34232,
+   "name": "Fine Animal Pelt",
+   "zam_item_id": 68496,
+   "action": "Farm",
+   "zone": "59 zones",
+   "mob": "Tolapumj, froglok ilis knight, froglok ilis shaman (+123 more)",
+   "via": "lucy"
+  },
+  {
+   "item_id": 34233,
+   "name": "Excellent Animal Pelt",
+   "zam_item_id": 68466,
+   "action": "Farm",
+   "zone": "65 zones",
+   "mob": "Tolapumj, Xin Thall Centien, Yendar Starpyre (+143 more)",
+   "via": "lucy"
+  },
+  {
+   "item_id": 34234,
+   "name": "Superb Animal Pelt",
+   "zam_item_id": 68837,
+   "action": "Farm",
+   "zone": "51 zones",
+   "mob": "Yendar Starpyre, A Temple Guardian, Kaith Harrowsky (+184 more)",
+   "via": "lucy"
+  },
+  {
+   "item_id": 34235,
+   "name": "Flawless Animal Pelt",
+   "zam_item_id": 69904,
+   "action": "Farm",
+   "zone": "97 zones",
+   "mob": "a virulent arachnid, Hobgoblin Anguish Lord, a hynid ravager (+1320 more)",
+   "via": "lucy"
+  },
+  {
+   "item_id": 34236,
+   "name": "Exquisite Animal Pelt",
+   "zam_item_id": 69912,
+   "action": "Farm",
+   "zone": "98 zones",
+   "mob": "a shadowmane warrior, an adolescent cave bear, a dire wolf - Icefall Glacier (+1388 more)",
+   "via": "lucy"
+  },
+  {
+   "item_id": 34355,
+   "name": "Crude Antonican Ore",
+   "zam_item_id": 68798,
+   "action": "Vendor",
+   "zone": "2 zones",
+   "mob": "Kyrin Steelbone, Mar Sedder",
+   "via": "lucy"
+  },
+  {
+   "item_id": 34356,
+   "name": "Crude Northman Ore",
+   "zam_item_id": -34356,
+   "action": "Vendor",
+   "zone": "Halas",
+   "mob": "Greta Terrilon @ 280, -327, 5, Outside McDaniels Smokes and Spirits",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 34357,
+   "name": "Crude Feir`Dal Mithril",
+   "zam_item_id": -34357,
+   "action": "Vendor",
+   "zone": "Kelethin (in Greater Faydark)",
+   "mob": "Merchant Niwiny @ -188, 136, 118, EQAtlas platform #17",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 34358,
+   "name": "Crude Koada`Dal Mithril",
+   "zam_item_id": -34358,
+   "action": "Vendor",
+   "zone": "Northern Felwithe",
+   "mob": "Opal Leganyn @ -80, -413, 5, inside Emerald Armor",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 34359,
+   "name": "Crude Brellium",
+   "zam_item_id": -34359,
+   "action": "Vendor",
+   "zone": "North Kaladim",
+   "mob": "Bloarn Norkhitter @ 727, 213, -65, inside the mine",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 34360,
+   "name": "Crude Cold Iron",
+   "zam_item_id": -34360,
+   "action": "Vendor",
+   "zone": "Oggok",
+   "mob": "Gralbug @ 332, 782, 37, near the Oggok Forge, Puglala @ 95, 846, 41, first room inside lefthand midlevel tunnel of Komarr's Caves",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 34361,
+   "name": "Crude Rilsteel",
+   "zam_item_id": -34361,
+   "action": "Vendor",
+   "zone": "3 zones",
+   "mob": "Merchant Niwiny @ -188, 136, 118, EQAtlas platform #17, Mar Sedder @ 536, -87, 3, inside Tin Soldier, Kyrin Steelbone @ 412, -1644, -110, in Groflah's Forge",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 34362,
+   "name": "Crude Adamantite",
+   "zam_item_id": 68597,
+   "action": "Vendor",
+   "zone": "2 zones",
+   "mob": "Trista N`Ryt, Draan N`Ryt",
+   "via": "lucy"
+  },
+  {
+   "item_id": 34363,
+   "name": "Crude Iron",
+   "zam_item_id": -34363,
+   "action": "Vendor",
+   "zone": "Grobb",
+   "mob": "Ungia @ 687, -444, -5",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 34364,
+   "name": "Crude Mercurium",
+   "zam_item_id": -34364,
+   "action": "Vendor",
+   "zone": "Rivervale",
+   "mob": "Frankle Ironhair @ -251, -107, -18",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 34366,
+   "name": "Crude Titanium",
+   "zam_item_id": -34366,
+   "action": "Vendor",
+   "zone": "2 zones",
+   "mob": "Shinan Orefinder @ -683, -246, 53, Outside and to left of City Armory near portal to Docks., Faratain @ 938, 421, -120, inside The Fell Blade in the first section of the city",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 34367,
+   "name": "Crude Skyiron",
+   "zam_item_id": 68480,
+   "action": "Vendor",
+   "zone": "Cabilis East",
+   "mob": "Smithy Xzatik, Smithy Zern",
+   "via": "lucy"
+  },
+  {
+   "item_id": 34368,
+   "name": "Crude Ancestral Acrylia",
+   "zam_item_id": -34368,
+   "action": "Vendor",
+   "zone": "Shar Vahl",
+   "mob": "Arms Historian Qua @ -183, 50, -187, Southern library of Palace Quarter, may sometimes wander from this spot",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 34369,
+   "name": "Crude Valorite",
+   "zam_item_id": 68791,
+   "action": "Vendor",
+   "zone": "The Rathe Mountains 2.0",
+   "mob": "Zok Drup",
+   "via": "lucy"
+  },
+  {
+   "item_id": 34370,
+   "name": "Crude Crystalwing Ore",
+   "zam_item_id": 68438,
+   "action": "Vendor",
+   "zone": "Crescent Reach",
+   "mob": "Smith Yahya",
+   "via": "lucy"
+  },
+  {
+   "item_id": 34371,
+   "name": "Fair Antonican Ore",
+   "zam_item_id": 68800,
+   "action": "Vendor",
+   "zone": "2 zones",
+   "mob": "Kyrin Steelbone, Mar Sedder",
+   "via": "lucy"
+  },
+  {
+   "item_id": 34372,
+   "name": "Fair Northman Ore",
+   "zam_item_id": -34372,
+   "action": "Vendor",
+   "zone": "Halas",
+   "mob": "Greta Terrilon @ 280, -327, 5, Outside McDaniels Smokes and Spirits",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 34373,
+   "name": "Fair Feir`Dal Mithril",
+   "zam_item_id": -34373,
+   "action": "Vendor",
+   "zone": "Kelethin (in Greater Faydark)",
+   "mob": "Merchant Niwiny @ -188, 136, 118, EQAtlas platform #17",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 34374,
+   "name": "Fair Koada`Dal Mithril",
+   "zam_item_id": -34374,
+   "action": "Vendor",
+   "zone": "Northern Felwithe",
+   "mob": "Opal Leganyn @ -80, -413, 5, inside Emerald Armor",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 34375,
+   "name": "Fair Brellium",
+   "zam_item_id": -34375,
+   "action": "Vendor",
+   "zone": "North Kaladim",
+   "mob": "Bloarn Norkhitter @ 727, 213, -65, inside the mine",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 34376,
+   "name": "Fair Cold Iron",
+   "zam_item_id": -34376,
+   "action": "Vendor",
+   "zone": "Oggok",
+   "mob": "Gralbug @ 332, 782, 37, near the Oggok Forge, Puglala @ 95, 846, 41, first room inside lefthand midlevel tunnel of Komarr's Caves",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 34377,
+   "name": "Fair Rilsteel",
+   "zam_item_id": -34377,
+   "action": "Vendor",
+   "zone": "3 zones",
+   "mob": "Merchant Niwiny @ -188, 136, 118, EQAtlas platform #17, Mar Sedder @ 536, -87, 3, inside Tin Soldier, Kyrin Steelbone @ 412, -1644, -110, in Groflah's Forge",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 34378,
+   "name": "Fair Adamantite",
+   "zam_item_id": 68598,
+   "action": "Vendor",
+   "zone": "2 zones",
+   "mob": "Trista N`Ryt, Draan N`Ryt",
+   "via": "lucy"
+  },
+  {
+   "item_id": 34379,
+   "name": "Fair Iron",
+   "zam_item_id": -34379,
+   "action": "Vendor",
+   "zone": "Grobb",
+   "mob": "Ungia @ 687, -444, -5",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 34380,
+   "name": "Fair Mercurium",
+   "zam_item_id": -34380,
+   "action": "Vendor",
+   "zone": "Rivervale",
+   "mob": "Frankle Ironhair @ -251, -107, -18",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 34382,
+   "name": "Fair Titanium",
+   "zam_item_id": -34382,
+   "action": "Vendor",
+   "zone": "2 zones",
+   "mob": "Shinan Orefinder @ -683, -246, 53, Outside and to left of City Armory near portal to Docks., Faratain @ 938, 421, -120, inside The Fell Blade in the first section of the city",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 34383,
+   "name": "Fair Skyiron",
+   "zam_item_id": 68481,
+   "action": "Vendor",
+   "zone": "Cabilis East",
+   "mob": "Smithy Xzatik, Smithy Zern",
+   "via": "lucy"
+  },
+  {
+   "item_id": 34384,
+   "name": "Fair Ancestral Acrylia",
+   "zam_item_id": -34384,
+   "action": "Vendor",
+   "zone": "Shar Vahl",
+   "mob": "Arms Historian Qua @ -183, 50, -187, Southern library of Palace Quarter, may sometimes wander from this spot, Jala @ 307, -375, -162, Upstairs inside middle northern building in Merchant's Quarter (bags, barrels, and boxes on sign), next to loom",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 34385,
+   "name": "Fair Valorite",
+   "zam_item_id": 68792,
+   "action": "Vendor",
+   "zone": "The Rathe Mountains 2.0",
+   "mob": "Zok Drup",
+   "via": "lucy"
+  },
+  {
+   "item_id": 34386,
+   "name": "Fair Crystalwing Ore",
+   "zam_item_id": 68439,
+   "action": "Vendor",
+   "zone": "Crescent Reach",
+   "mob": "Smith Yahya",
+   "via": "lucy"
+  },
+  {
+   "item_id": 34387,
+   "name": "Malleable Antonican Ore",
+   "zam_item_id": 68802,
+   "action": "Vendor",
+   "zone": "2 zones",
+   "mob": "Kyrin Steelbone, Mar Sedder",
+   "via": "lucy"
+  },
+  {
+   "item_id": 34388,
+   "name": "Malleable Northman Ore",
+   "zam_item_id": -34388,
+   "action": "Vendor",
+   "zone": "Halas",
+   "mob": "Greta Terrilon @ 280, -327, 5, Outside McDaniels Smokes and Spirits",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 34389,
+   "name": "Malleable Feir`Dal Mithril",
+   "zam_item_id": -34389,
+   "action": "Vendor",
+   "zone": "Kelethin (in Greater Faydark)",
+   "mob": "Merchant Niwiny @ -188, 136, 118, EQAtlas platform #17",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 34390,
+   "name": "Malleable Koada`Dal Mithril",
+   "zam_item_id": -34390,
+   "action": "Vendor",
+   "zone": "Northern Felwithe",
+   "mob": "Opal Leganyn @ -80, -413, 5, inside Emerald Armor",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 34391,
+   "name": "Malleable Brellium",
+   "zam_item_id": -34391,
+   "action": "Vendor",
+   "zone": "North Kaladim",
+   "mob": "Bloarn Norkhitter @ 727, 213, -65, inside the mine",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 34392,
+   "name": "Malleable Cold Iron",
+   "zam_item_id": -34392,
+   "action": "Vendor",
+   "zone": "Oggok",
+   "mob": "Gralbug @ 332, 782, 37, near the Oggok Forge, Puglala @ 95, 846, 41, first room inside lefthand midlevel tunnel of Komarr's Caves",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 34393,
+   "name": "Malleable Rilsteel",
+   "zam_item_id": -34393,
+   "action": "Vendor",
+   "zone": "3 zones",
+   "mob": "Merchant Niwiny @ -188, 136, 118, EQAtlas platform #17, Mar Sedder @ 536, -87, 3, inside Tin Soldier, Kyrin Steelbone @ 412, -1644, -110, in Groflah's Forge",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 34394,
+   "name": "Malleable Adamantite",
+   "zam_item_id": 68599,
+   "action": "Vendor",
+   "zone": "2 zones",
+   "mob": "Trista N`Ryt, Draan N`Ryt",
+   "via": "lucy"
+  },
+  {
+   "item_id": 34395,
+   "name": "Malleable Iron",
+   "zam_item_id": -34395,
+   "action": "Vendor",
+   "zone": "Grobb",
+   "mob": "Ungia @ 687, -444, -5",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 34396,
+   "name": "Malleable Mercurium",
+   "zam_item_id": -34396,
+   "action": "Vendor",
+   "zone": "Rivervale",
+   "mob": "Frankle Ironhair @ -251, -107, -18",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 34398,
+   "name": "Malleable Titanium",
+   "zam_item_id": -34398,
+   "action": "Vendor",
+   "zone": "2 zones",
+   "mob": "Shinan Orefinder @ -683, -246, 53, Outside and to left of City Armory near portal to Docks., Faratain @ 938, 421, -120, inside The Fell Blade in the first section of the city",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 34399,
+   "name": "Malleable Skyiron",
+   "zam_item_id": 68482,
+   "action": "Vendor",
+   "zone": "Cabilis East",
+   "mob": "Smithy Xzatik, Smithy Zern",
+   "via": "lucy"
+  },
+  {
+   "item_id": 34400,
+   "name": "Malleable Ancestral Acrylia",
+   "zam_item_id": -34400,
+   "action": "Vendor",
+   "zone": "Shar Vahl",
+   "mob": "Arms Historian Qua @ -183, 50, -187, Southern library of Palace Quarter, may sometimes wander from this spot",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 34401,
+   "name": "Malleable Valorite",
+   "zam_item_id": 68793,
+   "action": "Vendor",
+   "zone": "The Rathe Mountains 2.0",
+   "mob": "Zok Drup",
+   "via": "lucy"
+  },
+  {
+   "item_id": 34402,
+   "name": "Malleable Crystalwing Ore",
+   "zam_item_id": 68440,
+   "action": "Vendor",
+   "zone": "Crescent Reach",
+   "mob": "Smith Yahya",
+   "via": "lucy"
+  },
+  {
+   "item_id": 34403,
+   "name": "Ductile Antonican Ore",
+   "zam_item_id": 68804,
+   "action": "Vendor",
+   "zone": "2 zones",
+   "mob": "Kyrin Steelbone, Mar Sedder",
+   "via": "lucy"
+  },
+  {
+   "item_id": 34404,
+   "name": "Ductile Northman Ore",
+   "zam_item_id": -34404,
+   "action": "Vendor",
+   "zone": "Halas",
+   "mob": "Greta Terrilon @ 280, -327, 5, Outside McDaniels Smokes and Spirits",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 34405,
+   "name": "Ductile Feir`Dal Mithril",
+   "zam_item_id": -34405,
+   "action": "Vendor",
+   "zone": "Kelethin (in Greater Faydark)",
+   "mob": "Merchant Niwiny @ -188, 136, 118, EQAtlas platform #17",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 34406,
+   "name": "Ductile Koada`Dal Mithril",
+   "zam_item_id": -34406,
+   "action": "Vendor",
+   "zone": "Northern Felwithe",
+   "mob": "Opal Leganyn @ -80, -413, 5, inside Emerald Armor",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 34407,
+   "name": "Ductile Brellium",
+   "zam_item_id": -34407,
+   "action": "Vendor",
+   "zone": "North Kaladim",
+   "mob": "Bloarn Norkhitter @ 727, 213, -65, inside the mine",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 34408,
+   "name": "Ductile Cold Iron",
+   "zam_item_id": -34408,
+   "action": "Vendor",
+   "zone": "Oggok",
+   "mob": "Gralbug @ 332, 782, 37, near the Oggok Forge, Puglala @ 95, 846, 41, first room inside lefthand midlevel tunnel of Komarr's Caves",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 34409,
+   "name": "Ductile Rilsteel",
+   "zam_item_id": -34409,
+   "action": "Vendor",
+   "zone": "3 zones",
+   "mob": "Merchant Niwiny @ -188, 136, 118, EQAtlas platform #17, Mar Sedder @ 536, -87, 3, inside Tin Soldier, Kyrin Steelbone @ 412, -1644, -110, in Groflah's Forge",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 34410,
+   "name": "Ductile Adamantite",
+   "zam_item_id": 68600,
+   "action": "Vendor",
+   "zone": "2 zones",
+   "mob": "Trista N`Ryt, Draan N`Ryt",
+   "via": "lucy"
+  },
+  {
+   "item_id": 34411,
+   "name": "Ductile Iron",
+   "zam_item_id": -34411,
+   "action": "Vendor",
+   "zone": "Grobb",
+   "mob": "Ungia @ 687, -444, -5",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 34412,
+   "name": "Ductile Mercurium",
+   "zam_item_id": -34412,
+   "action": "Vendor",
+   "zone": "Rivervale",
+   "mob": "Frankle Ironhair @ -251, -107, -18",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 34414,
+   "name": "Ductile Titanium",
+   "zam_item_id": -34414,
+   "action": "Vendor",
+   "zone": "2 zones",
+   "mob": "Shinan Orefinder @ -683, -246, 53, Outside and to left of City Armory near portal to Docks., Faratain @ 938, 421, -120, inside The Fell Blade in the first section of the city",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 34415,
+   "name": "Ductile Skyiron",
+   "zam_item_id": 68483,
+   "action": "Vendor",
+   "zone": "Cabilis East",
+   "mob": "Smithy Xzatik, Smithy Zern",
+   "via": "lucy"
+  },
+  {
+   "item_id": 34416,
+   "name": "Ductile Ancestral Acrylia",
+   "zam_item_id": -34416,
+   "action": "Vendor",
+   "zone": "Shar Vahl",
+   "mob": "Arms Historian Qua @ -183, 50, -187, Southern library of Palace Quarter, may sometimes wander from this spot",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 34417,
+   "name": "Ductile Valorite",
+   "zam_item_id": 68794,
+   "action": "Vendor",
+   "zone": "The Rathe Mountains 2.0",
+   "mob": "Zok Drup",
+   "via": "lucy"
+  },
+  {
+   "item_id": 34418,
+   "name": "Ductile Crystalwing Ore",
+   "zam_item_id": 68441,
+   "action": "Vendor",
+   "zone": "Crescent Reach",
+   "mob": "Smith Yahya",
+   "via": "lucy"
+  },
+  {
+   "item_id": 34419,
+   "name": "Ossified Antonican Ore",
+   "zam_item_id": 68806,
+   "action": "Vendor",
+   "zone": "2 zones",
+   "mob": "Kyrin Steelbone, Mar Sedder",
+   "via": "lucy"
+  },
+  {
+   "item_id": 34420,
+   "name": "Ossified Northman Ore",
+   "zam_item_id": -34420,
+   "action": "Vendor",
+   "zone": "Halas",
+   "mob": "Greta Terrilon @ 280, -327, 5, Outside McDaniels Smokes and Spirits",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 34421,
+   "name": "Ossified Feir`Dal Mithril",
+   "zam_item_id": -34421,
+   "action": "Vendor",
+   "zone": "Kelethin (in Greater Faydark)",
+   "mob": "Merchant Niwiny @ -188, 136, 118, EQAtlas platform #17",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 34422,
+   "name": "Ossified Koada`Dal Mithril",
+   "zam_item_id": -34422,
+   "action": "Vendor",
+   "zone": "Northern Felwithe",
+   "mob": "Opal Leganyn @ -80, -413, 5, inside Emerald Armor",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 34423,
+   "name": "Ossified Brellium",
+   "zam_item_id": -34423,
+   "action": "Vendor",
+   "zone": "North Kaladim",
+   "mob": "Bloarn Norkhitter @ 727, 213, -65, inside the mine",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 34424,
+   "name": "Ossified Cold Iron",
+   "zam_item_id": -34424,
+   "action": "Vendor",
+   "zone": "Oggok",
+   "mob": "Gralbug @ 332, 782, 37, near the Oggok Forge, Puglala @ 95, 846, 41, first room inside lefthand midlevel tunnel of Komarr's Caves",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 34425,
+   "name": "Ossified Rilsteel",
+   "zam_item_id": -34425,
+   "action": "Vendor",
+   "zone": "3 zones",
+   "mob": "Merchant Niwiny @ -188, 136, 118, EQAtlas platform #17, Mar Sedder @ 536, -87, 3, inside Tin Soldier, Kyrin Steelbone @ 412, -1644, -110, in Groflah's Forge",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 34426,
+   "name": "Ossified Adamantite",
+   "zam_item_id": 68601,
+   "action": "Vendor",
+   "zone": "2 zones",
+   "mob": "Trista N`Ryt, Draan N`Ryt",
+   "via": "lucy"
+  },
+  {
+   "item_id": 34427,
+   "name": "Ossified Iron",
+   "zam_item_id": -34427,
+   "action": "Vendor",
+   "zone": "Grobb",
+   "mob": "Ungia @ 687, -444, -5",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 34428,
+   "name": "Ossified Mercurium",
+   "zam_item_id": -34428,
+   "action": "Vendor",
+   "zone": "Rivervale",
+   "mob": "Frankle Ironhair @ -251, -107, -18",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 34429,
+   "name": "Ossified Fortified Bronze",
+   "zam_item_id": 68545,
+   "action": "Vendor",
+   "zone": "Ak'Anon",
+   "mob": "Clockwork SmithXIII, a clockwork miner",
+   "via": "lucy"
+  },
+  {
+   "item_id": 34430,
+   "name": "Ossified Titanium",
+   "zam_item_id": -34430,
+   "action": "Vendor",
+   "zone": "2 zones",
+   "mob": "Shinan Orefinder @ -683, -246, 53, Outside and to left of City Armory near portal to Docks., Faratain @ 938, 421, -120, inside The Fell Blade in the first section of the city",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 34431,
+   "name": "Ossified Skyiron",
+   "zam_item_id": 68484,
+   "action": "Vendor",
+   "zone": "Cabilis East",
+   "mob": "Smithy Xzatik, Smithy Zern",
+   "via": "lucy"
+  },
+  {
+   "item_id": 34432,
+   "name": "Ossified Ancestral Acrylia",
+   "zam_item_id": -34432,
+   "action": "Vendor",
+   "zone": "Shar Vahl",
+   "mob": "Arms Historian Qua @ -183, 50, -187, Southern library of Palace Quarter, may sometimes wander from this spot",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 34433,
+   "name": "Ossified Valorite",
+   "zam_item_id": 68795,
+   "action": "Vendor",
+   "zone": "The Rathe Mountains 2.0",
+   "mob": "Zok Drup",
+   "via": "lucy"
+  },
+  {
+   "item_id": 34434,
+   "name": "Ossified Crystalwing Ore",
+   "zam_item_id": 68442,
+   "action": "Vendor",
+   "zone": "Crescent Reach",
+   "mob": "Smith Yahya",
+   "via": "lucy"
+  },
+  {
+   "item_id": 34435,
+   "name": "Indurate Antonican Ore",
+   "zam_item_id": 68808,
+   "action": "Vendor",
+   "zone": "2 zones",
+   "mob": "Kyrin Steelbone, Mar Sedder",
+   "via": "lucy"
+  },
+  {
+   "item_id": 34436,
+   "name": "Indurate Northman Ore",
+   "zam_item_id": -34436,
+   "action": "Vendor",
+   "zone": "Halas",
+   "mob": "Greta Terrilon @ 280, -327, 5, Outside McDaniels Smokes and Spirits",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 34437,
+   "name": "Indurate Feir`Dal Mithril",
+   "zam_item_id": -34437,
+   "action": "Vendor",
+   "zone": "Kelethin (in Greater Faydark)",
+   "mob": "Merchant Niwiny @ -188, 136, 118, EQAtlas platform #17",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 34438,
+   "name": "Indurate Koada`Dal Mithril",
+   "zam_item_id": -34438,
+   "action": "Vendor",
+   "zone": "Northern Felwithe",
+   "mob": "Opal Leganyn @ -80, -413, 5, inside Emerald Armor",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 34439,
+   "name": "Indurate Brellium",
+   "zam_item_id": -34439,
+   "action": "Vendor",
+   "zone": "North Kaladim",
+   "mob": "Bloarn Norkhitter @ 727, 213, -65, inside the mine",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 34440,
+   "name": "Indurate Cold Iron",
+   "zam_item_id": -34440,
+   "action": "Vendor",
+   "zone": "Oggok",
+   "mob": "Gralbug @ 332, 782, 37, near the Oggok Forge, Puglala @ 95, 846, 41, first room inside lefthand midlevel tunnel of Komarr's Caves",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 34441,
+   "name": "Indurate Rilsteel",
+   "zam_item_id": -34441,
+   "action": "Vendor",
+   "zone": "3 zones",
+   "mob": "Merchant Niwiny @ -188, 136, 118, EQAtlas platform #17, Mar Sedder @ 536, -87, 3, inside Tin Soldier, Kyrin Steelbone @ 412, -1644, -110, in Groflah's Forge",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 34442,
+   "name": "Indurate Adamantite",
+   "zam_item_id": -34442,
+   "action": "Farm",
+   "zone": "see ZAM",
+   "mob": "Open the ZAM link to see where it drops and pick where to farm it.",
+   "via": "manual"
+  },
+  {
+   "item_id": 34443,
+   "name": "Indurate Iron",
+   "zam_item_id": -34443,
+   "action": "Vendor",
+   "zone": "Grobb",
+   "mob": "Ungia @ 687, -444, -5",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 34444,
+   "name": "Indurate Mercurium",
+   "zam_item_id": -34444,
+   "action": "Vendor",
+   "zone": "Rivervale",
+   "mob": "Frankle Ironhair @ -251, -107, -18",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 34445,
+   "name": "Indurate Fortified Bronze",
+   "zam_item_id": 68546,
+   "action": "Vendor",
+   "zone": "Ak'Anon",
+   "mob": "Clockwork SmithXIII, a clockwork miner",
+   "via": "lucy"
+  },
+  {
+   "item_id": 34446,
+   "name": "Indurate Titanium",
+   "zam_item_id": -34446,
+   "action": "Vendor",
+   "zone": "2 zones",
+   "mob": "Shinan Orefinder @ -683, -246, 53, Outside and to left of City Armory near portal to Docks., Faratain @ 938, 421, -120, inside The Fell Blade in the first section of the city",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 34447,
+   "name": "Indurate Skyiron",
+   "zam_item_id": 68485,
+   "action": "Vendor",
+   "zone": "Cabilis East",
+   "mob": "Smithy Xzatik, Smithy Zern",
+   "via": "lucy"
+  },
+  {
+   "item_id": 34448,
+   "name": "Indurate Ancestral Acrylia",
+   "zam_item_id": -34448,
+   "action": "Vendor",
+   "zone": "Shar Vahl",
+   "mob": "Arms Historian Qua @ -183, 50, -187, Southern library of Palace Quarter, may sometimes wander from this spot",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 34449,
+   "name": "Indurate Valorite",
+   "zam_item_id": 68796,
+   "action": "Vendor",
+   "zone": "The Rathe Mountains 2.0",
+   "mob": "Zok Drup",
+   "via": "lucy"
+  },
+  {
+   "item_id": 34450,
+   "name": "Indurate Crystalwing Ore",
+   "zam_item_id": 68443,
+   "action": "Vendor",
+   "zone": "Crescent Reach",
+   "mob": "Smith Yahya",
+   "via": "lucy"
+  },
+  {
+   "item_id": 34886,
+   "name": "Porous Loam",
+   "zam_item_id": 68843,
+   "action": "Farm",
+   "zone": "44 zones",
+   "mob": "a lightning warrior commander, Gimblax, Vivisector (+463 more)",
+   "via": "lucy"
+  },
+  {
+   "item_id": 34891,
+   "name": "Dusty Marrow",
+   "zam_item_id": 68302,
+   "action": "Farm",
+   "zone": "48 zones",
+   "mob": "an evil eye - Gorge of King Xorbb, a goblin - Butcherblock Mountains, a kodiak - Commonlands (+126 more)",
+   "via": "lucy"
+  },
+  {
+   "item_id": 34893,
+   "name": "Damp Marrow",
+   "zam_item_id": 68418,
+   "action": "Farm",
+   "zone": "55 zones",
+   "mob": "Sergeant Slate, Guard Allmayn, Guard Wisnyw (+108 more)",
+   "via": "lucy"
+  },
+  {
+   "item_id": 34896,
+   "name": "Hemic Marrow",
+   "zam_item_id": 68497,
+   "action": "Farm",
+   "zone": "39 zones",
+   "mob": "Joren Nobleheart, a Chetari Dustshaper, a Chetari Dominator (+63 more)",
+   "via": "lucy"
+  },
+  {
+   "item_id": 34898,
+   "name": "Excellent Marrow",
+   "zam_item_id": 68411,
+   "action": "Farm",
+   "zone": "27 zones",
+   "mob": "Diaku Elite Sentry, a hynid ravager, a hynid (+74 more)",
+   "via": "lucy"
+  },
+  {
+   "item_id": 34900,
+   "name": "Exquisite Marrow",
+   "zam_item_id": 70290,
+   "action": "Farm",
+   "zone": "31 zones",
+   "mob": "a Scarlet Legion blackguard, a Scarlet Legion scalewatcher, a Drangol sifter (+222 more)",
+   "via": "lucy"
+  },
+  {
+   "item_id": 34913,
+   "name": "Exquisite Spinneret Fluid",
+   "zam_item_id": 70029,
+   "action": "Farm",
+   "zone": "33 zones",
+   "mob": "a Scarlet Legion scalewatcher, a Blacksail pirate, an elite spiritward (+247 more)",
+   "via": "lucy"
+  },
+  {
+   "item_id": 37532,
+   "name": "Dweric Powder",
+   "zam_item_id": 69508,
+   "action": "Farm",
+   "zone": "15 zones",
+   "mob": "Eldervine the Twisted, a Drangol sifter, a Drangol miner (+213 more)",
+   "via": "lucy"
+  },
+  {
+   "item_id": 38582,
+   "name": "Stonegrind Solvent",
+   "zam_item_id": -38582,
+   "action": "Farm",
+   "zone": "see ZAM",
+   "mob": "Open the ZAM link to see where it drops and pick where to farm it.",
+   "via": "manual"
+  },
+  {
+   "item_id": 44716,
+   "name": "Consigned Primitive Sealed Poison Vial",
+   "zam_item_id": -44716,
+   "action": "Farm",
+   "zone": "see ZAM",
+   "mob": "Open the ZAM link to see where it drops and pick where to farm it.",
+   "via": "manual"
+  },
+  {
+   "item_id": 44717,
+   "name": "Consigned Crude Sealed Poison Vial",
+   "zam_item_id": -44717,
+   "action": "Farm",
+   "zone": "see ZAM",
+   "mob": "Open the ZAM link to see where it drops and pick where to farm it.",
+   "via": "manual"
+  },
+  {
+   "item_id": 44718,
+   "name": "Consigned Rough Sealed Poison Vial",
+   "zam_item_id": -44718,
+   "action": "Farm",
+   "zone": "see ZAM",
+   "mob": "Open the ZAM link to see where it drops and pick where to farm it.",
+   "via": "manual"
+  },
+  {
+   "item_id": 44719,
+   "name": "Consigned Coarse Sealed Poison Vial",
+   "zam_item_id": -44719,
+   "action": "Farm",
+   "zone": "see ZAM",
+   "mob": "Open the ZAM link to see where it drops and pick where to farm it.",
+   "via": "manual"
+  },
+  {
+   "item_id": 44720,
+   "name": "Consigned Simple Sealed Poison Vial",
+   "zam_item_id": -44720,
+   "action": "Farm",
+   "zone": "see ZAM",
+   "mob": "Open the ZAM link to see where it drops and pick where to farm it.",
+   "via": "manual"
+  },
+  {
+   "item_id": 44721,
+   "name": "Consigned Unrefined Sealed Poison Vial",
+   "zam_item_id": -44721,
+   "action": "Farm",
+   "zone": "see ZAM",
+   "mob": "Open the ZAM link to see where it drops and pick where to farm it.",
+   "via": "manual"
+  },
+  {
+   "item_id": 44722,
+   "name": "Consigned Plain Sealed Poison Vial",
+   "zam_item_id": -44722,
+   "action": "Farm",
+   "zone": "see ZAM",
+   "mob": "Open the ZAM link to see where it drops and pick where to farm it.",
+   "via": "manual"
+  },
+  {
+   "item_id": 44723,
+   "name": "Consigned Unadorned Sealed Poison Vial",
+   "zam_item_id": -44723,
+   "action": "Farm",
+   "zone": "see ZAM",
+   "mob": "Open the ZAM link to see where it drops and pick where to farm it.",
+   "via": "manual"
+  },
+  {
+   "item_id": 44724,
+   "name": "Consigned Refined Sealed Poison Vial",
+   "zam_item_id": -44724,
+   "action": "Farm",
+   "zone": "see ZAM",
+   "mob": "Open the ZAM link to see where it drops and pick where to farm it.",
+   "via": "manual"
+  },
+  {
+   "item_id": 44726,
+   "name": "Consigned Etched Sealed Poison Vial",
+   "zam_item_id": -44726,
+   "action": "Farm",
+   "zone": "see ZAM",
+   "mob": "Open the ZAM link to see where it drops and pick where to farm it.",
+   "via": "manual"
+  },
+  {
+   "item_id": 44727,
+   "name": "Consigned Embossed Sealed Poison Vial",
+   "zam_item_id": -44727,
+   "action": "Farm",
+   "zone": "see ZAM",
+   "mob": "Open the ZAM link to see where it drops and pick where to farm it.",
+   "via": "manual"
+  },
+  {
+   "item_id": 44728,
+   "name": "Consigned Gold Embossed Sealed Poison Vial",
+   "zam_item_id": -44728,
+   "action": "Farm",
+   "zone": "see ZAM",
+   "mob": "Open the ZAM link to see where it drops and pick where to farm it.",
+   "via": "manual"
+  },
+  {
+   "item_id": 44729,
+   "name": "Consigned Platinum Embossed Sealed Poison Vial",
+   "zam_item_id": -44729,
+   "action": "Farm",
+   "zone": "see ZAM",
+   "mob": "Open the ZAM link to see where it drops and pick where to farm it.",
+   "via": "manual"
+  },
+  {
+   "item_id": 44730,
+   "name": "Consigned Chronal Infused Sealed Poison Vial",
+   "zam_item_id": -44730,
+   "action": "Farm",
+   "zone": "see ZAM",
+   "mob": "Open the ZAM link to see where it drops and pick where to farm it.",
+   "via": "manual"
+  },
+  {
+   "item_id": 44752,
+   "name": "Grade AA Nigriventer Venom",
+   "zam_item_id": -44752,
+   "action": "Farm",
+   "zone": "6 zones",
+   "mob": "a spirit guard, a Chetari adolescent, a centaur courser (+4 more)",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 44753,
+   "name": "Concentrated Grade B Nigriventer Venom",
+   "zam_item_id": -44753,
+   "action": "Farm",
+   "zone": "2 zones",
+   "mob": "a Chetari Deathbinder, a Chetari guard, A shipwrecked pirate",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 44754,
+   "name": "Concentrated Grade A Nigriventer Venom",
+   "zam_item_id": -44754,
+   "action": "Farm",
+   "zone": "4 zones",
+   "mob": "a Chetari Deathshaper, a Chetari Dominator, a Chetari Dustshaper (+8 more)",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 44755,
+   "name": "Concentrated Grade AA Nigriventer Venom",
+   "zam_item_id": -44755,
+   "action": "Farm",
+   "zone": "5 zones",
+   "mob": "a Thul Tae Ew fanatic, a Chetari Darkling, a Chetari Deathshaper (+7 more)",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 44756,
+   "name": "Refined Grade A Nigriventer Venom",
+   "zam_item_id": -44756,
+   "action": "Farm",
+   "zone": "6 zones",
+   "mob": "a bleary Dar soldier, an obsidian lava spider, an obsidian tree spiderling (+6 more)",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 44757,
+   "name": "Refined Grade AA Nigriventer Venom",
+   "zam_item_id": -44757,
+   "action": "Farm",
+   "zone": "2 zones",
+   "mob": "a froglok slave, Just past the safe hall in the undead side of lower guk, a corrputed cursebringer",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 44758,
+   "name": "Purified Grade B Nigriventer Venom",
+   "zam_item_id": -44758,
+   "action": "Farm",
+   "zone": "see ZAM",
+   "mob": "Open the ZAM link to see where it drops and pick where to farm it.",
+   "via": "manual"
+  },
+  {
+   "item_id": 44759,
+   "name": "Purified Grade A Nigriventer Venom",
+   "zam_item_id": -44759,
+   "action": "Farm",
+   "zone": "Field of Scale",
+   "mob": "a sarnak conscript",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 44760,
+   "name": "Purified Grade AA Nigriventer Venom",
+   "zam_item_id": -44760,
+   "action": "Farm",
+   "zone": "5 zones",
+   "mob": "a high elf guard, a high elf sentry, a Sebilisian bonecaster (+6 more)",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 44767,
+   "name": "Grade AA Gormar Venom",
+   "zam_item_id": -44767,
+   "action": "Farm",
+   "zone": "3 zones",
+   "mob": "a spirit guard, a Chetari adolescent, a potamide temptress",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 44768,
+   "name": "Concentrated Grade B Gormar Venom",
+   "zam_item_id": -44768,
+   "action": "Farm",
+   "zone": "Dragon Necropolis [SoV]",
+   "mob": "a Chetari Deathbinder, a Chetari guard, a Chetari Hunter",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 44769,
+   "name": "Concentrated Grade A Gormar Venom",
+   "zam_item_id": -44769,
+   "action": "Farm",
+   "zone": "7 zones",
+   "mob": "a grimling deathguard, a grimling deathpriest, a sanctum deathpriest (+14 more)",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 44770,
+   "name": "Concentrated Grade AA Gormar Venom",
+   "zam_item_id": -44770,
+   "action": "Farm",
+   "zone": "3 zones",
+   "mob": "a Thul Tae Ew fanatic, a Chetari Dustshaper, a Chetari guard (+2 more)",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 44771,
+   "name": "Refined Grade A Gormar Venom",
+   "zam_item_id": -44771,
+   "action": "Farm",
+   "zone": "6 zones",
+   "mob": "a stormrider lightningclaw, a temple guardian, a Vekerchiki Soldier (+4 more)",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 44772,
+   "name": "Refined Grade AA Gormar Venom",
+   "zam_item_id": -44772,
+   "action": "Farm",
+   "zone": "4 zones",
+   "mob": "a doomfire protector, a froglok slave, Just past the safe hall in the undead side of lower guk, a dragorn prelate (+3 more)",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 44773,
+   "name": "Purified Grade B Gormar Venom",
+   "zam_item_id": -44773,
+   "action": "Farm",
+   "zone": "see ZAM",
+   "mob": "Open the ZAM link to see where it drops and pick where to farm it.",
+   "via": "manual"
+  },
+  {
+   "item_id": 44774,
+   "name": "Purified Grade A Gormar Venom",
+   "zam_item_id": -44774,
+   "action": "Farm",
+   "zone": "see ZAM",
+   "mob": "Open the ZAM link to see where it drops and pick where to farm it.",
+   "via": "manual"
+  },
+  {
+   "item_id": 44775,
+   "name": "Purified Grade AA Gormar Venom",
+   "zam_item_id": -44775,
+   "action": "Farm",
+   "zone": "2 zones",
+   "mob": "a palace retainer, an Orator's army soldier",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 44909,
+   "name": "Dry Muscimol",
+   "zam_item_id": -44909,
+   "action": "Farm",
+   "zone": "4 zones",
+   "mob": "a Chetari adolescent, a vengeful spirit, a centaur archer (+2 more)",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 44910,
+   "name": "Brittle Muscimol",
+   "zam_item_id": -44910,
+   "action": "Farm",
+   "zone": "2 zones",
+   "mob": "a Chetari Deathbinder, a Chetari guard, a Chetari Hunter (+2 more)",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 44911,
+   "name": "Wilted Muscimol",
+   "zam_item_id": -44911,
+   "action": "Farm",
+   "zone": "4 zones",
+   "mob": "a Chetari Dominator, a Chetari Dustshaper, a Chetari guard (+14 more)",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 44912,
+   "name": "Stale Muscimol",
+   "zam_item_id": -44912,
+   "action": "Farm",
+   "zone": "4 zones",
+   "mob": "a Thul Tae Ew fanatic, a Chetari Deathshaper, a Chetari Dustshaper (+5 more)",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 44913,
+   "name": "Fresh Muscimol",
+   "zam_item_id": -44913,
+   "action": "Farm",
+   "zone": "5 zones",
+   "mob": "a Vekerchiki Soldier, a Steelslave soldier, a dragorn guard (+1 more)",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 44914,
+   "name": "Fine Muscimol",
+   "zam_item_id": -44914,
+   "action": "Farm",
+   "zone": "3 zones",
+   "mob": "a froglok slave, Just past the safe hall in the undead side of lower guk, an Icebed scout, a drachnid soldier",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 44915,
+   "name": "Quality Muscimol",
+   "zam_item_id": -44915,
+   "action": "Farm",
+   "zone": "see ZAM",
+   "mob": "Open the ZAM link to see where it drops and pick where to farm it.",
+   "via": "manual"
+  },
+  {
+   "item_id": 44916,
+   "name": "Superior Muscimol",
+   "zam_item_id": -44916,
+   "action": "Farm",
+   "zone": "Field of Scale",
+   "mob": "A Sebilisian trooper, (casters)",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 44917,
+   "name": "Pristine Muscimol",
+   "zam_item_id": -44917,
+   "action": "Farm",
+   "zone": "2 zones",
+   "mob": "a high elf wizard, a Nitore guard",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 44918,
+   "name": "Immaculate Muscimol",
+   "zam_item_id": -44918,
+   "action": "Farm",
+   "zone": "3 zones",
+   "mob": "a high elf sentry, a high elf wizard, a sea goblin shaman (+1 more)",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 44919,
+   "name": "Flawless Muscimol",
+   "zam_item_id": -44919,
+   "action": "Farm",
+   "zone": "The Resplendent Temple",
+   "mob": "a Nitore guard",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 44920,
+   "name": "Dry Oleander",
+   "zam_item_id": -44920,
+   "action": "Farm",
+   "zone": "5 zones",
+   "mob": "a spirit guard, a Chetari adolescent, a Chetari worker (+3 more)",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 44921,
+   "name": "Brittle Oleander",
+   "zam_item_id": -44921,
+   "action": "Farm",
+   "zone": "Dragon Necropolis [SoV]",
+   "mob": "a Chetari Deathbinder, a Chetari guard, a Chetari Hunter (+2 more)",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 44922,
+   "name": "Wilted Oleander",
+   "zam_item_id": -44922,
+   "action": "Farm",
+   "zone": "3 zones",
+   "mob": "a Chetari Deathshaper, a Chetari Dominator, a Chetari Dustshaper (+9 more)",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 44923,
+   "name": "Stale Oleander",
+   "zam_item_id": -44923,
+   "action": "Farm",
+   "zone": "5 zones",
+   "mob": "a Thul Tae Ew fanatic, a Chetari Deathshaper, a Chetari Dustshaper (+7 more)",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 44924,
+   "name": "Fresh Oleander",
+   "zam_item_id": -44924,
+   "action": "Farm",
+   "zone": "4 zones",
+   "mob": "a fearsome stormrider, a mischievous stormrider, a stormrider lightningclaw (+3 more)",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 44925,
+   "name": "Fine Oleander",
+   "zam_item_id": -44925,
+   "action": "Farm",
+   "zone": "4 zones",
+   "mob": "a wind nymph, a froglok slave, Just past the safe hall in the undead side of lower guk, a desiccated treeling (+3 more)",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 44926,
+   "name": "Quality Oleander",
+   "zam_item_id": -44926,
+   "action": "Farm",
+   "zone": "Oceangreen Hills",
+   "mob": "a tottering treant",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 44927,
+   "name": "Superior Oleander",
+   "zam_item_id": -44927,
+   "action": "Farm",
+   "zone": "Field of Scale",
+   "mob": "a Sebilisian ironfist",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 44928,
+   "name": "Pristine Oleander",
+   "zam_item_id": -44928,
+   "action": "Farm",
+   "zone": "3 zones",
+   "mob": "a mindshear attendant, an Orator's Army ranger, a Nitore guard",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 44929,
+   "name": "Immaculate Oleander",
+   "zam_item_id": -44929,
+   "action": "Farm",
+   "zone": "Sarith, City of Tides",
+   "mob": "an Orator's army battlemage",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 44930,
+   "name": "Flawless Oleander",
+   "zam_item_id": -44930,
+   "action": "Farm",
+   "zone": "2 zones",
+   "mob": "a sea goblin warrior, a Nitore guard",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 44931,
+   "name": "Dry Larkspur",
+   "zam_item_id": -44931,
+   "action": "Farm",
+   "zone": "4 zones",
+   "mob": "a spirit guard, a Chetari adolescent, a centaur brute (+2 more)",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 44932,
+   "name": "Brittle Larkspur",
+   "zam_item_id": -44932,
+   "action": "Farm",
+   "zone": "2 zones",
+   "mob": "a grimling ritualist, a Chetari Deathbinder, a Chetari guard (+3 more)",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 44933,
+   "name": "Wilted Larkspur",
+   "zam_item_id": -44933,
+   "action": "Farm",
+   "zone": "3 zones",
+   "mob": "a Chetari Deathshaper, a Chetari Dominator, a Chetari Dustshaper (+14 more)",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 44934,
+   "name": "Stale Larkspur",
+   "zam_item_id": -44934,
+   "action": "Farm",
+   "zone": "4 zones",
+   "mob": "a Thul Tae Ew fanatic, a Chetari Dustshaper, a Chetari guard (+3 more)",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 44935,
+   "name": "Fresh Larkspur",
+   "zam_item_id": -44935,
+   "action": "Farm",
+   "zone": "8 zones",
+   "mob": "a dragorn laborer, Constable Alranderisan, a Vekerchiki Soldier (+5 more)",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 44936,
+   "name": "Fine Larkspur",
+   "zam_item_id": -44936,
+   "action": "Farm",
+   "zone": "4 zones",
+   "mob": "a froglok slave, Just past the safe hall in the undead side of lower guk, a tottering treant, a drachnid hunter (+1 more)",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 44937,
+   "name": "Quality Larkspur",
+   "zam_item_id": -44937,
+   "action": "Farm",
+   "zone": "Oceangreen Hills",
+   "mob": "a blackbriar, a desiccated treeling",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 44938,
+   "name": "Superior Larkspur",
+   "zam_item_id": -44938,
+   "action": "Farm",
+   "zone": "Field of Scale",
+   "mob": "a Sebilisian haruspex, a Sebilisian messenger",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 44939,
+   "name": "Pristine Larkspur",
+   "zam_item_id": -44939,
+   "action": "Farm",
+   "zone": "Sarith, City of Tides",
+   "mob": "an Orator's Army assassin",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 44940,
+   "name": "Immaculate Larkspur",
+   "zam_item_id": -44940,
+   "action": "Farm",
+   "zone": "5 zones",
+   "mob": "General Jyleel, a Bixie impaler, a tower servant (+2 more)",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 44941,
+   "name": "Flawless Larkspur",
+   "zam_item_id": -44941,
+   "action": "Farm",
+   "zone": "5 zones",
+   "mob": "a brilliant inventor, a mole chaser, a natureward initiate (+5 more)",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 44942,
+   "name": "Dry Caladium",
+   "zam_item_id": -44942,
+   "action": "Farm",
+   "zone": "3 zones",
+   "mob": "a spirit guard, a Chetari adolescent, an escaped worker (+1 more)",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 44943,
+   "name": "Brittle Caladium",
+   "zam_item_id": -44943,
+   "action": "Farm",
+   "zone": "4 zones",
+   "mob": "a grimling ritualist, a Chetari Deathbinder, a Chetari guard (+5 more)",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 44944,
+   "name": "Wilted Caladium",
+   "zam_item_id": -44944,
+   "action": "Farm",
+   "zone": "3 zones",
+   "mob": "a Chetari Deathshaper, a Chetari Dominator, a Chetari Dustshaper (+10 more)",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 44945,
+   "name": "Stale Caladium",
+   "zam_item_id": -44945,
+   "action": "Farm",
+   "zone": "4 zones",
+   "mob": "a grimling arcanist, a Thul Tae Ew fanatic, a Chetari Deathshaper (+4 more)",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 44946,
+   "name": "Fresh Caladium",
+   "zam_item_id": -44946,
+   "action": "Farm",
+   "zone": "3 zones",
+   "mob": "a dragorn guard, a Vekerchiki Soldier, a Soldier of Marr",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 44947,
+   "name": "Fine Caladium",
+   "zam_item_id": -44947,
+   "action": "Farm",
+   "zone": "6 zones",
+   "mob": "A minotaur furyblade, a minotaur miner, a froglok slave, Just past the safe hall in the undead side of lower guk (+4 more)",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 44948,
+   "name": "Quality Caladium",
+   "zam_item_id": -44948,
+   "action": "Farm",
+   "zone": "Oceangreen Hills",
+   "mob": "a blackbriar, a desiccated treeling",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 44949,
+   "name": "Superior Caladium",
+   "zam_item_id": -44949,
+   "action": "Farm",
+   "zone": "Field of Scale",
+   "mob": "a sarnak conscript",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 44950,
+   "name": "Pristine Caladium",
+   "zam_item_id": -44950,
+   "action": "Quest",
+   "zone": "",
+   "mob": "Overseer",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 44951,
+   "name": "Immaculate Caladium",
+   "zam_item_id": -44951,
+   "action": "Farm",
+   "zone": "3 zones",
+   "mob": "a brownie trickster, a high elf sentry, an Orator's army battlemage (+1 more)",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 44952,
+   "name": "Flawless Caladium",
+   "zam_item_id": -44952,
+   "action": "Farm",
+   "zone": "3 zones",
+   "mob": "an Archon's reaver, a sea goblin warrior, a Nitore guard",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 44953,
+   "name": "Dry Laburnum",
+   "zam_item_id": -44953,
+   "action": "Farm",
+   "zone": "4 zones",
+   "mob": "a spirit guard, a siren enchantress, a Chetari adolescent (+1 more)",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 44954,
+   "name": "Brittle Laburnum",
+   "zam_item_id": -44954,
+   "action": "Farm",
+   "zone": "2 zones",
+   "mob": "a grimling ritualist, a Chetari Deathbinder, a Chetari guard (+2 more)",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 44955,
+   "name": "Wilted Laburnum",
+   "zam_item_id": -44955,
+   "action": "Farm",
+   "zone": "3 zones",
+   "mob": "a Chetari Dominator, a Chetari guard, a Stillmoon water servant (+3 more)",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 44956,
+   "name": "Stale Laburnum",
+   "zam_item_id": -44956,
+   "action": "Farm",
+   "zone": "4 zones",
+   "mob": "a Thul Tae Ew fanatic, a Chetari Deathshaper, a Chetari Dustshaper (+6 more)",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 44957,
+   "name": "Fresh Laburnum",
+   "zam_item_id": -44957,
+   "action": "Farm",
+   "zone": "8 zones",
+   "mob": "a dragorn laborer, a Vekerchiki Soldier, a Captive Coin chattel (+5 more)",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 44958,
+   "name": "Fine Laburnum",
+   "zam_item_id": -44958,
+   "action": "Farm",
+   "zone": "3 zones",
+   "mob": "a froglok slave, Just past the safe hall in the undead side of lower guk, a desiccated treeling, a deep orc warrior (+1 more)",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 44959,
+   "name": "Quality Laburnum",
+   "zam_item_id": -44959,
+   "action": "Farm",
+   "zone": "Oceangreen Hills",
+   "mob": "a blackbriar",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 44960,
+   "name": "Superior Laburnum",
+   "zam_item_id": -44960,
+   "action": "Farm",
+   "zone": "see ZAM",
+   "mob": "Open the ZAM link to see where it drops and pick where to farm it.",
+   "via": "manual"
+  },
+  {
+   "item_id": 44961,
+   "name": "Pristine Laburnum",
+   "zam_item_id": -44961,
+   "action": "Farm",
+   "zone": "2 zones",
+   "mob": "a mindshear attendant, an Orator's Army assassin",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 44962,
+   "name": "Immaculate Laburnum",
+   "zam_item_id": -44962,
+   "action": "Farm",
+   "zone": "3 zones",
+   "mob": "a high elf wizard, a sea goblin warrior, a Nitore guard",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 44963,
+   "name": "Flawless Laburnum",
+   "zam_item_id": -44963,
+   "action": "Farm",
+   "zone": "2 zones",
+   "mob": "an Archon's reaver, an Orator's Army assassin, a Nitore guard",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 44964,
+   "name": "Fresh Privet",
+   "zam_item_id": -44964,
+   "action": "Farm",
+   "zone": "8 zones",
+   "mob": "a Vekerchiki Soldier, a Steelslave soldier, a Steelslave bruiser (+7 more)",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 44965,
+   "name": "Fine Privet",
+   "zam_item_id": -44965,
+   "action": "Farm",
+   "zone": "4 zones",
+   "mob": "a minotaur miner, a froglok slave, Just past the safe hall in the undead side of lower guk, a Flameweave scout (+1 more)",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 44966,
+   "name": "Quality Privet",
+   "zam_item_id": -44966,
+   "action": "Farm",
+   "zone": "Oceangreen Hills",
+   "mob": "a desiccated treeling, a tottering treant",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 44967,
+   "name": "Superior Privet",
+   "zam_item_id": -44967,
+   "action": "Farm",
+   "zone": "Bloody Kithicor",
+   "mob": "an Obliteration assassin",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 44968,
+   "name": "Pristine Privet",
+   "zam_item_id": -44968,
+   "action": "Farm",
+   "zone": "Sarith, City of Tides",
+   "mob": "a Sarith tide priest, an Orator's army battlemage",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 44969,
+   "name": "Immaculate Privet",
+   "zam_item_id": -44969,
+   "action": "Farm",
+   "zone": "3 zones",
+   "mob": "an Orator's army battlemage, a sea goblin warrior, a Nitore guard",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 44970,
+   "name": "Flawless Privet",
+   "zam_item_id": -44970,
+   "action": "Farm",
+   "zone": "3 zones",
+   "mob": "an Orator's army soldier, a sea goblin warrior, a Nitore guard",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 44971,
+   "name": "Stale Delphinium",
+   "zam_item_id": -44971,
+   "action": "Farm",
+   "zone": "3 zones",
+   "mob": "a Thul Tae Ew fanatic, a Chetari Darkling, a Chetari Dustshaper (+4 more)",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 44972,
+   "name": "Fresh Delphinium",
+   "zam_item_id": -44972,
+   "action": "Farm",
+   "zone": "9 zones",
+   "mob": "an Obliteration sentinel, a mischievous stormrider, a Vekerchiki Soldier (+6 more)",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 44973,
+   "name": "Fine Delphinium",
+   "zam_item_id": -44973,
+   "action": "Farm",
+   "zone": "4 zones",
+   "mob": "a froglok slave, Just past the safe hall in the undead side of lower guk, a dragorn prelate, an Icebed guardian (+3 more)",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 44974,
+   "name": "Quality Delphinium",
+   "zam_item_id": -44974,
+   "action": "Farm",
+   "zone": "see ZAM",
+   "mob": "Open the ZAM link to see where it drops and pick where to farm it.",
+   "via": "manual"
+  },
+  {
+   "item_id": 44975,
+   "name": "Superior Delphinium",
+   "zam_item_id": -44975,
+   "action": "Farm",
+   "zone": "see ZAM",
+   "mob": "Open the ZAM link to see where it drops and pick where to farm it.",
+   "via": "manual"
+  },
+  {
+   "item_id": 44976,
+   "name": "Pristine Delphinium",
+   "zam_item_id": -44976,
+   "action": "Farm",
+   "zone": "The Resplendent Temple",
+   "mob": "a Nitore guard",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 44977,
+   "name": "Immaculate Delphinium",
+   "zam_item_id": -44977,
+   "action": "Farm",
+   "zone": "2 zones",
+   "mob": "a high elf sentry, a Nitore guard",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 44978,
+   "name": "Flawless Delphinium",
+   "zam_item_id": -44978,
+   "action": "Farm",
+   "zone": "3 zones",
+   "mob": "a Bixie impaler, an Orator's army warpriest, a Nitore guard",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 45891,
+   "name": "Scale Ore",
+   "zam_item_id": -45891,
+   "action": "Farm",
+   "zone": "see ZAM",
+   "mob": "Open the ZAM link to see where it drops and pick where to farm it.",
+   "via": "manual"
+  },
+  {
+   "item_id": 45924,
+   "name": "Ceramic Mace Ornament Mold Sketch",
+   "zam_item_id": -45924,
+   "action": "Vendor",
+   "zone": "Brell's Rest",
+   "mob": "Useful Automated Vendor @ 465, 9, 154, Near the entrance to Brell's Temple",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 45925,
+   "name": "Ceramic Great Mace Ornament Mold Sketch",
+   "zam_item_id": -45925,
+   "action": "Vendor",
+   "zone": "Brell's Rest",
+   "mob": "Useful Automated Vendor @ 465, 9, 154, Near the entrance to Brell's Temple",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 45926,
+   "name": "Ceramic Blade Ornament Mold Sketch",
+   "zam_item_id": -45926,
+   "action": "Vendor",
+   "zone": "Brell's Rest",
+   "mob": "Useful Automated Vendor @ 465, 9, 154, Near the entrance to Brell's Temple",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 45927,
+   "name": "Ceramic Great Blade Ornament Mold Sketch",
+   "zam_item_id": -45927,
+   "action": "Vendor",
+   "zone": "Brell's Rest",
+   "mob": "Useful Automated Vendor @ 465, 9, 154, Near the entrance to Brell's Temple",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 45928,
+   "name": "Ceramic Dagger Ornament Mold Sketch",
+   "zam_item_id": -45928,
+   "action": "Vendor",
+   "zone": "Brell's Rest",
+   "mob": "Useful Automated Vendor @ 465, 9, 154, Near the entrance to Brell's Temple",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 45929,
+   "name": "Ceramic Spear Ornament Mold Sketch",
+   "zam_item_id": -45929,
+   "action": "Vendor",
+   "zone": "Brell's Rest",
+   "mob": "Useful Automated Vendor @ 465, 9, 154, Near the entrance to Brell's Temple",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 45930,
+   "name": "Ceramic Fist Ornament Mold Sketch",
+   "zam_item_id": -45930,
+   "action": "Vendor",
+   "zone": "Brell's Rest",
+   "mob": "Useful Automated Vendor @ 465, 9, 154, Near the entrance to Brell's Temple",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 47911,
+   "name": "Gribblebitz Clay Sample",
+   "zam_item_id": -47911,
+   "action": "Farm",
+   "zone": "see ZAM",
+   "mob": "Open the ZAM link to see where it drops and pick where to farm it.",
+   "via": "manual"
+  },
+  {
+   "item_id": 47912,
+   "name": "Foundation Clay Sample",
+   "zam_item_id": -47912,
+   "action": "Farm",
+   "zone": "see ZAM",
+   "mob": "Open the ZAM link to see where it drops and pick where to farm it.",
+   "via": "manual"
+  },
+  {
+   "item_id": 47913,
+   "name": "Golem Clay Sample",
+   "zam_item_id": -47913,
+   "action": "Farm",
+   "zone": "see ZAM",
+   "mob": "Open the ZAM link to see where it drops and pick where to farm it.",
+   "via": "manual"
+  },
+  {
+   "item_id": 47918,
+   "name": "Pure Water Collecting Tool",
+   "zam_item_id": -47918,
+   "action": "Quest",
+   "zone": "Brell's Temple",
+   "mob": "Chamberlain Thoridain @ 590, 126, 22, Coldain Shawl 2.0",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 47920,
+   "name": "Vial of Purest Water",
+   "zam_item_id": -47920,
+   "action": "Farm",
+   "zone": "see ZAM",
+   "mob": "Open the ZAM link to see where it drops and pick where to farm it.",
+   "via": "manual"
+  },
+  {
+   "item_id": 47933,
+   "name": "Downy Gnoll Fur",
+   "zam_item_id": -47933,
+   "action": "Farm",
+   "zone": "see ZAM",
+   "mob": "Open the ZAM link to see where it drops and pick where to farm it.",
+   "via": "manual"
+  },
+  {
+   "item_id": 47934,
+   "name": "Downy Kobold Fur",
+   "zam_item_id": -47934,
+   "action": "Farm",
+   "zone": "see ZAM",
+   "mob": "Open the ZAM link to see where it drops and pick where to farm it.",
+   "via": "manual"
+  },
+  {
+   "item_id": 47935,
+   "name": "Pristine Mephit Wing Veins",
+   "zam_item_id": -47935,
+   "action": "Farm",
+   "zone": "see ZAM",
+   "mob": "Open the ZAM link to see where it drops and pick where to farm it.",
+   "via": "manual"
+  },
+  {
+   "item_id": 47936,
+   "name": "Loam Tainted Spider Silk",
+   "zam_item_id": -47936,
+   "action": "Farm",
+   "zone": "see ZAM",
+   "mob": "Open the ZAM link to see where it drops and pick where to farm it.",
+   "via": "manual"
+  },
+  {
+   "item_id": 47937,
+   "name": "Loam Tainted Slime",
+   "zam_item_id": -47937,
+   "action": "Farm",
+   "zone": "see ZAM",
+   "mob": "Open the ZAM link to see where it drops and pick where to farm it.",
+   "via": "manual"
+  },
+  {
+   "item_id": 47945,
+   "name": "Loam Tainted Slime",
+   "zam_item_id": -47945,
+   "action": "Farm",
+   "zone": "see ZAM",
+   "mob": "Open the ZAM link to see where it drops and pick where to farm it.",
+   "via": "manual"
+  },
+  {
+   "item_id": 48163,
+   "name": "Immaculate Animal Pelt",
+   "zam_item_id": 75151,
+   "action": "Farm",
+   "zone": "77 zones",
+   "mob": "a flamemaster, a shock reaver, a molding superintendent (+1197 more)",
+   "via": "lucy"
+  },
+  {
+   "item_id": 48907,
+   "name": "Immaculate Marrow",
+   "zam_item_id": 77611,
+   "action": "Farm",
+   "zone": "27 zones",
+   "mob": "a Rallosian champion, a stonefist master, a Sebilisian hierophant (+367 more)",
+   "via": "lucy"
+  },
+  {
+   "item_id": 48908,
+   "name": "Immaculate Spinneret Fluid",
+   "zam_item_id": 77620,
+   "action": "Farm",
+   "zone": "28 zones",
+   "mob": "a Rallosian champion, a stonefist master, a Sebilisian hierophant (+387 more)",
+   "via": "lucy"
+  },
+  {
+   "item_id": 48956,
+   "name": "Spongy Loam",
+   "zam_item_id": 77580,
+   "action": "Farm",
+   "zone": "28 zones",
+   "mob": "a Rallosian champion, Tonkk the Axestopper, a stonefist master (+434 more)",
+   "via": "lucy"
+  },
+  {
+   "item_id": 49910,
+   "name": "Steely Antonican Ore",
+   "zam_item_id": 87087,
+   "action": "Vendor",
+   "zone": "2 zones",
+   "mob": "Kyrin Steelbone, Mar Sedder",
+   "via": "lucy"
+  },
+  {
+   "item_id": 49911,
+   "name": "Steely Northman Ore",
+   "zam_item_id": -49911,
+   "action": "Farm",
+   "zone": "see ZAM",
+   "mob": "Open the ZAM link to see where it drops and pick where to farm it.",
+   "via": "manual"
+  },
+  {
+   "item_id": 49912,
+   "name": "Steely Feir`Dal Mithril",
+   "zam_item_id": -49912,
+   "action": "Vendor",
+   "zone": "Kelethin (in Greater Faydark)",
+   "mob": "Merchant Niwiny @ -188, 136, 118, EQAtlas platform #17",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 49913,
+   "name": "Steely Koada`Dal Mithril",
+   "zam_item_id": -49913,
+   "action": "Farm",
+   "zone": "see ZAM",
+   "mob": "Open the ZAM link to see where it drops and pick where to farm it.",
+   "via": "manual"
+  },
+  {
+   "item_id": 49914,
+   "name": "Steely Brellium",
+   "zam_item_id": -49914,
+   "action": "Farm",
+   "zone": "see ZAM",
+   "mob": "Open the ZAM link to see where it drops and pick where to farm it.",
+   "via": "manual"
+  },
+  {
+   "item_id": 49915,
+   "name": "Steely Cold Iron",
+   "zam_item_id": -49915,
+   "action": "Farm",
+   "zone": "see ZAM",
+   "mob": "Open the ZAM link to see where it drops and pick where to farm it.",
+   "via": "manual"
+  },
+  {
+   "item_id": 49916,
+   "name": "Steely Rilsteel",
+   "zam_item_id": -49916,
+   "action": "Farm",
+   "zone": "see ZAM",
+   "mob": "Open the ZAM link to see where it drops and pick where to farm it.",
+   "via": "manual"
+  },
+  {
+   "item_id": 49917,
+   "name": "Steely Adamantite",
+   "zam_item_id": 87488,
+   "action": "Vendor",
+   "zone": "2 zones",
+   "mob": "Trista N`Ryt, Draan N`Ryt",
+   "via": "lucy"
+  },
+  {
+   "item_id": 49918,
+   "name": "Steely Iron",
+   "zam_item_id": -49918,
+   "action": "Farm",
+   "zone": "see ZAM",
+   "mob": "Open the ZAM link to see where it drops and pick where to farm it.",
+   "via": "manual"
+  },
+  {
+   "item_id": 49919,
+   "name": "Steely Mercurium",
+   "zam_item_id": -49919,
+   "action": "Farm",
+   "zone": "see ZAM",
+   "mob": "Open the ZAM link to see where it drops and pick where to farm it.",
+   "via": "manual"
+  },
+  {
+   "item_id": 49920,
+   "name": "Steely Fortified Bronze",
+   "zam_item_id": 87921,
+   "action": "Vendor",
+   "zone": "Ak'Anon",
+   "mob": "Clockwork SmithXIII, a clockwork miner",
+   "via": "lucy"
+  },
+  {
+   "item_id": 49921,
+   "name": "Steely Titanium",
+   "zam_item_id": -49921,
+   "action": "Farm",
+   "zone": "see ZAM",
+   "mob": "Open the ZAM link to see where it drops and pick where to farm it.",
+   "via": "manual"
+  },
+  {
+   "item_id": 49922,
+   "name": "Steely Skyiron",
+   "zam_item_id": 87052,
+   "action": "Vendor",
+   "zone": "Cabilis East",
+   "mob": "Smithy Zern",
+   "via": "lucy"
+  },
+  {
+   "item_id": 49923,
+   "name": "Steely Ancestral Acrylia",
+   "zam_item_id": -49923,
+   "action": "Farm",
+   "zone": "see ZAM",
+   "mob": "Open the ZAM link to see where it drops and pick where to farm it.",
+   "via": "manual"
+  },
+  {
+   "item_id": 49924,
+   "name": "Steely Valorite",
+   "zam_item_id": 87855,
+   "action": "Vendor",
+   "zone": "The Rathe Mountains 2.0",
+   "mob": "Zok Drup",
+   "via": "lucy"
+  },
+  {
+   "item_id": 49925,
+   "name": "Steely Crystalwing Ore",
+   "zam_item_id": 87629,
+   "action": "Vendor",
+   "zone": "Crescent Reach",
+   "mob": "Smith Yahya",
+   "via": "lucy"
+  },
+  {
+   "item_id": 55754,
+   "name": "Chimera Lion's Eye",
+   "zam_item_id": -55754,
+   "action": "Farm",
+   "zone": "Wall of Slaughter",
+   "mob": "an infernal chimera",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 55770,
+   "name": "Cracked Girplan Eye",
+   "zam_item_id": -55770,
+   "action": "Farm",
+   "zone": "Wall of Slaughter",
+   "mob": "a girplan",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 55778,
+   "name": "Scaled Dragorn Hide",
+   "zam_item_id": -55778,
+   "action": "Farm",
+   "zone": "Muramite Proving Grounds",
+   "mob": "a dragorn battlemaster, a dragorn sentinel",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 55779,
+   "name": "Singed Pyrilen Tongue",
+   "zam_item_id": -55779,
+   "action": "Farm",
+   "zone": "Riftseekers' Sanctum",
+   "mob": "a pyrilen slayfire",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 55780,
+   "name": "Flaming Pyrilen Tail",
+   "zam_item_id": -55780,
+   "action": "Farm",
+   "zone": "see ZAM",
+   "mob": "Open the ZAM link to see where it drops and pick where to farm it.",
+   "via": "manual"
+  },
+  {
+   "item_id": 55784,
+   "name": "Dark Discordling Tongue",
+   "zam_item_id": -55784,
+   "action": "Farm",
+   "zone": "Muramite Proving Grounds",
+   "mob": "a discordling enchainer, a discordling taskfiend",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 55785,
+   "name": "Bazu Toes",
+   "zam_item_id": -55785,
+   "action": "Farm",
+   "zone": "see ZAM",
+   "mob": "Open the ZAM link to see where it drops and pick where to farm it.",
+   "via": "manual"
+  },
+  {
+   "item_id": 55790,
+   "name": "Chimera Bull's Eye",
+   "zam_item_id": -55790,
+   "action": "Farm",
+   "zone": "see ZAM",
+   "mob": "Open the ZAM link to see where it drops and pick where to farm it.",
+   "via": "manual"
+  },
+  {
+   "item_id": 55803,
+   "name": "Ukun Spike",
+   "zam_item_id": -55803,
+   "action": "Farm",
+   "zone": "Dranik's Scar",
+   "mob": "an ukun, an ukun slaughterhound",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 55814,
+   "name": "Noc Tail",
+   "zam_item_id": -55814,
+   "action": "Farm",
+   "zone": "Dranik's Scar",
+   "mob": "a noc havocblade",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 55823,
+   "name": "Aneuk Eye",
+   "zam_item_id": -55823,
+   "action": "Farm",
+   "zone": "4 zones",
+   "mob": "an aneuk augur, an aneuk deacon, an elite aneuk darkdiviner (+7 more)",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 55825,
+   "name": "Blood-Filled Aneuk Heart",
+   "zam_item_id": -55825,
+   "action": "Farm",
+   "zone": "Muramite Proving Grounds",
+   "mob": "an elite aneuk fleshthreader",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 55829,
+   "name": "Slitted Ikaav Eye",
+   "zam_item_id": -55829,
+   "action": "Farm",
+   "zone": "4 zones",
+   "mob": "an elite ikaav bonekindler, an elite Ikaav Odiumate, an elite ikaav thoughtfouler",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 58024,
+   "name": "Bonding Agent",
+   "zam_item_id": -58024,
+   "action": "Quest",
+   "zone": "2 zones",
+   "mob": "Potter Safiya @ -1222, -1500, 14, Second floor of Crescent Reach sitting next to hut in front of Forge of Nokk, she is on find., Malkidiv U`Ycionuz @ -247, 212, 98, in the hold",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 58025,
+   "name": "Broken Wayfarer Plate",
+   "zam_item_id": -58025,
+   "action": "Quest",
+   "zone": "The Abysmal Sea",
+   "mob": "Malkidiv U`Ycionuz @ -247, 212, 98, in the hold",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 58027,
+   "name": "Chunk of Broken Taelosian Stone Worker",
+   "zam_item_id": -58027,
+   "action": "Farm",
+   "zone": "see ZAM",
+   "mob": "Open the ZAM link to see where it drops and pick where to farm it.",
+   "via": "manual"
+  },
+  {
+   "item_id": 58051,
+   "name": "Muramite Scale",
+   "zam_item_id": -58051,
+   "action": "Quest",
+   "zone": "The Abysmal Sea",
+   "mob": "Garald Samer @ 38, 125, 114",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 58060,
+   "name": "Ounce of Mild Acid",
+   "zam_item_id": -58060,
+   "action": "Quest",
+   "zone": "The Abysmal Sea",
+   "mob": "Uiyaniv Tu`Vrozix @ -190, 227, 98, in the hold",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 58062,
+   "name": "Ounce of Weak Snake Venom",
+   "zam_item_id": -58062,
+   "action": "Quest",
+   "zone": "The Abysmal Sea",
+   "mob": "Uiyaniv Tu`Vrozix @ -190, 227, 98, in the hold",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 58063,
+   "name": "Ounce of Weak Spider Venom",
+   "zam_item_id": -58063,
+   "action": "Quest",
+   "zone": "The Abysmal Sea",
+   "mob": "Uiyaniv Tu`Vrozix @ -190, 227, 98, in the hold",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 58069,
+   "name": "Receptacle Mold",
+   "zam_item_id": -58069,
+   "action": "Quest",
+   "zone": "The Abysmal Sea",
+   "mob": "Hiloan O`Yviania @ -243, 235, 98",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 58087,
+   "name": "Simple Belt Pattern",
+   "zam_item_id": -58087,
+   "action": "Quest",
+   "zone": "The Abysmal Sea",
+   "mob": "Tonlyei Lyhin @ 39, 146, 114",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 58110,
+   "name": "Simple Pants Pattern",
+   "zam_item_id": -58110,
+   "action": "Quest",
+   "zone": "The Abysmal Sea",
+   "mob": "Tonlyei Lyhin @ 39, 146, 114",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 58111,
+   "name": "Simple Paralytic",
+   "zam_item_id": -58111,
+   "action": "Quest",
+   "zone": "The Abysmal Sea",
+   "mob": "Viliani I`Xvoyt @ -211, 200, 98, in the hold",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 58115,
+   "name": "Simple Shirt Pattern",
+   "zam_item_id": -58115,
+   "action": "Quest",
+   "zone": "The Abysmal Sea",
+   "mob": "Tonlyei Lyhin @ 39, 146, 114",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 58120,
+   "name": "Simple Sock Pattern",
+   "zam_item_id": -58120,
+   "action": "Quest",
+   "zone": "The Abysmal Sea",
+   "mob": "Tonlyei Lyhin @ 39, 146, 114",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 58128,
+   "name": "Simple Thickener",
+   "zam_item_id": -58128,
+   "action": "Quest",
+   "zone": "The Abysmal Sea",
+   "mob": "Uiyaniv Tu`Vrozix @ -190, 227, 98, in the hold",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 58132,
+   "name": "Simple Wasting Poison",
+   "zam_item_id": -58132,
+   "action": "Quest",
+   "zone": "The Abysmal Sea",
+   "mob": "Viliani I`Xvoyt @ -211, 200, 98, in the hold",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 58134,
+   "name": "Small Block of Refined Taelosian Clay",
+   "zam_item_id": -58134,
+   "action": "Quest",
+   "zone": "The Abysmal Sea",
+   "mob": "Hiloan O`Yviania @ -243, 235, 98",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 58135,
+   "name": "Small Block of Scrap Clay",
+   "zam_item_id": -58135,
+   "action": "Quest",
+   "zone": "2 zones",
+   "mob": "Potter Safiya @ -1222, -1500, 14, Second floor of Crescent Reach sitting next to hut in front of Forge of Nokk, she is on find., Malkidiv U`Ycionuz @ -247, 212, 98, in the hold",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 58143,
+   "name": "Small Vial of Muramite Blood Distillate",
+   "zam_item_id": -58143,
+   "action": "Quest",
+   "zone": "The Abysmal Sea",
+   "mob": "Viliani I`Xvoyt @ -211, 200, 98, in the hold",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 58166,
+   "name": "Various Dyes",
+   "zam_item_id": -58166,
+   "action": "Quest",
+   "zone": "The Abysmal Sea",
+   "mob": "Garald Samer @ 38, 125, 114",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 58168,
+   "name": "Vial of Simple Solvent",
+   "zam_item_id": -58168,
+   "action": "Quest",
+   "zone": "The Abysmal Sea",
+   "mob": "Uiyaniv Tu`Vrozix @ -190, 227, 98, in the hold",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 58169,
+   "name": "Vial of Simple Suspension",
+   "zam_item_id": -58169,
+   "action": "Quest",
+   "zone": "The Abysmal Sea",
+   "mob": "Uiyaniv Tu`Vrozix @ -190, 227, 98, in the hold",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 58181,
+   "name": "Wayfarer Cap Pattern",
+   "zam_item_id": -58181,
+   "action": "Quest",
+   "zone": "The Abysmal Sea",
+   "mob": "Garald Samer @ 38, 125, 114",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 58184,
+   "name": "Wayfarer Crucible Mold",
+   "zam_item_id": -58184,
+   "action": "Quest",
+   "zone": "The Abysmal Sea",
+   "mob": "Hiloan O`Yviania @ -243, 235, 98",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 58185,
+   "name": "Wayfarer Dye",
+   "zam_item_id": -58185,
+   "action": "Quest",
+   "zone": "The Abysmal Sea",
+   "mob": "Malkidiv U`Ycionuz @ -247, 212, 98, in the hold",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 58189,
+   "name": "Wayfarer Gloves Pattern",
+   "zam_item_id": -58189,
+   "action": "Quest",
+   "zone": "The Abysmal Sea",
+   "mob": "Garald Samer @ 38, 125, 114",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 58202,
+   "name": "Wayfarer Pot Mold",
+   "zam_item_id": -58202,
+   "action": "Quest",
+   "zone": "The Abysmal Sea",
+   "mob": "Malkidiv U`Ycionuz @ -247, 212, 98, in the hold",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 58205,
+   "name": "Wayfarer Secret Anticoagulant",
+   "zam_item_id": -58205,
+   "action": "Quest",
+   "zone": "The Abysmal Sea",
+   "mob": "Viliani I`Xvoyt @ -211, 200, 98, in the hold",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 58206,
+   "name": "Wayfarer Secret Suspension",
+   "zam_item_id": -58206,
+   "action": "Quest",
+   "zone": "The Abysmal Sea",
+   "mob": "Viliani I`Xvoyt @ -211, 200, 98, in the hold",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 58215,
+   "name": "Wayfarer Symbol Pattern",
+   "zam_item_id": -58215,
+   "action": "Quest",
+   "zone": "The Abysmal Sea",
+   "mob": "Garald Samer @ 38, 125, 114",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 58221,
+   "name": "Yard of Rough Cloth",
+   "zam_item_id": -58221,
+   "action": "Quest",
+   "zone": "The Abysmal Sea",
+   "mob": "Tonlyei Lyhin @ 39, 146, 114",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 58224,
+   "name": "Wayfarer Liner Sketch",
+   "zam_item_id": -58224,
+   "action": "Quest",
+   "zone": "The Abysmal Sea",
+   "mob": "Hiloan O`Yviania @ -243, 235, 98",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 58225,
+   "name": "Wayfarer Wristguard Pattern",
+   "zam_item_id": -58225,
+   "action": "Quest",
+   "zone": "The Abysmal Sea",
+   "mob": "Garald Samer @ 38, 125, 114",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 60179,
+   "name": "Hynid Hair Strand",
+   "zam_item_id": -60179,
+   "action": "Farm",
+   "zone": "2 zones",
+   "mob": "a hynid, a hynid fleshripper",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 63824,
+   "name": "Medium Quality Hynid Hide",
+   "zam_item_id": -63824,
+   "action": "Farm",
+   "zone": "2 zones",
+   "mob": "a hynid fleshripper, a hynid ravager",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 63825,
+   "name": "Low Quality Hynid Hide",
+   "zam_item_id": -63825,
+   "action": "Farm",
+   "zone": "2 zones",
+   "mob": "a hynid fleshripper, a hynid ravager",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 63826,
+   "name": "Tattered Hynid Hide",
+   "zam_item_id": -63826,
+   "action": "Farm",
+   "zone": "Natimbi, the Broken Shores",
+   "mob": "a hynid fleshripper",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 63828,
+   "name": "Medium Quality Cragbeast Skin",
+   "zam_item_id": -63828,
+   "action": "Farm",
+   "zone": "2 zones",
+   "mob": "enraged maternal cragbeast, a flinty cragbeast",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 63830,
+   "name": "Damaged Cragbeast Skin",
+   "zam_item_id": -63830,
+   "action": "Farm",
+   "zone": "2 zones",
+   "mob": "flinty cragbeast, a flinty cragbeast",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 63833,
+   "name": "Tea Leaf Oil",
+   "zam_item_id": -63833,
+   "action": "Forage",
+   "zone": "20 zones",
+   "mob": "",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 65489,
+   "name": "Nifilik Egg",
+   "zam_item_id": -65489,
+   "action": "Forage",
+   "zone": "Gulf of Gunthak",
+   "mob": "",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 66921,
+   "name": "Brownscaled Selyrah Head",
+   "zam_item_id": -66921,
+   "action": "Farm",
+   "zone": "4 zones",
+   "mob": "a selyrah leaper, a selyrah scavenger, a selyrah stalker (+3 more)",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 66922,
+   "name": "Stonescaled Selyrah Head",
+   "zam_item_id": -66922,
+   "action": "Farm",
+   "zone": "2 zones",
+   "mob": "a subterranean selyrah, a diseased selyrah",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 66923,
+   "name": "Violetscaled Selyrah Head",
+   "zam_item_id": -66923,
+   "action": "Farm",
+   "zone": "3 zones",
+   "mob": "a wild selyrah, a grizzled tamed selyrah, a guard selyrah (+1 more)",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 66924,
+   "name": "Flamescaled Selyrah Head",
+   "zam_item_id": -66924,
+   "action": "Farm",
+   "zone": "Sepulcher East",
+   "mob": "a cave selyrah",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 66925,
+   "name": "Vinescaled Selyrah Head",
+   "zam_item_id": -66925,
+   "action": "Farm",
+   "zone": "5 zones",
+   "mob": "a selyrah logleaper, a wild selyrah, a selyrah plainstrider (+5 more)",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 66926,
+   "name": "Pale Grendlaen Head",
+   "zam_item_id": -66926,
+   "action": "Farm",
+   "zone": "4 zones",
+   "mob": "a grendlaen, a grendlaen scent tracker, a stealthy grendlaen (+5 more)",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 66927,
+   "name": "Fire Grendlaen Head",
+   "zam_item_id": -66927,
+   "action": "Farm",
+   "zone": "Beasts' Domain",
+   "mob": "a grendlaen pouncer",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 66928,
+   "name": "Rock Grendlaen Head",
+   "zam_item_id": -66928,
+   "action": "Farm",
+   "zone": "2 zones",
+   "mob": "a worntooth cub, a worntooth grendlaen, a worntooth matron (+2 more)",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 66930,
+   "name": "Forest Kangon Head",
+   "zam_item_id": -66930,
+   "action": "Farm",
+   "zone": "2 zones",
+   "mob": "a kangon verdantbeak, a verdantbeak cub, a breezerunner",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 66931,
+   "name": "Mountain Kangon Head",
+   "zam_item_id": -66931,
+   "action": "Farm",
+   "zone": "Windsong Sanctuary",
+   "mob": "a fluttering kangon",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 66932,
+   "name": "Furred Kangon Head",
+   "zam_item_id": -66932,
+   "action": "Farm",
+   "zone": "2 zones",
+   "mob": "an icebeak matriarch, an icebeak pup, a wind strider",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 66933,
+   "name": "Shore Goral Head",
+   "zam_item_id": -66933,
+   "action": "Farm",
+   "zone": "8 zones",
+   "mob": "a goral leafstalker, a famished goral, a ravenous goral (+9 more)",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 66934,
+   "name": "Flame Goral Head",
+   "zam_item_id": -66934,
+   "action": "Farm",
+   "zone": "Sepulcher East",
+   "mob": "a subterranean goral",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 66935,
+   "name": "Sunset Goral Head",
+   "zam_item_id": -66935,
+   "action": "Farm",
+   "zone": "2 zones",
+   "mob": "a goral hunter, a goral predator, a goral scavenger (+2 more)",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 66936,
+   "name": "Parasitic Scavenger Head",
+   "zam_item_id": -66936,
+   "action": "Farm",
+   "zone": "5 zones",
+   "mob": "Indigestion, a wastewater scavenger, a blistering shade (+5 more)",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 66975,
+   "name": "Durable Clay Mixture",
+   "zam_item_id": -66975,
+   "action": "Quest",
+   "zone": "Sarith, City of Tides",
+   "mob": "Marius Lenn @ , Hail to receive Durable Clay for Mercenary Roster quest.",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 66980,
+   "name": "Prowler Pelt",
+   "zam_item_id": -66980,
+   "action": "Farm",
+   "zone": "see ZAM",
+   "mob": "Open the ZAM link to see where it drops and pick where to farm it.",
+   "via": "manual"
+  },
+  {
+   "item_id": 67468,
+   "name": "Shrunken Skull",
+   "zam_item_id": -67468,
+   "action": "Farm",
+   "zone": "2 zones",
+   "mob": "an aneuk glyphcaller, an aneuk ebonspirit, an aneuk fleshweaver",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 67627,
+   "name": "Laurion's Icicle of Legacy",
+   "zam_item_id": 147603,
+   "action": "Vendor",
+   "zone": "Laurion Inn",
+   "mob": "a confused patron",
+   "via": "lucy"
+  },
+  {
+   "item_id": 72020,
+   "name": "Ruined Murkglider Skin",
+   "zam_item_id": -72020,
+   "action": "Farm",
+   "zone": "6 zones",
+   "mob": "a murkglider souldrifter, a murkglider, a murkglider slinker (+4 more)",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 72021,
+   "name": "Damaged Murkglider Skin",
+   "zam_item_id": -72021,
+   "action": "Farm",
+   "zone": "3 zones",
+   "mob": "a murkglider souldrifter, a murkglider, a murkglider wanderer",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 72022,
+   "name": "Murkglider Skin",
+   "zam_item_id": -72022,
+   "action": "Farm",
+   "zone": "3 zones",
+   "mob": "a murkglider souldrifter, a murkglider, a murkglider wanderer (+1 more)",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 72023,
+   "name": "Pristine Murkglider Skin",
+   "zam_item_id": -72023,
+   "action": "Farm",
+   "zone": "4 zones",
+   "mob": "a murkglider souldrifter, a murkglider lifereaper, a murkglider stalker (+1 more)",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 72027,
+   "name": "Ruined Feran Hide",
+   "zam_item_id": -72027,
+   "action": "Farm",
+   "zone": "2 zones",
+   "mob": "a bloodthirsty feran, a Stalking Feran",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 72028,
+   "name": "Damaged Feran Hide",
+   "zam_item_id": -72028,
+   "action": "Farm",
+   "zone": "Korafax, Home of the Riders",
+   "mob": "a bloodthirsty feran",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 72031,
+   "name": "Pristine Feran Hide",
+   "zam_item_id": -72031,
+   "action": "Farm",
+   "zone": "2 zones",
+   "mob": "a bloodthirsty feran, a Stalking Feran",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 72033,
+   "name": "Gelidran Ice",
+   "zam_item_id": 32273,
+   "action": "Farm",
+   "zone": "Riftseekers' Sanctum",
+   "mob": "a gelidran icedagger, a gelidran iceshadow, a gelidran frostblade (+6 more)",
+   "via": "lucy"
+  },
+  {
+   "item_id": 72059,
+   "name": "Bazu Heart",
+   "zam_item_id": -72059,
+   "action": "Farm",
+   "zone": "Korafax, Home of the Riders",
+   "mob": "a bazu pulverizer, Bazu Warsmasher",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 72060,
+   "name": "Feran Hide",
+   "zam_item_id": -72060,
+   "action": "Farm",
+   "zone": "Korafax, Home of the Riders",
+   "mob": "a bloodthirsty feran",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 72065,
+   "name": "Discordling Dust",
+   "zam_item_id": -72065,
+   "action": "Farm",
+   "zone": "see ZAM",
+   "mob": "Open the ZAM link to see where it drops and pick where to farm it.",
+   "via": "manual"
+  },
+  {
+   "item_id": 72066,
+   "name": "Pyrilen Blood",
+   "zam_item_id": -72066,
+   "action": "Farm",
+   "zone": "see ZAM",
+   "mob": "Open the ZAM link to see where it drops and pick where to farm it.",
+   "via": "manual"
+  },
+  {
+   "item_id": 72070,
+   "name": "Chimera Poison Sac",
+   "zam_item_id": -72070,
+   "action": "Farm",
+   "zone": "see ZAM",
+   "mob": "Open the ZAM link to see where it drops and pick where to farm it.",
+   "via": "manual"
+  },
+  {
+   "item_id": 72072,
+   "name": "Girplan Spinal Fluid",
+   "zam_item_id": -72072,
+   "action": "Farm",
+   "zone": "see ZAM",
+   "mob": "Open the ZAM link to see where it drops and pick where to farm it.",
+   "via": "manual"
+  },
+  {
+   "item_id": 72073,
+   "name": "Gelidran Blood",
+   "zam_item_id": -72073,
+   "action": "Farm",
+   "zone": "see ZAM",
+   "mob": "Open the ZAM link to see where it drops and pick where to farm it.",
+   "via": "manual"
+  },
+  {
+   "item_id": 72074,
+   "name": "Discordant Ooze",
+   "zam_item_id": -72074,
+   "action": "Farm",
+   "zone": "see ZAM",
+   "mob": "Open the ZAM link to see where it drops and pick where to farm it.",
+   "via": "manual"
+  },
+  {
+   "item_id": 72075,
+   "name": "Discordling Spinal Fluid",
+   "zam_item_id": -72075,
+   "action": "Farm",
+   "zone": "see ZAM",
+   "mob": "Open the ZAM link to see where it drops and pick where to farm it.",
+   "via": "manual"
+  },
+  {
+   "item_id": 72076,
+   "name": "Pyrilen Heart Blood",
+   "zam_item_id": -72076,
+   "action": "Farm",
+   "zone": "Riftseekers' Sanctum",
+   "mob": "a pyrilen flameshard",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 72079,
+   "name": "Girplan Liver",
+   "zam_item_id": -72079,
+   "action": "Farm",
+   "zone": "see ZAM",
+   "mob": "Open the ZAM link to see where it drops and pick where to farm it.",
+   "via": "manual"
+  },
+  {
+   "item_id": 72080,
+   "name": "Elder Chimera Poison Sac",
+   "zam_item_id": -72080,
+   "action": "Farm",
+   "zone": "see ZAM",
+   "mob": "Open the ZAM link to see where it drops and pick where to farm it.",
+   "via": "manual"
+  },
+  {
+   "item_id": 72082,
+   "name": "Pyrilen Brain",
+   "zam_item_id": -72082,
+   "action": "Farm",
+   "zone": "Wall of Slaughter",
+   "mob": "an infernal chimera",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 72083,
+   "name": "Gelidran Heart Blood",
+   "zam_item_id": -72083,
+   "action": "Farm",
+   "zone": "see ZAM",
+   "mob": "Open the ZAM link to see where it drops and pick where to farm it.",
+   "via": "manual"
+  },
+  {
+   "item_id": 72084,
+   "name": "Feran Brain",
+   "zam_item_id": -72084,
+   "action": "Farm",
+   "zone": "see ZAM",
+   "mob": "Open the ZAM link to see where it drops and pick where to farm it.",
+   "via": "manual"
+  },
+  {
+   "item_id": 72188,
+   "name": "Tanned Ruined Feran Hide",
+   "zam_item_id": -72188,
+   "action": "Farm",
+   "zone": "Dranik's Scar",
+   "mob": "a dragorn commoner, a dragorn peon",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 72189,
+   "name": "Tanned Damaged Feran Hide",
+   "zam_item_id": -72189,
+   "action": "Farm",
+   "zone": "Dranik's Scar",
+   "mob": "a dragorn peon",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 72190,
+   "name": "Tanned Feran Hide",
+   "zam_item_id": -72190,
+   "action": "Farm",
+   "zone": "2 zones",
+   "mob": "a dragorn commoner, a dragorn peon, an Urok",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 72191,
+   "name": "Tanned Pristine Feran Hide",
+   "zam_item_id": -72191,
+   "action": "Farm",
+   "zone": "see ZAM",
+   "mob": "Open the ZAM link to see where it drops and pick where to farm it.",
+   "via": "manual"
+  },
+  {
+   "item_id": 76873,
+   "name": "Distilled Grade A Nigriventer Venom",
+   "zam_item_id": -76873,
+   "action": "Farm",
+   "zone": "4 zones",
+   "mob": "a Bixie impaler, an arachnid harrower, a Slydon greenhorn (+2 more)",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 76874,
+   "name": "Distilled Grade A Gormar Venom",
+   "zam_item_id": -76874,
+   "action": "Farm",
+   "zone": "see ZAM",
+   "mob": "Open the ZAM link to see where it drops and pick where to farm it.",
+   "via": "manual"
+  },
+  {
+   "item_id": 76886,
+   "name": "Consigned Stylized Sealed Poison Vial",
+   "zam_item_id": -76886,
+   "action": "Farm",
+   "zone": "see ZAM",
+   "mob": "Open the ZAM link to see where it drops and pick where to farm it.",
+   "via": "manual"
+  },
+  {
+   "item_id": 76913,
+   "name": "Tainted Muscimol",
+   "zam_item_id": -76913,
+   "action": "Farm",
+   "zone": "Tempest Temple",
+   "mob": "a sea goblin warrior",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 76914,
+   "name": "Tainted Oleander",
+   "zam_item_id": -76914,
+   "action": "Farm",
+   "zone": "see ZAM",
+   "mob": "Open the ZAM link to see where it drops and pick where to farm it.",
+   "via": "manual"
+  },
+  {
+   "item_id": 76915,
+   "name": "Tainted Larkspur",
+   "zam_item_id": -76915,
+   "action": "Farm",
+   "zone": "Tempest Temple",
+   "mob": "a sea naga stormcaller",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 76916,
+   "name": "Tainted Caladium",
+   "zam_item_id": -76916,
+   "action": "Farm",
+   "zone": "Brother Island",
+   "mob": "a tasselvine",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 76917,
+   "name": "Tainted Laburnum",
+   "zam_item_id": -76917,
+   "action": "Farm",
+   "zone": "see ZAM",
+   "mob": "Open the ZAM link to see where it drops and pick where to farm it.",
+   "via": "manual"
+  },
+  {
+   "item_id": 76918,
+   "name": "Tainted Privet",
+   "zam_item_id": -76918,
+   "action": "Farm",
+   "zone": "3 zones",
+   "mob": "a Bixie impaler, an indagator materia, a sea goblin shaman (+2 more)",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 76919,
+   "name": "Tainted Delphinium",
+   "zam_item_id": -76919,
+   "action": "Farm",
+   "zone": "2 zones",
+   "mob": "a Slydon miner, a sea goblin warrior",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 77684,
+   "name": "Grizzly Bear Skull",
+   "zam_item_id": -77684,
+   "action": "Forage",
+   "zone": "15 zones",
+   "mob": "",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 77685,
+   "name": "Polar Bear Skull",
+   "zam_item_id": -77685,
+   "action": "Forage",
+   "zone": "3 zones",
+   "mob": "",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 77686,
+   "name": "Black Bear Skull",
+   "zam_item_id": -77686,
+   "action": "Forage",
+   "zone": "5 zones",
+   "mob": "",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 77687,
+   "name": "Panda Bear Skull",
+   "zam_item_id": -77687,
+   "action": "Forage",
+   "zone": "Stonebrunt Mountains",
+   "mob": "",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 77688,
+   "name": "Gray Wolf Skull",
+   "zam_item_id": -77688,
+   "action": "Forage",
+   "zone": "9 zones",
+   "mob": "",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 77689,
+   "name": "Fox Skull",
+   "zam_item_id": -77689,
+   "action": "Forage",
+   "zone": "4 zones",
+   "mob": "",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 77690,
+   "name": "Rabbit Skull",
+   "zam_item_id": -77690,
+   "action": "Forage",
+   "zone": "4 zones",
+   "mob": "",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 77691,
+   "name": "Tuft of Grizzly Bear Fur",
+   "zam_item_id": -77691,
+   "action": "Forage",
+   "zone": "20 zones",
+   "mob": "",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 77692,
+   "name": "Tuft of Polar Bear Fur",
+   "zam_item_id": -77692,
+   "action": "Forage",
+   "zone": "3 zones",
+   "mob": "",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 77693,
+   "name": "Tuft of Black Bear Fur",
+   "zam_item_id": -77693,
+   "action": "Forage",
+   "zone": "8 zones",
+   "mob": "",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 77694,
+   "name": "Tuft of Panda Bear Fur",
+   "zam_item_id": -77694,
+   "action": "Forage",
+   "zone": "Stonebrunt Mountains",
+   "mob": "",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 77695,
+   "name": "Tuft of Gray Wolf Fur",
+   "zam_item_id": -77695,
+   "action": "Forage",
+   "zone": "12 zones",
+   "mob": "",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 77696,
+   "name": "Tuft of Fox Fur",
+   "zam_item_id": -77696,
+   "action": "Forage",
+   "zone": "4 zones",
+   "mob": "",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 77697,
+   "name": "Tuft of Rabbit Fur",
+   "zam_item_id": -77697,
+   "action": "Forage",
+   "zone": "4 zones",
+   "mob": "",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 79481,
+   "name": "Fractured Pottery",
+   "zam_item_id": -79481,
+   "action": "Farm",
+   "zone": "see ZAM",
+   "mob": "Open the ZAM link to see where it drops and pick where to farm it.",
+   "via": "manual"
+  },
+  {
+   "item_id": 79483,
+   "name": "Damaged Artwork",
+   "zam_item_id": -79483,
+   "action": "Farm",
+   "zone": "see ZAM",
+   "mob": "Open the ZAM link to see where it drops and pick where to farm it.",
+   "via": "manual"
+  },
+  {
+   "item_id": 81133,
+   "name": "Black Powder Pouch",
+   "zam_item_id": -81133,
+   "action": "Farm",
+   "zone": "31 zones",
+   "mob": "a grimling arcanist, a spirit guard, a high elf sentry (+53 more)",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 81994,
+   "name": "Animal Venom",
+   "zam_item_id": -81994,
+   "action": "Farm",
+   "zone": "25 zones",
+   "mob": "a half elf guard, a high elf guard, a high elf wizard (+39 more)",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 87355,
+   "name": "Wild Harvest Cut",
+   "zam_item_id": 0,
+   "action": "Farm",
+   "zone": "2 zones",
+   "mob": "a badger, a bear, a caiman (+3 more)",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 87361,
+   "name": "Astral Star Fruit",
+   "zam_item_id": 0,
+   "action": "Farm",
+   "zone": "6 zones",
+   "mob": "a scalewrought artificer, a scalewrought craftsman, a scalewrought curator (+106 more)",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 88113,
+   "name": "Recluse Spider Fang",
+   "zam_item_id": -88113,
+   "action": "Farm",
+   "zone": "Goru`kar Mesa",
+   "mob": "a cave recluse, a large cave recluse",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 88114,
+   "name": "Wolf Canine",
+   "zam_item_id": -88114,
+   "action": "Farm",
+   "zone": "see ZAM",
+   "mob": "Open the ZAM link to see where it drops and pick where to farm it.",
+   "via": "manual"
+  },
+  {
+   "item_id": 88115,
+   "name": "Supple Wolf Pelt",
+   "zam_item_id": -88115,
+   "action": "Farm",
+   "zone": "see ZAM",
+   "mob": "Open the ZAM link to see where it drops and pick where to farm it.",
+   "via": "manual"
+  },
+  {
+   "item_id": 97194,
+   "name": "Faceted Lightstone",
+   "zam_item_id": -97194,
+   "action": "Farm",
+   "zone": "2 zones",
+   "mob": "a blightfire witchlamp, a windwillow wisp",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 97753,
+   "name": "Fine Green Perfume Bottle Sketch",
+   "zam_item_id": -97753,
+   "action": "Farm",
+   "zone": "see ZAM",
+   "mob": "Open the ZAM link to see where it drops and pick where to farm it.",
+   "via": "manual"
+  },
+  {
+   "item_id": 98253,
+   "name": "Broken Simple Plate",
+   "zam_item_id": -98253,
+   "action": "Quest",
+   "zone": "Crescent Reach",
+   "mob": "Potter Safiya @ -1222, -1500, 14, Second floor of Crescent Reach sitting next to hut in front of Forge of Nokk, she is on find.",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 98273,
+   "name": "Simple Dye",
+   "zam_item_id": -98273,
+   "action": "Quest",
+   "zone": "Crescent Reach",
+   "mob": "Potter Safiya @ -1222, -1500, 14, Second floor of Crescent Reach sitting next to hut in front of Forge of Nokk, she is on find.",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 98285,
+   "name": "Simple Pot Mold",
+   "zam_item_id": -98285,
+   "action": "Quest",
+   "zone": "Crescent Reach",
+   "mob": "Potter Safiya @ -1222, -1500, 14, Second floor of Crescent Reach sitting next to hut in front of Forge of Nokk, she is on find.",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 111919,
+   "name": "Glossy Antonican Ore",
+   "zam_item_id": 99924,
+   "action": "Vendor",
+   "zone": "Argath, Bastion of Illdaera",
+   "mob": "Cultural Scholar Fahst",
+   "via": "lucy"
+  },
+  {
+   "item_id": 111920,
+   "name": "Glossy Northman Ore",
+   "zam_item_id": -111920,
+   "action": "Vendor",
+   "zone": "Argath, Bastion of Illdaera",
+   "mob": "Cultural Scholar Fahst @ 170, 527, 9",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 111921,
+   "name": "Glossy Feir`Dal Mithril",
+   "zam_item_id": -111921,
+   "action": "Vendor",
+   "zone": "Argath, Bastion of Illdaera",
+   "mob": "Cultural Scholar Fahst @ 170, 527, 9",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 111922,
+   "name": "Glossy Koada`Dal Mithril",
+   "zam_item_id": -111922,
+   "action": "Vendor",
+   "zone": "Argath, Bastion of Illdaera",
+   "mob": "Cultural Scholar Fahst @ 170, 527, 9",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 111923,
+   "name": "Glossy Brellium",
+   "zam_item_id": -111923,
+   "action": "Vendor",
+   "zone": "Argath, Bastion of Illdaera",
+   "mob": "Cultural Scholar Fahst @ 170, 527, 9",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 111924,
+   "name": "Glossy Cold Iron",
+   "zam_item_id": -111924,
+   "action": "Vendor",
+   "zone": "Argath, Bastion of Illdaera",
+   "mob": "Cultural Scholar Fahst @ 170, 527, 9",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 111925,
+   "name": "Glossy Rilsteel",
+   "zam_item_id": -111925,
+   "action": "Vendor",
+   "zone": "Argath, Bastion of Illdaera",
+   "mob": "Cultural Scholar Fahst @ 170, 527, 9",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 111926,
+   "name": "Glossy Adamantite",
+   "zam_item_id": 99931,
+   "action": "Vendor",
+   "zone": "Argath, Bastion of Illdaera",
+   "mob": "Cultural Scholar Fahst",
+   "via": "lucy"
+  },
+  {
+   "item_id": 111927,
+   "name": "Glossy Iron",
+   "zam_item_id": -111927,
+   "action": "Vendor",
+   "zone": "Argath, Bastion of Illdaera",
+   "mob": "Cultural Scholar Fahst @ 170, 527, 9",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 111928,
+   "name": "Glossy Mercurium",
+   "zam_item_id": -111928,
+   "action": "Vendor",
+   "zone": "Argath, Bastion of Illdaera",
+   "mob": "Cultural Scholar Fahst @ 170, 527, 9",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 111929,
+   "name": "Glossy Fortified Bronze",
+   "zam_item_id": 99934,
+   "action": "Vendor",
+   "zone": "Argath, Bastion of Illdaera",
+   "mob": "Cultural Scholar Fahst",
+   "via": "lucy"
+  },
+  {
+   "item_id": 111930,
+   "name": "Glossy Titanium",
+   "zam_item_id": -111930,
+   "action": "Vendor",
+   "zone": "Argath, Bastion of Illdaera",
+   "mob": "Cultural Scholar Fahst @ 170, 527, 9",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 111931,
+   "name": "Glossy Skyiron",
+   "zam_item_id": 99936,
+   "action": "Vendor",
+   "zone": "Argath, Bastion of Illdaera",
+   "mob": "Cultural Scholar Fahst",
+   "via": "lucy"
+  },
+  {
+   "item_id": 111932,
+   "name": "Glossy Ancestral Acrylia",
+   "zam_item_id": -111932,
+   "action": "Vendor",
+   "zone": "Argath, Bastion of Illdaera",
+   "mob": "Cultural Scholar Fahst @ 170, 527, 9",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 111933,
+   "name": "Glossy Valorite",
+   "zam_item_id": -111933,
+   "action": "Vendor",
+   "zone": "Argath, Bastion of Illdaera",
+   "mob": "Cultural Scholar Fahst @ 170, 527, 9",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 111934,
+   "name": "Glossy Crystalwing Ore",
+   "zam_item_id": 99939,
+   "action": "Vendor",
+   "zone": "Argath, Bastion of Illdaera",
+   "mob": "Cultural Scholar Fahst",
+   "via": "lucy"
+  },
+  {
+   "item_id": 112603,
+   "name": "Exotic Animal Pelt",
+   "zam_item_id": 98704,
+   "action": "Farm",
+   "zone": "24 zones",
+   "mob": "a trooper, an Argathian spelltamer, an abandoned naeya (+623 more)",
+   "via": "lucy"
+  },
+  {
+   "item_id": 112606,
+   "name": "Exotic Marrow",
+   "zam_item_id": 98722,
+   "action": "Farm",
+   "zone": "16 zones",
+   "mob": "a trooper, Keramar the Naeya, a greedy looter (+400 more)",
+   "via": "lucy"
+  },
+  {
+   "item_id": 112607,
+   "name": "Exotic Spinneret Fluid",
+   "zam_item_id": 98705,
+   "action": "Farm",
+   "zone": "17 zones",
+   "mob": "a trooper, a greedy looter, a hungry thief (+399 more)",
+   "via": "lucy"
+  },
+  {
+   "item_id": 112608,
+   "name": "Mysterious Loam",
+   "zam_item_id": 98639,
+   "action": "Farm",
+   "zone": "24 zones",
+   "mob": "a trooper, a greedy looter, a hungry thief (+545 more)",
+   "via": "lucy"
+  },
+  {
+   "item_id": 123500,
+   "name": "Fantastic Animal Pelt",
+   "zam_item_id": 90101,
+   "action": "Farm",
+   "zone": "47 zones",
+   "mob": "Cliknar Ravager, Sirana, the Knife Mistress, a preoccupied scholar (+766 more)",
+   "via": "lucy"
+  },
+  {
+   "item_id": 123503,
+   "name": "Fantastic Marrow",
+   "zam_item_id": 93733,
+   "action": "Farm",
+   "zone": "8 zones",
+   "mob": "Bielaisk, a spellsword guardian, a candy hoarder (+81 more)",
+   "via": "lucy"
+  },
+  {
+   "item_id": 123504,
+   "name": "Fantastic Spinneret Fluid",
+   "zam_item_id": 93993,
+   "action": "Farm",
+   "zone": "8 zones",
+   "mob": "Mooto - HoT, Hans, a funnelweb spider - HoT Upper Floors - 1 (+78 more)",
+   "via": "lucy"
+  },
+  {
+   "item_id": 124637,
+   "name": "Distilled Grade C Nigriventer Venom",
+   "zam_item_id": -124637,
+   "action": "Farm",
+   "zone": "3 zones",
+   "mob": "a high elf wizard, a Nitore guard, a pit spider",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 124638,
+   "name": "Distilled Grade C Gormar Venom",
+   "zam_item_id": -124638,
+   "action": "Farm",
+   "zone": "12 zones",
+   "mob": "a Runnyeye raider, a Bixie impaler, a sneaky honey slurper (+12 more)",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 124650,
+   "name": "Consigned Adorned Sealed Poison Vial",
+   "zam_item_id": -124650,
+   "action": "Farm",
+   "zone": "see ZAM",
+   "mob": "Open the ZAM link to see where it drops and pick where to farm it.",
+   "via": "manual"
+  },
+  {
+   "item_id": 124652,
+   "name": "Distilled Grade B Nigriventer Venom",
+   "zam_item_id": -124652,
+   "action": "Farm",
+   "zone": "2 zones",
+   "mob": "a sea goblin warrior, a Nitore guard",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 124653,
+   "name": "Distilled Grade B Gormar Venom",
+   "zam_item_id": -124653,
+   "action": "Farm",
+   "zone": "2 zones",
+   "mob": "a sea goblin warrior, a Nitore guard",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 124665,
+   "name": "Consigned Ornate Sealed Poison Vial",
+   "zam_item_id": -124665,
+   "action": "Farm",
+   "zone": "see ZAM",
+   "mob": "Open the ZAM link to see where it drops and pick where to farm it.",
+   "via": "manual"
+  },
+  {
+   "item_id": 127069,
+   "name": "Planar Scorched Flail Ornament Sketch",
+   "zam_item_id": -127069,
+   "action": "Vendor",
+   "zone": "Argath, Bastion of Illdaera",
+   "mob": "Potter Yogen @ 182, 516, 9",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 127071,
+   "name": "Planar Scorched Combat Staff Ornament Sketch",
+   "zam_item_id": -127071,
+   "action": "Vendor",
+   "zone": "Argath, Bastion of Illdaera",
+   "mob": "Potter Yogen @ 182, 516, 9",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 127073,
+   "name": "Planar Scorched Bladed Mace Ornament Sketch",
+   "zam_item_id": -127073,
+   "action": "Vendor",
+   "zone": "Argath, Bastion of Illdaera",
+   "mob": "Potter Yogen @ 182, 516, 9",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 127076,
+   "name": "Planar Scorched Glaive Ornament Sketch",
+   "zam_item_id": -127076,
+   "action": "Vendor",
+   "zone": "Argath, Bastion of Illdaera",
+   "mob": "Potter Yogen @ 182, 516, 9",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 127078,
+   "name": "Planar Scorched Dueling Blade Ornament Sketch",
+   "zam_item_id": -127078,
+   "action": "Vendor",
+   "zone": "Argath, Bastion of Illdaera",
+   "mob": "Potter Yogen @ 182, 516, 9",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 127080,
+   "name": "Planar Scorched Ranseur Ornament Sketch",
+   "zam_item_id": -127080,
+   "action": "Vendor",
+   "zone": "Argath, Bastion of Illdaera",
+   "mob": "Potter Yogen @ 182, 516, 9",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 127081,
+   "name": "Planar Scorched Cat Claws Ornament Sketch",
+   "zam_item_id": -127081,
+   "action": "Vendor",
+   "zone": "Argath, Bastion of Illdaera",
+   "mob": "Potter Yogen @ 182, 516, 9",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 127082,
+   "name": "Planar Scorched Buckler Ornament Sketch",
+   "zam_item_id": -127082,
+   "action": "Vendor",
+   "zone": "Argath, Bastion of Illdaera",
+   "mob": "Potter Yogen @ 182, 516, 9",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 127084,
+   "name": "Planar Scorched Greatbow Ornament Sketch",
+   "zam_item_id": -127084,
+   "action": "Vendor",
+   "zone": "Argath, Bastion of Illdaera",
+   "mob": "Potter Yogen @ 182, 516, 9",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 127135,
+   "name": "Staff of Transcendence Ornament Sketch",
+   "zam_item_id": -127135,
+   "action": "Vendor",
+   "zone": "Argath, Bastion of Illdaera",
+   "mob": "Potter Yogen @ 182, 516, 9",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 127136,
+   "name": "Jagged Onyx Staff Ornament Sketch",
+   "zam_item_id": -127136,
+   "action": "Vendor",
+   "zone": "Argath, Bastion of Illdaera",
+   "mob": "Potter Yogen @ 182, 516, 9",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 127138,
+   "name": "Black Handled Bonebreaker Ornament Sketch",
+   "zam_item_id": -127138,
+   "action": "Vendor",
+   "zone": "Argath, Bastion of Illdaera",
+   "mob": "Potter Yogen @ 182, 516, 9",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 127139,
+   "name": "Short Sword of the Ykesha Ornament Sketch",
+   "zam_item_id": -127139,
+   "action": "Vendor",
+   "zone": "Argath, Bastion of Illdaera",
+   "mob": "Potter Yogen @ 182, 516, 9",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 127140,
+   "name": "Wurmslayer Ornament Sketch",
+   "zam_item_id": -127140,
+   "action": "Vendor",
+   "zone": "Argath, Bastion of Illdaera",
+   "mob": "Potter Yogen @ 182, 516, 9",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 127141,
+   "name": "Darkblade of the Warlord Ornament Sketch",
+   "zam_item_id": -127141,
+   "action": "Vendor",
+   "zone": "Argath, Bastion of Illdaera",
+   "mob": "Potter Yogen @ 182, 516, 9",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 127142,
+   "name": "The Sword of Ssraeshza Ornament Sketch",
+   "zam_item_id": -127142,
+   "action": "Vendor",
+   "zone": "Argath, Bastion of Illdaera",
+   "mob": "Potter Yogen @ 182, 516, 9",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 127143,
+   "name": "Great Axe of Twin Flames Ornament Sketch",
+   "zam_item_id": -127143,
+   "action": "Vendor",
+   "zone": "Argath, Bastion of Illdaera",
+   "mob": "Potter Yogen @ 182, 516, 9",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 127144,
+   "name": "Sister's Opulent Backstabber Ornament Sketch",
+   "zam_item_id": -127144,
+   "action": "Vendor",
+   "zone": "Argath, Bastion of Illdaera",
+   "mob": "Potter Yogen @ 182, 516, 9",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 127145,
+   "name": "Brightwood Spear Ornament Sketch",
+   "zam_item_id": -127145,
+   "action": "Vendor",
+   "zone": "Argath, Bastion of Illdaera",
+   "mob": "Potter Yogen @ 182, 516, 9",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 127146,
+   "name": "Vyledorinajirnak Ornament Sketch",
+   "zam_item_id": -127146,
+   "action": "Vendor",
+   "zone": "Argath, Bastion of Illdaera",
+   "mob": "Potter Yogen @ 182, 516, 9",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 127147,
+   "name": "Glowing Black Stone Ornament Sketch",
+   "zam_item_id": -127147,
+   "action": "Vendor",
+   "zone": "Argath, Bastion of Illdaera",
+   "mob": "Potter Yogen @ 182, 516, 9",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 127148,
+   "name": "Aegis of Blackscales Ornament Sketch",
+   "zam_item_id": -127148,
+   "action": "Vendor",
+   "zone": "Argath, Bastion of Illdaera",
+   "mob": "Potter Yogen @ 182, 516, 9",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 127149,
+   "name": "Sarnak Battle Shield Ornament Sketch",
+   "zam_item_id": -127149,
+   "action": "Vendor",
+   "zone": "Argath, Bastion of Illdaera",
+   "mob": "Potter Yogen @ 182, 516, 9",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 127150,
+   "name": "Transient Bow of Solar Winds Ornament Sketch",
+   "zam_item_id": -127150,
+   "action": "Vendor",
+   "zone": "Argath, Bastion of Illdaera",
+   "mob": "Potter Yogen @ 182, 516, 9",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 133968,
+   "name": "Luminescent Antonican Ore",
+   "zam_item_id": 105199,
+   "action": "Vendor",
+   "zone": "2 zones",
+   "mob": "Craftkeeper Irus Tindlefoot, Mercator Acello",
+   "via": "lucy"
+  },
+  {
+   "item_id": 133969,
+   "name": "Luminescent Northman Ore",
+   "zam_item_id": -133969,
+   "action": "Vendor",
+   "zone": "Shard's Landing",
+   "mob": "Craftkeeper Irus Tindlefoot @ 195, -73, 6",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 133970,
+   "name": "Luminescent Feir`Dal Mithril",
+   "zam_item_id": -133970,
+   "action": "Vendor",
+   "zone": "Shard's Landing",
+   "mob": "Craftkeeper Irus Tindlefoot @ 195, -73, 6",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 133971,
+   "name": "Luminescent Koada`Dal Mithril",
+   "zam_item_id": -133971,
+   "action": "Vendor",
+   "zone": "Shard's Landing",
+   "mob": "Craftkeeper Irus Tindlefoot @ 195, -73, 6",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 133972,
+   "name": "Luminescent Brellium",
+   "zam_item_id": -133972,
+   "action": "Vendor",
+   "zone": "Shard's Landing",
+   "mob": "Craftkeeper Irus Tindlefoot @ 195, -73, 6",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 133973,
+   "name": "Luminescent Cold Iron",
+   "zam_item_id": -133973,
+   "action": "Vendor",
+   "zone": "Shard's Landing",
+   "mob": "Craftkeeper Irus Tindlefoot @ 195, -73, 6",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 133974,
+   "name": "Luminescent Rilsteel",
+   "zam_item_id": -133974,
+   "action": "Vendor",
+   "zone": "Shard's Landing",
+   "mob": "Craftkeeper Irus Tindlefoot @ 195, -73, 6",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 133975,
+   "name": "Luminescent Adamantite",
+   "zam_item_id": -133975,
+   "action": "Vendor",
+   "zone": "Shard's Landing",
+   "mob": "Craftkeeper Irus Tindlefoot @ 195, -73, 6",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 133976,
+   "name": "Luminescent Iron",
+   "zam_item_id": -133976,
+   "action": "Vendor",
+   "zone": "Shard's Landing",
+   "mob": "Craftkeeper Irus Tindlefoot @ 195, -73, 6",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 133977,
+   "name": "Luminescent Mercurium",
+   "zam_item_id": -133977,
+   "action": "Vendor",
+   "zone": "Shard's Landing",
+   "mob": "Craftkeeper Irus Tindlefoot @ 195, -73, 6",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 133978,
+   "name": "Luminescent Fortified Bronze",
+   "zam_item_id": -133978,
+   "action": "Vendor",
+   "zone": "Shard's Landing",
+   "mob": "Craftkeeper Irus Tindlefoot @ 195, -73, 6",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 133979,
+   "name": "Luminescent Titanium",
+   "zam_item_id": -133979,
+   "action": "Vendor",
+   "zone": "Shard's Landing",
+   "mob": "Craftkeeper Irus Tindlefoot @ 195, -73, 6",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 133980,
+   "name": "Luminescent Skyiron",
+   "zam_item_id": 105211,
+   "action": "Vendor",
+   "zone": "2 zones",
+   "mob": "Craftkeeper Irus Tindlefoot, Mercator Acello",
+   "via": "lucy"
+  },
+  {
+   "item_id": 133981,
+   "name": "Luminescent Ancestral Acrylia",
+   "zam_item_id": -133981,
+   "action": "Vendor",
+   "zone": "Shard's Landing",
+   "mob": "Craftkeeper Irus Tindlefoot @ 195, -73, 6",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 133982,
+   "name": "Luminescent Valorite",
+   "zam_item_id": -133982,
+   "action": "Vendor",
+   "zone": "Shard's Landing",
+   "mob": "Craftkeeper Irus Tindlefoot @ 195, -73, 6",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 133983,
+   "name": "Luminescent Crystalwing Ore",
+   "zam_item_id": 105214,
+   "action": "Vendor",
+   "zone": "2 zones",
+   "mob": "Craftkeeper Irus Tindlefoot, Mercator Acello",
+   "via": "lucy"
+  },
+  {
+   "item_id": 134655,
+   "name": "Befouled Marrow",
+   "zam_item_id": 104772,
+   "action": "Farm",
+   "zone": "12 zones",
+   "mob": "a citizen, a blighted prowler, a calculating overseer (+232 more)",
+   "via": "lucy"
+  },
+  {
+   "item_id": 134656,
+   "name": "Befouled Spinneret Fluid",
+   "zam_item_id": 106417,
+   "action": "Farm",
+   "zone": "12 zones",
+   "mob": "a citizen, a calculating overseer, a conscripted dredger (+227 more)",
+   "via": "lucy"
+  },
+  {
+   "item_id": 134657,
+   "name": "Corrupted Loam",
+   "zam_item_id": 107795,
+   "action": "Farm",
+   "zone": "12 zones",
+   "mob": "a citizen, a calculating overseer, a conscripted dredger (+227 more)",
+   "via": "lucy"
+  },
+  {
+   "item_id": 151485,
+   "name": "Acolyte's Focus of Legacies Lost",
+   "zam_item_id": 148398,
+   "action": "Farm",
+   "zone": "9 zones",
+   "mob": "Kindleheart, a brood queen, a djinn (+47 more)",
+   "via": "lucy"
+  },
+  {
+   "item_id": 151486,
+   "name": "Devotee's Focus of Legacies Lost",
+   "zam_item_id": 148719,
+   "action": "Farm",
+   "zone": "4 zones",
+   "mob": "a reborn warrior, a mature spider, a Nokk bruiser (+10 more)",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 152393,
+   "name": "Distilled Grade AA Nigriventer Venom",
+   "zam_item_id": -152393,
+   "action": "Farm",
+   "zone": "4 zones",
+   "mob": "a Di`Zok physician, a Di`Zok seer, a Di`Zok strategist (+7 more)",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 152450,
+   "name": "Conflagrant Reptile Skin",
+   "zam_item_id": -152450,
+   "action": "Quest",
+   "zone": "",
+   "mob": "Overseer",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 152451,
+   "name": "Conflagrant Raw Silk",
+   "zam_item_id": -152451,
+   "action": "Farm",
+   "zone": "Sathir's Tomb",
+   "mob": "an Arcron lifter",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 152452,
+   "name": "Conflagrant Wood",
+   "zam_item_id": -152452,
+   "action": "Farm",
+   "zone": "4 zones",
+   "mob": "a Fereth director, a Kar`Zok assassin, a Kar`Zok soulfeaster (+14 more)",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 152462,
+   "name": "Lacertilia Venom",
+   "zam_item_id": -152462,
+   "action": "Quest",
+   "zone": "",
+   "mob": "Overseer",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 152564,
+   "name": "Ratman Fur",
+   "zam_item_id": -152564,
+   "action": "Farm",
+   "zone": "see ZAM",
+   "mob": "Open the ZAM link to see where it drops and pick where to farm it.",
+   "via": "manual"
+  },
+  {
+   "item_id": 152566,
+   "name": "Scorching Golem Mud",
+   "zam_item_id": -152566,
+   "action": "Farm",
+   "zone": "see ZAM",
+   "mob": "Open the ZAM link to see where it drops and pick where to farm it.",
+   "via": "manual"
+  },
+  {
+   "item_id": 152567,
+   "name": "Chokidai Crest Plate",
+   "zam_item_id": -152567,
+   "action": "Farm",
+   "zone": "Gorowyn",
+   "mob": "a chokidai elder, a chokidai stalker, Gnaw",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 152574,
+   "name": "Raptor Crest",
+   "zam_item_id": -152574,
+   "action": "Farm",
+   "zone": "see ZAM",
+   "mob": "Open the ZAM link to see where it drops and pick where to farm it.",
+   "via": "manual"
+  },
+  {
+   "item_id": 152625,
+   "name": "Distilled Grade AA Gormar Venom",
+   "zam_item_id": -152625,
+   "action": "Farm",
+   "zone": "Sathir's Tomb",
+   "mob": "an Arcron lifter",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 152653,
+   "name": "Desiccated Muscimol",
+   "zam_item_id": -152653,
+   "action": "Farm",
+   "zone": "Sathir's Tomb",
+   "mob": "an Arcron lifter",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 152654,
+   "name": "Desiccated Oleander",
+   "zam_item_id": -152654,
+   "action": "Farm",
+   "zone": "Sathir's Tomb",
+   "mob": "an Arcron lifter",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 152655,
+   "name": "Desiccated Larkspur",
+   "zam_item_id": -152655,
+   "action": "Farm",
+   "zone": "see ZAM",
+   "mob": "Open the ZAM link to see where it drops and pick where to farm it.",
+   "via": "manual"
+  },
+  {
+   "item_id": 152656,
+   "name": "Desiccated Caladium",
+   "zam_item_id": -152656,
+   "action": "Farm",
+   "zone": "10 zones",
+   "mob": "a Di`Zok aruspex, a Di`zok foreman, a Di`Zok invoker (+151 more)",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 152657,
+   "name": "Desiccated Laburnum",
+   "zam_item_id": -152657,
+   "action": "Farm",
+   "zone": "12 zones",
+   "mob": "a Di`zok foreman, a Di`Zok seer, a Shai`din jannisary (+100 more)",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 152658,
+   "name": "Desiccated Privet",
+   "zam_item_id": -152658,
+   "action": "Farm",
+   "zone": "Sathir's Tomb",
+   "mob": "an Arcron lifter",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 152659,
+   "name": "Desiccated Delphinium",
+   "zam_item_id": -152659,
+   "action": "Farm",
+   "zone": "12 zones",
+   "mob": "a Di`Zok aruspex, a Di`zok foreman, a Di`Zok invoker (+97 more)",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 154757,
+   "name": "Reflective Emberquartz Ore",
+   "zam_item_id": 0,
+   "action": "Farm",
+   "zone": "7 zones",
+   "mob": "a chilled ooze, a frigid sludge, a gorge scavenger (+110 more)",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 154758,
+   "name": "Reflective Emberquartz Crystal",
+   "zam_item_id": 0,
+   "action": "Farm",
+   "zone": "7 zones",
+   "mob": "a chilled ooze, a frigid sludge, a gorge scavenger (+98 more)",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 154759,
+   "name": "Reflective Emberquartz Flecked Hide",
+   "zam_item_id": 0,
+   "action": "Farm",
+   "zone": "8 zones",
+   "mob": "a frostbitten worg, a war polar bear, an Ankexfen archwizard (+114 more)",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 154760,
+   "name": "Reflective Emberquartz Flecked Silk",
+   "zam_item_id": 0,
+   "action": "Farm",
+   "zone": "8 zones",
+   "mob": "a snow skitterer, a snowcap tarantula, an alpine dweller (+88 more)",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 154761,
+   "name": "Reflective Emberquartz Flecked Timber",
+   "zam_item_id": 0,
+   "action": "Farm",
+   "zone": "6 zones",
+   "mob": "an Ankexfen archwizard, an Ankexfen bear tamer, an Ankexfen cabalist (+65 more)",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 154766,
+   "name": "Serene Game Meat",
+   "zam_item_id": 0,
+   "action": "Farm",
+   "zone": "8 zones",
+   "mob": "a foothills worg, a frostbitten worg, a timberworg (+63 more)",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 154769,
+   "name": "Serene Pluot Fruit",
+   "zam_item_id": 0,
+   "action": "Farm",
+   "zone": "6 zones",
+   "mob": "an Ankexfen archwizard, an Ankexfen bear tamer, an Ankexfen cabalist (+97 more)",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 154779,
+   "name": "Enchanted Honed Reflective Emberquartz",
+   "zam_item_id": 0,
+   "action": "Spell",
+   "zone": "",
+   "mob": "Caster enchantment / imbue spell",
+   "via": "enchant_name"
+  },
+  {
+   "item_id": 159704,
+   "name": "Spiritual Luclinite Tainted Timber",
+   "zam_item_id": 0,
+   "action": "Farm",
+   "zone": "6 zones",
+   "mob": "a carnivorous bloom, a cavern burr, a cavern chitin (+45 more)",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 159905,
+   "name": "Emberquartz Potion Vial",
+   "zam_item_id": 0,
+   "action": "Vendor",
+   "zone": "Laurion Inn",
+   "mob": "a confused patron @ -977.96, -214.44, -2.61",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 159907,
+   "name": "Emberquartz Flecked Sealed Poison Vial",
+   "zam_item_id": 146465,
+   "action": "Vendor",
+   "zone": "Laurion Inn",
+   "mob": "a confused patron",
+   "via": "lucy"
+  },
+  {
+   "item_id": 159940,
+   "name": "Emberquartz Flecked Nigriventer Venom",
+   "zam_item_id": 0,
+   "action": "Farm",
+   "zone": "4 zones",
+   "mob": "a snow skitterer, a snowcap tarantula, an alpine dweller (+24 more)",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 159941,
+   "name": "Emberquartz Flecked Mamba Venom",
+   "zam_item_id": 0,
+   "action": "Farm",
+   "zone": "4 zones",
+   "mob": "Ankexfen Experiment, a fire mephit, a fire mephit lord (+14 more)",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 159942,
+   "name": "Emberquartz Flecked Gormar Venom",
+   "zam_item_id": 0,
+   "action": "Farm",
+   "zone": "4 zones",
+   "mob": "Ankexfen Experiment, a fire mephit, a fire mephit lord (+14 more)",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 159943,
+   "name": "Emberquartz Flecked Taipan Venom",
+   "zam_item_id": 0,
+   "action": "Farm",
+   "zone": "4 zones",
+   "mob": "Ankexfen Experiment, a fire mephit, a fire mephit lord (+14 more)",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 159944,
+   "name": "Emberquartz Flecked Choresine Sample",
+   "zam_item_id": 0,
+   "action": "Farm",
+   "zone": "4 zones",
+   "mob": "Ankexfen Experiment, a fire mephit, a fire mephit lord (+14 more)",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 163667,
+   "name": "Velium Laced Nigriventer Venom",
+   "zam_item_id": 0,
+   "action": "Farm",
+   "zone": "4 zones",
+   "mob": "a crystal crawler, a crystal skitterer, a crystal spiderling (+14 more)",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 163668,
+   "name": "Velium Laced Mamba Venom",
+   "zam_item_id": 0,
+   "action": "Farm",
+   "zone": "9 zones",
+   "mob": "a crystal lurker, a crystal purifier, a drachnid purifier (+114 more)",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 163669,
+   "name": "Velium Laced Gormar Venom",
+   "zam_item_id": 0,
+   "action": "Farm",
+   "zone": "9 zones",
+   "mob": "a crystal lurker, a crystal purifier, a drachnid purifier (+112 more)",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 163670,
+   "name": "Velium Laced Taipan Venom",
+   "zam_item_id": 0,
+   "action": "Farm",
+   "zone": "9 zones",
+   "mob": "a crystal lurker, a crystal purifier, a drachnid purifier (+116 more)",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 163671,
+   "name": "Velium Laced Choresine Sample",
+   "zam_item_id": 0,
+   "action": "Farm",
+   "zone": "12 zones",
+   "mob": "a glacial elemental, a tide elemental, a Coldain miner (+33 more)",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 163672,
+   "name": "Velium Laced Muscimol",
+   "zam_item_id": 0,
+   "action": "Forage",
+   "zone": "7 zones",
+   "mob": "",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 163673,
+   "name": "Velium Laced Oleander",
+   "zam_item_id": 0,
+   "action": "Forage",
+   "zone": "7 zones",
+   "mob": "",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 163674,
+   "name": "Velium Laced Larkspur",
+   "zam_item_id": 0,
+   "action": "Forage",
+   "zone": "7 zones",
+   "mob": "",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 163675,
+   "name": "Velium Laced Caladium",
+   "zam_item_id": 0,
+   "action": "Forage",
+   "zone": "7 zones",
+   "mob": "",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 163676,
+   "name": "Velium Laced Laburnum",
+   "zam_item_id": 0,
+   "action": "Forage",
+   "zone": "7 zones",
+   "mob": "",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 163677,
+   "name": "Velium Laced Privet",
+   "zam_item_id": 0,
+   "action": "Forage",
+   "zone": "7 zones",
+   "mob": "",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 163678,
+   "name": "Velium Laced Delphinium",
+   "zam_item_id": 0,
+   "action": "Forage",
+   "zone": "7 zones",
+   "mob": "",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 164265,
+   "name": "Velium Tainted Glob of Slush Water",
+   "zam_item_id": 0,
+   "action": "Forage",
+   "zone": "7 zones",
+   "mob": "",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 164484,
+   "name": "Intact Restless Dead Orc Skull",
+   "zam_item_id": 0,
+   "action": "Farm",
+   "zone": "The Eastern Wastes [ToV]",
+   "mob": "an infected orc",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 164485,
+   "name": "Intact Restless Dead Orc Spine",
+   "zam_item_id": 0,
+   "action": "Farm",
+   "zone": "The Eastern Wastes [ToV]",
+   "mob": "an infected orc",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 166003,
+   "name": "Restless Velium Tainted Pelt",
+   "zam_item_id": 0,
+   "action": "Farm",
+   "zone": "6 zones",
+   "mob": "a desperate drake, a glacial elemental, a hailstone elemental (+46 more)",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 166004,
+   "name": "Restless Velium Tainted Silk",
+   "zam_item_id": 0,
+   "action": "Farm",
+   "zone": "7 zones",
+   "mob": "a glacial elemental, a hailstone elemental, a tide elemental (+44 more)",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 166023,
+   "name": "Enchanted Refined Restless Velium",
+   "zam_item_id": 0,
+   "action": "Spell",
+   "zone": "",
+   "mob": "Caster enchantment / imbue spell",
+   "via": "enchant_name"
+  },
+  {
+   "item_id": 166188,
+   "name": "Bloodied Luclinite Ore",
+   "zam_item_id": 0,
+   "action": "Farm",
+   "zone": "6 zones",
+   "mob": "a conniving gargoyle, a monstrous shale golem, a shadowstone jailer (+34 more)",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 166189,
+   "name": "Bloodied Luclinite Corrupted Garnet",
+   "zam_item_id": 0,
+   "action": "Farm",
+   "zone": "5 zones",
+   "mob": "a conniving gargoyle, a hulking onyx golem, a monstrous shale golem (+23 more)",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 166190,
+   "name": "Bloodied Luclinite Corrupted Hide",
+   "zam_item_id": 0,
+   "action": "Farm",
+   "zone": "7 zones",
+   "mob": "a basilica pest, a feral gloom bat, a screeching bat (+61 more)",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 166191,
+   "name": "Bloodied Luclinite Corrupted Silk",
+   "zam_item_id": 0,
+   "action": "Farm",
+   "zone": "7 zones",
+   "mob": "a gloom amalgamation, a shrewd abettor of Luclin, a tangible shadow (+114 more)",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 166192,
+   "name": "Bloodied Luclinite Corrupted Timber",
+   "zam_item_id": 0,
+   "action": "Farm",
+   "zone": "6 zones",
+   "mob": "a shrewd abettor of Luclin, a tireless attendant of Luclin, a feral vampire (+92 more)",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 166195,
+   "name": "Luclin Dragon Blood Cichlid",
+   "zam_item_id": 0,
+   "action": "Fish",
+   "zone": "2 zones",
+   "mob": "",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 166210,
+   "name": "Enchanted Honed Bloodied Luclinite",
+   "zam_item_id": 0,
+   "action": "Spell",
+   "zone": "",
+   "mob": "Caster enchantment / imbue spell",
+   "via": "enchant_name"
+  },
+  {
+   "item_id": 166422,
+   "name": "Luclinite Laced Nigriventer",
+   "zam_item_id": 0,
+   "action": "Farm",
+   "zone": "see ZAM",
+   "mob": "Open the ZAM link to see where it drops and pick where to farm it.",
+   "via": "manual"
+  },
+  {
+   "item_id": 166423,
+   "name": "Luclinite Laced Mamba Venom",
+   "zam_item_id": 0,
+   "action": "Farm",
+   "zone": "9 zones",
+   "mob": "a dark inquisitor, a practicing enchanter, a ritualistic shade (+32 more)",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 166424,
+   "name": "Luclinite Laced Gormar Venom",
+   "zam_item_id": 0,
+   "action": "Farm",
+   "zone": "9 zones",
+   "mob": "a basilica disciplinarian, a basilica overseer, a basilica secret keeper (+54 more)",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 166425,
+   "name": "Luclinite Laced Taipan Venom",
+   "zam_item_id": 0,
+   "action": "Farm",
+   "zone": "9 zones",
+   "mob": "a practicing enchanter, a ritualistic shade, Dark Agent of Luclin (+24 more)",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 166426,
+   "name": "Luclinite Laced Choresine Sample",
+   "zam_item_id": 0,
+   "action": "Farm",
+   "zone": "9 zones",
+   "mob": "a basilica disciplinarian, a basilica overseer, a basilica secret keeper (+48 more)",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 169191,
+   "name": "Acolyte's Focus of the Selenelion",
+   "zam_item_id": 0,
+   "action": "Farm",
+   "zone": "7 zones",
+   "mob": "Chromatic Widow Queen, Eelworm, Geoxyle (+29 more)",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 169192,
+   "name": "Devotee's Focus of the Selenelion",
+   "zam_item_id": 0,
+   "action": "Farm",
+   "zone": "2 zones",
+   "mob": "a cavern chitin, Vius Vex",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 169768,
+   "name": "Harbinger Scale Fragment",
+   "zam_item_id": 150343,
+   "action": "Vendor",
+   "zone": "Hodstock Hills",
+   "mob": "a Crystalwing merchant",
+   "via": "lucy"
+  },
+  {
+   "item_id": 169769,
+   "name": "Acolyte's Focus of the Harbinger",
+   "zam_item_id": 150829,
+   "action": "Farm",
+   "zone": "5 zones",
+   "mob": "scalewrought aerialist, scalewrought quartermaster, scalewrought driver (+21 more)",
+   "via": "lucy"
+  },
+  {
+   "item_id": 169770,
+   "name": "Devotee's Focus of the Harbinger",
+   "zam_item_id": 150830,
+   "action": "Farm",
+   "zone": "The Harbinger's Cradle: The Incubator",
+   "mob": "a crownshell carapace - The Harbinger's Cradle - 2",
+   "via": "lucy"
+  },
+  {
+   "item_id": 170300,
+   "name": "Voidstone Ore",
+   "zam_item_id": 0,
+   "action": "Farm",
+   "zone": "2 zones",
+   "mob": "a bandit cutthroat, a scalewrought attacker, Queseris Trisleth (+2 more)",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 170301,
+   "name": "Voidstone Crystal",
+   "zam_item_id": 0,
+   "action": "Farm",
+   "zone": "6 zones",
+   "mob": "a scalewrought artificer, a scalewrought craftsman, a scalewrought curator (+81 more)",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 170302,
+   "name": "Voidstone Infused Hide",
+   "zam_item_id": 0,
+   "action": "Farm",
+   "zone": "3 zones",
+   "mob": "a badger, a bandit cutpurse, a bandit scout (+7 more)",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 170303,
+   "name": "Voidstone Infused Silk",
+   "zam_item_id": 0,
+   "action": "Farm",
+   "zone": "3 zones",
+   "mob": "a bandit cutthroat, a scalewrought attacker, a crownshell carapace (+3 more)",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 170304,
+   "name": "Voidstone Infused Timber",
+   "zam_item_id": 0,
+   "action": "Farm",
+   "zone": "2 zones",
+   "mob": "a scalewrought attacker, a mature barnacle, a sky glandula (+2 more)",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 170314,
+   "name": "Enchanted Refined Voidstone",
+   "zam_item_id": 0,
+   "action": "Spell",
+   "zone": "",
+   "mob": "Caster enchantment / imbue spell",
+   "via": "enchant_name"
+  },
+  {
+   "item_id": 170497,
+   "name": "Scalewrought's Voidstone Bane (Nigriventer)",
+   "zam_item_id": 0,
+   "action": "Farm",
+   "zone": "2 zones",
+   "mob": "a dark chanter, a decaying minion, a fallen champion (+27 more)",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 170498,
+   "name": "Scalewrought's Voidstone Blight (Mamba)",
+   "zam_item_id": 0,
+   "action": "Farm",
+   "zone": "2 zones",
+   "mob": "a dark chanter, a decaying minion, a fallen champion (+23 more)",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 170499,
+   "name": "Scalewrought's Voidstone Toxin (Gormar)",
+   "zam_item_id": 0,
+   "action": "Farm",
+   "zone": "2 zones",
+   "mob": "a dark chanter, a decaying minion, a fallen champion (+23 more)",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 170500,
+   "name": "Scalewrought's Voidstone Pestilence (Taipan)",
+   "zam_item_id": 0,
+   "action": "Farm",
+   "zone": "2 zones",
+   "mob": "Overseer",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 170501,
+   "name": "Scalewrought's Voidstone Contaminant (Choresine)",
+   "zam_item_id": 0,
+   "action": "Farm",
+   "zone": "2 zones",
+   "mob": "a dark chanter, a decaying minion, a fallen champion (+27 more)",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 170508,
+   "name": "Scalewrought's Voidstone Delphinium",
+   "zam_item_id": 0,
+   "action": "Forage",
+   "zone": "The Gilded Spire",
+   "mob": "",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 170822,
+   "name": "Riven Arcana Ore",
+   "zam_item_id": 0,
+   "action": "Farm",
+   "zone": "6 zones",
+   "mob": "a corrupted scrykin, a volatile scrykin, a clockwork engineer (+97 more)",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 170823,
+   "name": "Riven Arcana Crystal",
+   "zam_item_id": 0,
+   "action": "Farm",
+   "zone": "6 zones",
+   "mob": "a corrupted scrykin, a firecrest ashfang, a firetail ashfang (+113 more)",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 170824,
+   "name": "Riven Arcana Imbued Hide",
+   "zam_item_id": 0,
+   "action": "Farm",
+   "zone": "6 zones",
+   "mob": "a corrupted scrykin, a spectral stag, a spirit stag (+85 more)",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 170825,
+   "name": "Riven Arcana Imbued Silk",
+   "zam_item_id": 0,
+   "action": "Farm",
+   "zone": "6 zones",
+   "mob": "a blazing emberfang, a corrupted scrykin, a fiery emberfang (+77 more)",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 170826,
+   "name": "Riven Arcana Imbued Timber",
+   "zam_item_id": 0,
+   "action": "Farm",
+   "zone": "6 zones",
+   "mob": "a corrupted scrykin, a greater tanglefoot, a vile scrykin (+80 more)",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 170831,
+   "name": "Uncanny Game Meat",
+   "zam_item_id": 0,
+   "action": "Farm",
+   "zone": "4 zones",
+   "mob": "an aberrant behemoth, Broj the Devourer, a blackheart alligator (+9 more)",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 170844,
+   "name": "Enchanted Honed Riven Arcana",
+   "zam_item_id": 0,
+   "action": "Spell",
+   "zone": "",
+   "mob": "Caster enchantment / imbue spell",
+   "via": "enchant_name"
+  },
+  {
+   "item_id": 170879,
+   "name": "Arcana Imbued Nigriventer Venom",
+   "zam_item_id": 0,
+   "action": "Farm",
+   "zone": "3 zones",
+   "mob": "a blazing emberfang, a cursed knight, a fiery emberfang (+24 more)",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 170880,
+   "name": "Arcana Imbued Mamba Venom",
+   "zam_item_id": 0,
+   "action": "Farm",
+   "zone": "6 zones",
+   "mob": "a cursed knight, a forsaken knight, a manasheen defender (+35 more)",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 170881,
+   "name": "Arcana Imbued Gormar Venom",
+   "zam_item_id": 0,
+   "action": "Farm",
+   "zone": "6 zones",
+   "mob": "a cursed knight, a forsaken knight, a manasheen defender (+37 more)",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 170882,
+   "name": "Arcana Imbued Taipan Venom",
+   "zam_item_id": 0,
+   "action": "Farm",
+   "zone": "6 zones",
+   "mob": "a cursed knight, a forsaken knight, a manasheen defender (+38 more)",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 170883,
+   "name": "Arcana Imbued Choresine Sample",
+   "zam_item_id": 0,
+   "action": "Farm",
+   "zone": "5 zones",
+   "mob": "a cursed knight, a forsaken knight, a manasheen defender (+38 more)",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 172751,
+   "name": "Fossilized Kismet Ore",
+   "zam_item_id": 0,
+   "action": "Farm",
+   "zone": "5 zones",
+   "mob": "a chance consortium officer, a crystalline construct, a crystalline golem (+28 more)",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 172752,
+   "name": "Fossilized Kismet Crystal",
+   "zam_item_id": 0,
+   "action": "Farm",
+   "zone": "6 zones",
+   "mob": "a chance consortium member, a chance consortium officer, a Rosemere naturist (+28 more)",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 172753,
+   "name": "Fossilized Kismet Imbued Hide",
+   "zam_item_id": 0,
+   "action": "Farm",
+   "zone": "5 zones",
+   "mob": "a buck, a chance consortium member, a doe (+38 more)",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 172754,
+   "name": "Fossilized Kismet Imbued Silk",
+   "zam_item_id": 0,
+   "action": "Farm",
+   "zone": "6 zones",
+   "mob": "a chance consortium member, a chance consortium officer, a lovelorn faerie (+32 more)",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 172755,
+   "name": "Fossilized Kismet Imbued Timber",
+   "zam_item_id": 0,
+   "action": "Farm",
+   "zone": "6 zones",
+   "mob": "a bloomvine treant, a chance consortium officer, a crazed journal (+38 more)",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 172760,
+   "name": "Glinting Game Meat",
+   "zam_item_id": 0,
+   "action": "Farm",
+   "zone": "6 zones",
+   "mob": "a kept chicken, a crafty civilian, a golden goose (+24 more)",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 172773,
+   "name": "Enchanted Refined Fossilized Kismet",
+   "zam_item_id": 0,
+   "action": "Spell",
+   "zone": "",
+   "mob": "Caster enchantment / imbue spell",
+   "via": "enchant_name"
+  },
+  {
+   "item_id": 172808,
+   "name": "Kismet Imbued Nigriventer Venom",
+   "zam_item_id": 0,
+   "action": "Farm",
+   "zone": "5 zones",
+   "mob": "a joyous anuran, a lovely anuran, a deadly spider (+19 more)",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 172809,
+   "name": "Kismet Imbued Mamba Venom",
+   "zam_item_id": 0,
+   "action": "Farm",
+   "zone": "2 zones",
+   "mob": "an undead foreman, an undead miner, a forsaken warden",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 172810,
+   "name": "Kismet Imbued Gormar Venom",
+   "zam_item_id": 0,
+   "action": "Farm",
+   "zone": "2 zones",
+   "mob": "an affluent attendant, an undead miner, a forsaken warden (+2 more)",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 172811,
+   "name": "Kismet Imbued Taipan Venom",
+   "zam_item_id": 0,
+   "action": "Farm",
+   "zone": "2 zones",
+   "mob": "an affluent attendant, an affluent socialite, an undead miner (+1 more)",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 172812,
+   "name": "Kismet Imbued Choresine Sample",
+   "zam_item_id": 0,
+   "action": "Farm",
+   "zone": "2 zones",
+   "mob": "an affluent attendant, an undead foreman, an undead miner (+1 more)",
+   "via": "eqtraders"
+  },
+  {
+   "item_id": 174094,
+   "name": "Loaded Die Fragment",
+   "zam_item_id": 155478,
+   "action": "Farm",
+   "zone": "2 zones",
+   "mob": "a scornful courtier, a playful sandman, a protective siren (+4 more)",
+   "via": "lucy"
+  },
+  {
+   "item_id": 174095,
+   "name": "Acolyte's Focus of Unspoken Odds",
+   "zam_item_id": 0,
+   "action": "Farm",
+   "zone": "see ZAM",
+   "mob": "Open the ZAM link to see where it drops and pick where to farm it.",
+   "via": "manual"
+  },
+  {
+   "item_id": 174096,
+   "name": "Devotee's Focus of Unspoken Odds",
+   "zam_item_id": 0,
+   "action": "Farm",
+   "zone": "see ZAM",
+   "mob": "Open the ZAM link to see where it drops and pick where to farm it.",
+   "via": "manual"
+  }
+ ]
+}

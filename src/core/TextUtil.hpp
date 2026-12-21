@@ -112,6 +112,90 @@ inline bool ContainsCaseInsensitive(std::string_view haystack, std::string_view 
     return h.find(n) != std::string::npos;
 }
 
+// Search box syntax:
+//   velium              contains "velium" (plain text behaves as a simple contains-match)
+//   velium, !enchanted  every comma/AND part must match; "!" excludes
+//   cultural OR template  either side may match
+//   #12345              exact recipe or item ID
+struct SearchQuery {
+    struct Term {
+        std::string text; // Lower-case; empty for ID terms.
+        int id = 0;       // Set for "#12345".
+        bool exclude = false;
+    };
+    std::vector<std::vector<Term>> alternatives; // OR of ANDs.
+
+    bool Empty() const { return alternatives.empty(); }
+
+    // termMatches(term) reports whether a positive term matches the recipe; exclusions are
+    // the opposite of that.
+    template <typename Fn>
+    bool Matches(Fn&& termMatches) const {
+        if (alternatives.empty()) {
+            return true;
+        }
+        for (const auto& all : alternatives) {
+            const bool ok = std::all_of(all.begin(), all.end(),
+                                        [&](const Term& t) { return termMatches(t) != t.exclude; });
+            if (ok) {
+                return true;
+            }
+        }
+        return false;
+    }
+};
+
+inline std::vector<std::string> SplitOnWord(std::string_view text, std::string_view word) {
+    std::vector<std::string> parts;
+    const std::string sep = " " + std::string(word) + " ";
+    size_t start = 0;
+    while (true) {
+        const size_t at = text.find(sep, start);
+        if (at == std::string_view::npos) {
+            parts.emplace_back(text.substr(start));
+            break;
+        }
+        parts.emplace_back(text.substr(start, at - start));
+        start = at + sep.size();
+    }
+    return parts;
+}
+
+inline SearchQuery ParseSearchQuery(std::string_view text) {
+    SearchQuery query;
+    for (const auto& alternative : SplitOnWord(text, "OR")) {
+        std::vector<SearchQuery::Term> terms;
+        for (const auto& andPart : SplitOnWord(alternative, "AND")) {
+            size_t start = 0;
+            while (start <= andPart.size()) {
+                size_t comma = andPart.find(',', start);
+                if (comma == std::string::npos) {
+                    comma = andPart.size();
+                }
+                std::string piece = Trim(std::string_view(andPart).substr(start, comma - start));
+                start = comma + 1;
+                SearchQuery::Term term;
+                if (!piece.empty() && piece[0] == '!') {
+                    term.exclude = true;
+                    piece = Trim(std::string_view(piece).substr(1));
+                }
+                if (piece.size() > 1 && piece[0] == '#' && ParseIntOr(std::string_view(piece).substr(1), 0) != 0) {
+                    term.id = ParseIntOr(std::string_view(piece).substr(1), 0);
+                } else if (!piece.empty()) {
+                    term.text = ToLower(piece);
+                } else {
+                    continue;
+                }
+                terms.push_back(std::move(term));
+            }
+        }
+        if (!terms.empty()) {
+            query.alternatives.push_back(std::move(terms));
+        }
+    }
+    return query;
+}
+
 // Allakhazam uses its own item IDs rather than EverQuest's in-game item IDs,
 // so item links go to ZAM's search page by name.
 inline std::string ZamItemSearchUrl(std::string_view itemName) {
@@ -133,6 +217,20 @@ inline std::string ZamItemSearchUrl(std::string_view itemName) {
         }
     }
     return url;
+}
+
+// Direct ZAM item page when zamItemId > 0; verified Lucy item page when zamItemId < 0
+// (set from Lucy's itemlist.txt so newer items not on Lucy yet never hit a 404);
+// otherwise ZAM name search.
+inline std::string ZamItemUrl(std::string_view itemName, int itemId = 0, int zamItemId = 0) {
+    (void)itemId;
+    if (zamItemId > 0) {
+        return "https://everquest.allakhazam.com/db/item.html?item=" + std::to_string(zamItemId);
+    }
+    if (zamItemId < 0) {
+        return "https://lucy.allakhazam.com/item.html?id=" + std::to_string(-zamItemId);
+    }
+    return ZamItemSearchUrl(itemName);
 }
 
 } // namespace eq

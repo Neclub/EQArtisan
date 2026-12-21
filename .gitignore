@@ -4,6 +4,7 @@ exports/
 data/*.tmp
 data/*.before_fixes.db
 data/eqtraders_cache/
+data/zam_cache/
 eq_artisan_tracker.json
 imgui_layout.ini
 __pycache__/

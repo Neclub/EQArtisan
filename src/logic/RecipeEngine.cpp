@@ -2,6 +2,7 @@
 
 #include <algorithm>
 #include <cstdio>
+#include <cstdlib>
 #include <iterator>
 #include <set>
 #include <sstream>
@@ -135,11 +136,30 @@ BookNeed ParseBookSource(const std::string& source) {
     return book;
 }
 
+// Undo journal for trial-planning one candidate recipe on a shared Ledger.
+struct TrialJournal {
+    std::vector<std::pair<int, std::optional<ItemHoldings>>> usedUndo;
+    std::vector<std::pair<int, long long>> spareUndo;
+    std::vector<int> toolsAdded;
+    bool hadBuy = false;
+    bool hadMissing = false;
+
+    void Reset() {
+        usedUndo.clear();
+        spareUndo.clear();
+        toolsAdded.clear();
+        hadBuy = false;
+        hadMissing = false;
+    }
+};
+
 // Running totals while planning one or more recipes.
 struct RecipeEngine::Ledger {
     std::unordered_map<int, ItemHoldings> used;    // Taken from each bucket in the current reservation.
     std::unordered_map<int, ItemHoldings> pulled;  // Taken across the whole plan (for Bank/Depot lists).
     std::unordered_set<int> toolsCovered;          // Returned tools only need one copy.
+    std::unordered_set<int> activeOutputs;         // Output items currently on the recursive combine stack.
+    std::unordered_map<int, long long> spare;      // Extra output from sub-combines that make more than needed.
     std::map<int, long long> buy;
     std::map<int, long long> missing;
     std::map<int, long long> subCombines;
@@ -147,6 +167,7 @@ struct RecipeEngine::Ledger {
     std::vector<int> noData;
     std::map<std::string, std::vector<int>> books; // Book source -> recipe ids.
     std::map<int, CraftStep>* trace = nullptr;     // Steps by recipe id, only when building guides.
+    TrialJournal* journal = nullptr;               // Non-null during trial scans (SelectCraftableSet / InventoryRuns).
 };
 
 void RecipeEngine::SetCatalog(const Catalog* catalog) {
@@ -174,7 +195,16 @@ void RecipeEngine::SetCharacter(const CharacterState* character) {
 }
 
 bool RecipeEngine::LearnFromBook(const Recipe& recipe, const AppConfig& cfg) {
-    return !recipe.recipeBook.empty() && !cfg.craftBookRecipes;
+    // Crafting mode makes items, so book recipes are crafted like any other.
+    return cfg.appMode == AppMode::Prize && !recipe.recipeBook.empty() && !cfg.craftBookRecipes;
+}
+
+int RecipeEngine::CombinesFor(const Recipe& recipe, const Quantities& itemsWanted) {
+    const auto it = itemsWanted.find(recipe.id);
+    if (it == itemsWanted.end()) {
+        return 1;
+    }
+    return static_cast<int>(std::max<long long>(1, CeilDiv(it->second, recipe.outputQuantity)));
 }
 
 bool RecipeEngine::Qualifies(const Recipe& recipe) {
@@ -250,6 +280,55 @@ void RecipeEngine::RebuildKnown() {
     }
 }
 
+int RecipeEngine::ResolveLearnedRecipe(const std::string& name, const std::set<int>& preferred) const {
+    if (!catalog_) {
+        return 0;
+    }
+    const std::string key = NormalizeName(name);
+    std::vector<const Recipe*> candidates;
+    for (const auto& [id, recipe] : catalog_->recipes) {
+        if (id > 0 && !known_.count(id) && NormalizeName(recipe.name) == key) {
+            candidates.push_back(&recipe);
+        }
+    }
+    if (candidates.empty()) {
+        return 0;
+    }
+    std::sort(candidates.begin(), candidates.end(), [&](const Recipe* a, const Recipe* b) {
+        const bool pa = preferred.count(a->id) > 0;
+        const bool pb = preferred.count(b->id) > 0;
+        if (pa != pb) {
+            return pa;
+        }
+        if (a->countsToward350 != b->countsToward350) {
+            return a->countsToward350;
+        }
+        return a->id < b->id;
+    });
+    return candidates.front()->id;
+}
+
+int RecipeEngine::ResolveItemByName(const std::string& name, const Plan* plan) const {
+    const std::string key = NormalizeName(name);
+    if (plan) {
+        for (const auto& line : plan->shopping) {
+            if (NormalizeName(line.itemName) == key) {
+                return line.itemId;
+            }
+        }
+    }
+    if (!catalog_) {
+        return 0;
+    }
+    int best = 0;
+    for (const auto& [id, item] : catalog_->items) {
+        if ((best == 0 || id < best) && NormalizeName(item.name) == key) {
+            best = id;
+        }
+    }
+    return best;
+}
+
 bool RecipeEngine::IsSkillAvailable(const Tradeskill& skill, const AppConfig& cfg) {
     if (!skill.isRestricted) {
         return true;
@@ -303,8 +382,71 @@ std::vector<KnownRow> RecipeEngine::KnownRecipes(int tradeskillId) const {
     return it == knownRowsBySkill_.end() ? std::vector<KnownRow>{} : it->second;
 }
 
+bool RecipeEngine::UsesOwnedDrop(const Recipe& recipe, const AppConfig& cfg, int depth) const {
+    if (!catalog_ || depth > kMaxSubCombineDepth) {
+        return false;
+    }
+    auto hasOwnedOrConverted = [&](int itemId) {
+        if (Available(itemId, cfg) > 0) {
+            return true;
+        }
+        const auto conv = catalog_->conversionsByTarget.find(itemId);
+        if (conv == catalog_->conversionsByTarget.end()) {
+            return false;
+        }
+        return std::any_of(conv->second.begin(), conv->second.end(), [&](const ItemConversion& c) {
+            return Available(c.sourceItemId, cfg) >= c.sourceQuantity;
+        });
+    };
+    for (const auto& comp : recipe.components) {
+        if (comp.isReturned) {
+            continue;
+        }
+        const Item* item = catalog_->FindItem(comp.itemId);
+        const bool merchantItem =
+            (item && item->isVendorSold) || catalog_->offersByItem.find(comp.itemId) != catalog_->offersByItem.end();
+        if (merchantItem) {
+            continue;
+        }
+        if (hasOwnedOrConverted(comp.itemId)) {
+            return true;
+        }
+        if (cfg.subCombineMode == SubCombineMode::Recursive) {
+            if (const Recipe* sub = BestSubRecipe(comp.itemId, comp.subRecipeId, cfg)) {
+                if (UsesOwnedDrop(*sub, cfg, depth + 1)) {
+                    return true;
+                }
+            }
+        }
+    }
+    return false;
+}
+
+bool RecipeEngine::IsRecipeAllowed(const Recipe& recipe, const AppConfig& cfg) const {
+    if (recipe.id < 0) {
+        return cfg.canCastEnchant;
+    }
+    if (recipe.reqClass == "SHM" && !cfg.isShaman) {
+        return false;
+    }
+    if (recipe.reqClass == "ROG" && !cfg.isRogue) {
+        return false;
+    }
+    if (recipe.reqRace == "GNM" && !cfg.isGnome) {
+        return false;
+    }
+    if (catalog_) {
+        if (const Tradeskill* skill = catalog_->FindTradeskill(recipe.tradeskillId)) {
+            if (!IsSkillAvailable(*skill, cfg)) {
+                return false;
+            }
+        }
+    }
+    return true;
+}
+
 bool RecipeEngine::PassesFilters(const Recipe& recipe, const AppConfig& cfg) const {
-    if (!Qualifies(recipe)) {
+    if (cfg.appMode == AppMode::Prize && !Qualifies(recipe)) {
         return false;
     }
     if (recipe.reqClass == "SHM" && !cfg.isShaman) {
@@ -334,11 +476,25 @@ bool RecipeEngine::PassesFilters(const Recipe& recipe, const AppConfig& cfg) con
     if (cfg.sourceFilter == RecipeSourceFilter::FreebieNpc && recipe.freebieNpc.empty()) {
         return false;
     }
-    if (!cfg.searchText.empty() && !ContainsCaseInsensitive(recipe.name, cfg.searchText)) {
-        const bool componentMatch = std::any_of(
-            recipe.components.begin(), recipe.components.end(),
-            [&](const RecipeComponent& c) { return ContainsCaseInsensitive(c.itemName, cfg.searchText); });
-        if (!componentMatch) {
+    if (cfg.usesMyDrops && !UsesOwnedDrop(recipe, cfg)) {
+        return false;
+    }
+    if (!cfg.searchText.empty()) {
+        if (cfg.searchText != searchCacheText_) {
+            searchCacheText_ = cfg.searchText;
+            searchCache_ = ParseSearchQuery(cfg.searchText);
+        }
+        const bool match = searchCache_.Matches([&](const SearchQuery::Term& term) {
+            if (term.id != 0) {
+                return recipe.id == term.id || recipe.outputItemId == term.id ||
+                       std::any_of(recipe.components.begin(), recipe.components.end(),
+                                   [&](const RecipeComponent& c) { return c.itemId == term.id; });
+            }
+            return ContainsCaseInsensitive(recipe.name, term.text) ||
+                   std::any_of(recipe.components.begin(), recipe.components.end(),
+                               [&](const RecipeComponent& c) { return ContainsCaseInsensitive(c.itemName, term.text); });
+        });
+        if (!match) {
             return false;
         }
     }
@@ -359,7 +515,11 @@ int RecipeEngine::Available(int itemId, const AppConfig& cfg) const {
     total += cfg.includeKeyring ? h.keyring : 0;
     total += cfg.includeBank ? h.bank : 0;
     total += cfg.includeSharedBank ? h.sharedBank : 0;
+    total += cfg.includeHoard ? h.hoard : 0;
     total += cfg.includeDepot ? h.depot : 0;
+    total += cfg.includeRealEstate ? h.realEstate : 0;
+    total += cfg.includeAlts ? h.alt : 0;
+    total += cfg.includeGuildBank ? h.guildBank : 0;
     return total;
 }
 
@@ -375,8 +535,11 @@ const VendorOffer* RecipeEngine::BestOffer(int itemId, const AppConfig& cfg) con
     auto rank = [&](const VendorOffer& o) {
         const auto v = catalog_->vendors.find(o.vendorId);
         const bool pok = v != catalog_->vendors.end() && v->second.zoneShortName == kPokZone;
-        // PoK first, then known prices (cheapest), then unknown (zero) prices.
-        return std::make_tuple(pok ? 0 : 1, o.priceCp > 0 ? 0 : 1, o.priceCp);
+        const bool faction = v != catalog_->vendors.end() && !v->second.FactionRequirement().empty();
+        // Prefer unlimited stock first, then vendors with no faction requirement, then PoK,
+        // then known prices (including Free, cheapest first).
+        return std::make_tuple(o.isLimited ? 1 : 0, faction ? 1 : 0, pok ? 0 : 1, (o.isFree || o.priceCp > 0) ? 0 : 1,
+                               o.priceCp);
     };
     for (const auto& offer : it->second) {
         if (cfg.pokOnly) {
@@ -403,17 +566,27 @@ long long RecipeEngine::PoolAvailable(int itemId, const AppConfig& cfg, const Le
     total += cfg.includeKeyring ? h.keyring - u.keyring : 0;
     total += cfg.includeBank ? h.bank - u.bank : 0;
     total += cfg.includeSharedBank ? h.sharedBank - u.sharedBank : 0;
+    total += cfg.includeHoard ? h.hoard - u.hoard : 0;
     total += cfg.includeDepot ? h.depot - u.depot : 0;
+    total += cfg.includeRealEstate ? h.realEstate - u.realEstate : 0;
+    total += cfg.includeAlts ? h.alt - u.alt : 0;
+    total += cfg.includeGuildBank ? h.guildBank - u.guildBank : 0;
     return std::max<long long>(0, total);
 }
 
 long long RecipeEngine::TakeFromPools(int itemId, long long quantity, const AppConfig& cfg, Ledger& ledger) const {
-    if (quantity <= 0) {
+    if (quantity <= 0 || PoolAvailable(itemId, cfg, ledger) <= 0) {
         return 0;
     }
     const ItemHoldings h = Holdings(itemId);
+    if (ledger.journal) {
+        const auto existing = ledger.used.find(itemId);
+        ledger.journal->usedUndo.emplace_back(
+            itemId, existing == ledger.used.end() ? std::nullopt : std::optional<ItemHoldings>(existing->second));
+    }
     ItemHoldings& u = ledger.used[itemId];
-    ItemHoldings& p = ledger.pulled[itemId];
+    ItemHoldings dummyPulled;
+    ItemHoldings& p = ledger.journal ? dummyPulled : ledger.pulled[itemId];
     long long taken = 0;
     // Use what is on the character first, then the bank, then the depot.
     auto take = [&](int have, int& used, int& pulled) {
@@ -433,35 +606,228 @@ long long RecipeEngine::TakeFromPools(int itemId, long long quantity, const AppC
     if (cfg.includeSharedBank) {
         take(h.sharedBank, u.sharedBank, p.sharedBank);
     }
+    if (cfg.includeHoard) {
+        take(h.hoard, u.hoard, p.hoard);
+    }
     if (cfg.includeDepot) {
         take(h.depot, u.depot, p.depot);
+    }
+    if (cfg.includeRealEstate) {
+        take(h.realEstate, u.realEstate, p.realEstate);
+    }
+    // Other characters' stock is only a backup, and the guild bank belongs to the guild.
+    if (cfg.includeAlts) {
+        take(h.alt, u.alt, p.alt);
+    }
+    if (cfg.includeGuildBank) {
+        take(h.guildBank, u.guildBank, p.guildBank);
     }
     return taken;
 }
 
-const Recipe* RecipeEngine::BestSubRecipe(int itemId, int preferredRecipeId) const {
+struct RecipeEngine::SubRecipeScore {
+    long long missingUnits = 0;
+    std::int64_t buyCostCp = 0;
+};
+
+RecipeEngine::SubRecipeScore RecipeEngine::EstimateSubRecipeCost(const Recipe& recipe, const AppConfig& cfg,
+                                                                 std::unordered_set<int>& activeOutputs,
+                                                                 int depth) const {
+    SubRecipeScore score;
     if (!catalog_) {
-        return nullptr;
+        return score;
     }
-    if (preferredRecipeId > 0) {
-        const auto it = catalog_->recipes.find(preferredRecipeId);
-        if (it != catalog_->recipes.end() && it->second.HasComponentData() && !it->second.isBugged &&
-            it->second.outputItemId == itemId) {
-            return &it->second;
+    const bool inserted = recipe.outputItemId > 0 && activeOutputs.insert(recipe.outputItemId).second;
+    for (const auto& comp : recipe.components) {
+        const long long need = comp.isReturned ? 1 : comp.quantity;
+        long long remaining = std::max<long long>(0, need - Available(comp.itemId, cfg));
+        if (remaining > 0) {
+            const auto conv = catalog_->conversionsByTarget.find(comp.itemId);
+            if (conv != catalog_->conversionsByTarget.end()) {
+                for (const auto& c : conv->second) {
+                    if (remaining <= 0) {
+                        break;
+                    }
+                    const long long batches =
+                        std::min<long long>(Available(c.sourceItemId, cfg) / c.sourceQuantity,
+                                            CeilDiv(remaining, c.targetQuantity));
+                    remaining -= batches * c.targetQuantity;
+                }
+            }
         }
-    }
-    const auto list = catalog_->recipesByOutput.find(itemId);
-    if (list == catalog_->recipesByOutput.end()) {
-        return nullptr;
-    }
-    const Recipe* best = nullptr;
-    for (int id : list->second) {
-        const Recipe& r = catalog_->recipes.at(id);
-        if (!r.HasComponentData() || r.isBugged) {
+        if (remaining <= 0) {
             continue;
         }
-        if (!best || r.trivial < best->trivial) {
-            best = &r;
+        if (const VendorOffer* offer = BestOffer(comp.itemId, cfg)) {
+            score.buyCostCp += offer->priceCp * remaining;
+            continue;
+        }
+        if (cfg.subCombineMode == SubCombineMode::Recursive && depth < kMaxSubCombineDepth &&
+            !activeOutputs.count(comp.itemId)) {
+            if (const Recipe* sub = BestSubRecipe(comp.itemId, comp.subRecipeId, cfg, &activeOutputs, depth + 1)) {
+                const long long subCombines = CeilDiv(remaining, std::max(1, sub->outputQuantity));
+                const SubRecipeScore subScore = EstimateSubRecipeCost(*sub, cfg, activeOutputs, depth + 1);
+                score.missingUnits += subScore.missingUnits * subCombines;
+                score.buyCostCp += subScore.buyCostCp * subCombines;
+                continue;
+            }
+        }
+        score.missingUnits += remaining;
+    }
+    if (inserted) {
+        activeOutputs.erase(recipe.outputItemId);
+    }
+    return score;
+}
+
+std::vector<const Recipe*> RecipeEngine::AlternateSubRecipes(int itemId, const AppConfig& cfg) const {
+    std::vector<const Recipe*> out;
+    if (!catalog_ || itemId <= 0) {
+        return out;
+    }
+    auto isSelfConsuming = [&](const Recipe& r) {
+        return std::any_of(r.components.begin(), r.components.end(),
+                           [&](const RecipeComponent& c) { return !c.isReturned && c.itemId == itemId; });
+    };
+    const auto list = catalog_->recipesByOutput.find(itemId);
+    if (list != catalog_->recipesByOutput.end()) {
+        std::unordered_set<int> seen;
+        for (int id : list->second) {
+            if (!seen.insert(id).second) {
+                continue;
+            }
+            const Recipe& r = catalog_->recipes.at(id);
+            if (!r.HasComponentData() || r.isBugged || !IsRecipeAllowed(r, cfg) || isSelfConsuming(r)) {
+                continue;
+            }
+            out.push_back(&r);
+        }
+    }
+    if (cfg.canCastEnchant) {
+        const auto ench = catalog_->enchantmentByOutput.find(itemId);
+        if (ench != catalog_->enchantmentByOutput.end()) {
+            const auto it = catalog_->enchantments.find(ench->second);
+            if (it != catalog_->enchantments.end() && it->second.HasComponentData() && !it->second.isBugged &&
+                !isSelfConsuming(it->second)) {
+                out.push_back(&it->second);
+            }
+        }
+    }
+    std::sort(out.begin(), out.end(), [](const Recipe* a, const Recipe* b) {
+        const bool aSpell = a->id < 0;
+        const bool bSpell = b->id < 0;
+        const int ta = a->trivial < 0 ? 100000 : a->trivial;
+        const int tb = b->trivial < 0 ? 100000 : b->trivial;
+        return std::tie(aSpell, a->tradeskillId, ta, a->name, a->id) <
+               std::tie(bSpell, b->tradeskillId, tb, b->name, b->id);
+    });
+    return out;
+}
+
+const Recipe* RecipeEngine::ChooseSubRecipe(int itemId, const AppConfig& cfg, int preferredRecipeId) const {
+    return BestSubRecipe(itemId, preferredRecipeId, cfg, nullptr, 0);
+}
+
+// Historical behavior: BestSubRecipe previously returned `preferredRecipeId`
+// (`comp.subRecipeId` from the catalog) whenever present, and otherwise scanned
+// `recipesByOutput[itemId]` picking the lowest raw `trivial` (ignoring missing
+// farmed items, vendor cost, restricted skills, and recharge/cycle loops).
+//
+// Current behavior:
+//   1. Honor a user-pinned recipe in `cfg.preferredSubRecipes[itemId]` when valid.
+//   2. Gather all valid non-bugged, non-cyclic candidates (including caster
+//      enchantments when `cfg.canCastEnchant` is enabled).
+//   3. Score multiple candidates per unit of output, preferring fewest missing
+//      items, then lowest vendor cost, then `preferredRecipeId`, then tradeskill
+//      combines over spells, then lowest known trivial.
+const Recipe* RecipeEngine::BestSubRecipe(int itemId, int preferredRecipeId, const AppConfig& cfg,
+                                          const std::unordered_set<int>* activeOutputs, int scoreDepth) const {
+    if (!catalog_ || itemId <= 0) {
+        return nullptr;
+    }
+    auto consumesActiveOrSelf = [&](const Recipe& r) {
+        return std::any_of(r.components.begin(), r.components.end(), [&](const RecipeComponent& c) {
+            if (c.isReturned) {
+                return false;
+            }
+            return c.itemId == itemId || (activeOutputs && activeOutputs->count(c.itemId) > 0);
+        });
+    };
+
+    if (const auto pinned = cfg.preferredSubRecipes.find(itemId); pinned != cfg.preferredSubRecipes.end()) {
+        if (const Recipe* r = catalog_->FindRecipe(pinned->second)) {
+            if (r->HasComponentData() && !r->isBugged && r->outputItemId == itemId && IsRecipeAllowed(*r, cfg) &&
+                !consumesActiveOrSelf(*r)) {
+                return r;
+            }
+        }
+    }
+
+    std::vector<const Recipe*> candidates;
+    if (const auto list = catalog_->recipesByOutput.find(itemId); list != catalog_->recipesByOutput.end()) {
+        for (int id : list->second) {
+            const Recipe& r = catalog_->recipes.at(id);
+            if (!r.HasComponentData() || r.isBugged || !IsRecipeAllowed(r, cfg) || consumesActiveOrSelf(r)) {
+                continue;
+            }
+            candidates.push_back(&r);
+        }
+    }
+    if (cfg.canCastEnchant) {
+        if (const auto ench = catalog_->enchantmentByOutput.find(itemId); ench != catalog_->enchantmentByOutput.end()) {
+            const auto it = catalog_->enchantments.find(ench->second);
+            if (it != catalog_->enchantments.end() && it->second.HasComponentData() && !it->second.isBugged &&
+                !consumesActiveOrSelf(it->second)) {
+                candidates.push_back(&it->second);
+            }
+        }
+    }
+    if (candidates.empty()) {
+        return nullptr;
+    }
+    if (candidates.size() == 1) {
+        return candidates.front();
+    }
+
+    std::unordered_set<int> seen = activeOutputs ? *activeOutputs : std::unordered_set<int>{};
+    const Recipe* best = nullptr;
+    SubRecipeScore bestScore;
+    for (const Recipe* cand : candidates) {
+        const SubRecipeScore candScore = EstimateSubRecipeCost(*cand, cfg, seen, scoreDepth);
+        if (!best) {
+            best = cand;
+            bestScore = candScore;
+            continue;
+        }
+        const long long candOut = std::max(1, cand->outputQuantity);
+        const long long bestOut = std::max(1, best->outputQuantity);
+        const auto better = [&]() {
+            if (candScore.missingUnits * bestOut != bestScore.missingUnits * candOut) {
+                return candScore.missingUnits * bestOut < bestScore.missingUnits * candOut;
+            }
+            if (candScore.buyCostCp * bestOut != bestScore.buyCostCp * candOut) {
+                return candScore.buyCostCp * bestOut < bestScore.buyCostCp * candOut;
+            }
+            const bool candPreferred = preferredRecipeId != 0 && cand->id == preferredRecipeId;
+            const bool bestPreferred = preferredRecipeId != 0 && best->id == preferredRecipeId;
+            if (candPreferred != bestPreferred) {
+                return candPreferred;
+            }
+            const bool candSpell = cand->id < 0;
+            const bool bestSpell = best->id < 0;
+            if (candSpell != bestSpell) {
+                return !candSpell;
+            }
+            const int candTriv = cand->trivial < 0 ? 100000 : cand->trivial;
+            const int bestTriv = best->trivial < 0 ? 100000 : best->trivial;
+            if (candTriv != bestTriv) {
+                return candTriv < bestTriv;
+            }
+            return std::abs(cand->id) < std::abs(best->id);
+        };
+        if (better()) {
+            best = cand;
+            bestScore = candScore;
         }
     }
     return best;
@@ -471,6 +837,7 @@ void RecipeEngine::AddPart(StepPart& total, const StepPart& part) {
     total.fromStock += part.fromStock;
     total.toBuy += part.toBuy;
     total.toCraft += part.toCraft;
+    total.fromLeftover += part.fromLeftover;
     total.missing += part.missing;
     total.craftRecipeId = part.craftRecipeId > 0 ? part.craftRecipeId : total.craftRecipeId;
     total.toolCovered = total.toolCovered || part.toolCovered;
@@ -479,8 +846,17 @@ void RecipeEngine::AddPart(StepPart& total, const StepPart& part) {
 StepPart RecipeEngine::Require(int itemId, long long quantity, int subRecipeHint, int depth, const AppConfig& cfg,
                                Ledger& ledger) const {
     StepPart result;
-    result.fromStock = TakeFromPools(itemId, quantity, cfg, ledger);
-    long long remaining = quantity - result.fromStock;
+    long long remaining = quantity;
+    if (const auto spare = ledger.spare.find(itemId); spare != ledger.spare.end() && spare->second > 0) {
+        if (ledger.journal) {
+            ledger.journal->spareUndo.emplace_back(itemId, spare->second);
+        }
+        result.fromLeftover = std::min(spare->second, remaining);
+        spare->second -= result.fromLeftover;
+        remaining -= result.fromLeftover;
+    }
+    result.fromStock = TakeFromPools(itemId, remaining, cfg, ledger);
+    remaining -= result.fromStock;
     if (remaining <= 0) {
         return result;
     }
@@ -506,17 +882,33 @@ StepPart RecipeEngine::Require(int itemId, long long quantity, int subRecipeHint
     }
 
     if (BestOffer(itemId, cfg)) {
-        ledger.buy[itemId] += remaining;
+        if (ledger.journal) {
+            ledger.journal->hadBuy = true;
+        } else {
+            ledger.buy[itemId] += remaining;
+        }
         result.toBuy = remaining;
         return result;
     }
 
-    if (cfg.subCombineMode == SubCombineMode::Recursive && depth < kMaxSubCombineDepth) {
-        if (const Recipe* sub = BestSubRecipe(itemId, subRecipeHint)) {
+    if (cfg.subCombineMode == SubCombineMode::Recursive && depth < kMaxSubCombineDepth &&
+        !ledger.activeOutputs.count(itemId)) {
+        if (const Recipe* sub = BestSubRecipe(itemId, subRecipeHint, cfg, &ledger.activeOutputs, depth)) {
+            const bool inserted = ledger.activeOutputs.insert(itemId).second;
             const long long combines = CeilDiv(remaining, sub->outputQuantity);
-            ledger.subCombines[sub->id] += combines;
+            if (!ledger.journal) {
+                ledger.subCombines[sub->id] += combines;
+            }
             result.toCraft = remaining;
             result.craftRecipeId = sub->id;
+            const long long extra = combines * std::max(1, sub->outputQuantity) - remaining;
+            if (extra > 0) {
+                if (ledger.journal) {
+                    const auto prev = ledger.spare.find(itemId);
+                    ledger.journal->spareUndo.emplace_back(itemId, prev == ledger.spare.end() ? 0 : prev->second);
+                }
+                ledger.spare[itemId] += extra;
+            }
             if (ledger.trace) {
                 CraftStep& step = (*ledger.trace)[sub->id];
                 step.recipe = sub;
@@ -535,10 +927,17 @@ StepPart RecipeEngine::Require(int itemId, long long quantity, int subRecipeHint
                     AddPart((*ledger.trace)[sub->id].parts[i], part);
                 }
             }
+            if (inserted) {
+                ledger.activeOutputs.erase(itemId);
+            }
             return result;
         }
     }
-    ledger.missing[itemId] += remaining;
+    if (ledger.journal) {
+        ledger.journal->hadMissing = true;
+    } else {
+        ledger.missing[itemId] += remaining;
+    }
     result.missing = remaining;
     return result;
 }
@@ -547,6 +946,9 @@ StepPart RecipeEngine::RequireComponent(const RecipeComponent& comp, long long c
                                         const AppConfig& cfg, Ledger& ledger) const {
     if (comp.isReturned) {
         if (ledger.toolsCovered.insert(comp.itemId).second) {
+            if (ledger.journal) {
+                ledger.journal->toolsAdded.push_back(comp.itemId);
+            }
             return Require(comp.itemId, 1, comp.subRecipeId, depth, cfg, ledger);
         }
         StepPart covered;
@@ -557,8 +959,10 @@ StepPart RecipeEngine::RequireComponent(const RecipeComponent& comp, long long c
                    ledger);
 }
 
-void RecipeEngine::PlanRecipe(const Recipe& recipe, const AppConfig& cfg, Ledger& ledger) const {
-    ledger.recipeIds.push_back(recipe.id);
+void RecipeEngine::PlanRecipe(const Recipe& recipe, int combines, const AppConfig& cfg, Ledger& ledger) const {
+    if (!ledger.journal) {
+        ledger.recipeIds.push_back(recipe.id);
+    }
     if (LearnFromBook(recipe, cfg)) {
         ledger.books[recipe.recipeBook].push_back(recipe.id);
         return;
@@ -567,22 +971,26 @@ void RecipeEngine::PlanRecipe(const Recipe& recipe, const AppConfig& cfg, Ledger
         ledger.noData.push_back(recipe.id);
         return;
     }
-    // Learning a recipe takes one successful combine.
+    // Learning a recipe takes one successful combine; Crafting mode asks for more.
     CraftStep* step = nullptr;
     if (ledger.trace) {
         step = &(*ledger.trace)[recipe.id];
         step->recipe = &recipe;
-        step->combines = 1;
+        step->combines = combines;
         step->depth = 0;
         for (const auto& comp : recipe.components) {
             step->parts.push_back({&comp});
         }
     }
+    const bool insertedTop = recipe.outputItemId > 0 && ledger.activeOutputs.insert(recipe.outputItemId).second;
     for (size_t i = 0; i < recipe.components.size(); ++i) {
-        const StepPart part = RequireComponent(recipe.components[i], 1, 0, cfg, ledger);
+        const StepPart part = RequireComponent(recipe.components[i], combines, 0, cfg, ledger);
         if (step) {
             AddPart(step->parts[i], part);
         }
+    }
+    if (insertedTop) {
+        ledger.activeOutputs.erase(recipe.outputItemId);
     }
 }
 
@@ -599,7 +1007,7 @@ RecipeRow RecipeEngine::Evaluate(const Recipe& recipe, const AppConfig& cfg) con
         return row;
     }
     Ledger ledger;
-    PlanRecipe(recipe, cfg, ledger);
+    PlanRecipe(recipe, 1, cfg, ledger);
     for (const auto& [itemId, count] : ledger.buy) {
         const VendorOffer* offer = BestOffer(itemId, cfg);
         if (!offer) {
@@ -621,14 +1029,7 @@ RecipeRow RecipeEngine::Evaluate(const Recipe& recipe, const AppConfig& cfg) con
     } else {
         row.status = Craftability::CanCraft;
     }
-    for (const auto& comp : recipe.components) {
-        const Item* item = catalog_->FindItem(comp.itemId);
-        const bool merchantItem = item && item->isVendorSold;
-        if (!merchantItem && !comp.isReturned && Available(comp.itemId, cfg) > 0) {
-            row.usesOwnedNonVendorItem = true;
-            break;
-        }
-    }
+    row.usesOwnedNonVendorItem = UsesOwnedDrop(recipe, cfg);
     return row;
 }
 
@@ -655,6 +1056,29 @@ std::vector<RecipeRow> RecipeEngine::UnknownRecipes(int tradeskillId, const AppC
     return rows;
 }
 
+std::vector<RecipeRow> RecipeEngine::AllRecipes(int tradeskillId, const AppConfig& cfg) const {
+    std::vector<RecipeRow> rows;
+    const auto list = recipesBySkill_.find(tradeskillId);
+    if (list == recipesBySkill_.end()) {
+        return rows;
+    }
+    for (const Recipe* recipe : list->second) {
+        if (!PassesFilters(*recipe, cfg)) {
+            continue;
+        }
+        RecipeRow row = Evaluate(*recipe, cfg);
+        if (cfg.haveMaterialsOnly && row.status != Craftability::CanCraft) {
+            continue;
+        }
+        if (cfg.pokOnly && (row.status == Craftability::NeedsFarm || row.status == Craftability::NoData ||
+                            !row.allPurchasesInPok)) {
+            continue;
+        }
+        rows.push_back(row);
+    }
+    return rows;
+}
+
 int RecipeEngine::ExpansionRank(const std::string& name) {
     constexpr int count = static_cast<int>(std::size(kExpansionOrder));
     for (int i = 0; i < count; ++i) {
@@ -662,7 +1086,7 @@ int RecipeEngine::ExpansionRank(const std::string& name) {
             return i;
         }
     }
-    return name.empty() ? -1 : count;
+    return name.empty() || name == kExpansionNotSet ? -1 : count;
 }
 
 std::vector<std::string> RecipeEngine::Expansions() const {
@@ -675,8 +1099,11 @@ std::vector<std::string> RecipeEngine::Expansions() const {
         }
     }
     std::vector<std::string> ordered(names.begin(), names.end());
-    // Newest first; names missing from the release list go last, alphabetically.
+    // Newest first; names missing from the release list go next, alphabetically; "Not set" is last.
     std::stable_sort(ordered.begin(), ordered.end(), [](const std::string& a, const std::string& b) {
+        if ((a == kExpansionNotSet) != (b == kExpansionNotSet)) {
+            return b == kExpansionNotSet;
+        }
         const int ra = ExpansionRank(a);
         const int rb = ExpansionRank(b);
         const int count = static_cast<int>(std::size(kExpansionOrder));
@@ -744,6 +1171,9 @@ std::vector<MissingBook> RecipeEngine::MissingBooks(const AppConfig& cfg) const 
             entry.book = ParseBookSource(r.recipeBook);
             entry.book.loc = BookVendorLoc(*catalog_, entry.book.vendor);
         }
+        if (entry.itemId == 0 && r.scribeItemId > 0) {
+            entry.itemId = r.scribeItemId;
+        }
         entry.book.recipeIds.push_back(id);
         entry.prizeRecipes += Qualifies(r) ? 1 : 0;
         if (std::find(entry.tradeskillIds.begin(), entry.tradeskillIds.end(), r.tradeskillId) ==
@@ -752,37 +1182,52 @@ std::vector<MissingBook> RecipeEngine::MissingBooks(const AppConfig& cfg) const 
         }
     }
 
-    // Books are sold as items named after the book title.
-    std::unordered_map<std::string, MissingBook*> byTitle;
-    for (auto& [key, entry] : byKey) {
-        byTitle[NormalizeName(entry.book.title)] = &entry;
-    }
-    for (const auto& [id, item] : catalog_->items) {
-        const auto it = byTitle.find(NormalizeName(item.name));
-        if (it == byTitle.end() || it->second->itemId != 0) {
-            continue;
-        }
-        MissingBook& entry = *it->second;
-        entry.itemId = id;
-        const ItemHoldings h = Holdings(id);
-        entry.owned = h.inventory + h.bank + h.sharedBank + h.depot + h.keyring;
+    auto fillBookItemDetails = [&](MissingBook& entry, const Item& item) {
+        entry.itemId = item.id;
+        const ItemHoldings h = Holdings(item.id);
+        entry.owned = h.inventory + h.bank + h.sharedBank + h.hoard + h.depot + h.keyring;
         // Prefer the price at the vendor the catalog names for this book.
-        const auto offers = catalog_->offersByItem.find(id);
+        const auto offers = catalog_->offersByItem.find(item.id);
         if (offers != catalog_->offersByItem.end()) {
             for (const VendorOffer& offer : offers->second) {
                 const auto v = catalog_->vendors.find(offer.vendorId);
                 if (v != catalog_->vendors.end() && v->second.name == entry.book.vendor) {
                     entry.priceCp = offer.priceCp;
+                    entry.isFree = offer.isFree;
                 }
             }
         }
-        if (entry.priceCp == 0) {
-            if (const VendorOffer* best = BestOffer(id, cfg)) {
+        if (entry.priceCp == 0 && !entry.isFree) {
+            if (const VendorOffer* best = BestOffer(item.id, cfg)) {
                 entry.priceCp = best->priceCp;
+                entry.isFree = best->isFree;
             }
         }
-        if (entry.priceCp == 0) {
+        if (entry.priceCp == 0 && !entry.isFree) {
             entry.priceCp = item.baseCostCp;
+        }
+    };
+
+    // Prefer the explicit scribe_item_id stored on the recipe; fall back to matching by title only
+    // when a catalog row has no scribe_item_id yet.
+    std::unordered_map<std::string, MissingBook*> byTitle;
+    for (auto& [key, entry] : byKey) {
+        if (entry.itemId > 0) {
+            if (const Item* item = catalog_->FindItem(entry.itemId)) {
+                fillBookItemDetails(entry, *item);
+                continue;
+            }
+            entry.itemId = 0;
+        }
+        byTitle[NormalizeName(entry.book.title)] = &entry;
+    }
+    if (!byTitle.empty()) {
+        for (const auto& [id, item] : catalog_->items) {
+            const auto it = byTitle.find(NormalizeName(item.name));
+            if (it == byTitle.end() || it->second->itemId != 0) {
+                continue;
+            }
+            fillBookItemDetails(*it->second, item);
         }
     }
 
@@ -798,7 +1243,8 @@ std::vector<MissingBook> RecipeEngine::MissingBooks(const AppConfig& cfg) const 
     return out;
 }
 
-Plan RecipeEngine::BuildPlan(const std::vector<int>& recipeIds, const AppConfig& cfg) const {
+Plan RecipeEngine::BuildPlan(const std::vector<int>& recipeIds, const AppConfig& cfg,
+                             const Quantities& itemsWanted) const {
     Ledger ledger;
     if (!catalog_) {
         return FinishPlan(ledger, cfg);
@@ -811,8 +1257,9 @@ Plan RecipeEngine::BuildPlan(const std::vector<int>& recipeIds, const AppConfig&
         if (!cfg.batchReservation) {
             // Without reservation every recipe sees the full inventory.
             ledger.used.clear();
+            ledger.spare.clear();
         }
-        PlanRecipe(it->second, cfg, ledger);
+        PlanRecipe(it->second, CombinesFor(it->second, itemsWanted), cfg, ledger);
     }
     return FinishPlan(ledger, cfg);
 }
@@ -845,6 +1292,8 @@ Plan RecipeEngine::FinishPlan(const Ledger& ledger, const AppConfig& cfg) const 
         line.count = Clamp(count);
         line.priceEachCp = offer->priceCp;
         line.totalCp = offer->priceCp * count;
+        line.isFree = offer->isFree;
+        line.isLimited = offer->isLimited;
         line.vendorId = offer->vendorId;
         const auto v = catalog_->vendors.find(offer->vendorId);
         if (v != catalog_->vendors.end()) {
@@ -853,6 +1302,7 @@ Plan RecipeEngine::FinishPlan(const Ledger& ledger, const AppConfig& cfg) const 
             line.zoneFull = v->second.zoneFullName.empty() ? v->second.zoneShortName : v->second.zoneFullName;
             line.loc = FormatLoc(v->second);
             line.vendorNotes = v->second.notes;
+            line.faction = v->second.FactionRequirement();
         }
         plan.totalCostCp += line.totalCp;
         plan.shopping.push_back(std::move(line));
@@ -872,13 +1322,63 @@ Plan RecipeEngine::FinishPlan(const Ledger& ledger, const AppConfig& cfg) const 
         if (p.sharedBank > 0) {
             plan.bank.push_back({itemId, name, std::min(p.sharedBank, h.sharedBank), InventoryBucket::SharedBank});
         }
+        if (p.hoard > 0) {
+            plan.bank.push_back({itemId, name, std::min(p.hoard, h.hoard), InventoryBucket::Hoard});
+        }
         if (p.depot > 0) {
             plan.depot.push_back({itemId, name, std::min(p.depot, h.depot), InventoryBucket::Depot});
         }
     }
+    // Alt pulls: hand out the needed count stack by stack, in a fixed order.
+    for (const auto& [itemId, p] : ledger.pulled) {
+        if (p.alt <= 0 || !character_) {
+            continue;
+        }
+        const auto stacks = character_->altStacksById.find(itemId);
+        if (stacks == character_->altStacksById.end()) {
+            continue;
+        }
+        const std::string name = catalog_->ItemName(itemId);
+        int remaining = p.alt;
+        for (const auto& stack : stacks->second) {
+            if (remaining <= 0) {
+                break;
+            }
+            const int amount = std::min(remaining, stack.count);
+            plan.alts.push_back({itemId, name, amount, InventoryBucket::Alt, stack.character + " - " + stack.location});
+            remaining -= amount;
+        }
+    }
+    // Housing crates and guild bank: same stack-by-stack split, labeled with the plot or bank area.
+    if (character_) {
+        for (const InventoryBucket bucket : {InventoryBucket::RealEstate, InventoryBucket::GuildBank}) {
+            std::map<int, int> remaining;
+            for (const auto& [itemId, p] : ledger.pulled) {
+                const int count = bucket == InventoryBucket::RealEstate ? p.realEstate : p.guildBank;
+                if (count > 0) {
+                    remaining[itemId] = count;
+                }
+            }
+            for (const auto& entry : character_->storage) {
+                const auto it = remaining.find(entry.itemId);
+                if (entry.bucket != bucket || it == remaining.end() || it->second <= 0) {
+                    continue;
+                }
+                const int amount = std::min(it->second, entry.count);
+                plan.storage.push_back({entry.itemId, catalog_->ItemName(entry.itemId), amount, bucket, entry.location});
+                it->second -= amount;
+            }
+        }
+    }
     auto byName = [](const PullLine& a, const PullLine& b) { return a.itemName < b.itemName; };
     std::sort(plan.bank.begin(), plan.bank.end(), byName);
+    std::stable_sort(plan.storage.begin(), plan.storage.end(), [](const PullLine& a, const PullLine& b) {
+        return std::tie(a.bucket, a.where, a.itemName) < std::tie(b.bucket, b.where, b.itemName);
+    });
     std::sort(plan.depot.begin(), plan.depot.end(), byName);
+    std::stable_sort(plan.alts.begin(), plan.alts.end(), [](const PullLine& a, const PullLine& b) {
+        return std::tie(a.where, a.itemName) < std::tie(b.where, b.itemName);
+    });
 
     for (const auto& [itemId, count] : ledger.missing) {
         const ItemHoldings h = Holdings(itemId);
@@ -887,9 +1387,10 @@ Plan RecipeEngine::FinishPlan(const Ledger& ledger, const AppConfig& cfg) const 
         line.itemName = catalog_->ItemName(itemId);
         line.need = Clamp(count);
         line.inventory = h.inventory + h.keyring;
-        line.bank = h.bank + h.sharedBank;
+        line.bank = h.bank + h.sharedBank + h.hoard;
         line.depot = h.depot;
         if (const Item* item = catalog_->FindItem(itemId)) {
+            line.zamItemId = item->zamItemId;
             line.action = item->farmAction;
             line.zone = item->farmZone;
             line.mob = item->farmMob;
@@ -910,9 +1411,13 @@ Plan RecipeEngine::FinishPlan(const Ledger& ledger, const AppConfig& cfg) const 
               [](const MissingLine& a, const MissingLine& b) { return a.itemName < b.itemName; });
 
     for (const auto& [recipeId, combines] : ledger.subCombines) {
-        const Recipe& r = catalog_->recipes.at(recipeId);
-        const Tradeskill* skill = catalog_->FindTradeskill(r.tradeskillId);
-        plan.subCombines.push_back({recipeId, r.name, skill ? skill->name : "", Clamp(combines)});
+        const Recipe* r = catalog_->FindRecipe(recipeId);
+        if (!r) {
+            continue;
+        }
+        const Tradeskill* skill = catalog_->FindTradeskill(r->tradeskillId);
+        const std::string skillName = skill ? skill->name : (r->id < 0 ? "Enchant" : "");
+        plan.subCombines.push_back({recipeId, r->name, skillName, Clamp(combines)});
     }
     return plan;
 }
@@ -951,8 +1456,144 @@ std::vector<int> RecipeEngine::SelectNextSkillPoint(int tradeskillId, const AppC
     return picked;
 }
 
-std::vector<CraftGuide> RecipeEngine::BuildCraftGuides(const std::vector<int>& recipeIds,
-                                                       const AppConfig& cfg) const {
+std::vector<int> RecipeEngine::SelectCraftableSet(int tradeskillId, const AppConfig& cfg, bool allowVendorBuys) const {
+    std::vector<int> picked;
+    if (!catalog_) {
+        return picked;
+    }
+    AppConfig scanCfg = cfg;
+    scanCfg.appMode = AppMode::Prize;
+    scanCfg.haveMaterialsOnly = false;
+
+    std::vector<const Recipe*> candidates;
+    auto collectSkill = [&](int skillId) {
+        const Tradeskill* skill = catalog_->FindTradeskill(skillId);
+        if (!skill || !IsSkillAvailable(*skill, scanCfg)) {
+            return;
+        }
+        if (tradeskillId == 0 && Progress(skillId).isMaxed) {
+            return;
+        }
+        const auto list = recipesBySkill_.find(skillId);
+        if (list == recipesBySkill_.end()) {
+            return;
+        }
+        for (const Recipe* r : list->second) {
+            if (known_.count(r->id) || scanCfg.queuedRecipes.count(r->id) || !r->HasComponentData()) {
+                continue;
+            }
+            if (LearnFromBook(*r, scanCfg) || !PassesFilters(*r, scanCfg)) {
+                continue;
+            }
+            candidates.push_back(r);
+        }
+    };
+    if (tradeskillId == 0) {
+        for (const auto& skill : catalog_->tradeskills) {
+            collectSkill(skill.id);
+        }
+    } else {
+        collectSkill(tradeskillId);
+    }
+
+    // Easiest combines first; unknown trivials (-1) sort after known trivials.
+    auto effectiveTrivial = [](const Recipe* r) { return r->trivial < 0 ? 100000 : r->trivial; };
+    std::stable_sort(candidates.begin(), candidates.end(), [&](const Recipe* a, const Recipe* b) {
+        const int ta = effectiveTrivial(a);
+        const int tb = effectiveTrivial(b);
+        if (ta != tb) {
+            return ta < tb;
+        }
+        return a->name < b->name;
+    });
+
+    Ledger ledger;
+    // Reserve stock already spoken for by the current queue so nothing is double-counted.
+    for (int qid : scanCfg.queuedRecipes) {
+        if (known_.count(qid)) {
+            continue;
+        }
+        const auto it = catalog_->recipes.find(qid);
+        if (it != catalog_->recipes.end() && it->second.HasComponentData() && !LearnFromBook(it->second, scanCfg)) {
+            PlanRecipe(it->second, 1, scanCfg, ledger);
+        }
+    }
+
+    TrialJournal journal;
+    ledger.journal = &journal;
+    auto undoTrial = [&]() {
+        for (auto it = journal.spareUndo.rbegin(); it != journal.spareUndo.rend(); ++it) {
+            if (it->second <= 0) {
+                ledger.spare.erase(it->first);
+            } else {
+                ledger.spare[it->first] = it->second;
+            }
+        }
+        for (auto it = journal.usedUndo.rbegin(); it != journal.usedUndo.rend(); ++it) {
+            if (!it->second) {
+                ledger.used.erase(it->first);
+            } else {
+                ledger.used[it->first] = *it->second;
+            }
+        }
+        for (int toolId : journal.toolsAdded) {
+            ledger.toolsCovered.erase(toolId);
+        }
+    };
+
+    for (const Recipe* r : candidates) {
+        journal.Reset();
+        PlanRecipe(*r, 1, scanCfg, ledger);
+        if (!journal.hadMissing && (allowVendorBuys || !journal.hadBuy)) {
+            picked.push_back(r->id);
+        } else {
+            undoTrial();
+        }
+    }
+    return picked;
+}
+
+MakeCountReadout RecipeEngine::CountInventoryRuns(int recipeId, const AppConfig& cfg, int maxRuns) const {
+    MakeCountReadout out;
+    if (!catalog_ || maxRuns <= 0) {
+        return out;
+    }
+    const auto it = catalog_->recipes.find(recipeId);
+    if (it == catalog_->recipes.end() || !it->second.HasComponentData()) {
+        return out;
+    }
+    const Recipe& recipe = it->second;
+    out.hasData = true;
+
+    AppConfig runCfg = cfg;
+    runCfg.craftBookRecipes = true;
+
+    Ledger ledger;
+    PlanRecipe(recipe, 1, runCfg, ledger);
+    if (!ledger.missing.empty() || !ledger.buy.empty()) {
+        out.missingDropped = static_cast<int>(ledger.missing.size());
+        out.missingVendor = static_cast<int>(ledger.buy.size());
+        return out;
+    }
+
+    int runs = 1;
+    TrialJournal journal;
+    ledger.journal = &journal;
+    while (runs < maxRuns) {
+        journal.Reset();
+        PlanRecipe(recipe, 1, runCfg, ledger);
+        if (journal.hadMissing || journal.hadBuy) {
+            break;
+        }
+        ++runs;
+    }
+    out.runsFromStock = runs;
+    out.capped = runs >= maxRuns;
+    return out;
+}
+
+std::vector<CraftGuide> RecipeEngine::BuildCraftGuides(const std::vector<int>& recipeIds, const AppConfig& cfg,
+                                                       const Quantities& itemsWanted) const {
     std::vector<CraftGuide> guides;
     if (!catalog_) {
         return guides;
@@ -970,9 +1611,10 @@ std::vector<CraftGuide> RecipeEngine::BuildCraftGuides(const std::vector<int>& r
         const Recipe& recipe = it->second;
         if (!cfg.batchReservation) {
             ledger.used.clear();
+            ledger.spare.clear();
         }
         trace.clear();
-        PlanRecipe(recipe, guideCfg, ledger);
+        PlanRecipe(recipe, CombinesFor(recipe, itemsWanted), guideCfg, ledger);
 
         CraftGuide guide;
         guide.recipe = &recipe;
@@ -1023,6 +1665,7 @@ std::vector<CraftGuide> RecipeEngine::BuildCraftGuides(const std::vector<int>& r
                     std::swap(first->second->fromStock, part.fromStock);
                     std::swap(first->second->toBuy, part.toBuy);
                     std::swap(first->second->toCraft, part.toCraft);
+                    std::swap(first->second->fromLeftover, part.fromLeftover);
                     std::swap(first->second->missing, part.missing);
                     std::swap(first->second->craftRecipeId, part.craftRecipeId);
                     std::swap(first->second->toolCovered, part.toolCovered);
@@ -1042,7 +1685,16 @@ std::vector<CraftGuide> RecipeEngine::BuildCraftGuides(const std::vector<int>& r
     return guides;
 }
 
-QueueGuides RecipeEngine::BuildQueueGuides(const std::vector<int>& recipeIds, const AppConfig& cfg) const {
+QueueGuides RecipeEngine::BuildQueueGuides(const std::vector<int>& recipeIds, const AppConfig& cfg,
+                                           const Quantities& itemsWanted) const {
+    if (cfg.appMode == AppMode::Crafting) {
+        // Every queued item is wanted in its own right, even if another recipe also uses it.
+        QueueGuides out;
+        for (CraftGuide& guide : BuildCraftGuides(recipeIds, cfg, itemsWanted)) {
+            out.pages.push_back(std::move(guide));
+        }
+        return out;
+    }
     const std::set<int> queued(recipeIds.begin(), recipeIds.end());
     auto stepsInQueue = [&](const std::vector<CraftGuide>& guides) {
         std::map<int, int> found;
@@ -1193,11 +1845,13 @@ std::vector<const Recipe*> RecipeEngine::RecipesUsing(int itemId) const {
 
 std::string RecipeEngine::ShoppingCsv(const Plan& plan) {
     std::ostringstream out;
-    out << "Item,Count,Price Each (cp),Total (cp),Total,Vendor,Zone,Loc,Notes\n";
+    out << "Item,Count,Price Each (cp),Total (cp),Total,Stock,Vendor,Zone,Loc,Notes\n";
     for (const auto& s : plan.shopping) {
+        const std::string totalText = s.isFree ? "Free" : FormatCopper(s.totalCp);
         out << CsvField(s.itemName) << ',' << s.count << ',' << s.priceEachCp << ',' << s.totalCp << ','
-            << CsvField(FormatCopper(s.totalCp)) << ',' << CsvField(s.vendorName) << ',' << CsvField(s.zoneFull)
-            << ',' << CsvField(s.loc) << ',' << CsvField(s.vendorNotes) << '\n';
+            << CsvField(totalText) << ',' << CsvField(s.isLimited ? "Limited" : "") << ','
+            << CsvField(s.vendorName) << ',' << CsvField(s.zoneFull) << ',' << CsvField(s.loc) << ','
+            << CsvField(s.vendorNotes) << '\n';
     }
     return out.str();
 }
@@ -1206,17 +1860,58 @@ std::string RecipeEngine::PullCsv(const std::vector<PullLine>& lines) {
     std::ostringstream out;
     out << "Item,Count,Location\n";
     for (const auto& p : lines) {
-        out << CsvField(p.itemName) << ',' << p.count << ',' << BucketName(p.bucket) << '\n';
+        out << CsvField(p.itemName) << ',' << p.count << ',' << CsvField(p.where.empty() ? BucketName(p.bucket) : p.where) << '\n';
+    }
+    return out.str();
+}
+
+std::string RecipeEngine::RecipeSourceText(const Recipe& recipe) {
+    if (!recipe.recipeBook.empty()) {
+        const BookNeed book = ParseBookSource(recipe.recipeBook);
+        std::string text = "Book: " + (book.title.empty() ? recipe.recipeBook : book.title);
+        if (!book.vendor.empty()) {
+            text += " (" + book.vendor + (book.zone.empty() ? "" : ", " + book.zone) + ")";
+        }
+        return text;
+    }
+    if (!recipe.freebieNpc.empty()) {
+        return "NPC: " + recipe.freebieNpc;
+    }
+    return recipe.isCultural ? "Cultural combine" : "Combine";
+}
+
+std::string RecipeEngine::UnknownCsv(const std::vector<RecipeRow>& rows) const {
+    std::ostringstream out;
+    out << "Skill,Recipe ID,Name,Trivial,Expansion,Source,Counts toward 350,Status,Missing Cost (cp),Missing Cost,"
+           "EQTC URL,ZAM URL\n";
+    for (const auto& row : rows) {
+        if (!row.recipe) {
+            continue;
+        }
+        const Recipe& r = *row.recipe;
+        const Tradeskill* skill = catalog_ ? catalog_->FindTradeskill(r.tradeskillId) : nullptr;
+        const std::string eqtc =
+            r.eqtcItemId > 0 ? "http://eqtraders.com/items/show_item.php?item=" + std::to_string(r.eqtcItemId) : "";
+        const std::string zam =
+            r.zamRecipeId > 0 ? "https://everquest.allakhazam.com/db/recipe.html?recipe=" + std::to_string(r.zamRecipeId)
+                              : "";
+        out << CsvField(skill ? skill->name : std::string()) << ',' << r.id << ',' << CsvField(r.name) << ','
+            << (r.trivial >= 0 ? std::to_string(r.trivial) : std::string()) << ','
+            << CsvField(r.expansion.empty() ? kExpansionNotSet : r.expansion) << ',' << CsvField(RecipeSourceText(r))
+            << ',' << (r.countsToward350 ? "yes" : "no") << ',' << CsvField(CraftabilityLabel(row.status)) << ','
+            << row.missingCostCp << ',' << CsvField(FormatCopper(row.missingCostCp)) << ',' << CsvField(eqtc) << ','
+            << CsvField(zam) << '\n';
     }
     return out.str();
 }
 
 std::string RecipeEngine::MissingCsv(const Plan& plan) {
     std::ostringstream out;
-    out << "Item,Need,Inventory,Bank,Depot,Action,Zone,Mob\n";
+    out << "Item,Need,Inventory,Bank,Depot,Action,Zone,Mob,ZAM URL\n";
     for (const auto& m : plan.missing) {
         out << CsvField(m.itemName) << ',' << m.need << ',' << m.inventory << ',' << m.bank << ',' << m.depot << ','
-            << CsvField(m.action) << ',' << CsvField(m.zone) << ',' << CsvField(m.mob) << '\n';
+            << CsvField(m.action) << ',' << CsvField(m.zone) << ',' << CsvField(m.mob) << ','
+            << CsvField(ZamItemUrl(m.itemName, m.itemId, m.zamItemId)) << '\n';
     }
     return out.str();
 }
@@ -1257,8 +1952,10 @@ std::string RecipeEngine::ShoppingText(const Plan& plan) const {
             }
             out << "\n";
         }
-        out << "    " << s.count << " x " << s.itemName << " @ " << FormatCopper(s.priceEachCp) << " = "
-            << FormatCopper(s.totalCp) << "\n";
+        const std::string eachText = s.isFree ? "Free" : FormatCopper(s.priceEachCp);
+        const std::string totalText = s.isFree ? "Free" : FormatCopper(s.totalCp);
+        out << "    " << s.count << " x " << s.itemName << " @ " << eachText << " = " << totalText
+            << (s.isLimited ? " (limited stock)" : "") << "\n";
     }
     out << "\nPrices are base vendor prices. Charisma and faction change what you actually pay.\n";
     return out.str();

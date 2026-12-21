@@ -2,9 +2,13 @@
 
 #include <cstdint>
 #include <string>
+#include <string_view>
 #include <vector>
 
 namespace eq {
+
+// Shown for recipes whose expansion no source records, so they can still be filtered.
+inline constexpr const char* kExpansionNotSet = "Not set";
 
 struct RecipeComponent {
     int itemId = 0;
@@ -28,6 +32,7 @@ struct Recipe {
     int eqtcItemId = 0;
     int zamRecipeId = 0;
     std::string recipeBook; // e.g. "PoK_Scribe Zikett_Magical Treats"
+    int scribeItemId = 0;   // Item id of the recipe book that teaches this recipe, when known.
     std::string freebieNpc; // e.g. "Crescent Reach_Baker Sanura"
     std::string reqClass;
     std::string reqRace;
@@ -50,6 +55,7 @@ struct Item {
     std::string farmAction; // Forage, Fish, Farm, Quest, ...
     std::string farmZone;
     std::string farmMob;
+    int zamItemId = 0; // Allakhazam item id, when known.
 };
 
 struct Vendor {
@@ -62,12 +68,26 @@ struct Vendor {
     double locZ = 0.0;
     bool hasLoc = false;
     std::string notes; // Floor / faction notes.
+
+    // "Coldain (Apprehensive or better)" when the notes hold "Faction: ...;", else empty.
+    std::string FactionRequirement() const {
+        constexpr std::string_view kTag = "Faction: ";
+        const size_t start = notes.find(kTag);
+        if (start == std::string::npos) {
+            return {};
+        }
+        const size_t from = start + kTag.size();
+        const size_t end = notes.find(';', from);
+        return notes.substr(from, end == std::string::npos ? std::string::npos : end - from);
+    }
 };
 
 struct VendorOffer {
     int vendorId = 0;
     int itemId = 0;
     std::int64_t priceCp = 0;
+    bool isFree = false;
+    bool isLimited = false; // Vendor starts with finite stock per server/zone reset.
 };
 
 // sourceQuantity of the source item can stand in for targetQuantity of the

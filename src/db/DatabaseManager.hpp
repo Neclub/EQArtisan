@@ -16,17 +16,20 @@ namespace eq {
 struct Catalog {
     std::vector<Tradeskill> tradeskills;
     std::unordered_map<int, Recipe> recipes;
+    std::unordered_map<int, Recipe> enchantments;                 // Negative id -> caster enchantment pseudo-recipe
     std::unordered_map<int, Item> items;
     std::unordered_map<int, Vendor> vendors;
     std::unordered_map<int, std::vector<VendorOffer>> offersByItem;
     std::unordered_map<int, std::vector<ItemConversion>> conversionsByTarget;
     std::unordered_map<int, std::vector<int>> recipesByOutput;    // item id -> recipes that make it
+    std::unordered_map<int, int> enchantmentByOutput;             // item id -> enchantments key (negative id)
     std::unordered_map<int, std::vector<int>> recipesUsingItem;   // item id -> recipes that use it
     std::unordered_map<std::string, int> recipeIdBySkillAndName;  // "<skill id>|<normalized name>"
     std::string source;
 
     const Tradeskill* FindTradeskill(int id) const;
     const Tradeskill* FindTradeskillByName(const std::string& name) const;
+    const Recipe* FindRecipe(int id) const;
     const Item* FindItem(int id) const;
     std::string ItemName(int id) const;
 

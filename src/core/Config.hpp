@@ -1,10 +1,14 @@
 #pragma once
 
 #include <algorithm>
+#include <cmath>
+#include <cstdint>
 #include <filesystem>
 #include <fstream>
+#include <map>
 #include <set>
 #include <string>
+#include <vector>
 
 #include <nlohmann/json.hpp>
 
@@ -22,12 +26,95 @@ enum class SubCombineMode {
     Recursive = 1, // Craft missing components from their own recipes when possible.
 };
 
+// What the app is being used for.
+enum class AppMode {
+    Prize = 0,    // Learning unmade recipes for Artisan's Prize.
+    Crafting = 1, // Making any recipe, known or not, in chosen quantities.
+};
+
 // Optional filter on where a recipe is learned from.
 enum class RecipeSourceFilter {
     All = 0,
     RecipeBook = 1, // Recipes in a scribable recipe book.
     FreebieNpc = 2, // Recipes handed out by an NPC.
 };
+
+// A recipe the user opened, for the Recent tab.
+struct RecentView {
+    std::int64_t lastViewed = 0; // Unix seconds.
+    int count = 0;
+};
+
+inline constexpr size_t kMaxRecentRecipes = 50;
+
+// "Frecency" from ShareCraft's Favorites.cs: recency halves after about 3 days and
+// frequently opened recipes get a gentle log boost.
+inline double RecentScore(const RecentView& view, std::int64_t now) {
+    const double ageDays = static_cast<double>(now - view.lastViewed) / 86400.0;
+    const double recency = 1.0 / (1.0 + std::max(0.0, ageDays / 3.0));
+    const double freq = std::pow(1.0 + std::log(1.0 + view.count), 0.35);
+    return recency * freq;
+}
+
+// Recipe IDs ordered best score first (ties: most recently opened first).
+inline std::vector<int> RecentOrder(const std::map<int, RecentView>& recent, std::int64_t now) {
+    std::vector<int> ids;
+    for (const auto& [id, view] : recent) {
+        ids.push_back(id);
+    }
+    std::sort(ids.begin(), ids.end(), [&](int a, int b) {
+        const double sa = RecentScore(recent.at(a), now);
+        const double sb = RecentScore(recent.at(b), now);
+        if (sa != sb) {
+            return sa > sb;
+        }
+        return recent.at(a).lastViewed > recent.at(b).lastViewed;
+    });
+    return ids;
+}
+
+// Counts one more view of recipeId and keeps only the best kMaxRecentRecipes entries.
+inline void RecordRecentView(std::map<int, RecentView>& recent, int recipeId, std::int64_t now) {
+    RecentView& view = recent[recipeId];
+    view.lastViewed = now;
+    ++view.count;
+    if (recent.size() > kMaxRecentRecipes) {
+        const auto order = RecentOrder(recent, now);
+        for (size_t i = kMaxRecentRecipes; i < order.size(); ++i) {
+            recent.erase(order[i]);
+        }
+    }
+}
+
+// A character's real in-game skill next to the learned recipe count at that moment,
+// used to check the estimated recipe curves.
+struct SkillReading {
+    std::string character; // "Name_server"
+    std::string skill;     // Database tradeskill name.
+    int actual = 0;        // Skill shown in game.
+    int known = 0;         // Learned counting recipes when it was read.
+    std::int64_t when = 0; // Unix seconds.
+    bool fromLog = false;  // Read from a skill-up line instead of typed in.
+    // From the log, and `known` may be stale: recipe books teach recipes without a log line.
+    // Confirmed (with a fresh count) by the first recipe dump for the skill written after `when`.
+    bool pending = false;
+};
+
+inline constexpr size_t kMaxSkillReadings = 500;
+
+// Adds a reading. A confirmed one replaces an older confirmed one for the same character, skill
+// and recipe count; a pending one replaces older pending ones for the character and skill, since
+// only the newest can be matched to the next dump. Keeps the newest kMaxSkillReadings.
+inline void RecordSkillReading(std::vector<SkillReading>& readings, SkillReading reading) {
+    std::erase_if(readings, [&](const SkillReading& r) {
+        return r.character == reading.character && r.skill == reading.skill && r.pending == reading.pending &&
+               (reading.pending || r.known == reading.known);
+    });
+    readings.push_back(std::move(reading));
+    if (readings.size() > kMaxSkillReadings) {
+        readings.erase(readings.begin(), readings.end() - static_cast<std::ptrdiff_t>(kMaxSkillReadings));
+    }
+}
 
 // User settings saved between runs as JSON.
 struct AppConfig {
@@ -36,15 +123,19 @@ struct AppConfig {
     std::string databasePath;
 
     bool autoReload = true;
+    bool watchLog = true; // Follow eqlog_<Name>_<server>.txt for learned recipes and combines.
     bool checkForUpdates = true; // Ask GitHub for a newer release on startup.
+    AppMode appMode = AppMode::Prize;
 
     // Restricted tradeskills only show when the character can use them.
     bool isShaman = false;      // Alchemy
     bool isRogue = false;       // Poisonmaking
     bool isGnome = false;       // Tinkering
+    bool canCastEnchant = false; // Enchanter metal/clay enchantment spells & abilities.
 
     // Recipe filters.
     bool haveMaterialsOnly = false;
+    bool usesMyDrops = false; // Recipes that consume at least one owned non-vendor item.
     bool pokOnly = false; // Also limits shopping lists to PoK vendors.
     bool hideMaxed = false;
     bool skipBugged = true;
@@ -52,19 +143,28 @@ struct AppConfig {
     bool includeBank = true;
     bool includeSharedBank = true;
     bool includeDepot = true;
+    bool includeHoard = true; // Dragon's Hoard.
     bool includeKeyring = true;
+    bool includeAlts = true; // Use the ticked alts' stock, but only after the character's own.
+    bool includeRealEstate = true; // Items stored in housing plot crates.
+    bool includeGuildBank = false; // Guild property, so off until the player opts in; used last.
     bool batchReservation = true;
     bool craftBookRecipes = false; // Off: recipes taught by a recipe book are scribed, not crafted.
-    SubCombineMode subCombineMode = SubCombineMode::Direct;
+    SubCombineMode subCombineMode = SubCombineMode::Recursive; // On by default; can be turned off in Planning options.
     int minTrivial = 0;
     int maxTrivial = 1000;
     std::string expansionFilter; // Empty means all expansions.
     RecipeSourceFilter sourceFilter = RecipeSourceFilter::All;
     std::string searchText;
 
-    std::set<int> queuedRecipes;
+    std::set<int> queuedRecipes;      // Artisan's Prize mode: recipes to learn, one combine each.
+    std::map<int, int> craftQueue;    // Crafting mode: recipe id -> how many items to make.
+    std::map<int, int> preferredSubRecipes; // Output item id -> pinned sub-recipe id.
     std::set<int> userSkippedRecipes;
     std::set<int> favoriteRecipes;
+    std::set<std::string> extraInventoryCharacters; // Other characters ("Name_server") used as backup stock.
+    std::map<int, RecentView> recentRecipes;        // Recipe id -> when/how often it was opened.
+    std::vector<SkillReading> skillReadings;        // Oldest first.
 
     int selectedTradeskill = 5; // Baking
 
@@ -93,11 +193,15 @@ struct AppConfig {
         character = j.value("character", character);
         databasePath = j.value("databasePath", databasePath);
         autoReload = j.value("autoReload", autoReload);
+        watchLog = j.value("watchLog", watchLog);
         checkForUpdates = j.value("checkForUpdates", checkForUpdates);
+        appMode = j.value("appMode", 0) == 1 ? AppMode::Crafting : AppMode::Prize;
         isShaman = j.value("isShaman", isShaman);
         isRogue = j.value("isRogue", isRogue);
         isGnome = j.value("isGnome", isGnome);
+        canCastEnchant = j.value("canCastEnchant", canCastEnchant);
         haveMaterialsOnly = j.value("haveMaterialsOnly", haveMaterialsOnly);
+        usesMyDrops = j.value("usesMyDrops", usesMyDrops);
         pokOnly = j.value("pokOnly", pokOnly);
         hideMaxed = j.value("hideMaxed", hideMaxed);
         skipBugged = j.value("skipBugged", skipBugged);
@@ -105,10 +209,16 @@ struct AppConfig {
         includeBank = j.value("includeBank", includeBank);
         includeSharedBank = j.value("includeSharedBank", includeSharedBank);
         includeDepot = j.value("includeDepot", includeDepot);
+        includeHoard = j.value("includeHoard", includeHoard);
         includeKeyring = j.value("includeKeyring", includeKeyring);
+        includeAlts = j.value("includeAlts", includeAlts);
+        includeRealEstate = j.value("includeRealEstate", includeRealEstate);
+        includeGuildBank = j.value("includeGuildBank", includeGuildBank);
         batchReservation = j.value("batchReservation", batchReservation);
         craftBookRecipes = j.value("craftBookRecipes", craftBookRecipes);
-        subCombineMode = j.value("recursiveSubCombines", false) ? SubCombineMode::Recursive : SubCombineMode::Direct;
+        subCombineMode = j.value("recursiveSubCombines", subCombineMode == SubCombineMode::Recursive)
+                             ? SubCombineMode::Recursive
+                             : SubCombineMode::Direct;
         minTrivial = j.value("minTrivial", minTrivial);
         maxTrivial = j.value("maxTrivial", maxTrivial);
         expansionFilter = j.value("expansionFilter", expansionFilter);
@@ -124,11 +234,60 @@ struct AppConfig {
         if (j.contains("queuedRecipes") && j["queuedRecipes"].is_array()) {
             queuedRecipes = j["queuedRecipes"].get<std::set<int>>();
         }
+        if (j.contains("craftQueue") && j["craftQueue"].is_array()) {
+            for (const auto& entry : j["craftQueue"]) {
+                if (entry.is_array() && entry.size() == 2 && entry[0].is_number_integer() &&
+                    entry[1].is_number_integer()) {
+                    craftQueue[entry[0].get<int>()] = std::max(1, entry[1].get<int>());
+                }
+            }
+        }
+        if (j.contains("preferredSubRecipes") && j["preferredSubRecipes"].is_array()) {
+            for (const auto& entry : j["preferredSubRecipes"]) {
+                if (entry.is_array() && entry.size() == 2 && entry[0].is_number_integer() &&
+                    entry[1].is_number_integer()) {
+                    preferredSubRecipes[entry[0].get<int>()] = entry[1].get<int>();
+                }
+            }
+        }
         if (j.contains("userSkippedRecipes") && j["userSkippedRecipes"].is_array()) {
             userSkippedRecipes = j["userSkippedRecipes"].get<std::set<int>>();
         }
         if (j.contains("favoriteRecipes") && j["favoriteRecipes"].is_array()) {
             favoriteRecipes = j["favoriteRecipes"].get<std::set<int>>();
+        }
+        if (j.contains("extraInventoryCharacters") && j["extraInventoryCharacters"].is_array()) {
+            for (const auto& entry : j["extraInventoryCharacters"]) {
+                if (entry.is_string()) {
+                    extraInventoryCharacters.insert(entry.get<std::string>());
+                }
+            }
+        }
+        if (j.contains("recentRecipes") && j["recentRecipes"].is_array()) {
+            for (const auto& entry : j["recentRecipes"]) {
+                if (entry.is_array() && entry.size() == 3 && entry[0].is_number_integer() &&
+                    entry[1].is_number_integer() && entry[2].is_number_integer()) {
+                    recentRecipes[entry[0].get<int>()] = {entry[1].get<std::int64_t>(), std::max(1, entry[2].get<int>())};
+                }
+            }
+        }
+        if (j.contains("skillReadings") && j["skillReadings"].is_array()) {
+            for (const auto& entry : j["skillReadings"]) {
+                if (!entry.is_object()) {
+                    continue;
+                }
+                SkillReading r;
+                r.character = entry.value("character", std::string());
+                r.skill = entry.value("skill", std::string());
+                r.actual = entry.value("actual", 0);
+                r.known = entry.value("known", 0);
+                r.when = entry.value("when", std::int64_t{0});
+                r.fromLog = entry.value("fromLog", false);
+                r.pending = entry.value("pending", false);
+                if (!r.skill.empty() && r.actual > 0) {
+                    skillReadings.push_back(std::move(r));
+                }
+            }
         }
         return true;
     }
@@ -148,11 +307,15 @@ struct AppConfig {
         j["character"] = character;
         j["databasePath"] = databasePath;
         j["autoReload"] = autoReload;
+        j["watchLog"] = watchLog;
         j["checkForUpdates"] = checkForUpdates;
+        j["appMode"] = static_cast<int>(appMode);
         j["isShaman"] = isShaman;
         j["isRogue"] = isRogue;
         j["isGnome"] = isGnome;
+        j["canCastEnchant"] = canCastEnchant;
         j["haveMaterialsOnly"] = haveMaterialsOnly;
+        j["usesMyDrops"] = usesMyDrops;
         j["pokOnly"] = pokOnly;
         j["hideMaxed"] = hideMaxed;
         j["skipBugged"] = skipBugged;
@@ -160,7 +323,11 @@ struct AppConfig {
         j["includeBank"] = includeBank;
         j["includeSharedBank"] = includeSharedBank;
         j["includeDepot"] = includeDepot;
+        j["includeHoard"] = includeHoard;
         j["includeKeyring"] = includeKeyring;
+        j["includeAlts"] = includeAlts;
+        j["includeRealEstate"] = includeRealEstate;
+        j["includeGuildBank"] = includeGuildBank;
         j["batchReservation"] = batchReservation;
         j["craftBookRecipes"] = craftBookRecipes;
         j["recursiveSubCombines"] = subCombineMode == SubCombineMode::Recursive;
@@ -177,8 +344,23 @@ struct AppConfig {
         j["lookupWidth"] = lookupWidth;
         j["resultsHeight"] = resultsHeight;
         j["queuedRecipes"] = queuedRecipes;
+        j["craftQueue"] = craftQueue;
+        j["preferredSubRecipes"] = preferredSubRecipes;
         j["userSkippedRecipes"] = userSkippedRecipes;
         j["favoriteRecipes"] = favoriteRecipes;
+        j["extraInventoryCharacters"] = extraInventoryCharacters;
+        nlohmann::json recent = nlohmann::json::array();
+        for (const auto& [id, view] : recentRecipes) {
+            recent.push_back({id, view.lastViewed, view.count});
+        }
+        j["recentRecipes"] = recent;
+        nlohmann::json readings = nlohmann::json::array();
+        for (const auto& r : skillReadings) {
+            readings.push_back({{"character", r.character}, {"skill", r.skill}, {"actual", r.actual},
+                                {"known", r.known}, {"when", r.when}, {"fromLog", r.fromLog},
+                                {"pending", r.pending}});
+        }
+        j["skillReadings"] = readings;
         return j.dump(2);
     }
 };

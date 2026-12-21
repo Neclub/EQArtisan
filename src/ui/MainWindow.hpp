@@ -1,6 +1,9 @@
 #pragma once
 
+#include <chrono>
+#include <cstdint>
 #include <filesystem>
+#include <map>
 #include <set>
 #include <string>
 #include <vector>
@@ -13,6 +16,16 @@
 #include "parsers/EQFileParser.hpp"
 
 namespace eq {
+
+// A vendor purchase seen in the EverQuest log ("You purchased 2 Angelica from ...").
+struct SessionPurchase {
+    int itemId = 0;
+    std::string itemName;
+    int count = 0;
+    std::string merchant;
+    std::int64_t priceCp = 0;
+    std::chrono::system_clock::time_point when;
+};
 
 // The whole desktop UI. Owns the settings, database, catalog and engine.
 class MainWindow {
@@ -36,10 +49,22 @@ private:
     void LoadDatabase();
     void RefreshCharacterList();
     void LoadCharacter();
+    // Live log: start following the character's eqlog file, and handle what it reports.
+    void RestartLogWatcher();
+    void PollLog();
+    // Adds a learned recipe to character_ unless the dump already lists it. False if it did.
+    bool ApplyLearned(int recipeId);
+    // Adds a logged purchase to character_'s bags (call RebuildHoldings afterwards).
+    void ApplyPurchase(const SessionPurchase& purchase);
+    // Combines of this recipe's item the log reported this session.
+    int MadeThisSession(const Recipe& recipe) const;
     void SetStatus(const std::string& text);
     void AutoSaveConfig();
     std::filesystem::path DatabasePath() const;
     std::string SaveExport(const std::string& kind, const std::string& content);
+    // Shopping list in its own OS window: zone > merchant (collapsible) > items, with tick boxes.
+    // Clicking a merchant's name copies its /waypoint.
+    void DrawShoppingWindow();
 
     void RefreshRowsIfNeeded();
     void SortRows();
@@ -51,7 +76,12 @@ private:
 
     void BuildDefaultLayout(unsigned int dockspaceId);
     void DrawToolbar();
+    // Settings: categories on the left, the selected category's options on the right.
     void DrawSettingsPopup();
+    void DrawGeneralSettings();
+    void DrawStorageSettings();
+    void DrawAltSettings();
+    void DrawDisplaySettings();
     void DrawUpdateSettings();
     void DrawUpdatePopup();
     void DrawStatusBar();
@@ -60,10 +90,20 @@ private:
     void DrawEdgePanel(const char* id, const char* title, int dir, bool& open, float& shown, float& size,
                        void (MainWindow::*body)());
     void DrawDashboard();
+    void DrawPrizeSummary();
+    void DrawSkillTable();
+    // In-game skill checks: saves the real skill next to the current known count (#25 in ROADMAP).
+    void SaveSkillReading(const Tradeskill& skill, int actual, bool fromLog);
+    // Gives pending log readings the fresh recipe count once a newer recipe dump for their skill loads.
+    void ConfirmPendingSkillReadings();
+    void DrawSkillCheckPopup();
+    void DrawSkillReadingsWindow();
     void DrawRecipes();
     void DrawUnknownTable();
     void DrawKnownTable();
     void DrawFavoritesTable();
+    void DrawRecentTable();
+    void DrawRecipeListTable(const char* tableId, const std::vector<const Recipe*>& recipes);
     void FavoriteToggle(int recipeId);
     void OpenGuide(int recipeId);
     void OpenQueueGuide();
@@ -75,6 +115,8 @@ private:
     void DrawResults();
     void DrawShoppingTab();
     void CopyWaypoint(const std::string& loc, const std::string& vendorName);
+    // Hover tooltip on the last item with the PoK route to a zone, if one is known.
+    void ZoneRouteTooltip(const std::string& shortName, const std::string& fullName);
     void DrawPullTab(const std::vector<PullLine>& lines, const char* kind);
     void DrawMissingTab();
     void DrawQueueTab();
@@ -93,6 +135,19 @@ private:
     std::string SkillName(int tradeskillId) const;
     std::vector<KnownRow> KnownRows() const;
 
+    // The queue for the current mode: recipes to learn (Artisan's Prize) or items to make (Crafting).
+    bool Crafting() const { return cfg_.appMode == AppMode::Crafting; }
+    bool InQueue(int recipeId) const;
+    void QueueAdd(int recipeId);
+    void QueueRemove(int recipeId);
+    void QueueClear();
+    size_t QueueSize() const;
+    std::vector<int> QueuedIds() const;
+    // Items wanted per queued recipe; empty in Artisan's Prize mode (one combine each).
+    RecipeEngine::Quantities QueueQuantities() const;
+    // Crafting mode: edit how many of a queued recipe's item to make.
+    void DrawQuantityInput(const Recipe& recipe);
+
     std::filesystem::path appDir_;
     std::filesystem::path configPath_;
     std::string iniPath_;
@@ -106,7 +161,14 @@ private:
     CharacterState character_;
     bool characterLoaded_ = false;
     DumpFileWatcher watcher_;
+    EqLogWatcher logWatcher_;
+    std::string logCharacter_;           // Character the session log data below belongs to.
+    std::set<int> sessionLearned_;       // Recipes learned in game (per the log) since the last dump.
+    std::map<std::string, int> sessionMade_; // NormalizeName(item) -> combines seen in the log.
+    // Count as bag stock until an inventory dump written after the purchase is loaded.
+    std::vector<SessionPurchase> sessionPurchases_;
     std::vector<std::string> characters_;
+    std::vector<std::string> altCandidates_; // Same-server characters with an inventory file.
     std::vector<std::string> expansions_;
     std::string status_;
     std::string lastReload_;
@@ -123,6 +185,14 @@ private:
     std::string planKey_;
     bool groupShopping_ = true;
     int waypointVendorId_ = 0;
+    int pendingMakeRecipe_ = 0; // Crafting Guide "Make" amount for a recipe not queued yet.
+    int pendingMake_ = 1;
+    bool shoppingOpen_ = false;
+    bool shoppingFocus_ = false;
+    int shoppingSetOpen_ = -1; // Expand all (1) / collapse all (0) on the next frame.
+    std::set<std::pair<int, int>> shoppingBought_; // (vendorId, itemId) ticked off this session.
+    int shoppingCopiedVendor_ = 0;
+    double shoppingCopiedAt_ = -100.0;
 
     std::set<std::string> booksAnswered_; // Books the user chose to skip this session.
     std::string booksCharacter_;
@@ -144,9 +214,17 @@ private:
     int guidePage_ = 0;
     QueueGuides guides_;
     std::string guidesKey_;
+    MakeCountReadout makeReadout_;
+    std::string makeReadoutKey_;
     std::string lookupText_;
     int lookupItem_ = 0;
     std::vector<const Item*> lookupResults_;
+
+    int settingsPage_ = 0;
+
+    int skillCheckId_ = 0;      // Tradeskill whose in-game value is being typed in.
+    int skillCheckValue_ = 0;
+    bool skillReadingsOpen_ = false;
 
     UpdateChecker updater_;
     bool updatePromptPending_ = false; // Open the update popup when the running check finds a release.

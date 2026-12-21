@@ -2,12 +2,14 @@
 
 #include <cstdint>
 #include <map>
+#include <set>
 #include <string>
 #include <unordered_map>
 #include <unordered_set>
 #include <vector>
 
 #include "core/Config.hpp"
+#include "core/TextUtil.hpp"
 #include "db/DatabaseManager.hpp"
 #include "models/CharacterState.hpp"
 #include "models/Recipe.hpp"
@@ -50,12 +52,15 @@ struct ShoppingLine {
     int count = 0;
     std::int64_t priceEachCp = 0;
     std::int64_t totalCp = 0;
+    bool isFree = false;
+    bool isLimited = false; // Vendor starts with finite stock per server/zone reset.
     int vendorId = 0;
     std::string vendorName;
     std::string zoneShort;
     std::string zoneFull;
     std::string loc; // "Y, X, Z" or empty.
     std::string vendorNotes;
+    std::string faction; // Vendor only sells at this faction, e.g. "Coldain (Apprehensive or better)".
 };
 
 struct PullLine {
@@ -63,10 +68,12 @@ struct PullLine {
     std::string itemName;
     int count = 0;
     InventoryBucket bucket = InventoryBucket::Bank;
+    std::string where; // Alt pulls: "Name_server - Bank5-Slot2". Empty means the bucket name says it all.
 };
 
 struct MissingLine {
     int itemId = 0;
+    int zamItemId = 0;
     std::string itemName;
     int need = 0;
     int inventory = 0;
@@ -104,11 +111,14 @@ struct Plan {
     std::vector<ShoppingLine> shopping; // Sorted by zone (PoK first), vendor, item.
     std::vector<PullLine> bank;         // Bank and shared bank pulls.
     std::vector<PullLine> depot;
+    std::vector<PullLine> alts;         // Backup stock taken from other characters.
+    std::vector<PullLine> storage;      // Housing plot crates, then the guild bank.
     std::vector<MissingLine> missing;
     std::vector<SubCombineLine> subCombines;
     std::int64_t totalCostCp = 0;
 
-    bool Empty() const { return shopping.empty() && bank.empty() && depot.empty() && missing.empty(); }
+    bool Empty() const { return shopping.empty() && bank.empty() && depot.empty() && alts.empty() && storage.empty() &&
+                                missing.empty(); }
 };
 
 // How one component of a crafting step gets covered.
@@ -118,6 +128,7 @@ struct StepPart {
     long long fromStock = 0;  // Owned, including interchangeable items.
     long long toBuy = 0;
     long long toCraft = 0;    // Made by an earlier step.
+    long long fromLeftover = 0; // Extra output of a sub-combine already planned (it made more than needed).
     long long missing = 0;    // Farm, forage, quest...
     int craftRecipeId = 0;
     bool toolCovered = false; // A returned tool already planned by an earlier step or recipe.
@@ -126,7 +137,7 @@ struct StepPart {
 struct CraftStep {
     const Recipe* recipe = nullptr;
     int combines = 0;
-    int depth = 0; // 0 for the recipe being learned.
+    int depth = 0; // 0 for the queued recipe itself.
     std::vector<StepPart> parts;
 };
 
@@ -158,8 +169,19 @@ struct MissingBook {
     int prizeRecipes = 0;        // Of those, how many count toward Artisan's Prize.
     std::vector<int> tradeskillIds;
     int itemId = 0;              // 0 when the book is not in the item catalog.
-    std::int64_t priceCp = 0;    // 0 when no vendor price is known.
+    std::int64_t priceCp = 0;    // 0 when no vendor price is known (unless isFree).
+    bool isFree = false;
     int owned = 0;               // Copies held anywhere (bags, bank, depot...).
+};
+
+// How many combines of one recipe can be made from owned stock alone, or what
+// one combine is short when owned stock cannot cover even a single combine.
+struct MakeCountReadout {
+    int runsFromStock = 0;
+    bool capped = false;
+    int missingDropped = 0;
+    int missingVendor = 0;
+    bool hasData = false;
 };
 
 class RecipeEngine {
@@ -175,12 +197,23 @@ public:
     SkillProgress Progress(int tradeskillId) const;
     int ArtisanPrizePoints(const AppConfig& cfg) const;
     bool IsKnown(int recipeId) const { return known_.count(recipeId) > 0; }
+
+    // The catalog recipe a "You have learned the recipe <name>" log line refers to: an unknown
+    // tradeskill recipe with that name, preferring one in `preferred` (queue, open guide), then one
+    // that counts toward 350, then the lowest id. 0 when none matches or all are already known.
+    int ResolveLearnedRecipe(const std::string& name, const std::set<int>& preferred) const;
+
+    // The item id for a name from the log ("You purchased 2 Angelica ..."): an item on the
+    // plan's shopping list first, then any catalog item with that name (lowest id). 0 if none.
+    int ResolveItemByName(const std::string& name, const Plan* plan = nullptr) const;
     // Counts toward Artisan's Prize.
     static bool Qualifies(const Recipe& recipe);
 
     // Recipe lists for one tradeskill.
     std::vector<KnownRow> KnownRecipes(int tradeskillId) const;
     std::vector<RecipeRow> UnknownRecipes(int tradeskillId, const AppConfig& cfg) const;
+    // Crafting mode: every recipe that passes the filters, learned or not.
+    std::vector<RecipeRow> AllRecipes(int tradeskillId, const AppConfig& cfg) const;
     RecipeRow Evaluate(const Recipe& recipe, const AppConfig& cfg) const;
     // Catalog expansions, newest release first.
     std::vector<std::string> Expansions() const;
@@ -191,36 +224,60 @@ public:
     // but has not. Sorted by zone, vendor, then title.
     std::vector<MissingBook> MissingBooks(const AppConfig& cfg) const;
 
-    // Planning.
-    Plan BuildPlan(const std::vector<int>& recipeIds, const AppConfig& cfg) const;
+    // Planning. `itemsWanted` maps a recipe id to how many items to make (Crafting
+    // mode); recipes not in it get one combine, which is all learning needs.
+    using Quantities = std::map<int, int>;
+    Plan BuildPlan(const std::vector<int>& recipeIds, const AppConfig& cfg, const Quantities& itemsWanted = {}) const;
     std::vector<int> SelectNextSkillPoint(int tradeskillId, const AppConfig& cfg) const;
+    // Largest conflict-free set of unknown qualifying recipes craftable right now
+    // from owned stock (`allowVendorBuys == false`) or owned stock plus vendor items
+    // (`allowVendorBuys == true`, respecting `cfg.pokOnly`). Pass `tradeskillId == 0`
+    // to scan all available non-maxed tradeskills.
+    std::vector<int> SelectCraftableSet(int tradeskillId, const AppConfig& cfg, bool allowVendorBuys) const;
+    // Simulate repeated combines from owned stock alone (up to `maxRuns`).
+    MakeCountReadout CountInventoryRuns(int recipeId, const AppConfig& cfg, int maxRuns = 1000) const;
     // Step-by-step crafting guides, one per recipe, in the given order. Sub-combines
     // are always expanded. With batch reservation on, owned items are shared out
     // across the recipes the same way BuildPlan does.
-    std::vector<CraftGuide> BuildCraftGuides(const std::vector<int>& recipeIds, const AppConfig& cfg) const;
-    // Guides for a queue. A queued recipe that another queued recipe makes as a
-    // sub-combine is learned there, so it gets no page of its own.
-    QueueGuides BuildQueueGuides(const std::vector<int>& recipeIds, const AppConfig& cfg) const;
+    std::vector<CraftGuide> BuildCraftGuides(const std::vector<int>& recipeIds, const AppConfig& cfg,
+                                             const Quantities& itemsWanted = {}) const;
+    // Guides for a queue. In Artisan's Prize mode, a queued recipe that another
+    // queued recipe makes as a sub-combine is learned there, so it gets no page of its own.
+    QueueGuides BuildQueueGuides(const std::vector<int>& recipeIds, const AppConfig& cfg,
+                                 const Quantities& itemsWanted = {}) const;
+    // Combines needed for one queued recipe.
+    static int CombinesFor(const Recipe& recipe, const Quantities& itemsWanted);
 
     // Inventory helpers.
     ItemHoldings Holdings(int itemId) const;
     int Available(int itemId, const AppConfig& cfg) const;
     const VendorOffer* BestOffer(int itemId, const AppConfig& cfg) const;
 
-    // Item lookup.
+    // Item lookup and sub-recipe selection.
     std::vector<const Item*> SearchItems(const std::string& text, size_t limit) const;
     std::vector<const Recipe*> RecipesUsing(int itemId) const;
     std::vector<const Recipe*> RecipesMaking(int itemId) const;
+    std::vector<const Recipe*> AlternateSubRecipes(int itemId, const AppConfig& cfg) const;
+    const Recipe* ChooseSubRecipe(int itemId, const AppConfig& cfg, int preferredRecipeId = 0) const;
 
     // Exports.
     static std::string ShoppingCsv(const Plan& plan);
     static std::string PullCsv(const std::vector<PullLine>& lines);
     static std::string MissingCsv(const Plan& plan);
+    // The recipe list as shown (skill, name, trivial, expansion, source, cost, EQTC/ZAM links).
+    std::string UnknownCsv(const std::vector<RecipeRow>& rows) const;
+    // "Book: Magical Treats (Scribe Zikett, PoK)", "NPC: ...", "Cultural combine" or "Combine".
+    static std::string RecipeSourceText(const Recipe& recipe);
     std::string ShoppingText(const Plan& plan) const;
 private:
     struct Ledger;
+    struct SubRecipeScore;
+    mutable std::string searchCacheText_; // cfg.searchText that searchCache_ was parsed from.
+    mutable SearchQuery searchCache_;
     void RebuildKnown();
+    bool IsRecipeAllowed(const Recipe& recipe, const AppConfig& cfg) const;
     bool PassesFilters(const Recipe& recipe, const AppConfig& cfg) const;
+    bool UsesOwnedDrop(const Recipe& recipe, const AppConfig& cfg, int depth = 0) const;
     static bool LearnFromBook(const Recipe& recipe, const AppConfig& cfg);
     StepPart Require(int itemId, long long quantity, int subRecipeHint, int depth, const AppConfig& cfg,
                      Ledger& ledger) const;
@@ -229,8 +286,11 @@ private:
     static void AddPart(StepPart& total, const StepPart& part);
     long long TakeFromPools(int itemId, long long quantity, const AppConfig& cfg, Ledger& ledger) const;
     long long PoolAvailable(int itemId, const AppConfig& cfg, const Ledger& ledger) const;
-    const Recipe* BestSubRecipe(int itemId, int preferredRecipeId) const;
-    void PlanRecipe(const Recipe& recipe, const AppConfig& cfg, Ledger& ledger) const;
+    SubRecipeScore EstimateSubRecipeCost(const Recipe& recipe, const AppConfig& cfg,
+                                         std::unordered_set<int>& activeOutputs, int depth) const;
+    const Recipe* BestSubRecipe(int itemId, int preferredRecipeId, const AppConfig& cfg,
+                                const std::unordered_set<int>* activeOutputs = nullptr, int scoreDepth = 0) const;
+    void PlanRecipe(const Recipe& recipe, int combines, const AppConfig& cfg, Ledger& ledger) const;
     Plan FinishPlan(const Ledger& ledger, const AppConfig& cfg) const;
 
     const Catalog* catalog_ = nullptr;

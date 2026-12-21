@@ -13,6 +13,7 @@
 
 #include "core/Currency.hpp"
 #include "core/TextUtil.hpp"
+#include "core/ZoneRoutes.hpp"
 #include "ui/Theme.hpp"
 
 #ifdef _WIN32
@@ -33,6 +34,7 @@ using ui::kGold;
 using ui::kGreen;
 using ui::kGrey;
 using ui::kOrange;
+using ui::kRed;
 using ui::kYellow;
 
 #ifndef EQ_APP_VERSION
@@ -128,6 +130,19 @@ std::string FileStamp() {
     return buffer;
 }
 
+std::string DateText(std::int64_t unixSeconds) {
+    const std::time_t t = static_cast<std::time_t>(unixSeconds);
+    std::tm local{};
+#ifdef _WIN32
+    localtime_s(&local, &t);
+#else
+    localtime_r(&t, &local);
+#endif
+    char buffer[32];
+    std::strftime(buffer, sizeof(buffer), "%Y-%m-%d %H:%M", &local);
+    return buffer;
+}
+
 std::string TrivialText(int trivial) {
     return trivial < 0 ? std::string("?") : std::to_string(trivial);
 }
@@ -159,10 +174,27 @@ ImGuiDir OppositeDir(ImGuiDir dir) {
     }
 }
 
-void DrawZamItemLink(const std::string& itemName) {
-    const std::string url = ZamItemSearchUrl(itemName);
+void DrawZamItemLink(const std::string& itemName, int itemId = 0, int zamItemId = 0) {
+    const std::string url = ZamItemUrl(itemName, itemId, zamItemId);
     ImGui::TextLinkOpenURL("ZAM", url.c_str());
-    ImGui::SetItemTooltip("Look up %s on ZAM to see where it drops or is sold", itemName.c_str());
+    ImGui::SetItemTooltip("Open %s on ZAM to see every zone, mob or vendor and choose where to farm",
+                          itemName.c_str());
+}
+
+const char* MobTooltipLabel(const std::string& action) {
+    if (action == "Vendor") {
+        return "Sold by";
+    }
+    if (action == "Quest") {
+        return "Source";
+    }
+    if (action == "Spell") {
+        return "Spell";
+    }
+    if (action == "Ground" || action == "Forage" || action == "Fish") {
+        return "Note";
+    }
+    return "Drops from";
 }
 
 #ifdef _WIN32
@@ -298,6 +330,7 @@ void MainWindow::LoadDatabase() {
 
 void MainWindow::RefreshCharacterList() {
     characters_ = EQFileParser::FindCharacters(cfg_.eqDirectory);
+    altCandidates_ = EQFileParser::FindAltCandidates(cfg_.eqDirectory, cfg_.character);
 }
 
 void MainWindow::LoadCharacter() {
@@ -308,10 +341,48 @@ void MainWindow::LoadCharacter() {
         booksCharacter_ = cfg_.character;
         booksAnswered_.clear();
     }
-    character_ = EQFileParser::LoadCharacter(cfg_.eqDirectory, cfg_.character);
+    // Alts: other characters on this server with an inventory file that are ticked in Settings.
+    altCandidates_ = EQFileParser::FindAltCandidates(cfg_.eqDirectory, cfg_.character);
+    std::vector<std::string> alts;
+    for (const auto& name : altCandidates_) {
+        if (cfg_.extraInventoryCharacters.count(name) > 0) {
+            alts.push_back(name);
+        }
+    }
+    character_ = EQFileParser::LoadCharacter(cfg_.eqDirectory, cfg_.character, alts);
     characterLoaded_ = true;
+    if (logCharacter_ != cfg_.character) {
+        logCharacter_ = cfg_.character;
+        sessionLearned_.clear();
+        sessionMade_.clear();
+        sessionPurchases_.clear();
+    }
+    // Purchases stay in the bags until an inventory dump written after them is loaded.
+    if (character_.hasInventory && !sessionPurchases_.empty()) {
+        std::error_code ec;
+        const auto written = fs::last_write_time(EQFileParser::InventoryPath(cfg_.eqDirectory, cfg_.character), ec);
+        if (!ec) {
+            const auto dumpTime = std::chrono::clock_cast<std::chrono::system_clock>(written);
+            std::erase_if(sessionPurchases_, [&](const SessionPurchase& p) { return p.when <= dumpTime; });
+        }
+    }
+    if (!sessionPurchases_.empty()) {
+        for (const auto& purchase : sessionPurchases_) {
+            ApplyPurchase(purchase);
+        }
+        character_.RebuildHoldings();
+    }
+    // Recipes learned in game since the last recipe dump stay learned across reloads; once a
+    // fresh dump lists one, the log copy is no longer needed.
+    for (auto it = sessionLearned_.begin(); it != sessionLearned_.end();) {
+        it = ApplyLearned(*it) ? std::next(it) : sessionLearned_.erase(it);
+    }
     engine_.SetCharacter(&character_);
-    watcher_.Watch(cfg_.eqDirectory, cfg_.character);
+    ConfirmPendingSkillReadings();
+    watcher_.Watch(cfg_.eqDirectory, cfg_.character, alts);
+    if (logWatcher_.Path() != EQFileParser::LogPath(cfg_.eqDirectory, cfg_.character)) {
+        RestartLogWatcher();
+    }
     lastReload_ = NowClock();
     ++dataGeneration_;
 
@@ -322,7 +393,185 @@ void MainWindow::LoadCharacter() {
     std::string text = "Loaded " + cfg_.character + ": " + std::to_string(learned) + " learned recipes";
     text += character_.hasInventory ? ", " + std::to_string(character_.inventory.size()) + " inventory stacks"
                                     : ", no inventory file (run /outputfile inventory)";
+    if (!character_.altCharacters.empty()) {
+        text += ", " + std::to_string(character_.altCharacters.size()) + " alt inventor" +
+                (character_.altCharacters.size() == 1 ? "y" : "ies");
+    }
+    if (character_.hasRealEstate) {
+        text += ", housing crates";
+    }
+    if (character_.hasGuildBank) {
+        text += ", guild bank";
+    }
     SetStatus(text);
+}
+
+void MainWindow::RestartLogWatcher() {
+    if (cfg_.watchLog && !cfg_.character.empty() && !cfg_.eqDirectory.empty()) {
+        logWatcher_.Start(EQFileParser::LogPath(cfg_.eqDirectory, cfg_.character));
+    } else {
+        logWatcher_.Stop();
+    }
+}
+
+bool MainWindow::ApplyLearned(int recipeId) {
+    const auto recipe = catalog_.recipes.find(recipeId);
+    const Tradeskill* skill = recipe == catalog_.recipes.end() ? nullptr : catalog_.FindTradeskill(recipe->second.tradeskillId);
+    if (!skill) {
+        return false;
+    }
+    auto& list = character_.learnedBySkill[skill->name];
+    const std::string key = NormalizeName(recipe->second.name);
+    for (const auto& learned : list) {
+        if (learned.id == recipeId || NormalizeName(learned.name) == key) {
+            return false;
+        }
+    }
+    list.push_back(LearnedRecipe{recipeId, recipe->second.name});
+    return true;
+}
+
+void MainWindow::ApplyPurchase(const SessionPurchase& purchase) {
+    character_.inventory.push_back(
+        InventoryEntry{"Bought (EverQuest log)", purchase.itemName, purchase.itemId, purchase.count, InventoryBucket::Inventory});
+}
+
+void MainWindow::PollLog() {
+    if (!characterLoaded_ || !cfg_.watchLog) {
+        return;
+    }
+    std::string learnedNames;
+    std::string boughtNames;
+    std::string skillNotes;
+    bool changed = false;
+    bool bought = false;
+    bool countsStale = false; // Recipes learned in this batch are not in the engine's counts yet.
+    for (const auto& event : logWatcher_.Poll(kReloadIntervalSeconds)) {
+        if (event.kind == LogEvent::Kind::SkillUp) {
+            const Tradeskill* skill = catalog_.FindTradeskillByName(event.name);
+            if (!skill || event.count <= skill->baseCap || event.count > skill->maxCap) {
+                continue; // Only post-cap values say anything about the recipe curve.
+            }
+            if (countsStale) {
+                engine_.SetCharacter(&character_);
+                countsStale = false;
+            }
+            SaveSkillReading(*skill, event.count, true);
+            skillNotes += (skillNotes.empty() ? "" : ", ") + skill->name + " " + std::to_string(event.count);
+            continue;
+        }
+        if (event.kind == LogEvent::Kind::Fashioned) {
+            ++sessionMade_[NormalizeName(event.name)];
+            continue;
+        }
+        if (event.kind == LogEvent::Kind::Purchased) {
+            const int itemId = engine_.ResolveItemByName(event.name, &plan_);
+            if (itemId == 0) {
+                continue;
+            }
+            SessionPurchase purchase{itemId, catalog_.ItemName(itemId), event.count, event.merchant, event.priceCp,
+                                     std::chrono::system_clock::now()};
+            if (purchase.itemName.empty()) {
+                purchase.itemName = event.name;
+            }
+            ApplyPurchase(purchase);
+            sessionPurchases_.push_back(std::move(purchase));
+            bought = true;
+            boughtNames += (boughtNames.empty() ? "" : ", ") + std::to_string(event.count) + " " + event.name;
+            continue;
+        }
+        std::set<int> preferred(cfg_.queuedRecipes.begin(), cfg_.queuedRecipes.end());
+        for (const auto& [id, qty] : cfg_.craftQueue) {
+            preferred.insert(id);
+        }
+        if (selectedRecipe_ != 0) {
+            preferred.insert(selectedRecipe_);
+        }
+        const int id = engine_.ResolveLearnedRecipe(event.name, preferred);
+        if (id == 0 || !ApplyLearned(id)) {
+            continue;
+        }
+        sessionLearned_.insert(id);
+        changed = true;
+        countsStale = true;
+        learnedNames += (learnedNames.empty() ? "" : ", ") + event.name;
+    }
+    if (bought) {
+        character_.RebuildHoldings();
+    }
+    if (changed || bought) {
+        engine_.SetCharacter(&character_);
+        ++dataGeneration_;
+    }
+    if (changed) {
+        SetStatus("Learned " + learnedNames + " (from the EverQuest log)");
+    } else if (bought) {
+        SetStatus("Bought " + boughtNames + " (from the EverQuest log); the shopping list is updated");
+    } else if (!skillNotes.empty()) {
+        SetStatus("Skill check from the EverQuest log: " + skillNotes);
+    }
+}
+
+void MainWindow::SaveSkillReading(const Tradeskill& skill, int actual, bool fromLog) {
+    SkillReading reading;
+    reading.character = cfg_.character;
+    reading.skill = skill.name;
+    reading.actual = actual;
+    reading.known = engine_.Progress(skill.id).knownCount;
+    reading.when = std::chrono::duration_cast<std::chrono::seconds>(
+                       std::chrono::system_clock::now().time_since_epoch()).count();
+    reading.fromLog = fromLog;
+    reading.pending = fromLog;
+    RecordSkillReading(cfg_.skillReadings, std::move(reading));
+}
+
+void MainWindow::ConfirmPendingSkillReadings() {
+    const auto mine = [&](const SkillReading& r) { return r.pending && r.character == cfg_.character; };
+    if (std::none_of(cfg_.skillReadings.begin(), cfg_.skillReadings.end(), mine)) {
+        return;
+    }
+    std::map<std::string, std::chrono::system_clock::time_point> dumpWritten;
+    for (const auto& dump : EQFileParser::FindRecipeDumps(cfg_.eqDirectory, cfg_.character)) {
+        std::error_code ec;
+        const auto written = fs::last_write_time(dump.path, ec);
+        if (!ec) {
+            dumpWritten[dump.canonicalSkillName] = std::chrono::clock_cast<std::chrono::system_clock>(written);
+        }
+    }
+    std::vector<SkillReading> confirmed;
+    std::erase_if(cfg_.skillReadings, [&](const SkillReading& r) {
+        if (!mine(r)) {
+            return false;
+        }
+        const auto dump = dumpWritten.find(r.skill);
+        if (dump == dumpWritten.end() ||
+            dump->second < std::chrono::system_clock::time_point(std::chrono::seconds(r.when))) {
+            return false;
+        }
+        const Tradeskill* skill = catalog_.FindTradeskillByName(r.skill);
+        if (!skill) {
+            return false;
+        }
+        SkillReading fresh = r;
+        fresh.pending = false;
+        fresh.known = engine_.Progress(skill->id).knownCount;
+        confirmed.push_back(std::move(fresh));
+        return true;
+    });
+    for (auto& reading : confirmed) {
+        RecordSkillReading(cfg_.skillReadings, std::move(reading));
+    }
+}
+
+int MainWindow::MadeThisSession(const Recipe& recipe) const {
+    if (sessionMade_.empty()) {
+        return 0;
+    }
+    auto it = sessionMade_.find(NormalizeName(catalog_.ItemName(recipe.outputItemId)));
+    if (it == sessionMade_.end()) {
+        it = sessionMade_.find(NormalizeName(recipe.name));
+    }
+    return it == sessionMade_.end() ? 0 : it->second;
 }
 
 void MainWindow::AutoSaveConfig() {
@@ -382,28 +631,119 @@ std::vector<KnownRow> MainWindow::KnownRows() const {
     return rows;
 }
 
+void MainWindow::DrawQuantityInput(const Recipe& recipe) {
+    const int step = std::max(1, recipe.outputQuantity);
+    const auto it = cfg_.craftQueue.find(recipe.id);
+    int* value = nullptr;
+    if (it != cfg_.craftQueue.end()) {
+        value = &it->second;
+    } else {
+        // Not queued yet: the amount waits here until "Add to queue".
+        if (pendingMakeRecipe_ != recipe.id) {
+            pendingMakeRecipe_ = recipe.id;
+            pendingMake_ = step;
+        }
+        value = &pendingMake_;
+    }
+    ImGui::PushID(recipe.id);
+    ImGui::SetNextItemWidth(ImGui::GetFontSize() * 6.0f);
+    if (ImGui::InputInt("##qty", value, step, step * 10)) {
+        *value = std::clamp(*value, 1, 100000);
+    }
+    if (recipe.outputQuantity > 1) {
+        const long long combines = (it->second + recipe.outputQuantity - 1) / recipe.outputQuantity;
+        ImGui::SetItemTooltip("%lld combine%s at %d per combine makes %lld.", combines, combines == 1 ? "" : "s",
+                              recipe.outputQuantity, combines * recipe.outputQuantity);
+    } else {
+        ImGui::SetItemTooltip("How many to make.");
+    }
+    ImGui::PopID();
+}
+
+bool MainWindow::InQueue(int recipeId) const {
+    return Crafting() ? cfg_.craftQueue.count(recipeId) > 0 : cfg_.queuedRecipes.count(recipeId) > 0;
+}
+
+void MainWindow::QueueAdd(int recipeId) {
+    if (!Crafting()) {
+        cfg_.queuedRecipes.insert(recipeId);
+        return;
+    }
+    const auto it = catalog_.recipes.find(recipeId);
+    const int amount = pendingMakeRecipe_ == recipeId
+                           ? pendingMake_
+                           : (it == catalog_.recipes.end() ? 1 : std::max(1, it->second.outputQuantity));
+    cfg_.craftQueue.emplace(recipeId, amount);
+}
+
+void MainWindow::QueueRemove(int recipeId) {
+    if (Crafting()) {
+        cfg_.craftQueue.erase(recipeId);
+    } else {
+        cfg_.queuedRecipes.erase(recipeId);
+    }
+}
+
+void MainWindow::QueueClear() {
+    if (Crafting()) {
+        cfg_.craftQueue.clear();
+    } else {
+        cfg_.queuedRecipes.clear();
+    }
+}
+
+size_t MainWindow::QueueSize() const {
+    return Crafting() ? cfg_.craftQueue.size() : cfg_.queuedRecipes.size();
+}
+
+std::vector<int> MainWindow::QueuedIds() const {
+    if (!Crafting()) {
+        return {cfg_.queuedRecipes.begin(), cfg_.queuedRecipes.end()};
+    }
+    std::vector<int> ids;
+    for (const auto& [id, count] : cfg_.craftQueue) {
+        ids.push_back(id);
+    }
+    return ids;
+}
+
+RecipeEngine::Quantities MainWindow::QueueQuantities() const {
+    return Crafting() ? RecipeEngine::Quantities(cfg_.craftQueue.begin(), cfg_.craftQueue.end())
+                      : RecipeEngine::Quantities{};
+}
+
 void MainWindow::RefreshRowsIfNeeded() {
     std::ostringstream key;
-    key << dataGeneration_ << '|' << cfg_.selectedTradeskill << '|' << cfg_.haveMaterialsOnly << cfg_.pokOnly
+    key << dataGeneration_ << '|' << cfg_.selectedTradeskill << '|' << cfg_.haveMaterialsOnly << cfg_.usesMyDrops
+        << cfg_.pokOnly
         << cfg_.skipBugged << cfg_.skipUserSkipped << cfg_.includeBank << cfg_.includeSharedBank
-        << cfg_.includeDepot << cfg_.includeKeyring << cfg_.isShaman << cfg_.isRogue << cfg_.isGnome
+        << cfg_.includeDepot << cfg_.includeHoard << cfg_.includeKeyring << cfg_.includeAlts << cfg_.includeRealEstate
+        << cfg_.includeGuildBank << cfg_.isShaman << cfg_.isRogue << cfg_.isGnome
+        << cfg_.canCastEnchant
         << static_cast<int>(cfg_.subCombineMode) << static_cast<int>(cfg_.sourceFilter) << '|' << cfg_.minTrivial
         << '|' << cfg_.maxTrivial << '|' << cfg_.expansionFilter << '|' << cfg_.searchText << '|'
-        << cfg_.userSkippedRecipes.size() << '|' << cfg_.craftBookRecipes << cfg_.hideMaxed;
+        << cfg_.userSkippedRecipes.size() << '|' << cfg_.craftBookRecipes << cfg_.hideMaxed << '|'
+        << static_cast<int>(cfg_.appMode) << '|';
+    for (const auto& [outId, recId] : cfg_.preferredSubRecipes) {
+        key << outId << '=' << recId << ',';
+    }
     if (key.str() == rowsKey_) {
         return;
     }
     rowsKey_ = key.str();
+    auto rowsFor = [&](int skillId) {
+        return Crafting() ? engine_.AllRecipes(skillId, cfg_) : engine_.UnknownRecipes(skillId, cfg_);
+    };
     if (cfg_.selectedTradeskill == kAllTradeskills) {
         unknownRows_.clear();
         for (const auto& skill : catalog_.tradeskills) {
             if (IsSkillShown(skill)) {
-                auto rows = engine_.UnknownRecipes(skill.id, cfg_);
+                auto rows = rowsFor(skill.id);
                 unknownRows_.insert(unknownRows_.end(), rows.begin(), rows.end());
             }
         }
     } else {
-        unknownRows_ = engine_.UnknownRecipes(cfg_.selectedTradeskill, cfg_);
+        unknownRows_ = rowsFor(cfg_.selectedTradeskill);
     }
     SortRows();
 }
@@ -435,9 +775,9 @@ void MainWindow::SortRows() {
 
 std::vector<int> MainWindow::QueueOrder() const {
     std::vector<const Recipe*> recipes;
-    for (int id : cfg_.queuedRecipes) {
+    for (int id : QueuedIds()) {
         const auto it = catalog_.recipes.find(id);
-        if (it != catalog_.recipes.end() && !engine_.IsKnown(id)) {
+        if (it != catalog_.recipes.end() && (Crafting() || !engine_.IsKnown(id))) {
             recipes.push_back(&it->second);
         }
     }
@@ -459,7 +799,7 @@ std::vector<int> MainWindow::PlanRecipeIds() const {
     if (planSource_ == PlanSource::Queue) {
         // Same order as the crafting guide, so both share owned items out the same way.
         std::vector<int> ids = QueueOrder();
-        if (cfg_.subCombineMode == SubCombineMode::Recursive) {
+        if (!Crafting() && cfg_.subCombineMode == SubCombineMode::Recursive) {
             // Already made as a sub-combine of another queued recipe; planning it again would buy twice.
             std::erase_if(ids, [&](int id) { return guides_.learnedInSteps.count(id) > 0; });
         }
@@ -481,15 +821,18 @@ std::vector<int> MainWindow::PlanRecipeIds() const {
 void MainWindow::RefreshPlanIfNeeded() {
     const std::vector<int> ids = PlanRecipeIds();
     std::ostringstream key;
+    const bool fromQueue = planSource_ == PlanSource::Queue;
+    const RecipeEngine::Quantities wanted = fromQueue ? QueueQuantities() : RecipeEngine::Quantities{};
     key << rowsKey_ << '|' << static_cast<int>(planSource_) << '|' << cfg_.batchReservation << '|';
     for (int id : ids) {
-        key << id << ',';
+        const auto q = wanted.find(id);
+        key << id << 'x' << (q == wanted.end() ? 1 : q->second) << ',';
     }
     if (key.str() == planKey_) {
         return;
     }
     planKey_ = key.str();
-    plan_ = engine_.BuildPlan(ids, cfg_);
+    plan_ = engine_.BuildPlan(ids, cfg_, wanted);
     for (const auto& book : plan_.books) {
         if (!booksAnswered_.count(book.key)) {
             openBookPopup_ = true;
@@ -616,7 +959,7 @@ void MainWindow::DrawMissingBooks() {
         }
         if (b.priceCp > 0) {
             totalCp += b.priceCp;
-        } else {
+        } else if (!b.isFree) {
             ++unknownPrices;
         }
     }
@@ -643,7 +986,9 @@ void MainWindow::DrawMissingBooks() {
                 text << ":\n";
             }
             text << "  " << b->book.title << " - "
-                 << (b->priceCp > 0 ? FormatCopper(b->priceCp) : std::string("price unknown")) << '\n';
+                 << (b->isFree ? std::string("Free")
+                               : (b->priceCp > 0 ? FormatCopper(b->priceCp) : std::string("price unknown")))
+                 << '\n';
         }
         ImGui::SetClipboardText(text.str().c_str());
         SetStatus("Missing book list copied to the clipboard");
@@ -719,7 +1064,9 @@ void MainWindow::DrawMissingBooks() {
                 ImGui::TextDisabled("(%d count)", b->prizeRecipes);
             }
             ImGui::TableNextColumn();
-            if (b->priceCp > 0) {
+            if (b->isFree) {
+                ImGui::TextUnformatted("Free");
+            } else if (b->priceCp > 0) {
                 ImGui::TextUnformatted(FormatCopper(b->priceCp).c_str());
             } else {
                 ImGui::TextDisabled("unknown");
@@ -745,6 +1092,7 @@ void MainWindow::Draw() {
     if (characterLoaded_ && cfg_.autoReload && watcher_.Poll(kReloadIntervalSeconds)) {
         LoadCharacter();
     }
+    PollLog();
 
     RefreshRowsIfNeeded();
     RefreshGuidesIfNeeded();
@@ -779,8 +1127,12 @@ void MainWindow::Draw() {
 
     DrawRecipes();
     DrawCraftGuide();
-    DrawMissingBooks();
-    DrawBookPopup();
+    DrawShoppingWindow();
+    if (!Crafting()) {
+        DrawMissingBooks();
+        DrawBookPopup();
+        DrawSkillReadingsWindow();
+    }
     DrawUpdatePopup();
 
     AutoSaveConfig();
@@ -818,6 +1170,20 @@ void MainWindow::DrawToolbar() {
     ui::PopBold();
     ImGui::SameLine(0.0f, ImGui::GetFontSize() * 1.5f);
 
+    ImGui::PushStyleVar(ImGuiStyleVar_ItemSpacing, ImVec2(2.0f, style.ItemSpacing.y));
+    if (ui::ToggleButton("AP mode", !Crafting())) {
+        cfg_.appMode = AppMode::Prize;
+    }
+    ImGui::SetItemTooltip("Artisan's Prize: find recipes you haven't made yet and learn them for skill points.");
+    ImGui::SameLine();
+    if (ui::ToggleButton("Crafting mode", Crafting())) {
+        cfg_.appMode = AppMode::Crafting;
+    }
+    ImGui::SetItemTooltip("General crafting: pick any recipe, known or not, set how many to make, and get the\n"
+                          "shopping list and crafting guide for that amount. Each mode keeps its own queue.");
+    ImGui::PopStyleVar();
+    ImGui::SameLine(0.0f, ImGui::GetFontSize() * 1.5f);
+
     ImGui::AlignTextToFramePadding();
     ImGui::TextDisabled("Character");
     ImGui::SameLine();
@@ -844,25 +1210,45 @@ void MainWindow::DrawToolbar() {
     ImGui::SameLine();
     ImGui::Checkbox("Auto-reload", &cfg_.autoReload);
     ImGui::SetItemTooltip("Check the dump files every 2 seconds and reload when EverQuest rewrites them.");
+    ImGui::SameLine();
+    if (ImGui::Checkbox("Watch log", &cfg_.watchLog)) {
+        RestartLogWatcher();
+    }
+    if (ImGui::BeginItemTooltip()) {
+        ImGui::TextUnformatted("Follow the EverQuest chat log (turn logging on in game with /log on).");
+        ImGui::TextUnformatted("Recipes you learn are marked learned within a few seconds, without a new");
+        ImGui::TextUnformatted("recipe dump, and each combine you make is counted in the Crafting Guide.");
+        ImGui::TextUnformatted("Items you buy from merchants come off the shopping list straight away.");
+        if (!sessionLearned_.empty()) {
+            ImGui::TextColored(kGreen, "Learned from the log this session: %zu", sessionLearned_.size());
+        }
+        ImGui::EndTooltip();
+    }
 
     ImGui::SameLine(0.0f, ImGui::GetFontSize() * 1.5f);
     ImGui::SetNextItemWidth(ImGui::GetFontSize() * 16.0f);
     InputString("##search", ui::WithIcon(Icon::Search, "Search recipes or components").c_str(), cfg_.searchText);
-    ImGui::SameLine();
-    int bookCount = 0;
-    for (const MissingBook& b : missingBooks_) {
-        bookCount += !missingBooksPrizeOnly_ || b.prizeRecipes > 0 ? 1 : 0;
-    }
-    if (ui::BadgeButton(ui::WithIcon(Icon::Library, "Missing books").c_str(), bookCount, !missingBooksSeen_)) {
-        missingBooksOpen_ = !missingBooksOpen_;
-        missingBooksSeen_ = true;
-    }
-    if (bookCount > 0) {
-        ImGui::SetItemTooltip("You're missing %d recipe book%s that teach recipes you haven't learned.\n"
-                              "Click to see them and where to buy them.",
-                              bookCount, bookCount == 1 ? "" : "s");
-    } else {
-        ImGui::SetItemTooltip("You have every recipe book you need.");
+    ImGui::SetItemTooltip("Searches recipe and component names.\n"
+                          "  velium, !enchanted     both parts must match; ! excludes\n"
+                          "  cultural OR template   either side matches\n"
+                          "  #12345                 exact recipe or item ID");
+    if (!Crafting()) {
+        ImGui::SameLine();
+        int bookCount = 0;
+        for (const MissingBook& b : missingBooks_) {
+            bookCount += !missingBooksPrizeOnly_ || b.prizeRecipes > 0 ? 1 : 0;
+        }
+        if (ui::BadgeButton(ui::WithIcon(Icon::Library, "Missing books").c_str(), bookCount, !missingBooksSeen_)) {
+            missingBooksOpen_ = !missingBooksOpen_;
+            missingBooksSeen_ = true;
+        }
+        if (bookCount > 0) {
+            ImGui::SetItemTooltip("You're missing %d recipe book%s that teach recipes you haven't learned.\n"
+                                  "Click to see them and where to buy them.",
+                                  bookCount, bookCount == 1 ? "" : "s");
+        } else {
+            ImGui::SetItemTooltip("You have every recipe book you need.");
+        }
     }
 
     // Settings, right-aligned.
@@ -878,10 +1264,53 @@ void MainWindow::DrawToolbar() {
 }
 
 void MainWindow::DrawSettingsPopup() {
-    ImGui::SetNextWindowSizeConstraints(ImVec2(ImGui::GetFontSize() * 30.0f, 0.0f), ImVec2(FLT_MAX, FLT_MAX));
+    const float font = ImGui::GetFontSize();
+    ImGui::SetNextWindowPos(ImGui::GetMainViewport()->GetCenter(), ImGuiCond_Appearing, ImVec2(0.5f, 0.5f));
+    ImGui::SetNextWindowSize(ImVec2(font * 50.0f, font * 24.0f));
     if (!ImGui::BeginPopup("settings")) {
         return;
     }
+
+    struct Page {
+        const char* name;
+        void (MainWindow::*body)();
+    };
+    static const Page kPages[] = {
+        {"General", &MainWindow::DrawGeneralSettings},
+        {"Storage", &MainWindow::DrawStorageSettings},
+        {"Alt inventories", &MainWindow::DrawAltSettings},
+        {"Shopping and display", &MainWindow::DrawDisplaySettings},
+        {"Updates", &MainWindow::DrawUpdateSettings},
+    };
+    constexpr int kPageCount = static_cast<int>(sizeof(kPages) / sizeof(kPages[0]));
+    settingsPage_ = std::clamp(settingsPage_, 0, kPageCount - 1);
+
+    ImGui::PushStyleColor(ImGuiCol_ChildBg, ImGui::GetStyleColorVec4(ImGuiCol_TitleBg));
+    ImGui::PushStyleVar(ImGuiStyleVar_SelectableTextAlign, ImVec2(0.0f, 0.5f));
+    if (ImGui::BeginChild("##settingsNav", ImVec2(font * 11.0f, 0.0f), ImGuiChildFlags_Borders)) {
+        ImGui::TextDisabled("SETTINGS");
+        ImGui::Spacing();
+        for (int i = 0; i < kPageCount; ++i) {
+            if (ImGui::Selectable(kPages[i].name, settingsPage_ == i, 0, ImVec2(0.0f, font * 1.7f))) {
+                settingsPage_ = i;
+            }
+        }
+    }
+    ImGui::EndChild();
+    ImGui::PopStyleVar();
+    ImGui::PopStyleColor();
+
+    ImGui::SameLine();
+    if (ImGui::BeginChild("##settingsPage", ImVec2(0.0f, 0.0f))) {
+        ImGui::PushTextWrapPos(0.0f);
+        (this->*kPages[settingsPage_].body)();
+        ImGui::PopTextWrapPos();
+    }
+    ImGui::EndChild();
+    ImGui::EndPopup();
+}
+
+void MainWindow::DrawGeneralSettings() {
     ui::Heading("EverQuest folder");
     ImGui::TextDisabled("Where /outputfile recipes and /outputfile inventory write their files.");
 #ifdef _WIN32
@@ -915,34 +1344,75 @@ void MainWindow::DrawSettingsPopup() {
     ImGui::Checkbox("Rogue (Poison)", &cfg_.isRogue);
     ImGui::SameLine();
     ImGui::Checkbox("Gnome (Tinkering)", &cfg_.isGnome);
+    OptionCheckbox("I can cast enchant spells", &cfg_.canCastEnchant,
+                   "Plan Enchanter metal and clay enchantment spells/abilities (Enchant Silver, Enchant Clay, etc.)\n"
+                   "from their unenchanted bars instead of marking the enchanted bar missing. Never changes 350 counts.");
+}
 
-    ImGui::Spacing();
+void MainWindow::DrawStorageSettings() {
     ui::Heading("Count items stored in");
     ImGui::TextDisabled("Storage that counts as owned. Items found there show on the Bank and Depot tabs.");
     ImGui::Checkbox("Bank", &cfg_.includeBank);
     ImGui::SameLine();
     ImGui::Checkbox("Shared bank", &cfg_.includeSharedBank);
     ImGui::SameLine();
+    ImGui::Checkbox("Dragon's Hoard", &cfg_.includeHoard);
+    ImGui::SameLine();
     ImGui::Checkbox("Depot", &cfg_.includeDepot);
     ImGui::SameLine();
     ImGui::Checkbox("Keyring tools", &cfg_.includeKeyring);
+    ImGui::Checkbox("Housing crates", &cfg_.includeRealEstate);
+    ImGui::SetItemTooltip("Items stored (not placed) on your housing plots, from /outputfile realestate on any\n"
+                          "character of this server. Used after your bags, bank and depot.");
+    ImGui::SameLine();
+    ImGui::Checkbox("Guild bank", &cfg_.includeGuildBank);
+    ImGui::SetItemTooltip("Items in the guild bank, from /outputfile guildbank. It belongs to the guild,\n"
+                          "so it is used last, after alts. Off by default.");
+    if (characterLoaded_) {
+        std::string housing;
+        for (const auto& name : character_.realEstateCharacters) {
+            housing += (housing.empty() ? "" : ", ") + name;
+        }
+        ImGui::TextDisabled("Housing files (this server): %s   Guild bank file: %s",
+                            housing.empty() ? "none" : housing.c_str(), character_.hasGuildBank ? "found" : "none");
+    }
+}
 
-    ImGui::Spacing();
+void MainWindow::DrawAltSettings() {
+    ui::Heading("Alt inventories (backup)");
+    ImGui::TextDisabled("Other characters on this server. Their bags, bank and depot are only used after\n"
+                        "everything this character owns. Run /outputfile inventory on each alt.");
+    ImGui::Checkbox("Use alt stock as backup", &cfg_.includeAlts);
+    if (altCandidates_.empty()) {
+        ImGui::TextDisabled("No other characters with an inventory file were found.");
+    }
+    for (const auto& alt : altCandidates_) {
+        bool checked = cfg_.extraInventoryCharacters.count(alt) > 0;
+        if (ImGui::Checkbox(alt.c_str(), &checked)) {
+            if (checked) {
+                cfg_.extraInventoryCharacters.insert(alt);
+            } else {
+                cfg_.extraInventoryCharacters.erase(alt);
+            }
+            LoadCharacter();
+        }
+    }
+}
+
+void MainWindow::DrawDisplaySettings() {
     ui::Heading("Shopping and display");
     OptionCheckbox("Have materials only", &cfg_.haveMaterialsOnly,
                    "Only show recipes you can combine right now. Returned tools need one copy.");
+    OptionCheckbox("Uses my drops", &cfg_.usesMyDrops,
+                   "Only show recipes that consume at least one non-vendor item you already own.");
     OptionCheckbox("PoK only", &cfg_.pokOnly,
                    "Only show recipes whose missing components are all sold in Plane of Knowledge, and "
                    "only shop at PoK vendors. Anything else moves to the Missing tab.");
     OptionCheckbox("Hide maxed skills", &cfg_.hideMaxed, "Hide tradeskills already at 350 (250 for Fishing).");
-
-    DrawUpdateSettings();
-    ImGui::EndPopup();
 }
 
 void MainWindow::DrawUpdateSettings() {
     using State = UpdateChecker::State;
-    ImGui::Spacing();
     ui::Heading("Updates");
     ImGui::TextDisabled("You have version %s.", kAppVersion);
     ImGui::Checkbox("Check for updates on startup", &cfg_.checkForUpdates);
@@ -1233,6 +1703,15 @@ void MainWindow::DrawEdgePanel(const char* id, const char* title, int dirValue, 
 }
 
 void MainWindow::DrawDashboard() {
+    if (!Crafting()) {
+        DrawPrizeSummary();
+    }
+    DrawSkillTable();
+    ImGui::Spacing();
+    ImGui::TextDisabled("Catalog: %s", catalog_.source.empty() ? "(none)" : catalog_.source.c_str());
+}
+
+void MainWindow::DrawPrizeSummary() {
     const int points = engine_.ArtisanPrizePoints(cfg_);
     const int shown = std::min(points, kArtisanPrizeCap);
     const float fraction = static_cast<float>(shown) / static_cast<float>(kArtisanPrizeCap);
@@ -1254,15 +1733,26 @@ void MainWindow::DrawDashboard() {
     ImGui::TextDisabled("Augment strength: about %.0f%% of maximum", fraction * 100.0f);
     HelpMarker("The Artisan's Prize augment grows with your total post-cap tradeskill points and reaches full "
                "strength at 420. This preview assumes stats scale evenly with points.");
-
     ImGui::Spacing();
+}
+
+void MainWindow::DrawSkillTable() {
     ImGui::SeparatorText("Tradeskills");
-    if (ImGui::BeginTable("skills", 4, ImGuiTableFlags_RowBg | ImGuiTableFlags_SizingStretchProp)) {
+    bool openSkillCheck = false;
+    if (ImGui::BeginTable("skills", Crafting() ? 3 : 5, ImGuiTableFlags_RowBg | ImGuiTableFlags_SizingStretchProp)) {
         ImGui::TableSetupColumn("Skill", ImGuiTableColumnFlags_WidthStretch, 1.1f);
         ImGui::TableSetupColumn("Level", ImGuiTableColumnFlags_WidthStretch, 1.1f);
         ImGui::TableSetupColumn("Known", ImGuiTableColumnFlags_WidthStretch, 0.5f);
-        ImGui::TableSetupColumn("Next", ImGuiTableColumnFlags_WidthStretch, 0.4f);
+        if (!Crafting()) {
+            ImGui::TableSetupColumn("Next", ImGuiTableColumnFlags_WidthStretch, 0.4f);
+            ImGui::TableSetupColumn("Game", ImGuiTableColumnFlags_WidthStretch, 0.55f);
+        }
         ImGui::TableHeadersRow();
+        if (!Crafting()) {
+            ImGui::SetItemTooltip("Your real skill in game. Click a row's cell to type it in; skill-ups past the\n"
+                                  "cap (300, Fishing 200) in the EverQuest log are saved automatically.\n"
+                                  "Green: the app's estimate agrees. Orange: it is off by the number shown.");
+        }
         for (const auto& skill : catalog_.tradeskills) {
             if (!IsSkillShown(skill)) {
                 continue;
@@ -1272,14 +1762,19 @@ void MainWindow::DrawDashboard() {
             ImGui::TableNextColumn();
             ImGui::PushID(skill.id);
             if (ImGui::Selectable(skill.name.c_str(), cfg_.selectedTradeskill == skill.id,
-                                  ImGuiSelectableFlags_SpanAllColumns)) {
+                                  ImGuiSelectableFlags_SpanAllColumns | ImGuiSelectableFlags_AllowOverlap)) {
                 cfg_.selectedTradeskill = skill.id;
             }
             if (ImGui::BeginItemTooltip()) {
                 if (const ProgressionCurve* curve = FindProgressionCurve(skill.name)) {
-                    ImGui::Text("%s: %d known recipes (front loaded, ~%.1f per point after %d)",
-                                skill.name.c_str(), p.knownCount, curve->lateRecipesPerPoint,
-                                skill.baseCap + curve->frontPoints);
+                    if (curve->IsFrontLoaded()) {
+                        ImGui::Text("%s: %d known recipes (front loaded, ~%.1f per point after %d)",
+                                    skill.name.c_str(), p.knownCount, curve->lateRecipesPerPoint,
+                                    skill.baseCap + curve->frontPoints);
+                    } else {
+                        ImGui::Text("%s: %d known recipes (~%.1f per point)", skill.name.c_str(), p.knownCount,
+                                    static_cast<double>(curve->recipesForMax) / kMaxPostCapPoints);
+                    }
                     ImGui::TextDisabled("Estimated: the game does not publish this skill's recipe curve.");
                 } else {
                     ImGui::Text("%s: %d known recipes (%d per point)", skill.name.c_str(), p.knownCount,
@@ -1298,17 +1793,236 @@ void MainWindow::DrawDashboard() {
             ui::ColoredProgress(levelFraction, p.isMaxed ? kGreen : kAccent, level, ImGui::GetTextLineHeight());
             ImGui::TableNextColumn();
             ImGui::Text("%d", p.knownCount);
+            if (Crafting()) {
+                continue;
+            }
             ImGui::TableNextColumn();
             if (p.isMaxed) {
                 ImGui::TextColored(kGreen, "max");
             } else {
                 ImGui::Text("%d", p.recipesToNextPoint);
             }
+
+            ImGui::TableNextColumn();
+            const SkillReading* last = nullptr;
+            for (auto it = cfg_.skillReadings.rbegin(); it != cfg_.skillReadings.rend(); ++it) {
+                if (it->character == cfg_.character && it->skill == skill.name) {
+                    last = &*it;
+                    break;
+                }
+            }
+            std::string label = "set";
+            ImVec4 color = kGrey;
+            int predicted = 0;
+            if (last && last->pending) {
+                label = std::to_string(last->actual) + "?";
+            } else if (last) {
+                predicted = ComputeProgress(skill, last->known).effectiveSkill;
+                const int diff = last->actual - predicted;
+                label = std::to_string(last->actual);
+                if (diff != 0) {
+                    label += (diff > 0 ? " +" : " ") + std::to_string(diff);
+                }
+                color = diff == 0 ? kGreen : kOrange;
+            }
+            ImGui::PushID(skill.id);
+            ImGui::PushStyleColor(ImGuiCol_Text, color);
+            if (ImGui::Selectable((label + "##game").c_str())) {
+                skillCheckId_ = skill.id;
+                skillCheckValue_ = last ? last->actual : p.effectiveSkill;
+                openSkillCheck = true;
+            }
+            ImGui::PopStyleColor();
+            ImGui::PopID();
+            if (last && last->pending) {
+                ImGui::SetItemTooltip("%s reached %d in game (from the log, %s).\nWaiting for /outputfile recipes so "
+                                      "the known count is exact\n(recipe books teach recipes without a log line).\n"
+                                      "Click to type a value instead.",
+                                      skill.name.c_str(), last->actual, DateText(last->when).c_str());
+            } else if (last) {
+                ImGui::SetItemTooltip("In game %d with %d known recipes (%s, %s).\nThe app's curve gives %d at that "
+                                      "count.%s\nClick to enter a new value.",
+                                      last->actual, last->known, last->fromLog ? "from the log" : "typed in",
+                                      DateText(last->when).c_str(), predicted,
+                                      last->actual == predicted ? "" : " The estimate is off for this skill.");
+            } else {
+                ImGui::SetItemTooltip("Click to type your real %s skill and check the app's estimate.",
+                                      skill.name.c_str());
+            }
         }
         ImGui::EndTable();
     }
-    ImGui::Spacing();
-    ImGui::TextDisabled("Catalog: %s", catalog_.source.empty() ? "(none)" : catalog_.source.c_str());
+    if (Crafting()) {
+        return;
+    }
+    if (openSkillCheck) {
+        ImGui::OpenPopup("skillcheck");
+    }
+    DrawSkillCheckPopup();
+    if (!cfg_.skillReadings.empty() && ImGui::SmallButton("Skill checks...")) {
+        skillReadingsOpen_ = true;
+    }
+}
+
+void MainWindow::DrawSkillCheckPopup() {
+    if (!ImGui::BeginPopup("skillcheck")) {
+        return;
+    }
+    const Tradeskill* skill = catalog_.FindTradeskill(skillCheckId_);
+    if (!skill) {
+        ImGui::CloseCurrentPopup();
+        ImGui::EndPopup();
+        return;
+    }
+    const SkillProgress p = engine_.Progress(skill->id);
+    ui::Heading((skill->name + " in game").c_str());
+    ImGui::TextDisabled("Type the value from the Skills window in EverQuest.\n"
+                        "Reload fresh recipe dumps first so the known count is right.");
+    ImGui::Text("Known recipes now: %d    The app estimates: %d", p.knownCount, p.effectiveSkill);
+    ImGui::SetNextItemWidth(ImGui::GetFontSize() * 7.0f);
+    if (ImGui::IsWindowAppearing()) {
+        ImGui::SetKeyboardFocusHere();
+    }
+    const bool enter = ImGui::InputInt("##actual", &skillCheckValue_, 1, 5, ImGuiInputTextFlags_EnterReturnsTrue);
+    skillCheckValue_ = std::clamp(skillCheckValue_, 0, skill->maxCap);
+    const bool valid = skillCheckValue_ >= skill->baseCap;
+    if (!valid) {
+        ImGui::TextColored(kOrange, "Only %d to %d checks the recipe curve.", skill->baseCap, skill->maxCap);
+    }
+    ImGui::BeginDisabled(!valid);
+    if (ui::PrimaryButton("Save") || (enter && valid)) {
+        SaveSkillReading(*skill, skillCheckValue_, false);
+        const int diff = skillCheckValue_ - p.effectiveSkill;
+        SetStatus(diff == 0 ? skill->name + " matches the app's estimate (" + std::to_string(p.effectiveSkill) + ")"
+                            : skill->name + " is " + std::to_string(skillCheckValue_) + " in game; the app estimates " +
+                                  std::to_string(p.effectiveSkill) + ". Saved under Skill checks.");
+        ImGui::CloseCurrentPopup();
+    }
+    ImGui::EndDisabled();
+    ImGui::SameLine();
+    if (ImGui::Button("Cancel")) {
+        ImGui::CloseCurrentPopup();
+    }
+    ImGui::EndPopup();
+}
+
+void MainWindow::DrawSkillReadingsWindow() {
+    if (!skillReadingsOpen_) {
+        return;
+    }
+    const float font = ImGui::GetFontSize();
+    ImGui::SetNextWindowSize(ImVec2(font * 46.0f, font * 22.0f), ImGuiCond_FirstUseEver);
+    if (!ImGui::Begin("Skill checks", &skillReadingsOpen_)) {
+        ImGui::End();
+        return;
+    }
+    struct Row {
+        size_t index;
+        const Tradeskill* skill;
+        int predicted;
+        KnownRange range;
+    };
+    std::vector<Row> rows;
+    int matches = 0;
+    int waiting = 0;
+    for (size_t i = cfg_.skillReadings.size(); i-- > 0;) {
+        const SkillReading& r = cfg_.skillReadings[i];
+        const Tradeskill* skill = catalog_.FindTradeskillByName(r.skill);
+        if (!skill) {
+            continue;
+        }
+        const int predicted = ComputeProgress(*skill, r.known).effectiveSkill;
+        waiting += r.pending ? 1 : 0;
+        matches += !r.pending && predicted == r.actual ? 1 : 0;
+        rows.push_back({i, skill, predicted, KnownRangeForSkill(*skill, r.actual)});
+    }
+    const int checked = static_cast<int>(rows.size()) - waiting;
+    ImGui::TextWrapped("Real in-game skill next to the learned recipe count at that moment. When the app's "
+                       "estimate is off, \"Curve expects\" shows the recipe counts the app links to that skill; "
+                       "copy the list to tune kProgressionCurves (ROADMAP #25). Skill-ups from the log wait for "
+                       "the next /outputfile recipes, because recipe books teach recipes without a log line.");
+    ImGui::Text("%d checked, ", checked);
+    ImGui::SameLine(0.0f, 0.0f);
+    ImGui::TextColored(matches == checked ? kGreen : kOrange, "%d match the estimate", matches);
+    if (waiting > 0) {
+        ImGui::SameLine();
+        ImGui::TextDisabled("(%d waiting for a recipe dump)", waiting);
+    }
+    ImGui::SameLine();
+    if (ImGui::SmallButton(ui::WithIcon(Icon::Copy, "Copy").c_str())) {
+        std::ostringstream text;
+        text << "Character\tSkill\tIn game\tKnown\tApp says\tDiff\tCurve expects\tFrom\tDate\n";
+        for (const Row& row : rows) {
+            const SkillReading& r = cfg_.skillReadings[row.index];
+            text << r.character << '\t' << r.skill << '\t' << r.actual << '\t' << r.known << '\t' << row.predicted
+                 << '\t' << (r.actual - row.predicted) << '\t' << row.range.min << '-'
+                 << (row.range.max < 0 ? std::string("up") : std::to_string(row.range.max)) << '\t'
+                 << (r.pending ? "log (waiting)" : r.fromLog ? "log" : "typed") << '\t' << DateText(r.when) << '\n';
+        }
+        ImGui::SetClipboardText(text.str().c_str());
+        SetStatus("Copied " + std::to_string(rows.size()) + " skill checks");
+    }
+
+    int removeIndex = -1;
+    if (ImGui::BeginTable("readings", 9, ImGuiTableFlags_RowBg | ImGuiTableFlags_ScrollY | ImGuiTableFlags_Borders |
+                                             ImGuiTableFlags_SizingFixedFit)) {
+        ImGui::TableSetupScrollFreeze(0, 1);
+        ImGui::TableSetupColumn("Character");
+        ImGui::TableSetupColumn("Skill");
+        ImGui::TableSetupColumn("In game");
+        ImGui::TableSetupColumn("Known");
+        ImGui::TableSetupColumn("App says");
+        ImGui::TableSetupColumn("Curve expects");
+        ImGui::TableSetupColumn("From");
+        ImGui::TableSetupColumn("Date", ImGuiTableColumnFlags_WidthStretch);
+        ImGui::TableSetupColumn("##remove");
+        ImGui::TableHeadersRow();
+        for (const Row& row : rows) {
+            const SkillReading& r = cfg_.skillReadings[row.index];
+            const bool ok = r.actual == row.predicted;
+            ImGui::PushID(static_cast<int>(row.index));
+            ImGui::TableNextRow();
+            ImGui::TableNextColumn();
+            ImGui::TextUnformatted(r.character.c_str());
+            ImGui::TableNextColumn();
+            ImGui::TextUnformatted(r.skill.c_str());
+            ImGui::TableNextColumn();
+            ImGui::Text("%d", r.actual);
+            ImGui::TableNextColumn();
+            ImGui::Text("%d", r.known);
+            ImGui::TableNextColumn();
+            if (r.pending) {
+                ImGui::TextDisabled("waiting");
+                ImGui::SetItemTooltip("Run /outputfile recipes in game; the count is checked when the dump loads.");
+            } else if (ok) {
+                ImGui::TextColored(kGreen, "%d", row.predicted);
+            } else {
+                ImGui::TextColored(kOrange, "%d (%+d)", row.predicted, r.actual - row.predicted);
+            }
+            ImGui::TableNextColumn();
+            if (row.range.max < 0) {
+                ImGui::Text("%d+", row.range.min);
+            } else {
+                ImGui::Text("%d-%d", row.range.min, row.range.max);
+            }
+            ImGui::SetItemTooltip("Known recipe counts the app's curve links to %s %d.", r.skill.c_str(), r.actual);
+            ImGui::TableNextColumn();
+            ImGui::TextDisabled("%s", r.pending ? "log (waiting)" : r.fromLog ? "log" : "typed");
+            ImGui::TableNextColumn();
+            ImGui::TextDisabled("%s", DateText(r.when).c_str());
+            ImGui::TableNextColumn();
+            if (ImGui::SmallButton("x")) {
+                removeIndex = static_cast<int>(row.index);
+            }
+            ImGui::SetItemTooltip("Remove this reading");
+            ImGui::PopID();
+        }
+        ImGui::EndTable();
+    }
+    if (removeIndex >= 0) {
+        cfg_.skillReadings.erase(cfg_.skillReadings.begin() + removeIndex);
+    }
+    ImGui::End();
 }
 
 void MainWindow::DrawRecipeLinks(const Recipe& recipe) {
@@ -1387,6 +2101,9 @@ void MainWindow::DrawRecipes() {
         ImGui::TextDisabled("Known");
         ImGui::SameLine();
         ImGui::Text("%d", p.knownCount);
+    }
+    if (skill && !Crafting()) {
+        const SkillProgress p = engine_.Progress(skill->id);
         ImGui::SameLine(0.0f, ImGui::GetFontSize());
         ImGui::TextDisabled("Not learned");
         ImGui::SameLine();
@@ -1433,6 +2150,10 @@ void MainWindow::DrawRecipes() {
     ImGui::SetItemTooltip("Recipe books are scribed from PoK vendors. Freebie NPCs hand out recipes\n"
                           "(Crescent Reach, Abysmal Sea). Both are easy unknown recipes to pick up first.");
     ImGui::SameLine(0.0f, ImGui::GetFontSize());
+    ImGui::Checkbox("Uses my drops", &cfg_.usesMyDrops);
+    ImGui::SetItemTooltip("Only show recipes that consume at least one non-vendor item you already own -\n"
+                          "ignores common merchant items such as Water Flask so you can clear bank clutter.");
+    ImGui::SameLine(0.0f, ImGui::GetFontSize());
     if (ImGui::Button(ui::WithIcon(Icon::Filter, "Planning options").c_str())) {
         ImGui::OpenPopup("planningOptions");
     }
@@ -1444,18 +2165,24 @@ void MainWindow::DrawRecipes() {
                            "ingredients are planned instead.")) {
             cfg_.subCombineMode = recursive ? SubCombineMode::Recursive : SubCombineMode::Direct;
         }
+        OptionCheckbox("I can cast enchant spells", &cfg_.canCastEnchant,
+                       "Plan Enchanter metal and clay enchantments (Enchant Silver, Enchant Clay, etc.) as an "
+                       "Enchant step using the plain bar. Never changes 350 skill counts.");
         OptionCheckbox("Batch reservation", &cfg_.batchReservation,
                        "An item you own is only used once across the whole plan. Turn off to check each "
                        "recipe against your full inventory.");
+        ImGui::BeginDisabled(Crafting());
         OptionCheckbox("Craft book recipes", &cfg_.craftBookRecipes,
-                       "Off: recipes taught by a recipe book show as 'Scribe book' and stay off the shopping "
-                       "list. Turn on to craft them anyway.");
+                       Crafting() ? "Crafting mode always crafts book recipes."
+                                  : "Off: recipes taught by a recipe book show as 'Scribe book' and stay off the "
+                                    "shopping list. Turn on to craft them anyway.");
+        ImGui::EndDisabled();
         OptionCheckbox("Skip bugged", &cfg_.skipBugged, "Hide recipes the catalog flags as bugged.");
         OptionCheckbox("Skip skipped", &cfg_.skipUserSkipped, "Hide recipes you marked with Skip.");
         ImGui::EndPopup();
     }
 
-    if (skill && ImGui::CollapsingHeader("Recipe books and freebie NPCs")) {
+    if (skill && !Crafting() && ImGui::CollapsingHeader("Recipe books and freebie NPCs")) {
         const auto reminders = engine_.Reminders(skill->id, cfg_);
         if (reminders.empty()) {
             ImGui::TextDisabled("No unscribed books or freebie recipes left for this skill.");
@@ -1470,7 +2197,8 @@ void MainWindow::DrawRecipes() {
 
     if (ImGui::BeginTabBar("recipeTabs")) {
         char unknownLabel[64];
-        std::snprintf(unknownLabel, sizeof(unknownLabel), "Unknown (%zu)###unknown", unknownRows_.size());
+        std::snprintf(unknownLabel, sizeof(unknownLabel), "%s (%zu)###unknown",
+                      Crafting() ? "All recipes" : "Unknown", unknownRows_.size());
         if (ImGui::BeginTabItem(unknownLabel)) {
             DrawUnknownTable();
             ImGui::EndTabItem();
@@ -1489,6 +2217,12 @@ void MainWindow::DrawRecipes() {
             DrawFavoritesTable();
             ImGui::EndTabItem();
         }
+        char recentLabel[64];
+        std::snprintf(recentLabel, sizeof(recentLabel), "Recent (%zu)###recent", cfg_.recentRecipes.size());
+        if (ImGui::BeginTabItem(recentLabel)) {
+            DrawRecentTable();
+            ImGui::EndTabItem();
+        }
         ImGui::EndTabBar();
     }
     ImGui::End();
@@ -1502,7 +2236,8 @@ void MainWindow::DrawUnknownTable() {
             if (limit > 0 && added >= limit) {
                 break;
             }
-            if (row.status != Craftability::NoData && cfg_.queuedRecipes.insert(row.recipe->id).second) {
+            if (row.status != Craftability::NoData && !InQueue(row.recipe->id)) {
+                QueueAdd(row.recipe->id);
                 ++added;
             }
         }
@@ -1513,27 +2248,72 @@ void MainWindow::DrawUnknownTable() {
     ImGui::Combo("##limit", &planLimitIndex_, kPlanLimitLabels, IM_ARRAYSIZE(kPlanLimitLabels));
     ImGui::SetItemTooltip("How many visible recipes 'Queue visible' adds, and how many the 'Visible list' plan uses.");
     ImGui::SameLine();
-    const bool allSkills = cfg_.selectedTradeskill == kAllTradeskills;
-    ImGui::BeginDisabled(allSkills);
-    if (ui::PrimaryButton(ui::WithIcon(Icon::Add, "+1 Skill Point").c_str())) {
-        const auto picked = engine_.SelectNextSkillPoint(cfg_.selectedTradeskill, cfg_);
-        for (int id : picked) {
-            cfg_.queuedRecipes.insert(id);
-        }
-        planSource_ = PlanSource::Queue;
-        const Tradeskill* skill = catalog_.FindTradeskill(cfg_.selectedTradeskill);
-        SetStatus(picked.empty() ? std::string("Nothing to add: skill is maxed or no recipes with data match the filters")
-                                 : "Queued " + std::to_string(picked.size()) + " cheapest recipes for the next " +
-                                       (skill ? skill->name : std::string("skill")) + " point");
+    ImGui::BeginDisabled(unknownRows_.empty());
+    if (ImGui::Button("Export CSV")) {
+        SaveExport(Crafting() ? "recipes" : "unknown", engine_.UnknownCsv(unknownRows_));
     }
     ImGui::EndDisabled();
-    ImGui::SetItemTooltip(allSkills ? "Pick a single tradeskill to use +1 Skill Point."
-                                    : "Queue the cheapest unknown recipes (craftable now first, then cheapest to buy)\n"
-                                      "needed for the next post-cap point in the selected tradeskill.");
-    ImGui::SameLine();
-    ImGui::BeginDisabled(cfg_.queuedRecipes.empty());
+    ImGui::SetItemTooltip("Save this list (with the current filters and sort) to exports\\ as a CSV file:\n"
+                          "skill, name, trivial, expansion, source, missing cost, and EQTC/ZAM links.");
+    const bool allSkills = cfg_.selectedTradeskill == kAllTradeskills;
+    if (!Crafting()) {
+        ImGui::SameLine();
+        ImGui::BeginDisabled(allSkills);
+        if (ui::PrimaryButton(ui::WithIcon(Icon::Add, "+1 Skill Point").c_str())) {
+            const auto picked = engine_.SelectNextSkillPoint(cfg_.selectedTradeskill, cfg_);
+            for (int id : picked) {
+                cfg_.queuedRecipes.insert(id);
+            }
+            planSource_ = PlanSource::Queue;
+            const Tradeskill* skill = catalog_.FindTradeskill(cfg_.selectedTradeskill);
+            SetStatus(picked.empty()
+                          ? std::string("Nothing to add: skill is maxed or no recipes with data match the filters")
+                          : "Queued " + std::to_string(picked.size()) + " cheapest recipes for the next " +
+                                (skill ? skill->name : std::string("skill")) + " point");
+        }
+        ImGui::EndDisabled();
+        ImGui::SetItemTooltip(allSkills ? "Pick a single tradeskill to use +1 Skill Point."
+                                        : "Queue the cheapest unknown recipes (craftable now first, then cheapest to "
+                                          "buy)\nneeded for the next post-cap point in the selected tradeskill.");
+
+        auto queueScanButton = [&](const char* label, bool allowVendorBuys, const char* tooltip) {
+            const float needed = ImGui::CalcTextSize(label).x + ImGui::GetStyle().FramePadding.x * 2.0f +
+                                 ImGui::GetStyle().ItemSpacing.x;
+            if (ImGui::GetContentRegionAvail().x >= needed) {
+                ImGui::SameLine();
+            }
+            if (ImGui::Button(label)) {
+                const auto picked = engine_.SelectCraftableSet(cfg_.selectedTradeskill, cfg_, allowVendorBuys);
+                for (int id : picked) {
+                    cfg_.queuedRecipes.insert(id);
+                }
+                planSource_ = PlanSource::Queue;
+                const Tradeskill* skill = catalog_.FindTradeskill(cfg_.selectedTradeskill);
+                const std::string scope = allSkills ? "all available skills"
+                                                    : (skill ? skill->name : std::string("selected skill"));
+                SetStatus(picked.empty() ? "No additional craftable recipes found in " + scope
+                                         : "Queued " + std::to_string(picked.size()) + " craftable recipe" +
+                                               (picked.size() == 1 ? "" : "s") + " in " + scope);
+            }
+            ImGui::SetItemTooltip("%s", tooltip);
+        };
+        queueScanButton("Queue all I can make", false,
+                        "Scan unknown recipes (easiest trivial first) and queue the largest set you can\n"
+                        "combine right now from owned stock alone without double-counting shared items.");
+        queueScanButton("Queue all I can make with vendor items", true,
+                        "Scan unknown recipes (easiest trivial first) and queue the largest set you can\n"
+                        "combine from owned stock plus vendor-sold items (respecting 'PoK only') without\n"
+                        "double-counting shared drops.");
+    }
+    {
+        const float clearWidth = ImGui::CalcTextSize("Clear queue").x + ImGui::GetFontSize() * 10.0f;
+        if (ImGui::GetContentRegionAvail().x >= clearWidth) {
+            ImGui::SameLine();
+        }
+    }
+    ImGui::BeginDisabled(QueueSize() == 0);
     if (ui::DangerButton(ui::WithIcon(Icon::Delete, "Clear queue").c_str())) {
-        cfg_.queuedRecipes.clear();
+        QueueClear();
         SetStatus("Queue cleared");
     }
     ImGui::SameLine();
@@ -1544,7 +2324,7 @@ void MainWindow::DrawUnknownTable() {
     ImGui::EndDisabled();
     ImGui::SameLine();
     ImGui::AlignTextToFramePadding();
-    ImGui::TextDisabled("%zu queued", cfg_.queuedRecipes.size());
+    ImGui::TextDisabled("%zu queued", QueueSize());
     const ImGuiTableFlags flags = ImGuiTableFlags_Sortable | ImGuiTableFlags_RowBg | ImGuiTableFlags_BordersOuter |
                                   ImGuiTableFlags_BordersV | ImGuiTableFlags_Resizable | ImGuiTableFlags_ScrollY |
                                   ImGuiTableFlags_Hideable | ImGuiTableFlags_Reorderable;
@@ -1586,12 +2366,12 @@ void MainWindow::DrawUnknownTable() {
             ImGui::TableNextRow();
 
             ImGui::TableNextColumn();
-            bool queued = cfg_.queuedRecipes.count(r.id) > 0;
+            bool queued = InQueue(r.id);
             if (ImGui::Checkbox("##q", &queued)) {
                 if (queued) {
-                    cfg_.queuedRecipes.insert(r.id);
+                    QueueAdd(r.id);
                 } else {
-                    cfg_.queuedRecipes.erase(r.id);
+                    QueueRemove(r.id);
                 }
             }
             ImGui::TableNextColumn();
@@ -1604,6 +2384,10 @@ void MainWindow::DrawUnknownTable() {
             if (ImGui::BeginItemTooltip()) {
                 DrawComponentTooltip(r);
                 ImGui::EndTooltip();
+            }
+            if (Crafting() && engine_.IsKnown(r.id)) {
+                ImGui::SameLine();
+                ui::Pill("learned", kGreen);
             }
             if (row.usesOwnedNonVendorItem) {
                 ImGui::SameLine();
@@ -1646,7 +2430,7 @@ void MainWindow::DrawUnknownTable() {
     ImGui::EndTable();
     if (skipRequest != 0) {
         cfg_.userSkippedRecipes.insert(skipRequest);
-        cfg_.queuedRecipes.erase(skipRequest);
+        QueueRemove(skipRequest);
         SetStatus("Skipped recipe " + std::to_string(skipRequest) + ". Untick 'Skip skipped' to see it again.");
     }
 }
@@ -1718,6 +2502,7 @@ void MainWindow::FavoriteToggle(int recipeId) {
     }
     ImGui::PushStyleColor(ImGuiCol_Button, ImVec4(0, 0, 0, 0));
     ImGui::PushStyleColor(ImGuiCol_Text, favorite ? kGold : kGrey);
+    ImGui::PushStyleVar(ImGuiStyleVar_FrameBorderSize, 0.0f);
     if (ImGui::SmallButton(label.c_str())) {
         if (favorite) {
             cfg_.favoriteRecipes.erase(recipeId);
@@ -1725,6 +2510,7 @@ void MainWindow::FavoriteToggle(int recipeId) {
             cfg_.favoriteRecipes.insert(recipeId);
         }
     }
+    ImGui::PopStyleVar();
     ImGui::PopStyleColor(2);
     ImGui::SetItemTooltip(favorite ? "Remove from favorites" : "Add to favorites");
 }
@@ -1746,10 +2532,34 @@ void MainWindow::DrawFavoritesTable() {
         const std::string sb = SkillName(b->tradeskillId);
         return std::tie(sa, a->trivial, a->name) < std::tie(sb, b->trivial, b->name);
     });
+    DrawRecipeListTable("favorites", favorites);
+}
 
+void MainWindow::DrawRecentTable() {
+    std::vector<const Recipe*> recent;
+    for (int id : RecentOrder(cfg_.recentRecipes, static_cast<std::int64_t>(std::time(nullptr)))) {
+        const auto it = catalog_.recipes.find(id);
+        if (it != catalog_.recipes.end()) {
+            recent.push_back(&it->second);
+        }
+    }
+    if (recent.empty()) {
+        ImGui::TextDisabled("Recipes you open show up here, most used and most recent first.");
+        return;
+    }
+    if (ImGui::SmallButton("Clear")) {
+        cfg_.recentRecipes.clear();
+        return;
+    }
+    ImGui::SameLine();
+    ImGui::TextDisabled("Ordered by how recently and how often you opened them.");
+    DrawRecipeListTable("recent", recent);
+}
+
+void MainWindow::DrawRecipeListTable(const char* tableId, const std::vector<const Recipe*>& recipes) {
     const ImGuiTableFlags flags = ImGuiTableFlags_RowBg | ImGuiTableFlags_BordersOuter | ImGuiTableFlags_BordersV |
                                   ImGuiTableFlags_Resizable | ImGuiTableFlags_ScrollY;
-    if (!ImGui::BeginTable("favorites", 9, flags)) {
+    if (!ImGui::BeginTable(tableId, 9, flags)) {
         return;
     }
     ImGui::TableSetupScrollFreeze(0, 1);
@@ -1763,7 +2573,7 @@ void MainWindow::DrawFavoritesTable() {
     ImGui::TableSetupColumn("Container", ImGuiTableColumnFlags_WidthFixed);
     ImGui::TableSetupColumn("Links", ImGuiTableColumnFlags_WidthFixed);
     ImGui::TableHeadersRow();
-    for (const Recipe* r : favorites) {
+    for (const Recipe* r : recipes) {
         const RecipeRow row = engine_.Evaluate(*r, cfg_);
         ImGui::PushID(r->id);
         ImGui::TableNextRow();
@@ -1812,6 +2622,7 @@ void MainWindow::ShowInLookup(int itemId, const std::string& name) {
 }
 
 void MainWindow::OpenGuide(int recipeId) {
+    RecordRecentView(cfg_.recentRecipes, recipeId, static_cast<std::int64_t>(std::time(nullptr)));
     selectedRecipe_ = recipeId;
     guideOpen_ = true;
     guideFocus_ = true;
@@ -1832,16 +2643,18 @@ void MainWindow::OpenQueueGuide() {
 
 void MainWindow::RefreshGuidesIfNeeded() {
     const std::vector<int> ids = QueueOrder();
+    const RecipeEngine::Quantities wanted = QueueQuantities();
     std::ostringstream key;
     key << rowsKey_ << '|' << cfg_.batchReservation << '|';
     for (int id : ids) {
-        key << id << ',';
+        const auto q = wanted.find(id);
+        key << id << 'x' << (q == wanted.end() ? 1 : q->second) << ',';
     }
     if (key.str() == guidesKey_) {
         return;
     }
     guidesKey_ = key.str();
-    guides_ = engine_.BuildQueueGuides(ids, cfg_);
+    guides_ = engine_.BuildQueueGuides(ids, cfg_, wanted);
 }
 
 void MainWindow::DrawCraftGuide() {
@@ -1909,14 +2722,17 @@ void MainWindow::DrawCraftGuide() {
     ImGui::Spacing();
 
     if (!guide) {
-        ImGui::TextDisabled("%s", cfg_.queuedRecipes.empty()
-                                      ? "Your queue is empty. Tick recipes in the Unknown list or use +1 Skill Point."
-                                      : "Every queued recipe is learned or comes from a recipe book. Nothing to craft.");
+        const char* empty = "Every queued recipe is learned or comes from a recipe book. Nothing to craft.";
+        if (QueueSize() == 0) {
+            empty = Crafting() ? "Your queue is empty. Tick recipes in the All recipes list."
+                               : "Your queue is empty. Tick recipes in the Unknown list or use +1 Skill Point.";
+        }
+        ImGui::TextDisabled("%s", empty);
         ImGui::End();
         return;
     }
     const Recipe& r = *guide->recipe;
-    DrawGuideHeader(*guide, cfg_.queuedRecipes.count(r.id) > 0);
+    DrawGuideHeader(*guide, InQueue(r.id));
     ImGui::Spacing();
 
     if (const auto host = guides_.learnedInSteps.find(r.id); host != guides_.learnedInSteps.end()) {
@@ -1931,7 +2747,7 @@ void MainWindow::DrawCraftGuide() {
         ImGui::End();
         return;
     }
-    if (engine_.IsKnown(r.id)) {
+    if (!Crafting() && engine_.IsKnown(r.id)) {
         ImGui::TextColored(kGreen, "You already know this recipe, so there is nothing to craft.");
         ImGui::End();
         return;
@@ -2059,21 +2875,36 @@ void MainWindow::DrawGuidePager(int page) {
         return;
     }
     const int id = selectedRecipe_;
-    const bool inQueue = cfg_.queuedRecipes.count(id) > 0;
-    if (!inQueue && engine_.IsKnown(id)) {
+    const bool inQueue = InQueue(id);
+    if (!inQueue && !Crafting() && engine_.IsKnown(id)) {
         return;
     }
     const char* label = inQueue ? "Remove from queue" : "Add to queue";
-    SameLineRightAligned(ImGui::CalcTextSize(label).x + ImGui::GetStyle().FramePadding.x * 2.0f);
+    const ImGuiStyle& style = ImGui::GetStyle();
+    const float buttonWidth = ImGui::CalcTextSize(label).x + style.FramePadding.x * 2.0f;
+    if (Crafting()) {
+        // "Make [ n ] [-][+]  [Add to queue]", right-aligned as one group.
+        const float makeWidth = ImGui::CalcTextSize("Make").x + style.ItemSpacing.x + ImGui::GetFontSize() * 6.0f +
+                                style.ItemSpacing.x;
+        SameLineRightAligned(makeWidth + buttonWidth);
+        ImGui::AlignTextToFramePadding();
+        ImGui::TextDisabled("Make");
+        ImGui::SameLine();
+        DrawQuantityInput(it->second);
+        ImGui::SameLine();
+    } else {
+        SameLineRightAligned(buttonWidth);
+    }
     if (inQueue) {
         if (ImGui::Button(label)) {
-            cfg_.queuedRecipes.erase(id);
+            QueueRemove(id);
             SetStatus("Removed " + it->second.name + " from the queue");
         }
-        ImGui::SetItemTooltip("Use this once the combine succeeds. Reloading after /outputfile recipes also\n"
-                              "drops learned recipes from the guide automatically.");
+        ImGui::SetItemTooltip(Crafting() ? "Take this item off the crafting queue."
+                                         : "Use this once the combine succeeds. Reloading after /outputfile recipes "
+                                           "also\ndrops learned recipes from the guide automatically.");
     } else if (ui::PrimaryButton(label)) {
-        cfg_.queuedRecipes.insert(id);
+        QueueAdd(id);
         guideOnQueue_ = true;
         SetStatus("Queued " + it->second.name);
     }
@@ -2163,6 +2994,44 @@ void MainWindow::DrawGuideHeader(const CraftGuide& guide, bool inQueue) {
         }
     }
 
+    if (r.HasComponentData()) {
+        const std::string rKey = rowsKey_ + '|' + std::to_string(r.id);
+        if (rKey != makeReadoutKey_) {
+            makeReadoutKey_ = rKey;
+            makeReadout_ = engine_.CountInventoryRuns(r.id, cfg_);
+        }
+        if (makeReadout_.hasData) {
+            if (makeReadout_.runsFromStock > 0) {
+                ImGui::TextDisabled("From inventory");
+                ImGui::SameLine();
+                const int runs = makeReadout_.runsFromStock;
+                if (r.outputQuantity > 1) {
+                    ImGui::TextColored(kGreen, "You can make this %d%s time%s from inventory (%d%s items)", runs,
+                                       makeReadout_.capped ? "+" : "", runs == 1 ? "" : "s", runs * r.outputQuantity,
+                                       makeReadout_.capped ? "+" : "");
+                } else {
+                    ImGui::TextColored(kGreen, "You can make this %d%s time%s from inventory", runs,
+                                       makeReadout_.capped ? "+" : "", runs == 1 ? "" : "s");
+                }
+            } else {
+                ImGui::TextDisabled("Missing for one combine");
+                ImGui::SameLine();
+                std::string parts;
+                if (makeReadout_.missingDropped > 0) {
+                    parts += std::to_string(makeReadout_.missingDropped) + " dropped";
+                }
+                if (makeReadout_.missingVendor > 0) {
+                    if (!parts.empty()) {
+                        parts += ", ";
+                    }
+                    parts += std::to_string(makeReadout_.missingVendor) + " vendor";
+                }
+                ImGui::TextColored(makeReadout_.missingDropped > 0 ? kOrange : kYellow, "%s",
+                                   parts.empty() ? "none" : parts.c_str());
+            }
+        }
+    }
+
     auto detail = [](const char* label, const std::string& value, const ImVec4* color) {
         ImGui::TextDisabled("%s", label);
         ImGui::SameLine();
@@ -2196,7 +3065,7 @@ void MainWindow::DrawGuideHeader(const CraftGuide& guide, bool inQueue) {
         if (ImGui::Checkbox("Skip this recipe", &skipped)) {
             if (skipped) {
                 cfg_.userSkippedRecipes.insert(r.id);
-                cfg_.queuedRecipes.erase(r.id);
+                QueueRemove(r.id);
             } else {
                 cfg_.userSkippedRecipes.erase(r.id);
             }
@@ -2218,13 +3087,24 @@ void MainWindow::DrawGuideStep(const CraftStep& step, int number, int count, con
     };
 
     char label[320];
+    const int made = step.combines * r.outputQuantity;
+    const bool isEnchant = r.id < 0;
     if (count == 1) {
-        std::snprintf(label, sizeof(label), "Combine %s###step", r.name.c_str());
+        if (step.combines > 1) {
+            std::snprintf(label, sizeof(label), "Make %d x %s###step", made, r.name.c_str());
+        } else {
+            std::snprintf(label, sizeof(label), "Combine %s###step", r.name.c_str());
+        }
     } else if (isFinal) {
-        std::snprintf(label, sizeof(label), "Step %d  -  Final combine: %s###step", number, r.name.c_str());
+        if (step.combines > 1) {
+            std::snprintf(label, sizeof(label), "Step %d  -  Final: make %d x %s###step", number, made, r.name.c_str());
+        } else {
+            std::snprintf(label, sizeof(label), "Step %d  -  Final combine: %s###step", number, r.name.c_str());
+        }
+    } else if (isEnchant) {
+        std::snprintf(label, sizeof(label), "Step %d  -  Enchant %d x %s###step", number, made, r.name.c_str());
     } else {
-        std::snprintf(label, sizeof(label), "Step %d  -  Make %d x %s###step", number, step.combines * r.outputQuantity,
-                      r.name.c_str());
+        std::snprintf(label, sizeof(label), "Step %d  -  Make %d x %s###step", number, made, r.name.c_str());
     }
     ImGui::PushID(r.id);
     if (isFinal) {
@@ -2243,19 +3123,37 @@ void MainWindow::DrawGuideStep(const CraftStep& step, int number, int count, con
     const Tradeskill* skill = catalog_.FindTradeskill(r.tradeskillId);
     ImGui::TextColored(kGold, "%s", r.container.empty() ? "No container listed" : r.container.c_str());
     ImGui::SameLine();
-    ImGui::TextDisabled("|  %s  |  Trivial %s  |  %d combine%s, yields %d each", skill ? skill->name.c_str() : "",
-                        TrivialText(r.trivial).c_str(), step.combines, step.combines == 1 ? "" : "s",
-                        r.outputQuantity);
+    if (isEnchant) {
+        ImGui::TextDisabled("|  Enchant  |  %d cast%s, yields %d each", step.combines, step.combines == 1 ? "" : "s",
+                            r.outputQuantity);
+    } else {
+        ImGui::TextDisabled("|  %s  |  Trivial %s  |  %d combine%s, yields %d each",
+                            skill ? skill->name.c_str() : "", TrivialText(r.trivial).c_str(), step.combines,
+                            step.combines == 1 ? "" : "s", r.outputQuantity);
+    }
+    if (const int done = MadeThisSession(r); done > 0) {
+        ImGui::SameLine();
+        const bool finished = done >= step.combines;
+        ui::Pill((std::to_string(std::min(done, step.combines)) + " / " + std::to_string(step.combines) + " made").c_str(),
+                 finished ? kGreen : kCyan);
+        ImGui::SetItemTooltip("Successful combines of this item seen in the EverQuest log this session (%d in total).",
+                              done);
+    }
     if (!isFinal) {
         ImGui::SameLine();
-        const bool known = engine_.IsKnown(r.id);
-        if (cfg_.queuedRecipes.count(r.id) && !known) {
-            ui::Pill("In your queue", kGreen);
-            ImGui::SetItemTooltip("Making it here learns it, so it has no page of its own.");
+        if (isEnchant) {
+            ui::Pill("Enchant spell", kCyan);
+            ImGui::SetItemTooltip("Caster enchantment step (does not count toward tradeskill 350).");
         } else {
-            ui::Pill(known ? "Learned" : "Not learned", known ? kGreen : kCyan);
-            if (!known) {
-                ImGui::SetItemTooltip("A successful combine also teaches you this sub-combine.");
+            const bool known = engine_.IsKnown(r.id);
+            if (!Crafting() && InQueue(r.id) && !known) {
+                ui::Pill("In your queue", kGreen);
+                ImGui::SetItemTooltip("Making it here learns it, so it has no page of its own.");
+            } else {
+                ui::Pill(known ? "Learned" : "Not learned", known ? kGreen : kCyan);
+                if (!known) {
+                    ImGui::SetItemTooltip("A successful combine also teaches you this sub-combine.");
+                }
             }
         }
         std::string feeds;
@@ -2272,8 +3170,54 @@ void MainWindow::DrawGuideStep(const CraftStep& step, int number, int count, con
             ImGui::TextDisabled("-> used in step %s", feeds.c_str());
         }
     }
-    ImGui::SameLine(0.0f, ImGui::GetFontSize());
-    DrawRecipeLinks(r);
+    if (!isEnchant) {
+        ImGui::SameLine(0.0f, ImGui::GetFontSize());
+        DrawRecipeLinks(r);
+    }
+
+    if (!isFinal && r.outputItemId > 0) {
+        const auto alternates = engine_.AlternateSubRecipes(r.outputItemId, cfg_);
+        if (alternates.size() >= 2) {
+            const auto pinnedIt = cfg_.preferredSubRecipes.find(r.outputItemId);
+            const int pinnedId = pinnedIt == cfg_.preferredSubRecipes.end() ? 0 : pinnedIt->second;
+            auto formatAlt = [&](const Recipe& alt) {
+                if (alt.id < 0) {
+                    return alt.name + " (Enchant - " + alt.container + ")";
+                }
+                const Tradeskill* altSkill = catalog_.FindTradeskill(alt.tradeskillId);
+                return alt.name + " (" + (altSkill ? altSkill->name : "Craft") + ", Trivial " +
+                       TrivialText(alt.trivial) + ")";
+            };
+            std::string preview = "Auto (" + r.name + ")";
+            if (pinnedId != 0) {
+                for (const Recipe* alt : alternates) {
+                    if (alt->id == pinnedId) {
+                        preview = "Pinned: " + formatAlt(*alt);
+                        break;
+                    }
+                }
+            }
+            ImGui::AlignTextToFramePadding();
+            ImGui::TextDisabled("Sub-recipe");
+            ImGui::SameLine();
+            ImGui::SetNextItemWidth(ImGui::GetFontSize() * 26.0f);
+            if (ImGui::BeginCombo("##altSubRecipe", preview.c_str())) {
+                if (ImGui::Selectable("Auto (fewest missing, lowest vendor cost)", pinnedId == 0)) {
+                    cfg_.preferredSubRecipes.erase(r.outputItemId);
+                }
+                for (const Recipe* alt : alternates) {
+                    const std::string itemLabel = formatAlt(*alt) + "##alt" + std::to_string(alt->id);
+                    if (ImGui::Selectable(itemLabel.c_str(), pinnedId == alt->id)) {
+                        cfg_.preferredSubRecipes[r.outputItemId] = alt->id;
+                    }
+                }
+                ImGui::EndCombo();
+            }
+            ImGui::SetItemTooltip("More than one recipe makes %s.\n"
+                                  "Pin a preferred sub-recipe here (saved in your config) or leave on Auto.",
+                                  catalog_.ItemName(r.outputItemId).c_str());
+        }
+    }
 
     const ImGuiTableFlags flags = ImGuiTableFlags_RowBg | ImGuiTableFlags_BordersOuter | ImGuiTableFlags_BordersV |
                                   ImGuiTableFlags_SizingStretchProp;
@@ -2314,7 +3258,16 @@ void MainWindow::DrawGuideStep(const CraftStep& step, int number, int count, con
             if (ImGui::BeginItemTooltip()) {
                 ImGui::Text("Inventory %d, keyring %d", h.inventory, h.keyring);
                 ImGui::Text("Bank %d, shared bank %d", h.bank, h.sharedBank);
-                ImGui::Text("Depot %d", h.depot);
+                ImGui::Text("Dragon's Hoard %d, depot %d", h.hoard, h.depot);
+                if (h.realEstate > 0) {
+                    ImGui::Text("Housing crates %d", h.realEstate);
+                }
+                if (h.alt > 0) {
+                    ImGui::Text("Other characters %d (backup)", h.alt);
+                }
+                if (h.guildBank > 0) {
+                    ImGui::Text("Guild bank %d (used last)", h.guildBank);
+                }
                 ImGui::TextDisabled("Storage turned off in Settings does not count as owned.");
                 ImGui::EndTooltip();
             }
@@ -2344,11 +3297,25 @@ void MainWindow::DrawGuideStep(const CraftStep& step, int number, int count, con
                 const VendorOffer* offer = engine_.BestOffer(comp.itemId, cfg_);
                 const auto v = offer ? catalog_.vendors.find(offer->vendorId) : catalog_.vendors.end();
                 if (offer && v != catalog_.vendors.end()) {
-                    ImGui::TextColored(kYellow, "Buy %lld - %s - %s (%s)", part.toBuy,
-                                       FormatCopper(offer->priceCp * part.toBuy).c_str(), v->second.name.c_str(),
-                                       v->second.zoneShortName.c_str());
+                    const std::string costText =
+                        offer->isFree ? "Free" : FormatCopper(offer->priceCp * part.toBuy);
+                    ImGui::TextColored(kYellow, "Buy %lld - %s - %s (%s)", part.toBuy, costText.c_str(),
+                                       v->second.name.c_str(), v->second.zoneShortName.c_str());
                     if (ImGui::BeginItemTooltip()) {
-                        ImGui::Text("%s each", FormatCopper(offer->priceCp).c_str());
+                        if (offer->isFree) {
+                            ImGui::TextUnformatted("Free each");
+                        } else {
+                            ImGui::Text("%s each", FormatCopper(offer->priceCp).c_str());
+                        }
+                        if (offer->isLimited) {
+                            ImGui::TextColored(kOrange, "Limited vendor stock per server/zone reset");
+                        }
+                        if (const std::string faction = v->second.FactionRequirement(); !faction.empty()) {
+                            ImGui::TextColored(kRed, "Needs faction: %s", faction.c_str());
+                        }
+                        if (const char* route = FindZoneRoute(v->second.zoneShortName)) {
+                            ImGui::Text("How to get there: %s", route);
+                        }
                         if (v->second.hasLoc) {
                             ImGui::Text("Loc %.0f, %.0f, %.0f", v->second.locY, v->second.locX, v->second.locZ);
                         }
@@ -2357,12 +3324,22 @@ void MainWindow::DrawGuideStep(const CraftStep& step, int number, int count, con
                         }
                         ImGui::EndTooltip();
                     }
+                    if (offer->isLimited) {
+                        ImGui::SameLine();
+                        ui::Pill("limited", kOrange);
+                        ImGui::SetItemTooltip("Vendor starts with a limited stock per server/zone reset.");
+                    }
                 } else {
                     ImGui::TextColored(kYellow, "Buy %lld", part.toBuy);
                 }
             }
             if (part.toCraft > 0) {
-                ImGui::TextColored(kCyan, "Craft %lld in step %d", part.toCraft, stepOf(part.craftRecipeId));
+                ImGui::TextColored(kCyan, "%s %lld in step %d", part.craftRecipeId < 0 ? "Enchant" : "Craft",
+                                   part.toCraft, stepOf(part.craftRecipeId));
+            }
+            if (part.fromLeftover > 0) {
+                ImGui::TextColored(kCyan, "Use %lld left over from an earlier combine", part.fromLeftover);
+                ImGui::SetItemTooltip("A sub-combine already planned makes more than it needs; the extra covers this.");
             }
             if (part.missing > 0) {
                 const Item* item = catalog_.FindItem(comp.itemId);
@@ -2373,12 +3350,12 @@ void MainWindow::DrawGuideStep(const CraftStep& step, int number, int count, con
                     ImGui::TextColored(kOrange, "Buy %lld outside PoK", part.missing);
                 } else {
                     ImGui::TextColored(kOrange, "Find %lld - unknown source", part.missing);
-                    ImGui::SameLine();
-                    DrawZamItemLink(comp.itemName);
                 }
                 if (item && !item->farmMob.empty()) {
-                    ImGui::SetItemTooltip("Drops from: %s", item->farmMob.c_str());
+                    ImGui::SetItemTooltip("%s: %s", MobTooltipLabel(item->farmAction), item->farmMob.c_str());
                 }
+                ImGui::SameLine();
+                DrawZamItemLink(comp.itemName, comp.itemId, item ? item->zamItemId : 0);
             }
             ImGui::PopID();
         }
@@ -2415,13 +3392,14 @@ void MainWindow::DrawItemLookup() {
     if (lookupItem_ == 0) {
         return;
     }
+    const Item* selectedItem = catalog_.FindItem(lookupItem_);
     const std::string itemName = catalog_.ItemName(lookupItem_);
     const auto making = engine_.RecipesMaking(lookupItem_);
     const auto using_ = engine_.RecipesUsing(lookupItem_);
     if (making.empty() && using_.empty()) {
         ImGui::TextWrapped("No recipe makes or uses %s.", itemName.c_str());
         ImGui::SameLine();
-        DrawZamItemLink(itemName);
+        DrawZamItemLink(itemName, lookupItem_, selectedItem ? selectedItem->zamItemId : 0);
         return;
     }
     // Split the remaining height between the two lists when both have rows.
@@ -2481,12 +3459,12 @@ void MainWindow::DrawResults() {
         planSource_ = PlanSource::Queue;
     }
     ImGui::SameLine();
-    if (ui::ToggleButton("Visible unknown list", planSource_ == PlanSource::VisibleList)) {
+    if (ui::ToggleButton(Crafting() ? "Visible list" : "Visible unknown list", planSource_ == PlanSource::VisibleList)) {
         planSource_ = PlanSource::VisibleList;
     }
     ImGui::PopStyleVar();
-    ImGui::SetItemTooltip("Queue: the recipes you ticked. Visible unknown list: the first N recipes shown in the "
-                          "Unknown tab (N is the number next to 'Queue visible').");
+    ImGui::SetItemTooltip("Queue: the recipes you ticked. Visible list: one combine each of the first N recipes in "
+                          "the recipe list (N is the number next to 'Queue visible').");
 
     ImGui::SameLine(0.0f, ImGui::GetFontSize() * 1.5f);
     ImGui::TextDisabled("Recipes");
@@ -2506,10 +3484,32 @@ void MainWindow::DrawResults() {
         ui::Pill((std::to_string(plan_.recipesWithoutData.size()) + " without component data").c_str(), kGrey);
     }
 
+    // A tab that needs the user's attention is tinted (selected or not) until it is empty.
+    auto pushAlertTab = [](const ImVec4& c) {
+        ImGui::PushStyleColor(ImGuiCol_Tab, ImVec4(c.x, c.y, c.z, 0.38f));
+        ImGui::PushStyleColor(ImGuiCol_TabDimmed, ImVec4(c.x, c.y, c.z, 0.30f));
+        ImGui::PushStyleColor(ImGuiCol_TabHovered, ImVec4(c.x, c.y, c.z, 0.70f));
+        ImGui::PushStyleColor(ImGuiCol_TabSelected, ImVec4(c.x, c.y, c.z, 0.62f));
+        ImGui::PushStyleColor(ImGuiCol_TabDimmedSelected, ImVec4(c.x, c.y, c.z, 0.50f));
+        ImGui::PushStyleColor(ImGuiCol_TabSelectedOverline, c);
+        ImGui::PushStyleColor(ImGuiCol_TabDimmedSelectedOverline, c);
+    };
+    constexpr int kAlertTabColors = 7;
+
     if (ImGui::BeginTabBar("resultTabs")) {
         char label[64];
         std::snprintf(label, sizeof(label), "Shopping (%zu)###shopping", plan_.shopping.size());
-        if (ImGui::BeginTabItem(label)) {
+        const bool mustShop = !plan_.shopping.empty();
+        if (mustShop) {
+            pushAlertTab(kGold);
+        }
+        const bool shoppingTab = ImGui::BeginTabItem(label);
+        if (mustShop) {
+            ImGui::PopStyleColor(kAlertTabColors);
+            ImGui::SetItemTooltip("%zu item%s to buy from vendors (%s).", plan_.shopping.size(),
+                                  plan_.shopping.size() == 1 ? "" : "s", FormatCopper(plan_.totalCostCp).c_str());
+        }
+        if (shoppingTab) {
             DrawShoppingTab();
             ImGui::EndTabItem();
         }
@@ -2523,8 +3523,32 @@ void MainWindow::DrawResults() {
             DrawPullTab(plan_.depot, "depot");
             ImGui::EndTabItem();
         }
+        if (!plan_.alts.empty()) {
+            std::snprintf(label, sizeof(label), "Alts (%zu)###alts", plan_.alts.size());
+            if (ImGui::BeginTabItem(label)) {
+                DrawPullTab(plan_.alts, "alts");
+                ImGui::EndTabItem();
+            }
+        }
+        if (!plan_.storage.empty()) {
+            std::snprintf(label, sizeof(label), "Housing & guild (%zu)###storage", plan_.storage.size());
+            if (ImGui::BeginTabItem(label)) {
+                DrawPullTab(plan_.storage, "storage");
+                ImGui::EndTabItem();
+            }
+        }
         std::snprintf(label, sizeof(label), "Missing (%zu)###missing", plan_.missing.size());
-        if (ImGui::BeginTabItem(label)) {
+        const bool hasMissing = !plan_.missing.empty();
+        if (hasMissing) {
+            pushAlertTab(kRed);
+        }
+        const bool missingTab = ImGui::BeginTabItem(label);
+        if (hasMissing) {
+            ImGui::PopStyleColor(kAlertTabColors);
+            ImGui::SetItemTooltip("%zu item%s no vendor sells: farm, forage or get them from another player.",
+                                  plan_.missing.size(), plan_.missing.size() == 1 ? "" : "s");
+        }
+        if (missingTab) {
             DrawMissingTab();
             ImGui::EndTabItem();
         }
@@ -2543,7 +3567,7 @@ void MainWindow::DrawResults() {
             }
             ImGui::EndTabItem();
         }
-        std::snprintf(label, sizeof(label), "Queue (%zu)###queue", cfg_.queuedRecipes.size());
+        std::snprintf(label, sizeof(label), "Queue (%zu)###queue", QueueSize());
         if (ImGui::BeginTabItem(label)) {
             DrawQueueTab();
             ImGui::EndTabItem();
@@ -2553,10 +3577,15 @@ void MainWindow::DrawResults() {
 }
 
 void MainWindow::DrawShoppingTab() {
-    if (ui::PrimaryButton(ui::WithIcon(Icon::Copy, "Copy shopping list").c_str())) {
-        ImGui::SetClipboardText(engine_.ShoppingText(plan_).c_str());
-        SetStatus("Shopping list copied to the clipboard");
+    if (ui::PrimaryButton(ui::WithIcon(Icon::Library, "Open shopping list").c_str())) {
+        if (!shoppingOpen_) {
+            shoppingSetOpen_ = 2; // Fresh open: only the first merchant starts unfolded.
+        }
+        shoppingOpen_ = true;
+        shoppingFocus_ = true;
     }
+    ImGui::SetItemTooltip("Opens the list in its own window to keep beside EverQuest: merchants you can\n"
+                          "collapse, click a merchant to copy its /waypoint, tick items as you buy them.");
     ImGui::SameLine();
     if (ImGui::Button(ui::WithIcon(Icon::Save, "Save CSV").c_str())) {
         SaveExport("shopping", RecipeEngine::ShoppingCsv(plan_));
@@ -2641,8 +3670,8 @@ void MainWindow::DrawShoppingTab() {
     ImGui::TableSetupColumn("Loc");
     ImGui::TableHeadersRow();
 
-    const ImU32 zoneBg = ImGui::GetColorU32(ImVec4(kAccent.x, kAccent.y, kAccent.z, 0.20f));
-    const ImU32 vendorBg = ImGui::GetColorU32(ImVec4(1.0f, 1.0f, 1.0f, 0.045f));
+    const ImU32 zoneBg = ImGui::GetColorU32(ImVec4(kAccent.x, kAccent.y, kAccent.z, 0.24f));
+    const ImU32 vendorBg = ImGui::GetColorU32(ImVec4(1.0f, 1.0f, 1.0f, 0.06f));
     std::string zone;
     std::string vendor;
     for (size_t i = 0; i < plan_.shopping.size(); ++i) {
@@ -2660,6 +3689,7 @@ void MainWindow::DrawShoppingTab() {
             ui::PushBold();
             ImGui::Text("%s", zone.c_str());
             ui::PopBold();
+            ZoneRouteTooltip(s.zoneShort, s.zoneFull);
             ImGui::TableSetColumnIndex(3);
             ImGui::TextUnformatted(FormatCopper(subtotal).c_str());
         }
@@ -2677,6 +3707,10 @@ void MainWindow::DrawShoppingTab() {
             if (ImGui::Selectable(vendorLabel.c_str(), waypointVendorId_ == s.vendorId, ImGuiSelectableFlags_AllowOverlap) &&
                 !s.loc.empty()) {
                 waypointVendorId_ = s.vendorId;
+            }
+            if (!s.faction.empty()) {
+                ImGui::SameLine();
+                ImGui::TextColored(kRed, "needs %s", s.faction.c_str());
             }
             if (ImGui::BeginItemTooltip()) {
                 if (!s.vendorNotes.empty()) {
@@ -2707,23 +3741,368 @@ void MainWindow::DrawShoppingTab() {
             ImGui::Indent();
         }
         ImGui::TextUnformatted(s.itemName.c_str());
+        if (s.isLimited) {
+            ImGui::SameLine();
+            ui::Pill("limited", kOrange);
+            ImGui::SetItemTooltip("Vendor starts with a limited stock per server/zone reset; if none are "
+                                  "available, another player has already bought them.");
+        }
+        if (!s.faction.empty()) {
+            ImGui::SameLine();
+            ui::Pill("faction", kRed);
+            ImGui::SetItemTooltip("%s only sells to you at %s faction.\nRaise that faction first, or this vendor "
+                                  "will refuse to trade.",
+                                  s.vendorName.c_str(), s.faction.c_str());
+        }
         if (groupShopping_) {
             ImGui::Unindent();
         }
         ImGui::TableNextColumn();
-        ImGui::TextUnformatted(s.priceEachCp > 0 ? FormatCopper(s.priceEachCp).c_str() : "unknown");
+        ImGui::TextUnformatted(s.isFree ? "Free" : (s.priceEachCp > 0 ? FormatCopper(s.priceEachCp).c_str() : "unknown"));
         ImGui::TableNextColumn();
         ImGui::Text("%d", s.count);
         ImGui::TableNextColumn();
-        ImGui::TextUnformatted(FormatCopper(s.totalCp).c_str());
+        ImGui::TextUnformatted(s.isFree ? "Free" : FormatCopper(s.totalCp).c_str());
         ImGui::TableNextColumn();
         ImGui::TextUnformatted(s.vendorName.c_str());
         ImGui::TableNextColumn();
         ImGui::TextUnformatted(s.zoneShort.c_str());
+        ZoneRouteTooltip(s.zoneShort, s.zoneFull);
         ImGui::TableNextColumn();
         ImGui::TextUnformatted(s.loc.c_str());
     }
     ImGui::EndTable();
+}
+
+void MainWindow::DrawShoppingWindow() {
+    if (!shoppingOpen_) {
+        return;
+    }
+    const float font = ImGui::GetFontSize();
+    ImGui::SetNextWindowPos(ImGui::GetMainViewport()->GetCenter(), ImGuiCond_FirstUseEver, ImVec2(0.5f, 0.5f));
+    ImGui::SetNextWindowSize(ImVec2(font * 34.0f, font * 40.0f), ImGuiCond_FirstUseEver);
+    ImGui::SetNextWindowSizeConstraints(ImVec2(font * 24.0f, font * 14.0f), ImVec2(FLT_MAX, FLT_MAX));
+    if (shoppingFocus_) {
+        ImGui::SetNextWindowFocus();
+        shoppingFocus_ = false;
+    }
+    // Its own OS window with a native title bar, like the Crafting Guide.
+    ImGuiWindowClass windowClass;
+    windowClass.ViewportFlagsOverrideSet = ImGuiViewportFlags_NoAutoMerge;
+    windowClass.ViewportFlagsOverrideClear = ImGuiViewportFlags_NoDecoration | ImGuiViewportFlags_NoTaskBarIcon;
+    ImGui::SetNextWindowClass(&windowClass);
+    ImGui::PushStyleVar(ImGuiStyleVar_WindowRounding, 0.0f);
+    ImGui::PushStyleVar(ImGuiStyleVar_WindowBorderSize, 0.0f);
+    const bool visible = ImGui::Begin("Shopping List###shoppingList", &shoppingOpen_,
+                                      ImGuiWindowFlags_NoDocking | ImGuiWindowFlags_NoCollapse | ImGuiWindowFlags_NoTitleBar);
+    ImGui::PopStyleVar(2);
+    if (!visible) {
+        ImGui::End();
+        return;
+    }
+    if (ImGui::IsWindowFocused(ImGuiFocusedFlags_RootAndChildWindows) && ImGui::IsKeyPressed(ImGuiKey_Escape, false)) {
+        shoppingOpen_ = false;
+    }
+
+    // Zone -> merchant -> lines, in shopping-list order.
+    struct Merchant {
+        const ShoppingLine* first = nullptr;
+        std::vector<const ShoppingLine*> lines;
+        std::int64_t totalCp = 0;
+        int bought = 0;
+    };
+    struct Zone {
+        const ShoppingLine* first = nullptr;
+        std::vector<Merchant> merchants;
+        std::int64_t totalCp = 0;
+    };
+    std::vector<Zone> zones;
+    std::int64_t totalCp = 0;
+    std::int64_t leftCp = 0;
+    int boughtLines = 0;
+    for (const ShoppingLine& s : plan_.shopping) {
+        auto zone = std::find_if(zones.begin(), zones.end(), [&](const Zone& z) { return z.first->zoneFull == s.zoneFull; });
+        if (zone == zones.end()) {
+            zones.push_back({&s, {}, 0});
+            zone = zones.end() - 1;
+        }
+        auto merchant = std::find_if(zone->merchants.begin(), zone->merchants.end(),
+                                     [&](const Merchant& m) { return m.first->vendorId == s.vendorId; });
+        if (merchant == zone->merchants.end()) {
+            zone->merchants.push_back({&s, {}, 0, 0});
+            merchant = zone->merchants.end() - 1;
+        }
+        const bool bought = shoppingBought_.count({s.vendorId, s.itemId}) > 0;
+        merchant->lines.push_back(&s);
+        merchant->totalCp += s.totalCp;
+        merchant->bought += bought ? 1 : 0;
+        zone->totalCp += s.totalCp;
+        totalCp += s.totalCp;
+        leftCp += bought ? 0 : s.totalCp;
+        boughtLines += bought ? 1 : 0;
+    }
+    size_t merchantCount = 0;
+    for (const Zone& z : zones) {
+        merchantCount += z.merchants.size();
+    }
+
+    // Toolbar, like the Crafting Guide's pager row.
+    if (ImGui::Button("Expand all")) {
+        shoppingSetOpen_ = 1;
+    }
+    ImGui::SameLine();
+    if (ImGui::Button("Collapse all")) {
+        shoppingSetOpen_ = 0;
+    }
+    ImGui::SameLine();
+    ImGui::BeginDisabled(shoppingBought_.empty());
+    if (ImGui::Button("Clear ticks")) {
+        shoppingBought_.clear();
+    }
+    ImGui::EndDisabled();
+    const char* copyLabel = "Copy as text";
+    SameLineRightAligned(ImGui::CalcTextSize(copyLabel).x + ImGui::GetStyle().FramePadding.x * 2.0f);
+    if (ImGui::Button(copyLabel)) {
+        ImGui::SetClipboardText(engine_.ShoppingText(plan_).c_str());
+        SetStatus("Shopping list copied to the clipboard");
+    }
+    ImGui::Separator();
+    ImGui::Spacing();
+
+    // Header, like the Crafting Guide's recipe header.
+    const float gap = ImGui::GetFontSize() * 1.5f;
+    ui::Heading("Shopping list", 1.3f);
+    ImGui::TextDisabled("%zu item%s  |  %zu merchant%s  |  %zu zone%s", plan_.shopping.size(),
+                        plan_.shopping.size() == 1 ? "" : "s", merchantCount, merchantCount == 1 ? "" : "s",
+                        zones.size(), zones.size() == 1 ? "" : "s");
+    ImGui::TextDisabled("Total");
+    ImGui::SameLine();
+    ImGui::TextColored(kGold, "%s", FormatCopper(totalCp).c_str());
+    ImGui::SameLine(0.0f, gap);
+    ImGui::TextDisabled("Ticked");
+    ImGui::SameLine();
+    ImGui::TextColored(boughtLines > 0 ? kGreen : ImGui::GetStyleColorVec4(ImGuiCol_Text), "%d", boughtLines);
+    ImGui::SameLine(0.0f, gap);
+    ImGui::TextDisabled("Left to buy");
+    ImGui::SameLine();
+    if (leftCp > 0) {
+        ImGui::TextColored(kGold, "%s", FormatCopper(leftCp).c_str());
+    } else {
+        ImGui::TextColored(kGreen, "nothing");
+    }
+    if (!sessionPurchases_.empty()) {
+        std::int64_t spent = 0;
+        int units = 0;
+        for (const auto& p : sessionPurchases_) {
+            spent += p.priceCp;
+            units += p.count;
+        }
+        ImGui::TextDisabled("Bought this session");
+        ImGui::SameLine();
+        ImGui::TextColored(kGreen, "%d item%s for %s", units, units == 1 ? "" : "s", FormatCopper(spent).c_str());
+        if (ImGui::BeginItemTooltip()) {
+            ImGui::TextDisabled("Seen in the EverQuest log; already taken off this list.");
+            for (const auto& p : sessionPurchases_) {
+                ImGui::Text("%d x %s  from %s  (%s)", p.count, p.itemName.c_str(), p.merchant.c_str(),
+                            FormatCopper(p.priceCp).c_str());
+            }
+            ImGui::EndTooltip();
+        }
+    }
+    const bool justCopied = ImGui::GetTime() - shoppingCopiedAt_ < 5.0;
+    if (justCopied) {
+        ImGui::TextColored(kGreen, "Copied the /waypoint. Paste it into EverQuest chat.");
+    } else {
+        ImGui::TextDisabled("Click a merchant to copy its /waypoint. The arrow folds the merchant away.");
+    }
+    ImGui::Spacing();
+
+    if (zones.empty()) {
+        ImGui::SeparatorText("Nothing to buy");
+        if (QueueSize() == 0) {
+            ImGui::TextDisabled("Your queue is empty, so there is nothing to buy.");
+        } else if (!sessionPurchases_.empty()) {
+            ImGui::TextColored(kGreen, "All bought! You have everything the queue needs.");
+        } else {
+            ImGui::TextDisabled("You have everything the queue needs.");
+        }
+        ImGui::End();
+        return;
+    }
+
+    if (ImGui::BeginChild("##shoppingItems", ImVec2(0.0f, 0.0f))) {
+        int merchantIndex = 0;
+        for (const Zone& zone : zones) {
+            const std::string& zoneName = zone.first->zoneFull.empty() ? zone.first->zoneShort : zone.first->zoneFull;
+            const std::string zoneHeading = zoneName + "  -  " + FormatCopper(zone.totalCp);
+            ImGui::SeparatorText(zoneHeading.c_str());
+            ZoneRouteTooltip(zone.first->zoneShort, zone.first->zoneFull);
+
+            for (const Merchant& m : zone.merchants) {
+                const ShoppingLine& v = *m.first;
+                const bool done = m.bought == static_cast<int>(m.lines.size());
+                ImGui::PushID(v.vendorId);
+                if (shoppingSetOpen_ >= 0) {
+                    // 1 = expand all, 0 = collapse all, 2 = only the very first merchant open.
+                    ImGui::SetNextItemOpen(shoppingSetOpen_ == 1 || (shoppingSetOpen_ == 2 && merchantIndex == 0));
+                }
+                ++merchantIndex;
+                // A step-style bar: the arrow folds it, a click on the name copies the waypoint.
+                char bar[256];
+                std::snprintf(bar, sizeof(bar), "%s  -  %zu item%s###merchant", v.vendorName.c_str(), m.lines.size(),
+                              m.lines.size() == 1 ? "" : "s");
+                if (done) {
+                    ImGui::PushStyleColor(ImGuiCol_Text, ImGui::GetStyleColorVec4(ImGuiCol_TextDisabled));
+                }
+                const bool open = ImGui::CollapsingHeader(
+                    bar, ImGuiTreeNodeFlags_OpenOnArrow | ImGuiTreeNodeFlags_AllowOverlap |
+                             (merchantIndex == 1 ? ImGuiTreeNodeFlags_DefaultOpen : 0));
+                if (done) {
+                    ImGui::PopStyleColor();
+                }
+                if (ImGui::IsItemClicked(ImGuiMouseButton_Left) && !ImGui::IsItemToggledOpen() && !v.loc.empty()) {
+                    waypointVendorId_ = v.vendorId;
+                    CopyWaypoint(v.loc, v.vendorName);
+                    shoppingCopiedVendor_ = v.vendorId;
+                    shoppingCopiedAt_ = ImGui::GetTime();
+                }
+                if (ImGui::BeginItemTooltip()) {
+                    if (v.loc.empty()) {
+                        ImGui::TextDisabled("No location known for this merchant.");
+                    } else {
+                        ImGui::Text("Click to copy: /waypoint %s", v.loc.c_str());
+                    }
+                    if (!v.faction.empty()) {
+                        ImGui::TextColored(kRed, "Needs %s faction.", v.faction.c_str());
+                    }
+                    if (!v.vendorNotes.empty()) {
+                        ImGui::TextDisabled("%s", v.vendorNotes.c_str());
+                    }
+                    ImGui::EndTooltip();
+                }
+                // Ticked count and subtotal on the right end of the bar.
+                char right[96];
+                std::snprintf(right, sizeof(right), "%d/%zu items   %s", m.bought, m.lines.size(),
+                              FormatCopper(m.totalCp).c_str());
+                const float rightWidth = ImGui::CalcTextSize(right).x + ImGui::GetStyle().FramePadding.x * 2.0f;
+                ImGui::SameLine(ImGui::GetWindowContentRegionMax().x - rightWidth);
+                ImGui::TextDisabled("%s", right);
+
+                if (!open) {
+                    ImGui::PopID();
+                    continue;
+                }
+
+                // Detail line, like a guide step's container line.
+                if (v.loc.empty()) {
+                    ImGui::TextDisabled("No location known");
+                } else {
+                    ImGui::TextColored(kGold, "/waypoint %s", v.loc.c_str());
+                }
+                ImGui::SameLine();
+                ImGui::TextDisabled("|  %s", v.zoneShort.c_str());
+                ZoneRouteTooltip(v.zoneShort, v.zoneFull);
+                if (justCopied && shoppingCopiedVendor_ == v.vendorId) {
+                    ImGui::SameLine();
+                    ui::Pill("Copied", kGreen);
+                }
+                if (!v.faction.empty()) {
+                    ImGui::SameLine();
+                    ui::Pill("Faction", kRed);
+                    ImGui::SetItemTooltip("Only sells to you at %s.", v.faction.c_str());
+                }
+                if (done) {
+                    ImGui::SameLine();
+                    ui::Pill("All ticked", kGreen);
+                }
+
+                const ImGuiTableFlags flags = ImGuiTableFlags_RowBg | ImGuiTableFlags_BordersOuter |
+                                              ImGuiTableFlags_BordersV | ImGuiTableFlags_SizingStretchProp;
+                if (ImGui::BeginTable("items", 5, flags)) {
+                    ImGui::TableSetupColumn("##ticked", ImGuiTableColumnFlags_WidthFixed);
+                    ImGui::TableSetupColumn("Item", ImGuiTableColumnFlags_WidthStretch, 4.0f);
+                    ImGui::TableSetupColumn("Count", ImGuiTableColumnFlags_WidthFixed);
+                    ImGui::TableSetupColumn("Each", ImGuiTableColumnFlags_WidthStretch, 1.6f);
+                    ImGui::TableSetupColumn("Cost", ImGuiTableColumnFlags_WidthStretch, 1.8f);
+                    ImGui::TableHeadersRow();
+                    for (const ShoppingLine* line : m.lines) {
+                        ImGui::PushID(line->itemId);
+                        ImGui::TableNextRow();
+                        const std::pair<int, int> key{line->vendorId, line->itemId};
+                        bool bought = shoppingBought_.count(key) > 0;
+
+                        ImGui::TableNextColumn();
+                        ImGui::PushStyleVar(ImGuiStyleVar_FramePadding, ImVec2(2.0f, 0.0f));
+                        if (ImGui::Checkbox("##bought", &bought)) {
+                            if (bought) {
+                                shoppingBought_.insert(key);
+                            } else {
+                                shoppingBought_.erase(key);
+                            }
+                        }
+                        ImGui::PopStyleVar();
+                        ImGui::SetItemTooltip("Tick when bought.");
+
+                        ImGui::TableNextColumn();
+                        if (bought) {
+                            ImGui::PushStyleColor(ImGuiCol_Text, ImGui::GetStyleColorVec4(ImGuiCol_TextDisabled));
+                        }
+                        if (ImGui::Selectable(line->itemName.c_str(), false, ImGuiSelectableFlags_AllowOverlap)) {
+                            ShowInLookup(line->itemId, line->itemName);
+                        }
+                        if (bought) {
+                            ImGui::PopStyleColor();
+                        }
+                        ImGui::SetItemTooltip("Click to see other recipes that use %s", line->itemName.c_str());
+                        if (line->isLimited) {
+                            ImGui::SameLine();
+                            ui::Pill("limited", kOrange);
+                            ImGui::SetItemTooltip("Limited stock per server/zone reset; another player may have bought it.");
+                        }
+
+                        ImGui::TableNextColumn();
+                        ImGui::Text("%d", line->count);
+
+                        ImGui::TableNextColumn();
+                        if (line->isFree) {
+                            ImGui::TextColored(kGreen, "Free");
+                        } else if (line->priceEachCp > 0) {
+                            ImGui::TextUnformatted(FormatCopper(line->priceEachCp).c_str());
+                        } else {
+                            ImGui::TextDisabled("unknown");
+                        }
+
+                        ImGui::TableNextColumn();
+                        if (line->isFree) {
+                            ImGui::TextColored(kGreen, "Free");
+                        } else if (line->priceEachCp > 0) {
+                            ImGui::TextColored(bought ? ImGui::GetStyleColorVec4(ImGuiCol_TextDisabled) : kGold, "%s",
+                                               FormatCopper(line->totalCp).c_str());
+                        } else {
+                            ImGui::TextDisabled("unknown");
+                        }
+                        ImGui::PopID();
+                    }
+                    ImGui::EndTable();
+                }
+                ImGui::Spacing();
+                ImGui::PopID();
+            }
+        }
+        shoppingSetOpen_ = -1;
+    }
+    ImGui::EndChild();
+    ImGui::End();
+}
+
+void MainWindow::ZoneRouteTooltip(const std::string& shortName, const std::string& fullName) {
+    const char* route = FindZoneRoute(shortName);
+    if (!route) {
+        route = FindZoneRoute(fullName);
+    }
+    if (route) {
+        ImGui::SetItemTooltip("How to get there:\n%s", route);
+    }
 }
 
 void MainWindow::CopyWaypoint(const std::string& loc, const std::string& vendorName) {
@@ -2755,7 +4134,7 @@ void MainWindow::DrawPullTab(const std::vector<PullLine>& lines, const char* kin
         ImGui::TableNextColumn();
         ImGui::Text("%d", p.count);
         ImGui::TableNextColumn();
-        ImGui::TextUnformatted(BucketName(p.bucket));
+        ImGui::TextUnformatted(p.where.empty() ? BucketName(p.bucket) : p.where.c_str());
     }
     ImGui::EndTable();
 }
@@ -2786,7 +4165,7 @@ void MainWindow::DrawMissingTab() {
         ImGui::TableNextColumn();
         ImGui::TextUnformatted(m.itemName.c_str());
         if (!m.mob.empty() && ImGui::BeginItemTooltip()) {
-            ImGui::Text("Drops from: %s", m.mob.c_str());
+            ImGui::Text("%s: %s", MobTooltipLabel(m.action), m.mob.c_str());
             ImGui::EndTooltip();
         }
         ImGui::TableNextColumn();
@@ -2799,45 +4178,50 @@ void MainWindow::DrawMissingTab() {
         ImGui::Text("%d", m.depot);
         ImGui::TableNextColumn();
         ImGui::TextColored(kOrange, "%s", m.action.c_str());
-        if (m.action == "Unknown source") {
-            ImGui::SameLine();
-            DrawZamItemLink(m.itemName);
-        }
         ImGui::TableNextColumn();
-        ImGui::TextUnformatted(m.zone.c_str());
+        if (!m.zone.empty()) {
+            ImGui::TextUnformatted(m.zone.c_str());
+            ZoneRouteTooltip({}, m.zone);
+            ImGui::SameLine();
+        }
+        DrawZamItemLink(m.itemName, m.itemId, m.zamItemId);
         ImGui::PopID();
     }
     ImGui::EndTable();
 }
 
 void MainWindow::DrawQueueTab() {
-    ImGui::BeginDisabled(cfg_.queuedRecipes.empty());
+    ImGui::BeginDisabled(QueueSize() == 0);
     if (ui::PrimaryButton("Crafting guide")) {
         OpenQueueGuide();
     }
     ImGui::SetItemTooltip("Step through every queued recipe, sub-combines included.");
     ImGui::SameLine();
     if (ui::DangerButton(ui::WithIcon(Icon::Delete, "Clear queue").c_str())) {
-        cfg_.queuedRecipes.clear();
+        QueueClear();
         SetStatus("Queue cleared");
     }
     ImGui::EndDisabled();
     ImGui::SameLine();
-    ImGui::TextDisabled("Learned recipes drop out of the plan automatically after a reload.");
+    ImGui::TextDisabled("%s", Crafting() ? "Set how many of each item to make; the shopping list and guide follow."
+                                         : "Learned recipes drop out of the plan automatically after a reload.");
     const ImGuiTableFlags flags = ImGuiTableFlags_RowBg | ImGuiTableFlags_BordersOuter | ImGuiTableFlags_BordersV |
                                   ImGuiTableFlags_Resizable | ImGuiTableFlags_ScrollY;
-    if (!ImGui::BeginTable("queue", 5, flags)) {
+    if (!ImGui::BeginTable("queue", Crafting() ? 6 : 5, flags)) {
         return;
     }
     ImGui::TableSetupScrollFreeze(0, 1);
     ImGui::TableSetupColumn("Recipe", ImGuiTableColumnFlags_WidthStretch);
+    if (Crafting()) {
+        ImGui::TableSetupColumn("Make");
+    }
     ImGui::TableSetupColumn("Skill");
     ImGui::TableSetupColumn("Trivial");
     ImGui::TableSetupColumn("Status");
     ImGui::TableSetupColumn("##remove");
     ImGui::TableHeadersRow();
     int removeId = 0;
-    for (int id : cfg_.queuedRecipes) {
+    for (int id : QueuedIds()) {
         const auto it = catalog_.recipes.find(id);
         if (it == catalog_.recipes.end()) {
             continue;
@@ -2849,13 +4233,17 @@ void MainWindow::DrawQueueTab() {
         if (ImGui::Selectable(r.name.c_str(), selectedRecipe_ == id)) {
             OpenGuide(id);
         }
+        if (Crafting()) {
+            ImGui::TableNextColumn();
+            DrawQuantityInput(r);
+        }
         ImGui::TableNextColumn();
         const Tradeskill* skill = catalog_.FindTradeskill(r.tradeskillId);
         ImGui::TextUnformatted(skill ? skill->name.c_str() : "");
         ImGui::TableNextColumn();
         ImGui::TextUnformatted(TrivialText(r.trivial).c_str());
         ImGui::TableNextColumn();
-        if (engine_.IsKnown(id)) {
+        if (!Crafting() && engine_.IsKnown(id)) {
             ui::Pill("Learned", kGreen);
         } else {
             const Craftability status = engine_.Evaluate(r, cfg_).status;
@@ -2869,7 +4257,7 @@ void MainWindow::DrawQueueTab() {
     }
     ImGui::EndTable();
     if (removeId != 0) {
-        cfg_.queuedRecipes.erase(removeId);
+        QueueRemove(removeId);
     }
 }
 

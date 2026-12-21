@@ -17,6 +17,7 @@ components for catalog recipes that have none.
 Usage:
     py -3 scripts/import_recipe_catalog.py --catalog "path/to/catalog.db"
         [--recipe-lists "path/to/RecipeFiles"] [--eqtraders data/eqtraders_recipes.json]
+        [--expansions data/eqtraders_expansions.json] [--item-sources data/item_sources.json]
         [--out data/eq_tradeskills.db]
 """
 
@@ -34,6 +35,8 @@ from collections import defaultdict
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
+from fetch_eqtraders_expansions import apply_expansions  # noqa: E402
+from fetch_zam_sources import DEFAULT_LUCY_LIST, apply_item_sources, load_lucy_itemlist  # noqa: E402
 from seed_db import DEFAULT_DB, apply_schema, skill_id_for  # noqa: E402
 
 PRIZE_MIN_TRIVIAL = 16
@@ -98,12 +101,93 @@ BOOK_VENDORS = [
     ("Garik Nogflop", "neighborhood", "Sunrise Hills", -2792.0, 2043.0, 7.0, ""),
 ]
 
+# Component vendors missing VendorLocations in the source catalog (from EQTraders / Allakhazam).
+# (vendor name lowercase, zone_short_name) -> (loc_y, loc_x, loc_z, note)
+VENDOR_LOCATION_FIXES = {
+    ("ping fuzzlecutter", "freportw"): (-159.0, 175.0, -41.0, "Outside the city gate at a small camp"),
+    ("brewmaster ishaq", "crescent"): (-1149.0, -1623.0, -88.0, ""),
+    ("merchant rehema", "crescent"): (-1358.0, -1454.0, -88.0, ""),
+    ("poisoner salihah", "crescent"): (-1225.0, -1361.0, 13.0, ""),
+    ("merchant mandisa", "crescent"): (-1136.0, -1413.0, 12.0, ""),
+    ("parija kalamir", "potranquility"): (672.0, -1896.0, -907.0, "Eastern building with PoK book"),
+    ("merchant woad", "barren"): (670.0, 1210.0, 0.0, "Roams between Toxxulia entrance and merchant camp"),
+    ("galarono mchalorsos", "bazaar"): (-26.0, 80.0, 2.0, "Main merchant hall"),
+    ("smith yahya", "crescent"): (-1109.0, -1490.0, 13.0, "Upstairs in front of the forge"),
+}
+
 CLASS_CODES = {
     "WAR", "CLR", "PAL", "RNG", "SHD", "DRU", "MNK", "BRD",
     "ROG", "SHM", "NEC", "WIZ", "MAG", "ENC", "BST", "BER",
 }
 # Race-locked recipes that are not cultural (Tinkering is a gnome skill).
 NON_CULTURAL_RACES = {"GNM"}
+
+# Vendor items confirmed to cost "0 Money" on Allakhazam Bestiary and EQResource (Price = 0 in items.txt).
+FREE_VENDOR_ITEMS = {
+    18444, 18445, 18446, 18447, 18448, 18471, 18479, 18480, 18481, 18482,
+    18485, 18486, 18488, 18489, 18516, 18555, 18556, 18557, 18563, 18564,
+    18565, 18566, 18567, 18568, 18581, 18582, 18583, 18584, 18585, 18586,
+    18587, 18588, 18589, 18593, 18594, 18595, 18596, 18597, 18598,
+    34914,  # Simple Sewing Needle
+    45168, 45169, 45170, 45171, 45172, 45173, 45174, 45175,  # Cultural sandpapers & Recurve Bow Diagram
+    60757, 129602, 135406, 139647,  # Fantastic / Exotic / Befouled / August Sandpaper
+    67704,  # Vaifan's Clockwork Gemcutter Tools
+}
+
+# Vendor offers with finite stock per server/zone reset (verified on EQTraders show_item.php).
+# Keyed by (vendor name lowercase, zone_short_name, item_id); None as vendor name matches all vendors in that zone.
+LIMITED_VENDOR_ITEMS = {
+    33260,  # Large Brick of Refined High Quality Ore (100 per reset)
+    33261,  # Small Brick of Refined High Quality Ore (200 per reset)
+    33262,  # Block of Refined High Quality Ore (50 per reset)
+}
+
+# Additional limited-stock Plane of Knowledge offers omitted from TCN VendorTable because an unlimited
+# vendor exists outside PoK (Smith Yahya in Crescent Reach). Including them with is_limited = 1 lets
+# PoK-only mode buy in PoK with a "limited" warning while non-PoK mode prefers Smith Yahya's unlimited stock.
+EXTRA_LIMITED_VENDOR_OFFERS = [
+    # (vendor name lowercase, zone_short_name, item_id, item_name, price_cp)
+    ("boiron ston", "poknowledge", 10468, "Small Brick of High Quality Ore", 18163),
+    ("yeril imsin", "poknowledge", 10468, "Small Brick of High Quality Ore", 18163),
+    ("boiron ston", "poknowledge", 10469, "Large Brick of High Quality Ore", 52048),
+    ("yeril imsin", "poknowledge", 10469, "Large Brick of High Quality Ore", 52048),
+    ("boiron ston", "poknowledge", 10480, "Block of High Quality Ore", 83490),
+    ("yeril imsin", "poknowledge", 10480, "Block of High Quality Ore", 83490),
+]
+
+# Vendor sell prices (in copper) from EQResource for recipe books whose vendors are not in TCN VendorTable.
+BOOK_ITEM_PRICES = {
+    35711: 105,     # The Basics of Smithed Armor
+    35712: 210,     # Smithed Armor the Next Step
+    35713: 420,     # Smithed Armor Step III
+    35714: 840,     # Smithed Armor Step IV
+    35715: 1680,    # Smithed Armor Step V
+    35716: 3360,    # Smithed Armor Step VI
+    35717: 6720,    # Smithed Armor Step VII
+    35718: 13440,   # Smithed Armor Step VIII
+    35719: 26880,   # Smithed Armor Step IX
+    35720: 53760,   # Smithed Armor Step X
+    35721: 107520,  # Smithed Armor Step XI
+    35722: 215039,  # Smithed Armor Step XII
+    35723: 430078,  # Smithed Armor Step XIII
+    35724: 105,     # The Basics of Tailored Armor
+    35725: 210,     # Tailored Armor the Next Step
+    35726: 420,     # Tailored Armor Step III
+    35727: 840,     # Tailored Armor Step IV
+    35728: 1680,    # Tailored Armor Step V
+    35729: 3360,    # Tailored Armor Step VI
+    35730: 6720,    # Tailored Armor Step VII
+    35731: 13440,   # Tailored Armor Step VIII
+    35732: 26880,   # Tailored Armor Step IX
+    35733: 53760,   # Tailored Armor Step X
+    35734: 107520,  # Tailored Armor Step XI
+    35735: 215039,  # Tailored Armor Step XII
+    35736: 430078,  # Tailored Armor Step XIII
+    37533: 10500,   # Elegant Charms
+    45882: 8400,    # Ceramic Weapon Ornament Sketchbook
+    45883: 8400,    # Black Acrylia Weapon Ornament Sketchbook
+    124631: 10500,  # The Articles on Holding
+}
 
 # Known errors in the catalog, checked against the in-game recipe lists and item ids.
 # Recipe pairs whose trivial and components are stored under each other's id.
@@ -125,6 +209,58 @@ COMPONENT_ITEM_FIXES = {
     (108048, 15206): 47921, (108052, 15207): 47922, (108051, 15208): 47923,
     (108050, 15209): 47924, (108049, 15210): 47925,
 }
+
+# Drop sources for enchantment inputs absent from TCN FarmTable.
+EXTRA_FARM_SOURCES = {
+    152449: ("Farm", "The Overthere [RoS]", ""),  # Conflagrant Platinum
+}
+
+# Caster enchantments (verified against EverQuest spell data on EQResource).
+# Stored in `enchantments` / `enchantment_components` so they never count as tradeskill recipes.
+# Tuple: (output_item_id, output_name, spell_name, yield, [(input_item_id, input_name, qty), ...])
+CASTER_ENCHANTMENTS = [
+    (16504, "Enchanted Silver Bar", "Spell: Enchant Silver", 1, [(16500, "Silver Bar", 1)]),
+    (16505, "Enchanted Electrum Bar", "Spell: Enchant Electrum", 1, [(16501, "Electrum Bar", 1)]),
+    (16506, "Enchanted Gold Bar", "Spell: Enchant Gold", 1, [(16502, "Gold Bar", 1)]),
+    (16507, "Enchanted Platinum Bar", "Spell: Enchant Platinum", 1, [(16503, "Platinum Bar", 1)]),
+    (16896, "Large Block of Magic Clay", "Spell: Enchant Clay", 1, [(16902, "Large Block of Clay", 1)]),
+    (22099, "Enchanted Velium Bar", "Spell: Enchant Velium", 1, [(22098, "Velium Bar", 1)]),
+    (10449, "Enchanted Lrg. Brick of Adamantite", "Spell: Enchant Adamantite", 1,
+     [(10475, "Large Brick of Adamantite", 1)]),
+    (10434, "Enchanted Lrg. Brick of Brellium", "Spell: Enchant Brellium", 1,
+     [(10474, "Large Brick of Brellium", 1)]),
+    (10455, "Enchanted Lrg. Brick of Mithril", "Spell: Enchant Mithril", 1,
+     [(10476, "Large Brick of Mithril", 1)]),
+    (37602, "Enchanted Palladium Bar", "Ability: Enchant Palladium (x1)", 1,
+     [(45892, "Prismatic Palladium Bar", 1)]),
+    (37821, "Enchanted Dwerium Bar", "Ability: Enchant Dwerium (x1)", 1, [(37601, "Dwerium Bar", 1)]),
+    (39723, "Enchanted Temporite Bar", "Ability: Enchant Temporite (x1)", 1, [(39722, "Temporite Bar", 1)]),
+    (45953, "Enchanted Cosgrite Bar", "Ability: Enchant Cosgrite (x1)", 1, [(45952, "Cosgrite Bar", 1)]),
+    (64545, "Enchanted Alaran Metal Bar", "Ability: Enchant Alaran Metal (x1)", 1,
+     [(64524, "Alaran Metal Bar", 1)]),
+    (76300, "Enchanted Planar Alloy", "Ability: Enchant Planar Alloy (x1)", 1, [(76299, "Planar Alloy", 1)]),
+    (81139, "Enchanted Feymetal Bar", "Ability: Enchant Feymetal (x1)", 1, [(81138, "Feymetal Bar", 1)]),
+    (152491, "Enchanted Conflagrant Platinum", "Ability: Enchant Conflagrant Platinum (x1)", 1,
+     [(152449, "Conflagrant Platinum", 1)]),
+    (154779, "Enchanted Honed Reflective Emberquartz", "Ability: Enchant Honed Reflective Emberquartz (x1)", 1,
+     [(154778, "Honed Reflective Emberquartz", 1)]),
+    (159723, "Enchanted Honed Spiritual Luclinite", "Ability: Enchant Honed Spiritual Luclinite (x1)", 1,
+     [(159722, "Honed Spiritual Luclinite", 1)]),
+    (160746, "Enchanted Celestial Platinum", "Ability: Enchant Celestial Platinum (x1)", 1,
+     [(16503, "Platinum Bar", 1), (160763, "Primordial Dynastic Radiance", 1)]),
+    (163701, "Enchanted Refined Velium", "Ability: Enchant Refined Velium (x1)", 1,
+     [(163700, "Refined Velium", 1)]),
+    (166023, "Enchanted Refined Restless Velium", "Ability: Enchant Refined Restless Velium (x1)", 1,
+     [(166022, "Refined Restless Velium", 1)]),
+    (166210, "Enchanted Honed Bloodied Luclinite", "Ability: Enchant Honed Bloodied Luclinite (x1)", 1,
+     [(166209, "Honed Bloodied Luclinite", 1)]),
+    (170314, "Enchanted Refined Voidstone", "Ability: Enchant Refined Voidstone (x1)", 1,
+     [(170313, "Refined Voidstone", 1)]),
+    (170844, "Enchanted Honed Riven Arcana", "Ability: Enchant Honed Riven Arcana (x1)", 1,
+     [(170843, "Honed Riven Arcana", 1)]),
+    (172773, "Enchanted Refined Fossilized Kismet", "Ability: Enchant Refined Fossilized Kismet (x1)", 1,
+     [(172772, "Refined Fossilized Kismet", 1)]),
+]
 
 
 def clean(value) -> str:
@@ -181,6 +317,7 @@ class Importer:
         self.recipe_ids: set[int] = set()
         self.output_by_recipe: dict[int, int] = {}
         self.added_to_older: list[str] = []
+        self.unmatched_books: list[str] = []
         self.stats: dict[str, int] = defaultdict(int)
 
     def need_item(self, item_id: int, fallback_name: str) -> None:
@@ -364,6 +501,11 @@ class Importer:
                     faction = clean(loc_row["VendorFaction"])
                     needed = clean(loc_row["VendorFactionRequired"])
                     notes.append(f"Faction: {faction}" + (f" ({needed} or better)" if needed else ""))
+                if loc is None and (name.lower(), short) in VENDOR_LOCATION_FIXES:
+                    fy, fx, fz, fnote = VENDOR_LOCATION_FIXES[(name.lower(), short)]
+                    loc = (fy, fx, fz)
+                    if fnote:
+                        notes.append(fnote)
                 cur = self.out.execute(
                     "INSERT INTO vendors (name, zone_short_name, zone_full_name, loc_y, loc_x, loc_z, notes) "
                     "VALUES (?, ?, ?, ?, ?, ?, ?)",
@@ -378,13 +520,29 @@ class Importer:
                 prices[offer_key] = price
             self.need_item(item_id, row["VendorItemName"])
 
+        limited_keys: set[tuple[int, int]] = {
+            (v, i) for (v, i) in prices if i in LIMITED_VENDOR_ITEMS
+        }
+        for vname, zshort, item_id, item_name, price in EXTRA_LIMITED_VENDOR_OFFERS:
+            for (cand_name, z_id), vid in vendor_ids.items():
+                short, _ = ZONES.get(z_id, (f"zone{z_id}", ""))
+                if cand_name == vname and short == zshort:
+                    offer_key = (vid, item_id)
+                    if offer_key not in prices:
+                        prices[offer_key] = price
+                        limited_keys.add(offer_key)
+                        self.need_item(item_id, item_name)
+
         self.out.executemany(
-            "INSERT INTO vendor_items (vendor_id, item_id, price_cp) VALUES (?, ?, ?)",
-            [(v, i, p) for (v, i), p in prices.items()],
+            "INSERT INTO vendor_items (vendor_id, item_id, price_cp, is_free, is_limited) VALUES (?, ?, ?, ?, ?)",
+            [
+                (v, i, p, int(p == 0 and i in FREE_VENDOR_ITEMS), int((v, i) in limited_keys))
+                for (v, i), p in prices.items()
+            ],
         )
         self.stats["vendor_items"] = len(prices)
 
-        self.cheapest: dict[int, int] = {}
+        self.cheapest: dict[int, int] = dict(BOOK_ITEM_PRICES)
         self.sold: set[int] = set()
         for (_, item_id), price in prices.items():
             self.sold.add(item_id)
@@ -402,8 +560,61 @@ class Importer:
                 existing_names.add(name.lower())
                 self.stats["vendors"] += 1
 
+    def link_recipe_books(self) -> None:
+        """Resolve recipes.recipe_book ('Zone_Vendor_Title') to items.item_id and store scribe_item_id."""
+        def norm_title(text: str) -> str:
+            return re.sub(r"\s+", " ", (text or "").lower().replace("`", "'")).strip()
+
+        by_norm: dict[str, int] = {}
+        for item_id, name in sorted(self.needed_items.items()):
+            by_norm.setdefault(norm_title(name), item_id)
+        for item_id, name in sorted(self.item_names.items()):
+            by_norm.setdefault(norm_title(name), item_id)
+
+        books = self.out.execute(
+            "SELECT DISTINCT recipe_book FROM recipes WHERE COALESCE(recipe_book, '') <> '' ORDER BY recipe_book"
+        ).fetchall()
+        for (raw_book,) in books:
+            parts = raw_book.split("_", 2)
+            title = parts[2] if len(parts) == 3 else raw_book
+            item_id = by_norm.get(norm_title(title), 0)
+            if item_id > 0:
+                self.need_item(item_id, title)
+                cur = self.out.execute(
+                    "UPDATE recipes SET scribe_item_id = ? WHERE recipe_book = ?",
+                    (item_id, raw_book),
+                )
+                self.stats["recipe_books_linked"] += 1
+                self.stats["book_recipes_linked"] += cur.rowcount
+            else:
+                self.unmatched_books.append(f"{raw_book} (title: {title})")
+
+    def prepare_enchantments(self) -> None:
+        """Register items needed by caster enchantments before write_items()."""
+        for out_id, out_name, _spell_name, _yield_qty, comps in CASTER_ENCHANTMENTS:
+            self.need_item(out_id, out_name)
+            for in_id, in_name, _qty in comps:
+                self.need_item(in_id, in_name)
+
+    def write_enchantments(self) -> None:
+        """Write caster enchantments into their dedicated tables (never counted toward 350)."""
+        for out_id, out_name, spell_name, yield_qty, comps in CASTER_ENCHANTMENTS:
+            enchant_id = -int(out_id)
+            self.out.execute(
+                "INSERT INTO enchantments (enchant_id, output_item_id, name, spell_name, output_quantity) "
+                "VALUES (?, ?, ?, ?, ?)",
+                (enchant_id, out_id, out_name, spell_name, yield_qty),
+            )
+            self.stats["enchantments"] += 1
+            for in_id, _in_name, qty in comps:
+                self.out.execute(
+                    "INSERT INTO enchantment_components (enchant_id, item_id, quantity_required) "
+                    "VALUES (?, ?, ?)",
+                    (enchant_id, in_id, qty),
+                )
+
     def write_items(self) -> None:
-        farm = {}
+        farm = dict(EXTRA_FARM_SOURCES)
         for row in self.src.execute("SELECT * FROM FarmTable"):
             item_id = to_int(row["ItemID"])
             if item_id and item_id not in farm:
@@ -615,6 +826,12 @@ def main() -> int:
     parser.add_argument("--catalog", type=Path, required=True, help="Path to the recipe catalog SQLite file")
     parser.add_argument("--recipe-lists", type=Path, help="Folder of per-skill recipe list .txt files")
     parser.add_argument("--eqtraders", type=Path, help="JSON recipe file written by fetch_eqtraders.py")
+    parser.add_argument("--expansions", type=Path,
+                        help="JSON file written by fetch_eqtraders_expansions.py; fills blank expansions")
+    parser.add_argument("--item-sources", type=Path,
+                        help="JSON file written by fetch_zam_sources.py; fills blank item sources and ZAM ids")
+    parser.add_argument("--lucy-items", type=Path, default=DEFAULT_LUCY_LIST,
+                        help="Lucy itemlist.txt used to mark verified Lucy item links (skipped if absent)")
     parser.add_argument("--out", type=Path, default=DEFAULT_DB, help="Database to (re)create")
     args = parser.parse_args()
 
@@ -626,6 +843,12 @@ def main() -> int:
         return 1
     if args.eqtraders and not args.eqtraders.is_file():
         print(f"EQ Traders recipe file not found: {args.eqtraders}")
+        return 1
+    if args.expansions and not args.expansions.is_file():
+        print(f"EQ Traders expansion file not found: {args.expansions}")
+        return 1
+    if args.item_sources and not args.item_sources.is_file():
+        print(f"Item sources file not found: {args.item_sources}")
         return 1
 
     args.out.parent.mkdir(parents=True, exist_ok=True)
@@ -648,11 +871,29 @@ def main() -> int:
         if args.eqtraders:
             print("Merging EQ Traders recipes...")
             importer.merge_eqtraders(args.eqtraders)
+        if args.expansions:
+            print("Filling blank expansions from EQ Traders expansion pages...")
+            rows = json.loads(args.expansions.read_text(encoding="utf-8"))["rows"]
+            filled = apply_expansions(out, rows)["stats"]
+            print(f"  {sum(v for k, v in filled.items() if k.startswith('filled_'))} filled, "
+                  f"{filled['conflicts']} left blank (pages disagree)")
         importer.fill_from_twins()
         print("Importing vendors...")
         importer.import_vendors()
         importer.import_conversions()
+        importer.link_recipe_books()
+        importer.prepare_enchantments()
         importer.write_items()
+        importer.write_enchantments()
+        lucy_ids = load_lucy_itemlist(args.lucy_items) if args.lucy_items else set()
+        if args.item_sources or lucy_ids:
+            print("Filling blank item sources and Lucy/ZAM item links...")
+            source_entries = (
+                json.loads(args.item_sources.read_text(encoding="utf-8"))["items"] if args.item_sources else []
+            )
+            source_stats = apply_item_sources(out, source_entries, lucy_ids)
+            print(f"  {source_stats['sources_filled']} sources filled, {source_stats['zam_ids_set']} ZAM ids set, "
+                  f"{source_stats['lucy_links_set']} verified Lucy links set")
         out.execute("INSERT OR REPLACE INTO catalog_info (key, value) VALUES ('source', ?)",
                     (f"catalog:{args.catalog.name}",))
         out.execute("INSERT OR REPLACE INTO catalog_info (key, value) VALUES ('imported_at', ?)",
@@ -678,6 +919,10 @@ def main() -> int:
     if importer.added_to_older:
         print(f"\n{len(importer.added_to_older)} EQ Traders recipes were missing from the catalog and were added:")
         for line in importer.added_to_older:
+            print(f"  {line}")
+    if importer.unmatched_books:
+        print(f"\n{len(importer.unmatched_books)} recipe books did not match any item:")
+        for line in importer.unmatched_books:
             print(f"  {line}")
     print(f"Wrote {args.out}")
     return 0

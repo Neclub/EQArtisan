@@ -93,7 +93,7 @@ int main() {
         int height = 0;
         glfwGetFramebufferSize(window, &width, &height);
         glViewport(0, 0, width, height);
-        glClearColor(0.063f, 0.071f, 0.086f, 1.0f);
+        glClearColor(0.051f, 0.059f, 0.075f, 1.0f);
         glClear(GL_COLOR_BUFFER_BIT);
         ImGui_ImplOpenGL3_RenderDrawData(ImGui::GetDrawData());
 

@@ -8,6 +8,142 @@ version starts with `0.`, anything may change between releases.
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-20
+
+### Added
+
+- **Crafting mode**: an **AP mode** / **Crafting mode** switch in the toolbar. Crafting mode lists every
+  recipe, known or not and whether or not it counts toward 350, lets you set how many of each queued
+  item to **Make**, and scales the shopping list and Crafting Guide to that amount. Book recipes are
+  crafted instead of scribed, and the Artisan's Prize parts of the window are hidden. Each mode keeps
+  its own queue.
+- **Dragon's Hoard** storage toggle under **Count items stored in**. The inventory reader also skips the
+  Collection Depot and augments socketed in worn gear, so they are no longer counted as materials.
+- The Expansion filter has a "Not set" choice for recipes whose expansion no source
+  records (about 2,300 counting recipes). Before, those recipes only appeared under "All".
+- `scripts/fetch_eqtraders_expansions.py` fills blank recipe expansions from EQ Traders'
+  per-expansion recipe pages (577 recipes filled). `import_recipe_catalog.py` applies the
+  result with `--expansions data/eqtraders_expansions.json`.
+- Missing ingredient sources filled for 572 counting-recipe items (650 -> 78 remaining) using
+  Lucy's item list, cached Allakhazam/Lucy pages, and EQ Traders (`scripts/fetch_zam_sources.py`,
+  saved in `data/item_sources.json`). Single-zone items show that zone; multi-zone items show
+  `<N> zones` alongside a clickable `ZAM` link on every row of the **Missing** tab and **Crafting
+  Guide** (and a `ZAM URL` column in `MissingCsv` exports) using verified Allakhazam/Lucy item IDs
+  (`items.zam_item_id`) across 39,302 catalog items.
+- Free vendor items (`vendor_items.is_free`): confirmed all 72 zero-price vendor offers (53 items:
+  PoK library lore books, cultural sandpapers, `Planar Steins`, `Simple Sewing Needle`, `Recurve Bow
+  Diagram`, and `Vaifan's Clockwork Gemcutter Tools`) cost `"0 Money"` in EverQuest and now display
+  `"Free"` across the **Shopping** tab, **Missing Recipe Books** window, **Crafting Guide**, and CSV/text
+  exports (`72 -> 0` unpriced vendor offers in `verify_recipes.py`).
+- Limited-stock vendor flag (`vendor_items.is_limited`): `BestOffer` prefers unlimited vendors (such as
+  `Smith Yahya` in Crescent Reach for High Quality Ore) over finite-stock vendors when **PoK only** is
+  off, uses the limited PoK vendor when **PoK only** is on, and shows an orange `limited` warning pill
+  in the **Shopping** tab and **Crafting Guide** plus `Limited` / `(limited stock)` in CSV and text
+  exports.
+- Recipe books are now linked directly by item ID (`recipes.scribe_item_id` across all 85 books and
+  1,938 book recipes, with title matching kept only as a fallback), and `BOOK_ITEM_PRICES` is preserved
+  automatically during catalog rebuilds.
+- **Queue all I can make** and **Queue all I can make with vendor items** buttons (`SelectCraftableSet`):
+  scans the selected skill (or all available non-maxed skills) using a trial undo journal so shared drops
+  are never double-counted and leftover sub-combine yields are reused (~56 ms across all 44,890 recipes).
+- **Uses my drops** filter (`AppConfig::usesMyDrops`): shows only recipes that consume at least one owned
+  non-vendor item (directly, via interchangeable items, or via recursive sub-combines), ignoring common
+  merchant supplies such as `Water Flask`.
+- **"How many can I make?" readout** (`CountInventoryRuns`): the recipe details header now displays how many
+  combines (and output items) you can make from owned stock alone, or the exact `dropped` / `vendor` count
+  missing for one combine.
+- **Caster enchantment sub-combines** (`enchantments` / `enchantment_components` tables, 26 Enchanter metal
+  and clay spells/abilities): turning on **I can cast enchant spells** in **Settings** or **Planning
+  options** plans plain bars/clay plus an `Enchant` step instead of marking enchanted bars missing, without
+  affecting tradeskill 350 counts.
+- **Smarter alternate sub-recipes & pinning** (`BestSubRecipe` + `AppConfig::preferredSubRecipes`): when
+  multiple recipes make the same sub-component, the planner now picks the option with the fewest missing
+  items and lowest vendor cost per output, and **Crafting Guide** steps with multiple valid sub-recipes show
+  a **Sub-recipe** dropdown to pin a preferred choice.
+- **Alt inventories as backup stock**: Settings lists the other characters on the same server that have an
+  `-Inventory.txt` file. Tick one and its bags, bank and depot are used only after everything the selected
+  character owns. A new **Alts** results tab says which alt and slot to pull each item from (shared bank,
+  Dragon's Hoard and keyring are skipped, since they are not alt-specific). Auto-reload watches the alts' files
+  too, and **Use alt stock as backup** switches the whole feature on or off.
+- **Housing crates and guild bank**: `<Name_server>-RealEstate.txt` (`/outputfile realestate`) and
+  `<Name_server>-GuildBank.txt` (`/outputfile guildbank`) are read when present. Only stored (not placed)
+  housing items count, and housing dumps from any character on the same server are used (a plot listed
+  by two characters is counted once). Guild bank items count only when the dump's Permission column says
+  you can take them (Public, Public If Usable, or your own name), not View Only or another player's. Order of use: your own storage, then housing crates, then alts, then the guild bank.
+  New **Housing crates** (on) and **Guild bank** (off by default) toggles, and a **Housing & guild** results
+  tab naming the plot or guild bank area for each pull.
+- **Search syntax**: `velium, !enchanted` (all parts must match, `!` excludes; `AND` works like a comma),
+  `cultural OR template` (either side), and `#12345` (exact recipe ID, or recipes that make or use that
+  item ID). Plain searches work exactly as before. Hover the search box for a reminder.
+- **Travel routes**: hovering a non-PoK zone on the Shopping or Missing tab (or a vendor in the Crafting
+  Guide) shows how to get there from the Plane of Knowledge, e.g. "PoK: Blightfire Moors book -> Blightfire
+  Moors -> Crescent Reach". Routes are taken from the TCN travel scripts (Bazaar, Feerrott and Barren Coast are
+  inferred) and cover every non-PoK zone that sells something, plus common farm zones.
+- **Recent tab** next to Favorites: recipes you open, ordered by how recently and how often you opened them
+  (ShareCraft's frecency score). Saved between runs; a **Clear** button empties it.
+- **Export CSV** above the recipe list saves the visible recipes to `exports\<character>-unknown-<stamp>.csv`
+  with skill, recipe ID, name, trivial, expansion, source (book/NPC), status, missing cost, and EQTC/ZAM links.
+- **Faction warnings**: shopping lines from vendors that need faction (Ping Fuzzlecutter, three Thurgadin
+  vendors) show a red **faction** pill and the required standing; the planner prefers other vendors when one
+  exists.
+- **Watch log** (next to Auto-reload, on by default): follows `Logs\eqlog_<Name>_<server>.txt` (turn on with
+  `/log on` in game). A recipe you learn shows as learned within a few seconds, without a new recipe dump,
+  and stays learned through reloads until a fresh dump includes it. Each successful combine is counted, and
+  Crafting Guide steps show an "N / M made" pill.
+- **Lighter auto-reload**: the 2-second file check now asks Windows for only this server's dump files in one
+  listing (it used to list the whole EverQuest folder twice and open each dump), and waits until EverQuest
+  has finished writing before reloading, so `/outputfile recipes all` reloads once instead of mid-write.
+- **Shopping list window**: the Shopping tab's "Copy shopping list" button is now **Open shopping list**, a
+  separate window to keep beside EverQuest. Items are grouped by zone, then merchant; the arrow folds a
+  merchant away, clicking the merchant's name copies its `/waypoint`, and tick boxes mark items as bought
+  (with "bought / left" totals). Expand all, Collapse all, Clear ticks and Copy as text buttons at the top.
+  Only the first merchant starts unfolded each time the window opens, so a long list isn't overwhelming.
+- **Crafting Guide Make box**: in Crafting mode the **Make** amount now sits just left of **Add to queue** /
+  **Remove from queue**, and can be set before the recipe is queued.
+- **Attention tabs**: in Results, the **Shopping** tab turns gold while there is something to buy and the
+  **Missing** tab turns red while items have no vendor; hover either for a short summary.
+- **Purchases from the log**: with **Watch log** on, `You purchased 2 Angelica from Alchemist Redsa for ...`
+  lines add the items to your bags right away, so they drop off the shopping list (a partial buy lowers the
+  count). They stay counted through reloads until a newer `/outputfile inventory` includes them. The Shopping
+  List window shows "Bought this session: N items for X" with the details on hover.
+- `verify_recipes.py` follows failing sub-combines up to every recipe that uses them and lists the
+  affected parents, naming any ingredient with no source (310 sub-combines, 251 counting recipes
+  affected today). It also prints counting recipes per skill next to EQRecipes' totals with the
+  difference and how many recipes are EQ Traders-only.
+- `scripts/manual_sources.py` exports `data/unsourced_items.csv` (123 items with no source that hold up
+  counting recipes, most-used first) and imports the filled-in rows back into `data/item_sources.json`
+  and the database, for ZAM pages that scripts cannot fetch. A row with only a ZAM or Lucy link counts
+  as "Farm - see ZAM": the app shows the link and the player picks where to farm; `import --all` does
+  that for every blank row. `Shadeling Silk` is sourced (Shadeweaver's Thicket) and the other 121
+  items are "Farm - see ZAM", so no counting recipe has an ingredient with no source (78 -> 0 direct,
+  251 -> 0 through sub-combines).
+- **Skill checks**: a **Game** column in the Tradeskills table takes your real in-game skill and shows
+  whether the app's estimate agrees (green) or is off (orange, by how much). Skill-ups past the cap in
+  the EverQuest log (`You have become better at Baking! (327)`) are saved automatically and confirmed
+  by the next recipe dump. **Skill checks...** lists all readings with the recipe counts the curve
+  expects and copies them, to tune the estimated recipe curves.
+
+### Changed
+
+- Tailoring's estimated recipe curve now matches a new in-game reading: 1,514 known recipes is
+  skill 313 (it showed 316). Pottery and Blacksmithing already matched their readings.
+- Settings opens as a compact, centered window with categories on the left (General, Storage,
+  Alt inventories, Shopping and display, Updates) and that category's options on the right,
+  instead of one long popup.
+
+### Fixed
+
+- Recipes needed to reach 350 (250 for Fishing) now use the community-measured totals for
+  every tradeskill instead of a flat recipes-per-point rate: Fishing 122, Brewing 302,
+  Alchemy 562, Poisonmaking 543, Baking 698, Tinkering 791, Fletching 876,
+  Jewelcrafting 1279 and Research 2570. Fishing was shown as maxed 22 recipes early.
+- Added `/waypoint` coordinates for all 9 remaining vendors without locations (`Ping Fuzzlecutter`,
+  `Brewmaster Ishaq`, `Merchant Rehema`, `Poisoner Salihah`, `Merchant Mandisa`, `Parija Kalamir`,
+  `Merchant Woad`, `Galarono McHalorsos`, and `Smith Yahya`) and a `"Vendor has no location"` warning
+  check in `verify_recipes.py` (`9 -> 0`).
+- Resolved the 21 *Favors of Fortune* `Unspoken Odds` Jewelcrafting recipes missing an `output_item_id`
+  (`173971..174000`, `21 -> 0` in `verify_recipes.py`).
+
 ## [0.2.1] - 2026-12-20
 
 ### Added

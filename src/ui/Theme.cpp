@@ -24,6 +24,10 @@ ImVec4 Lighten(const ImVec4& c, float amount) {
     return ImVec4(c.x + (1.0f - c.x) * amount, c.y + (1.0f - c.y) * amount, c.z + (1.0f - c.z) * amount, c.w);
 }
 
+ImVec4 Darken(const ImVec4& c, float amount) {
+    return ImVec4(c.x * (1.0f - amount), c.y * (1.0f - amount), c.z * (1.0f - amount), c.w);
+}
+
 const char* FirstExisting(std::initializer_list<const char*> paths) {
     for (const char* path : paths) {
         std::error_code ec;
@@ -88,7 +92,7 @@ void ApplyTheme() {
     s.WindowBorderSize = 1.0f;
     s.ChildBorderSize = 1.0f;
     s.PopupBorderSize = 1.0f;
-    s.FrameBorderSize = 0.0f;
+    s.FrameBorderSize = 1.0f;
     s.TabBorderSize = 0.0f;
     s.TabBarBorderSize = 1.0f;
     s.TabBarOverlineSize = 2.0f;
@@ -97,19 +101,22 @@ void ApplyTheme() {
     s.DockingSeparatorSize = 3.0f;
     s.WindowMenuButtonPosition = ImGuiDir_None;
 
-    const ImVec4 bg = Rgb(22, 24, 29);
-    const ImVec4 bgDeep = Rgb(16, 18, 22);
-    const ImVec4 surface = Rgb(30, 33, 40);
-    const ImVec4 surfaceHi = Rgb(40, 44, 53);
-    const ImVec4 surfaceHi2 = Rgb(50, 55, 66);
-    const ImVec4 border = Rgb(44, 49, 58);
+    // Layers step up in clear increments so panels, controls and text stay
+    // distinct instead of melting into one grey haze.
+    const ImVec4 bg = Rgb(20, 23, 29);
+    const ImVec4 bgDeep = Rgb(13, 15, 19);
+    const ImVec4 surface = Rgb(34, 39, 49);
+    const ImVec4 surfaceHi = Rgb(46, 53, 66);
+    const ImVec4 surfaceHi2 = Rgb(58, 67, 83);
+    const ImVec4 border = Rgb(60, 69, 86);
+    const ImVec4 divider = Rgb(44, 50, 62);
 
     ImVec4* c = s.Colors;
-    c[ImGuiCol_Text] = Rgb(228, 231, 236);
-    c[ImGuiCol_TextDisabled] = Rgb(134, 141, 153);
+    c[ImGuiCol_Text] = Rgb(236, 239, 244);
+    c[ImGuiCol_TextDisabled] = Rgb(150, 158, 173);
     c[ImGuiCol_WindowBg] = bg;
     c[ImGuiCol_ChildBg] = ImVec4(0, 0, 0, 0);
-    c[ImGuiCol_PopupBg] = Rgb(27, 30, 36, 0.98f);
+    c[ImGuiCol_PopupBg] = Rgb(26, 30, 38, 0.99f);
     c[ImGuiCol_Border] = border;
     c[ImGuiCol_BorderShadow] = ImVec4(0, 0, 0, 0);
     c[ImGuiCol_FrameBg] = surface;
@@ -120,29 +127,29 @@ void ApplyTheme() {
     c[ImGuiCol_TitleBgCollapsed] = bgDeep;
     c[ImGuiCol_MenuBarBg] = bgDeep;
     c[ImGuiCol_ScrollbarBg] = ImVec4(0, 0, 0, 0);
-    c[ImGuiCol_ScrollbarGrab] = surfaceHi;
-    c[ImGuiCol_ScrollbarGrabHovered] = surfaceHi2;
+    c[ImGuiCol_ScrollbarGrab] = surfaceHi2;
+    c[ImGuiCol_ScrollbarGrabHovered] = Lighten(surfaceHi2, 0.12f);
     c[ImGuiCol_ScrollbarGrabActive] = kAccent;
-    c[ImGuiCol_CheckMark] = Lighten(kAccent, 0.2f);
-    c[ImGuiCol_CheckboxSelectedBg] = surface;
+    c[ImGuiCol_CheckMark] = Lighten(kAccent, 0.25f);
+    c[ImGuiCol_CheckboxSelectedBg] = WithAlpha(kAccent, 0.22f);
     c[ImGuiCol_SliderGrab] = kAccent;
     c[ImGuiCol_SliderGrabActive] = Lighten(kAccent, 0.2f);
     c[ImGuiCol_Button] = surfaceHi;
     c[ImGuiCol_ButtonHovered] = surfaceHi2;
     c[ImGuiCol_ButtonActive] = WithAlpha(kAccent, 0.8f);
-    c[ImGuiCol_Header] = WithAlpha(kAccent, 0.22f);
-    c[ImGuiCol_HeaderHovered] = WithAlpha(kAccent, 0.30f);
-    c[ImGuiCol_HeaderActive] = WithAlpha(kAccent, 0.42f);
-    c[ImGuiCol_Separator] = border;
+    c[ImGuiCol_Header] = WithAlpha(kAccent, 0.26f);
+    c[ImGuiCol_HeaderHovered] = WithAlpha(kAccent, 0.34f);
+    c[ImGuiCol_HeaderActive] = WithAlpha(kAccent, 0.46f);
+    c[ImGuiCol_Separator] = divider;
     c[ImGuiCol_SeparatorHovered] = WithAlpha(kAccent, 0.6f);
     c[ImGuiCol_SeparatorActive] = kAccent;
     c[ImGuiCol_ResizeGrip] = ImVec4(0, 0, 0, 0);
     c[ImGuiCol_ResizeGripHovered] = WithAlpha(kAccent, 0.5f);
     c[ImGuiCol_ResizeGripActive] = kAccent;
     c[ImGuiCol_InputTextCursor] = c[ImGuiCol_Text];
-    c[ImGuiCol_Tab] = bgDeep;
+    c[ImGuiCol_Tab] = surface;
     c[ImGuiCol_TabHovered] = surfaceHi2;
-    c[ImGuiCol_TabSelected] = surfaceHi;
+    c[ImGuiCol_TabSelected] = surfaceHi2;
     c[ImGuiCol_TabSelectedOverline] = kAccent;
     c[ImGuiCol_TabDimmed] = bgDeep;
     c[ImGuiCol_TabDimmedSelected] = surface;
@@ -153,12 +160,12 @@ void ApplyTheme() {
     c[ImGuiCol_PlotLinesHovered] = kGold;
     c[ImGuiCol_PlotHistogram] = kAccent;
     c[ImGuiCol_PlotHistogramHovered] = Lighten(kAccent, 0.2f);
-    c[ImGuiCol_TableHeaderBg] = Rgb(28, 31, 38);
+    c[ImGuiCol_TableHeaderBg] = Rgb(36, 42, 54);
     c[ImGuiCol_TableBorderStrong] = border;
-    c[ImGuiCol_TableBorderLight] = Rgb(34, 38, 45);
+    c[ImGuiCol_TableBorderLight] = divider;
     c[ImGuiCol_TableRowBg] = ImVec4(0, 0, 0, 0);
-    c[ImGuiCol_TableRowBgAlt] = ImVec4(1, 1, 1, 0.025f);
-    c[ImGuiCol_TextLink] = Lighten(kAccent, 0.25f);
+    c[ImGuiCol_TableRowBgAlt] = ImVec4(1, 1, 1, 0.04f);
+    c[ImGuiCol_TextLink] = Lighten(kAccent, 0.35f);
     c[ImGuiCol_TextSelectedBg] = WithAlpha(kAccent, 0.35f);
     c[ImGuiCol_DragDropTarget] = kGold;
     c[ImGuiCol_NavCursor] = kAccent;
@@ -203,28 +210,31 @@ void Pill(const char* text, const ImVec4& color) {
     const ImVec2 pos = ImGui::GetCursorScreenPos();
     const ImVec2 max(pos.x + textSize.x + padX * 2.0f, pos.y + textSize.y);
     ImDrawList* draw = ImGui::GetWindowDrawList();
-    draw->AddRectFilled(pos, max, ImGui::GetColorU32(WithAlpha(color, 0.16f)), textSize.y * 0.5f);
-    draw->AddText(ImVec2(pos.x + padX, pos.y), ImGui::GetColorU32(color), text);
+    draw->AddRectFilled(pos, max, ImGui::GetColorU32(WithAlpha(color, 0.20f)), textSize.y * 0.5f);
+    draw->AddRect(pos, max, ImGui::GetColorU32(WithAlpha(color, 0.45f)), textSize.y * 0.5f);
+    draw->AddText(ImVec2(pos.x + padX, pos.y), ImGui::GetColorU32(Lighten(color, 0.15f)), text);
     ImGui::Dummy(ImVec2(max.x - pos.x, max.y - pos.y));
 }
 
 bool PrimaryButton(const char* label, const ImVec2& size) {
-    ImGui::PushStyleColor(ImGuiCol_Button, kAccent);
-    ImGui::PushStyleColor(ImGuiCol_ButtonHovered, Lighten(kAccent, 0.12f));
-    ImGui::PushStyleColor(ImGuiCol_ButtonActive, Lighten(kAccent, 0.25f));
+    ImGui::PushStyleColor(ImGuiCol_Button, Darken(kAccent, 0.22f));
+    ImGui::PushStyleColor(ImGuiCol_ButtonHovered, Darken(kAccent, 0.08f));
+    ImGui::PushStyleColor(ImGuiCol_ButtonActive, kAccent);
+    ImGui::PushStyleColor(ImGuiCol_Border, Lighten(kAccent, 0.2f));
     ImGui::PushStyleColor(ImGuiCol_Text, ImVec4(1, 1, 1, 1));
     const bool pressed = ImGui::Button(label, size);
-    ImGui::PopStyleColor(4);
+    ImGui::PopStyleColor(5);
     return pressed;
 }
 
 bool DangerButton(const char* label, const ImVec2& size) {
-    ImGui::PushStyleColor(ImGuiCol_Button, WithAlpha(kRed, 0.85f));
-    ImGui::PushStyleColor(ImGuiCol_ButtonHovered, Lighten(kRed, 0.12f));
-    ImGui::PushStyleColor(ImGuiCol_ButtonActive, Lighten(kRed, 0.25f));
+    ImGui::PushStyleColor(ImGuiCol_Button, Darken(kRed, 0.25f));
+    ImGui::PushStyleColor(ImGuiCol_ButtonHovered, Darken(kRed, 0.10f));
+    ImGui::PushStyleColor(ImGuiCol_ButtonActive, kRed);
+    ImGui::PushStyleColor(ImGuiCol_Border, Lighten(kRed, 0.2f));
     ImGui::PushStyleColor(ImGuiCol_Text, ImVec4(1, 1, 1, 1));
     const bool pressed = ImGui::Button(label, size);
-    ImGui::PopStyleColor(4);
+    ImGui::PopStyleColor(5);
     return pressed;
 }
 
@@ -281,13 +291,14 @@ bool BadgeButton(const char* label, int count, bool pulse) {
 
 bool ToggleButton(const char* label, bool active) {
     if (active) {
-        ImGui::PushStyleColor(ImGuiCol_Button, WithAlpha(kAccent, 0.35f));
-        ImGui::PushStyleColor(ImGuiCol_ButtonHovered, WithAlpha(kAccent, 0.45f));
+        ImGui::PushStyleColor(ImGuiCol_Button, WithAlpha(kAccent, 0.45f));
+        ImGui::PushStyleColor(ImGuiCol_ButtonHovered, WithAlpha(kAccent, 0.55f));
+        ImGui::PushStyleColor(ImGuiCol_Border, Lighten(kAccent, 0.2f));
         ImGui::PushStyleColor(ImGuiCol_Text, ImVec4(1, 1, 1, 1));
     }
     const bool pressed = ImGui::Button(label);
     if (active) {
-        ImGui::PopStyleColor(3);
+        ImGui::PopStyleColor(4);
     }
     return pressed;
 }

@@ -6,7 +6,7 @@ Native desktop C++20 application (Windows primary, cross-platform core) built wi
 - **GitHub Repository:** [https://github.com/Neclub/EQArtisansPrizeTracker](https://github.com/Neclub/EQArtisansPrizeTracker)
 - **User Guide Wiki:** [https://github.com/Neclub/EQArtisansPrizeTracker/wiki](https://github.com/Neclub/EQArtisansPrizeTracker/wiki)
 
-The application parses a player's EverQuest `/outputfile recipes all` and `/outputfile inventory` text dumps, compares them against a bundled SQLite database of qualifying Artisan's Prize recipes, calculates exact skill progression from 300 to 350 (or 200 to 250 for Fishing), checks current inventory across bags, banks, tradeskill depot, and keyring, generates vendor shopping lists with **Plane of Knowledge (PoK)** filtering and `/waypoint` helpers, guides crafting step-by-step, and checks GitHub Releases for new installer builds.
+The application parses a player's EverQuest `/outputfile recipes all` and `/outputfile inventory` text dumps, compares them against a bundled SQLite database of qualifying Artisan's Prize recipes, calculates exact skill progression from 300 to 350 (or 200 to 250 for Fishing), checks current inventory across bags, banks, tradeskill depot, keyring, housing crates, the guild bank, and alts' inventories, follows the EverQuest chat log for learned recipes, combines, purchases and skill-ups, generates vendor shopping lists with **Plane of Knowledge (PoK)** filtering and `/waypoint` helpers, guides crafting step-by-step, and checks GitHub Releases for new installer builds.
 
 ---
 
@@ -17,18 +17,20 @@ Once a character reaches the base skill cap (`200` for Fishing, `300` for all ot
 
 | Tradeskill | Base Cap | Max Cap | Recipes Per Skill Point | Total Recipes for +50 | Class/Race Restriction |
 | :--- | :---: | :---: | :---: | :---: | :--- |
-| **Fishing** | 200 | 250 | **2** | 100 | Universal |
-| **Brewing** | 300 | 350 | **6** | 300 | Universal |
-| **Alchemy** | 300 | 350 | **11** | 550 | Shaman only |
-| **Poisonmaking** | 300 | 350 | **11** | 550 | Rogue only |
-| **Baking** | 300 | 350 | **14** | 700 | Universal |
-| **Tinkering** | 300 | 350 | **16** | 800 | Gnome only |
-| **Fletching** | 300 | 350 | **18** | 900 | Universal |
-| **Jewelcrafting** | 300 | 350 | **26** | 1,300 | Universal |
-| **Blacksmithing** | 300 | 350 | **39** | 1,950 | Universal |
-| **Pottery** | 300 | 350 | **40** | 2,000 | Universal |
-| **Tailoring** | 300 | 350 | **42** | 2,100 | Universal |
-| **Research** | 300 | 350 | **51** | 2,550 | Universal |
+| **Fishing** | 200 | 250 | **2** | 122 | Universal |
+| **Brewing** | 300 | 350 | **6** | 302 | Universal |
+| **Alchemy** | 300 | 350 | **11** | 562 | Shaman only |
+| **Poisonmaking** | 300 | 350 | **11** | 543 | Rogue only |
+| **Baking** | 300 | 350 | **14** | 698 | Universal |
+| **Tinkering** | 300 | 350 | **16** | 791 | Gnome only |
+| **Fletching** | 300 | 350 | **18** | 876 | Universal |
+| **Jewelcrafting** | 300 | 350 | **26** | 1,279 | Universal |
+| **Blacksmithing** | 300 | 350 | **39** | 1,939 | Universal |
+| **Pottery** | 300 | 350 | **40** | 2,014 | Universal |
+| **Tailoring** | 300 | 350 | **42** | 2,078 | Universal |
+| **Research** | 300 | 350 | **51** | 2,570 | Universal |
+
+`Recipes Per Skill Point` is the nominal rate stored in the database. `Total Recipes for +50` is the community-measured total (ShareCraft, EQRecipes and the Path to 350 spreadsheets agree) that the app actually uses.
 
 ### B. Qualifying Recipe Rules (What Counts Toward 350/250)
 Not every recipe in EverQuest counts toward post-300/250 progression or shows up in `/outputfile recipes all`. The database and engine enforce:
@@ -41,7 +43,7 @@ Not every recipe in EverQuest counts toward post-300/250 progression or shows up
 ### C. Sub-Combines, Recipe Books & Freebie NPCs
 - **Sub-Combine Modes:**
   - **Direct Mode (Default):** Evaluates only the immediate components listed in the recipe.
-  - **Recursive Sub-Combine Mode:** If a component is missing from inventory AND not sold by a vendor, checks whether that component is produced by another recipe. If so, expands its raw vendor/farmable ingredients and adds the sub-combine step to the plan and crafting guide (earning a bonus learned recipe if unknown).
+  - **Recursive Sub-Combine Mode (on by default; can be turned off in Planning options):** If a component is missing from inventory AND not sold by a vendor, checks whether that component is produced by another recipe. If so, expands its raw vendor/farmable ingredients and adds the sub-combine step to the plan and crafting guide (earning a bonus learned recipe if unknown).
 - **Recipe Books & Freebie NPCs:**
   - Recipes taught by scribable recipe books default to `Scribe book` status and stay off the crafting shopping list unless **Craft book recipes** is enabled.
   - Missing recipe books are aggregated across all eligible skills with vendor, zone, price, and owned-but-unscribed detection.
@@ -53,12 +55,15 @@ Not every recipe in EverQuest counts toward post-300/250 progression or shows up
 ### A. In-Game File Ingestion & Auto-Reload (`EQFileParser`, `DumpFileWatcher`)
 1. **EQ Directory Scanner:**
    - Detects all `<Character>_<Server>` prefixes in the configured EverQuest folder.
-   - Polls file modification timestamps (`std::filesystem::last_write_time`) every 2 seconds when **Auto-reload** is enabled, reloading automatically when `/outputfile` rewrites files in-game.
+   - Polls every 2 seconds when **Auto-reload** is enabled, reloading automatically when `/outputfile` rewrites files in-game. Each check is one folder listing filtered by the OS to `*_<server>-*.txt` (`FindFirstFileExW`), taking write times and sizes from the listing without opening files. A change triggers a reload only once the files are unchanged on the next check, so a multi-file `/outputfile recipes all` (or a file still being written) causes one reload.
+   - Live log (`EqLogWatcher`, **Watch log** toggle / `watchLog`): follows `Logs\eqlog_<Char>_<Server>.txt` from its size at start, reading only appended lines every 2 seconds. `EQFileParser::ParseLogLine` picks out `You have learned the recipe <Name>!`, `You have fashioned the items together to create something new: <Item>`, and `You have become better at <Skill>! (<N>)` (post-cap values become skill checks; see Section 4). A learned name is resolved by `RecipeEngine::ResolveLearnedRecipe` (unknown recipes only; queued/open recipe first) and appended to `CharacterState::learnedBySkill`; `MainWindow::sessionLearned_` re-applies these after each reload and drops any a fresh recipe dump already lists. Combines are counted in `MainWindow::sessionMade_` and shown on Crafting Guide steps. Purchases (`You purchased <N> <Item> from <Merchant> for  <price>.`) resolve to an item id (`RecipeEngine::ResolveItemByName`, shopping-list items first), go into `MainWindow::sessionPurchases_`, and are added to `CharacterState::inventory` as "Bought (EverQuest log)" stacks so the plan shrinks; after a reload they are re-added unless the inventory dump's write time is later than the purchase.
 2. **Supported Input Files:**
    - `<Char>_<Server>-<Tradeskill>-Recipes.txt` (generated via `/outputfile recipes all`, which writes one file per tradeskill in a single command). All matching skill dumps for the selected character are aggregated.
    - `<Char>_<Server>-Inventory.txt` (generated via `/outputfile inventory`).
-     - Classifies holdings into `Inventory` (`General` + worn/bag slots), `Bank`, `SharedBank`, `Depot` (tradeskill depot), and `Keyring` (`Equipment` keyring section for tools).
-     - Excludes `Held` (cursor) and empty slots, with independent Settings toggles for `Bank`, `Shared bank`, `Depot`, and `Keyring tools`.
+     - Classifies holdings into `Inventory` (`General` + worn/bag slots), `Bank`, `SharedBank`, `Hoard` (Dragon's Hoard), `Depot` (tradeskill depot), and `Keyring` (`Equipment` keyring section for tools).
+     - Excludes `Held` (cursor), empty slots, `Collection-Depot` items, and augments socketed in worn gear (`Charm-Slot2`), with independent Settings toggles for `Bank`, `Shared bank`, `Dragon's Hoard`, `Depot`, and `Keyring tools`.
+     - Alt inventories: Settings lists other same-server characters with an `-Inventory.txt`; ticked alts (`extraInventoryCharacters`) are loaded by `EQFileParser::AddAltInventory` (Inventory/Bank/Depot only) into `CharacterState::altStacksById`/`ItemHoldings::alt`. `TakeFromPools` uses this stock last, the plan gets an `Alts` pull list (`PullLine::where`), and `DumpFileWatcher` also watches the alts' files.
+     - Housing and guild bank: `ParseRealEstateDump` (`-RealEstate.txt` from every same-server character via `AddRealEstate`, placed items skipped, a plot seen in two files counted once) and `ParseGuildBankDump` (`-GuildBank.txt`, columns found by header name; only `Public`, `Public If Usable` or the character's own `Permission` counts) fill `CharacterState::storage` with `RealEstate` / `GuildBank` buckets. Pool order is own storage, then real estate (`includeRealEstate`), then alts, then guild bank (`includeGuildBank`, off by default); pulls go to `Plan::storage` (**Housing & guild** tab).
 
 ### B. SQLite3 Database Schema (`data/eq_tradeskills.db`)
 Managed by `DatabaseManager` and `scripts/seed_db.py`:
@@ -81,7 +86,8 @@ CREATE TABLE IF NOT EXISTS items (
     is_craftable BOOLEAN DEFAULT 0,
     farm_action TEXT,
     farm_zone TEXT,
-    farm_mob TEXT
+    farm_mob TEXT,
+    zam_item_id INTEGER DEFAULT 0       -- >0 direct ZAM id, <0 (-item_id) verified Lucy id, 0 name search
 );
 
 CREATE TABLE IF NOT EXISTS vendors (
@@ -99,6 +105,8 @@ CREATE TABLE IF NOT EXISTS vendor_items (
     vendor_id INTEGER NOT NULL,
     item_id INTEGER NOT NULL,
     price_cp INTEGER DEFAULT 0,
+    is_free BOOLEAN DEFAULT 0,          -- 1 when vendor sells the item for 0 Money ("Free")
+    is_limited BOOLEAN DEFAULT 0,       -- 1 when vendor starts with finite stock per server/zone reset
     PRIMARY KEY (vendor_id, item_id),
     FOREIGN KEY (vendor_id) REFERENCES vendors(vendor_id),
     FOREIGN KEY (item_id) REFERENCES items(item_id)
@@ -117,6 +125,7 @@ CREATE TABLE IF NOT EXISTS recipes (
     eqtc_item_id INTEGER DEFAULT 0,
     zam_recipe_id INTEGER DEFAULT 0,
     recipe_book TEXT,
+    scribe_item_id INTEGER DEFAULT 0,   -- Item id of the recipe book that teaches this recipe
     freebie_npc TEXT,
     req_class TEXT,
     req_race TEXT,
@@ -146,6 +155,24 @@ CREATE TABLE IF NOT EXISTS item_conversions (
     PRIMARY KEY (target_item_id, source_item_id)
 );
 
+CREATE TABLE IF NOT EXISTS enchantments (
+    enchant_id INTEGER PRIMARY KEY,     -- negative (-output_item_id); never counted toward 350
+    output_item_id INTEGER NOT NULL UNIQUE,
+    name TEXT NOT NULL,
+    spell_name TEXT NOT NULL,
+    output_quantity INTEGER NOT NULL DEFAULT 1,
+    FOREIGN KEY (output_item_id) REFERENCES items(item_id)
+);
+
+CREATE TABLE IF NOT EXISTS enchantment_components (
+    enchant_id INTEGER NOT NULL,
+    item_id INTEGER NOT NULL,
+    quantity_required INTEGER NOT NULL DEFAULT 1,
+    PRIMARY KEY (enchant_id, item_id),
+    FOREIGN KEY (enchant_id) REFERENCES enchantments(enchant_id),
+    FOREIGN KEY (item_id) REFERENCES items(item_id)
+);
+
 CREATE TABLE IF NOT EXISTS catalog_info (
     key TEXT PRIMARY KEY,
     value TEXT
@@ -158,17 +185,21 @@ If `data/eq_tradeskills.db` is missing or empty on launch, the app falls back to
 1. **Skill & Recipe Deficit Calculation:**
    - `KnownCount` = Learned recipes for the skill where `Qualifies(recipe)` is true.
    - `RecipesForPoints(k)` = recipes needed to own `k` post-cap points:
-     - **Linear skills:** `k * recipes_per_point`.
-     - **Front-loaded skills** (Blacksmithing, Pottery, Tailoring; `kProgressionCurves` in `Tradeskill.hpp`): the first 12 points share one block evenly, and each later point costs a fixed late rate (28.5 / 21 / 16.6), reaching 350 at 1,939 / 2,014 / 2,078 recipes. These are estimates tuned to observed in-game skill; Daybreak only confirmed that Smithing is front loaded.
+     - Every skill has a `recipesForMax` total in `kProgressionCurves` (`Tradeskill.hpp`), matching Section 2A. Skills missing from that table fall back to `k * recipes_per_point`.
+     - **Evenly spread skills** (all but the three below): `ceil(k * recipesForMax / 50)`.
+     - **Front-loaded skills** (Blacksmithing, Pottery, Tailoring): the first 12 points (13 for Tailoring) share one block evenly, and each later point costs a fixed late rate (28.5 / 21 / 15.5), reaching 350 at 1,939 / 2,014 / 2,078 recipes. These are estimates tuned to observed in-game skill (Blacksmithing 833 known = 311; Pottery 1,229 = 312 and 1,255 = 313; Tailoring 1,451 = 312 and 1,514 = 313); Daybreak only confirmed that Smithing is front loaded.
    - `PostCapPoints` = largest `k <= 50` with `RecipesForPoints(k) <= KnownCount`.
    - `EffectiveSkill` = `base_cap + PostCapPoints`.
    - `RecipesToNextPoint` = `RecipesForPoints(PostCapPoints + 1) - KnownCount` (`0` when maxed).
    - `RecipesToMaxCap` = `max(0, RecipesForPoints(50) - KnownCount)`.
 2. **Filters & Selection:**
    - **Have Materials Only:** Requires owned stock (`>= 1` for returned tools, `>= quantity_required` for consumables).
+   - **Uses My Drops:** Requires at least one non-vendor component (directly, via `item_conversions`, or via recursive sub-combines) to be owned by the character.
    - **PoK Only:** Requires every missing component to be sold by a vendor in `poknowledge`, and restricts shopping list vendor selection to `poknowledge`.
-   - **Batch Reservation:** Reserves owned stock across queued recipes so a single stack is never double-counted.
-   - **`+1 Skill Point` Selector:** Automatically queues the cheapest unknown recipes (craftable-now first, then lowest vendor cost) needed to earn the next post-cap point in the selected skill.
+   - **Caster Enchantments (`canCastEnchant`):** Optionally includes Enchanter metal and clay spells (`enchantments` table) as non-counting `Enchant` sub-steps without changing tradeskill 350 progress.
+   - **Alternate Sub-Recipes (`BestSubRecipe` & `preferredSubRecipes`):** Ranks competing sub-recipes per unit of output by fewest missing items, then lowest vendor cost, then catalog hint and trivial, while honoring per-item user pins saved in config.
+   - **Batch Reservation:** Reserves owned stock across queued recipes so a single stack is never double-counted. Extra output from multi-yield sub-combines (`combines × yield − needed`) is kept and used by later components and queued recipes before planning another combine.
+   - **`+1 Skill Point` & Craftable-Set Selectors:** `+1 Skill Point` queues the cheapest unknown recipes needed for the next post-cap point; `SelectCraftableSet` uses a trial undo journal to queue every conflict-free unknown recipe craftable right now from owned stock alone or owned stock plus vendor items.
 3. **Plan & Shopping Aggregator:**
    - Resolves owned pulls (`Bank`, `Depot`), vendor purchases (`Shopping` grouped by zone and vendor with base copper totals and `/waypoint` coordinates), non-vendor items (`Missing` with farm action/zone/mob), and unscribed `Books`.
    - Generates ordered multi-step `CraftGuide` pages for queued recipes, deduplicating returned tools and sub-combines learned along the way.
@@ -177,14 +208,22 @@ If `data/eq_tradeskills.db` is missing or empty on launch, the app falls back to
 
 ## 4. UI Architecture (`MainWindow` & `Theme`)
 
-- **Top Toolbar:** Character selector, `Reload` button, `Auto-reload` toggle, recipe/component search bar, `Missing books` badge button, and `Settings` popup button.
+- **Top Toolbar:** `AP mode` / `Crafting mode` switch, character selector, `Reload` button, `Auto-reload` and `Watch log` toggles, recipe/component search bar, `Missing books` badge button (AP mode only), and `Settings` popup button. The search bar accepts `a, !b` / `a AND b`, `a OR b`, and `#id` (`ParseSearchQuery` in `TextUtil.hpp`).
+- **App Modes (`AppConfig::appMode`):**
+  - **AP mode (default):** Finds unmade Artisan's Prize recipes. Lists only qualifying unknown recipes, plans one combine per queued recipe, scribes book recipes, and prunes queued recipes learned as sub-combines of other queued recipes.
+  - **Crafting mode:** General crafting. The `All recipes` tab lists every catalog recipe that passes the filters, known or not and whether or not it counts toward 350 (known ones carry a `learned` pill). Each queued recipe has a `Make` quantity (items wanted, default one combine's yield); plans and guides use `ceil(quantity / yield)` combines and scale ingredients to match. Book recipes are crafted, not scribed, and no queued recipe is pruned. The post-cap progress bar, `+1 Skill Point`, `Missing books`, book/freebie reminders and the Artisan's Prize total are hidden.
+  - Each mode keeps its own queue (`queuedRecipes` for AP, `craftQueue` recipe id → quantity for Crafting); switching modes keeps both.
 - **Sliding Edge Panels:** Resizable panels anchored to viewport edges with thin toggle tabs:
-  - **Dashboard (Left):** Global `420`-point Artisan's Prize counter, estimated augment strength, and per-skill progress bars.
-  - **Results (Bottom):** Plan toggle (`Queue` vs `Visible unknown list`), total cost, and tabs for `Shopping` (clipboard copy, CSV export, `/waypoint` copy), `Bank`, `Depot`, `Missing`, `Books`, and `Queue`.
+  - **Dashboard (Left):** Global `420`-point Artisan's Prize counter, estimated augment strength, and per-skill progress bars. In AP mode the Tradeskills table has a `Game` column for skill checks (below).
+  - **Results (Bottom):** Plan toggle (`Queue` vs `Visible unknown list`, `Visible list` in Crafting mode), total cost, and tabs for `Shopping` (gold while something must be bought; **Open shopping list** window, CSV export, `/waypoint` copy), `Bank`, `Depot`, `Alts` and `Housing & guild` (only when they have pulls), `Missing` (red while items have no vendor), `Books`, and `Queue`.
   - **Item Lookup (Right):** Instant item search showing `Made by` and `Used in` recipe tables.
-- **Center Recipes Area:** Skill selector (`All tradeskills` or individual skill), Expansion / Trivial / Source filters, `Planning options` popup, and `Unknown` / `Known` / `Favorites` tables with EQTC and ZAM links.
-- **Floating Windows & Modals:** Undockable multi-viewport `Crafting Guide` window (keyboard prev/next navigation), `Missing Recipe Books` window, `Buy these recipe books first` modal, and `Update available` modal.
-- **Persistence:** User preferences, queue, favorites, and skipped recipes auto-save to `eq_artisan_tracker.json`; ImGui dock/window geometry saves to `imgui_layout_v3.ini`; CSV exports write to `exports/`.
+- **Center Recipes Area:** Skill selector (`All tradeskills` or individual skill), Expansion (recipes with no recorded expansion load as `Not set`, listed last) / Trivial / Source filters, `Planning options` popup, and `Unknown` / `Known` / `Favorites` / `Recent` tables with EQTC and ZAM links. `Recent` is ordered by ShareCraft's frecency score (`RecentOrder` in `Config.hpp`); `Export CSV` saves the visible list (`RecipeEngine::UnknownCsv`).
+- **Shopping list window (`DrawShoppingWindow`):** its own OS window (like the Crafting Guide) listing zone > merchant > items. Merchant rows are tree nodes that open only on the arrow, so clicking the name copies the merchant's `/waypoint`; tick boxes (`shoppingBought_`, per session, keyed by vendor and item) mark items bought and update the "bought / left" totals.
+- **Travel and vendor hints:** non-PoK zones on the Shopping/Missing tabs and Crafting Guide buy lines show a PoK route tooltip (`src/core/ZoneRoutes.hpp`, hops taken from the TCN travel scripts). Vendors whose notes say `Faction: ...` get a red `faction` pill (`Vendor::FactionRequirement`), and `BestOffer` ranks them after vendors without a faction requirement.
+- **Skill checks (ROADMAP #25):** the Dashboard's `Game` cell opens a popup to type the real in-game skill; `MainWindow::SaveSkillReading` stores a `SkillReading` (character, skill, actual, known count, time, `fromLog`, `pending`) in `AppConfig::skillReadings` (newest 500, `RecordSkillReading` in `Config.hpp`). The cell is green when `ComputeProgress` gives the same skill at the reading's known count, orange with the difference otherwise. Log skill-ups past the base cap are saved as `pending`, because recipe books teach recipes without a log line; `ConfirmPendingSkillReadings` gives them the fresh known count once a recipe dump for that skill written after the skill-up loads (an older pending reading for the same skill is replaced). The **Skill checks** window lists every reading with the curve's estimate and `KnownRangeForSkill` (the known counts the curve links to that skill), and copies them as a tab-separated table for tuning `kProgressionCurves`.
+- **Settings window:** a fixed-size popup centred on the main window, with categories on the left (`General`, `Storage`, `Alt inventories`, `Shopping and display`, `Updates`) and the selected category's options on the right (`settingsPage_`).
+- **Floating Windows & Modals:** Undockable multi-viewport `Crafting Guide` window (keyboard prev/next navigation), `Shopping List` window, `Missing Recipe Books` window, `Skill checks` window, `Buy these recipe books first` modal, and `Update available` modal.
+- **Persistence:** User preferences, queue, favorites, recent recipes, skipped recipes, and skill readings auto-save to `eq_artisan_tracker.json`; ImGui dock/window geometry saves to `imgui_layout_v3.ini`; CSV exports write to `exports/`.
 
 ---
 
@@ -207,7 +246,7 @@ If `data/eq_tradeskills.db` is missing or empty on launch, the app falls back to
 ### A. Source Control & Exclusions
 - Hosted at `https://github.com/Neclub/EQArtisansPrizeTracker` (`main` branch).
 - **Documentation Split:** `README.md` provides a concise overview of what the app does and links to the GitHub Wiki, which holds the full 15-page user guide.
-- **Ignored Paths (`.gitignore`):** `build/`, `dist/`, `exports/`, `data/*.tmp`, `data/*.before_fixes.db`, `data/eqtraders_cache/`, `eq_artisan_tracker.json`, `imgui_layout.ini`, `__pycache__/`, and `Project Design INFO/`.
+- **Ignored Paths (`.gitignore`):** `build/`, `dist/`, `exports/`, `data/*.tmp`, `data/*.before_fixes.db`, `data/eqtraders_cache/`, `data/zam_cache/`, `eq_artisan_tracker.json`, `imgui_layout.ini`, `__pycache__/`, and `Project Design INFO/`.
 
 ### B. Build & Verification Commands
 - **Build executable (`build\EQArtisansPrizeTracker.exe`):**
@@ -218,7 +257,8 @@ If `data/eq_tradeskills.db` is missing or empty on launch, the app falls back to
 - **Verification & Tests:**
   - `build\eq_verify.exe`: Validates dump parsing and recipe planning against sample character dumps.
   - `build\eq_verify_update.exe` (pass `--live` to also query GitHub): Validates semantic version comparison, release JSON parsing, and live GitHub API connectivity.
-- **Data Maintenance Scripts (`scripts/`):** `import_recipe_catalog.py`, `fetch_eqtraders.py`, `fetch_book_prices.py`, `seed_db.py`, `verify_recipes.py`, and `make_icon.py`.
+- **Data Maintenance Scripts (`scripts/`):** `import_recipe_catalog.py`, `fetch_eqtraders.py`, `fetch_eqtraders_expansions.py` (fills blank expansions; applied on rebuild with `--expansions data/eqtraders_expansions.json`), `fetch_zam_sources.py` (fills blank item sources and verified Lucy/ZAM item IDs; applied on rebuild with `--item-sources data/item_sources.json`), `manual_sources.py` (exports `data/unsourced_items.csv`, the items with no source that hold up counting recipes, and imports filled-in rows into `data/item_sources.json`; `import --all --apply` marks blank rows "Farm - see ZAM" with the item's ZAM/Lucy link), `fetch_book_prices.py`, `seed_db.py`, `verify_recipes.py`, and `make_icon.py`.
+- **Catalog checker (`verify_recipes.py`):** error/warning checks per table, sub-combine loop detection, failing sub-combines followed up to every parent recipe (any recipe-level check, loops, or "No source for <item>"), qualifying recipes per skill against the totals needed for +50, and counting recipes per skill against EQRecipes' totals (`EQRECIPES_TOTALS`; EQ Traders-only recipes with placeholder IDs `>= 800,000,000` are counted separately).
 
 ### C. Installer & Release Workflow
 - **Package MSI (`dist\EQArtisansPrizeTracker-<version>.msi`):**

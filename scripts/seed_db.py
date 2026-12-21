@@ -38,7 +38,8 @@ CREATE TABLE IF NOT EXISTS items (
     is_craftable BOOLEAN DEFAULT 0,
     farm_action TEXT,
     farm_zone TEXT,
-    farm_mob TEXT
+    farm_mob TEXT,
+    zam_item_id INTEGER DEFAULT 0
 );
 
 CREATE TABLE IF NOT EXISTS vendors (
@@ -56,6 +57,8 @@ CREATE TABLE IF NOT EXISTS vendor_items (
     vendor_id INTEGER NOT NULL,
     item_id INTEGER NOT NULL,
     price_cp INTEGER DEFAULT 0,
+    is_free BOOLEAN DEFAULT 0,
+    is_limited BOOLEAN DEFAULT 0,
     PRIMARY KEY (vendor_id, item_id),
     FOREIGN KEY (vendor_id) REFERENCES vendors(vendor_id),
     FOREIGN KEY (item_id) REFERENCES items(item_id)
@@ -74,6 +77,7 @@ CREATE TABLE IF NOT EXISTS recipes (
     eqtc_item_id INTEGER DEFAULT 0,
     zam_recipe_id INTEGER DEFAULT 0,
     recipe_book TEXT,
+    scribe_item_id INTEGER DEFAULT 0,
     freebie_npc TEXT,
     req_class TEXT,
     req_race TEXT,
@@ -101,6 +105,24 @@ CREATE TABLE IF NOT EXISTS item_conversions (
     source_quantity INTEGER NOT NULL DEFAULT 1,
     target_quantity INTEGER NOT NULL DEFAULT 1,
     PRIMARY KEY (target_item_id, source_item_id)
+);
+
+CREATE TABLE IF NOT EXISTS enchantments (
+    enchant_id INTEGER PRIMARY KEY,
+    output_item_id INTEGER NOT NULL UNIQUE,
+    name TEXT NOT NULL,
+    spell_name TEXT NOT NULL,
+    output_quantity INTEGER NOT NULL DEFAULT 1,
+    FOREIGN KEY (output_item_id) REFERENCES items(item_id)
+);
+
+CREATE TABLE IF NOT EXISTS enchantment_components (
+    enchant_id INTEGER NOT NULL,
+    item_id INTEGER NOT NULL,
+    quantity_required INTEGER NOT NULL DEFAULT 1,
+    PRIMARY KEY (enchant_id, item_id),
+    FOREIGN KEY (enchant_id) REFERENCES enchantments(enchant_id),
+    FOREIGN KEY (item_id) REFERENCES items(item_id)
 );
 
 CREATE TABLE IF NOT EXISTS catalog_info (
@@ -162,7 +184,7 @@ def load_seed_json(con: sqlite3.Connection, seed_path: Path) -> dict[str, int]:
     for item in data.get("items", []):
         con.execute(
             "INSERT OR REPLACE INTO items (item_id, name, is_vendor_sold, base_cost_cp, is_craftable, "
-            "farm_action, farm_zone, farm_mob) VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+            "farm_action, farm_zone, farm_mob, zam_item_id) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
             (
                 item["id"],
                 item["name"],
@@ -172,6 +194,7 @@ def load_seed_json(con: sqlite3.Connection, seed_path: Path) -> dict[str, int]:
                 item.get("farm_action", ""),
                 item.get("farm_zone", ""),
                 item.get("farm_mob", ""),
+                int(item.get("zam_item_id", 0)),
             ),
         )
         counts["items"] += 1
@@ -196,8 +219,15 @@ def load_seed_json(con: sqlite3.Connection, seed_path: Path) -> dict[str, int]:
 
     for offer in data.get("vendor_items", []):
         con.execute(
-            "INSERT OR REPLACE INTO vendor_items (vendor_id, item_id, price_cp) VALUES (?, ?, ?)",
-            (offer["vendor_id"], offer["item_id"], int(offer.get("price_cp", 0))),
+            "INSERT OR REPLACE INTO vendor_items (vendor_id, item_id, price_cp, is_free, is_limited) "
+            "VALUES (?, ?, ?, ?, ?)",
+            (
+                offer["vendor_id"],
+                offer["item_id"],
+                int(offer.get("price_cp", 0)),
+                int(offer.get("is_free", False)),
+                int(offer.get("is_limited", False)),
+            ),
         )
         counts["vendor_items"] += 1
 
@@ -209,8 +239,8 @@ def load_seed_json(con: sqlite3.Connection, seed_path: Path) -> dict[str, int]:
         con.execute(
             "INSERT OR REPLACE INTO recipes (recipe_id, tradeskill_id, name, trivial, container_name, "
             "output_item_id, output_quantity, counts_toward_350, expansion, eqtc_item_id, zam_recipe_id, "
-            "recipe_book, freebie_npc, req_class, req_race, is_cultural, is_skipped, is_bugged, notes) "
-            "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+            "recipe_book, scribe_item_id, freebie_npc, req_class, req_race, is_cultural, is_skipped, is_bugged, notes) "
+            "VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
             (
                 recipe["id"],
                 skill_id,
@@ -224,6 +254,7 @@ def load_seed_json(con: sqlite3.Connection, seed_path: Path) -> dict[str, int]:
                 recipe.get("eqtc_item_id", 0),
                 recipe.get("zam_recipe_id", 0),
                 recipe.get("recipe_book", ""),
+                int(recipe.get("scribe_item_id", 0)),
                 recipe.get("freebie_npc", ""),
                 recipe.get("req_class", ""),
                 recipe.get("req_race", ""),
@@ -255,6 +286,28 @@ def load_seed_json(con: sqlite3.Connection, seed_path: Path) -> dict[str, int]:
             (conv["target_item_id"], conv["source_item_id"], conv.get("source_qty", 1), conv.get("target_qty", 1)),
         )
         counts["conversions"] += 1
+
+    for ench in data.get("enchantments", []):
+        output_item_id = int(ench["output_item_id"])
+        enchant_id = int(ench.get("id", -output_item_id))
+        con.execute(
+            "INSERT OR REPLACE INTO enchantments (enchant_id, output_item_id, name, spell_name, output_quantity) "
+            "VALUES (?, ?, ?, ?, ?)",
+            (
+                enchant_id,
+                output_item_id,
+                ench["name"],
+                ench.get("spell_name", ench["name"]),
+                int(ench.get("yield", 1)),
+            ),
+        )
+        counts["enchantments"] = counts.get("enchantments", 0) + 1
+        for comp in ench.get("components", []):
+            con.execute(
+                "INSERT OR REPLACE INTO enchantment_components (enchant_id, item_id, quantity_required) "
+                "VALUES (?, ?, ?)",
+                (enchant_id, int(comp["item_id"]), int(comp.get("qty", 1))),
+            )
 
     con.execute("INSERT OR REPLACE INTO catalog_info (key, value) VALUES ('source', ?)", (f"seed:{seed_path.name}",))
     return counts

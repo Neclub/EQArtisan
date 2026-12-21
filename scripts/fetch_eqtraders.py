@@ -128,6 +128,34 @@ REVERSE_SEARCHES = [
 # The game id is unknown, so learned recipes match them by name instead.
 EQTC_RECIPE_ID_BASE = 800_000_000
 
+# Favors of Fortune Type 18/19 "Unspoken Odds" augments not yet submitted to EQTraders / EQResource.
+# All 30 Unspoken Odds augments occupy the contiguous block 173971..174000 (bounded by 173970 and 174001
+# on EQResource, matching the exact 30-slot Harbinger + 4200 template order; 9 of the 30 are already live
+# on EQTraders/EQResource and pin both ends and the interior of the block).
+KNOWN_EQTC_ITEM_IDS = {
+    79029: 173982,  # Acolyte's Defending Ice of Unspoken Odds
+    79032: 173979,  # Acolyte's Defense of Unspoken Odds
+    79035: 173984,  # Acolyte's Dorsal Defense of Unspoken Odds
+    79041: 173986,  # Acolyte's Protecting Ice of Unspoken Odds
+    79044: 173987,  # Acolyte's Soothing of Unspoken Odds
+    79050: 173983,  # Acolyte's Ventral Defense of Unspoken Odds
+    79056: 173988,  # Acolyte's Warding Ice of Unspoken Odds
+    79059: 173975,  # Devotee's Assault of Unspoken Odds
+    79062: 173992,  # Devotee's Assaulting Ice of Unspoken Odds
+    79065: 173991,  # Devotee's Attacker of Unspoken Odds
+    79068: 173996,  # Devotee's Casting Ice of Unspoken Odds
+    79071: 173993,  # Devotee's Defending Ice of Unspoken Odds
+    79074: 173990,  # Devotee's Defense of Unspoken Odds
+    79080: 173995,  # Devotee's Dorsal Defense of Unspoken Odds
+    79083: 173978,  # Devotee's Fortification of Unspoken Odds
+    79086: 173997,  # Devotee's Protecting Ice of Unspoken Odds
+    79089: 173998,  # Devotee's Soothing of Unspoken Odds
+    79095: 173976,  # Devotee's Stealth of Unspoken Odds
+    79098: 173977,  # Devotee's Strategy of Unspoken Odds
+    79101: 173994,  # Devotee's Ventral Defense of Unspoken Odds
+    79104: 173999,  # Devotee's Warding Ice of Unspoken Odds
+}
+
 ROW_RE = re.compile(
     r'<td[^>]*class="intable2"[^>]*>(.*?)</td>\s*'
     r'<td[^>]*class="intable"[^>]*>(.*?)</td>\s*'
@@ -313,7 +341,10 @@ def make_byproduct_helpers(recipe: dict) -> list[dict]:
 
 def find_on_eqresource(fetcher: "Fetcher", name: str) -> int | None:
     """Look an item up by exact name on EQResource, for items eqtraders has no game id for."""
-    query = urllib.parse.urlencode({"name": name, "searched": "true"})
+    # EQResource's search form fails when the query string contains an apostrophe, so search the
+    # longest apostrophe-free segment when needed and still verify the full exact item name below.
+    search_term = max(name.replace("`", "'").split("'"), key=len).strip() if "'" in name or "`" in name else name
+    query = urllib.parse.urlencode({"name": search_term, "searched": "true"})
     slug = re.sub(r"[^a-z0-9]+", "_", name.lower()).strip("_")
     page = fetcher.get(f"{EQRESOURCE_SEARCH_URL}?{query}", f"eqresource_{slug}.html")
     title = EQRESOURCE_TITLE_RE.search(page)
@@ -442,6 +473,8 @@ def main() -> int:
         elif (eqresource_id := find_on_eqresource(fetcher, name)) is not None:
             game_ids[eqtc_id] = eqresource_id
             from_eqresource.append(f"{name} -> {eqresource_id}")
+        elif eqtc_id in KNOWN_EQTC_ITEM_IDS:
+            game_ids[eqtc_id] = KNOWN_EQTC_ITEM_IDS[eqtc_id]
         else:
             unresolved.append(f"{name} (eqtraders item {eqtc_id})")
 
