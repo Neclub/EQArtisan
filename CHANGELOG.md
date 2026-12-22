@@ -8,6 +8,14 @@ version starts with `0.`, anything may change between releases.
 
 ## [Unreleased]
 
+## [0.3.3] - 2026-12-22
+
+### Added
+
+- Recipes window: a **Tools** tab lists every tool the recipes need (items handed back after the combine, such as Smithy Hammer and Pliers), most used first. Each row shows how many you have (a red 0 when you have none; hover for where they are), the vendor to buy from with Plane of Knowledge vendors listed first (click to copy the `/waypoint`, hover for every vendor and price), and the recipe that makes it or where to farm it. It follows the tradeskill and Expansion filters, and **Missing only** hides tools you already own. Containers such as the Collapsible Sewing Kit are not listed. A tool the catalog only knows is "sold in N zones" shows that under **Buy at** (not "not sold").
+- New vendor `a melancholic merchandiser` (Favors of Fortune tradeskill merchant, Amaranth, Plane of Love) with a `/waypoint` and a travel route from PoK. She is the only known seller of Etching Tools; her price is not known yet.
+- Crafting Guide: a **Steps / Tree** view switch. **Tree** shows every ingredient nested under the item it goes into (like ShareCraft), with per-combine amounts and where each one comes from (owned, buy, craft, farm); hover an ingredient for totals, click it to look it up. The choice is saved.
+
 ### Changed
 
 - `ROADMAP.md` now holds only open work, what is out of scope, and a one-line-per-item Completed list grouped by release. The full write-ups of finished items moved to the new `ROADMAP-ARCHIVE.md`.
