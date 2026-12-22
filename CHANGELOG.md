@@ -8,6 +8,10 @@ version starts with `0.`, anything may change between releases.
 
 ## [Unreleased]
 
+### Changed
+
+- `ROADMAP.md` now holds only open work, what is out of scope, and a one-line-per-item Completed list grouped by release. The full write-ups of finished items moved to the new `ROADMAP-ARCHIVE.md`.
+
 ## [0.3.2] - 2026-12-21
 
 ### Added
