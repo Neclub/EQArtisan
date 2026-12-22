@@ -530,6 +530,68 @@ int main(int argc, char** argv) {
         Check(allLocated, "Every missing book vendor has a /waypoint location");
     }
     {
+        const auto tools = engine.Tools(0, cfg);
+        std::printf("       %zu tools\n", tools.size());
+        const bool mostUsedFirst = std::is_sorted(tools.begin(), tools.end(), [](const auto& a, const auto& b) {
+            return a.recipeCount > b.recipeCount;
+        });
+        Check(!tools.empty() && tools.front().itemName == "Smithy Hammer" && mostUsedFirst,
+              "Tools list is most used first, led by Smithy Hammer");
+        const auto findTool = [&](const std::vector<eq::ToolRow>& list, int itemId) -> const eq::ToolRow* {
+            const auto it = std::find_if(list.begin(), list.end(), [&](const auto& t) { return t.itemId == itemId; });
+            return it == list.end() ? nullptr : &*it;
+        };
+        const eq::ToolRow* pliers = findTool(tools, 152401);
+        Check(pliers && !pliers->vendors.empty() && pliers->vendors.front().zoneShort == "poknowledge",
+              "Pliers are a tool and their first vendor is in PoK");
+        const bool pokFirst = std::all_of(tools.begin(), tools.end(), [](const eq::ToolRow& t) {
+            const auto firstNonPok = std::find_if(t.vendors.begin(), t.vendors.end(),
+                                                  [](const auto& v) { return v.zoneShort != "poknowledge"; });
+            return std::none_of(firstNonPok, t.vendors.end(), [](const auto& v) { return v.zoneShort == "poknowledge"; });
+        });
+        Check(pokFirst, "Every tool lists its PoK vendors before any other zone");
+        const eq::ToolRow* roundCut = findTool(tools, 95827);
+        Check(roundCut && !roundCut->makers.empty() && !roundCut->vendors.empty(),
+              "Round Cut Tool shows both a vendor and a recipe that makes it");
+
+        const eq::ToolRow* etching = findTool(tools, 8893);
+        Check(etching && !etching->vendors.empty() && etching->vendors.front().zoneShort == "amaranth" &&
+                  !etching->vendors.front().loc.empty(),
+              "Etching Tools lists the Favors of Fortune merchant in Amaranth, with a /waypoint");
+
+        eq::AppConfig expCfg = cfg;
+        expCfg.expansionFilter = "The Burning Lands";
+        const auto expTools = engine.Tools(0, expCfg);
+        const bool fewerUses = std::all_of(expTools.begin(), expTools.end(), [&](const eq::ToolRow& t) {
+            const eq::ToolRow* all = findTool(tools, t.itemId);
+            return all && t.recipeCount <= all->recipeCount;
+        });
+        Check(!expTools.empty() && expTools.size() < tools.size() && fewerUses,
+              "Expansion filter narrows the tools list and its use counts");
+
+        eq::Catalog toolCat;
+        eq::Tradeskill tailor;
+        tailor.id = 11;
+        tailor.name = "Tailoring";
+        tailor.recipesPerPoint = 40;
+        toolCat.tradeskills.push_back(tailor);
+        toolCat.items[1] = eq::Item{1, "Collapsible Sewing Kit"};
+        toolCat.items[2] = eq::Item{2, "Simple Sewing Needle"};
+        eq::Recipe sew;
+        sew.id = 900001;
+        sew.tradeskillId = 11;
+        sew.name = "Test Stitching";
+        sew.container = "Collapsible Sewing Kit";
+        sew.components.push_back(eq::RecipeComponent{1, "Collapsible Sewing Kit", 1, true});
+        sew.components.push_back(eq::RecipeComponent{2, "Simple Sewing Needle", 1, true});
+        toolCat.recipes[sew.id] = sew;
+        eq::RecipeEngine toolEngine;
+        toolEngine.SetCatalog(&toolCat);
+        const auto testTools = toolEngine.Tools(0, eq::AppConfig{});
+        Check(testTools.size() == 1 && testTools.front().itemId == 2,
+              "Tools list leaves out containers such as Collapsible Sewing Kit");
+    }
+    {
         const bool allVendorsLocated =
             std::all_of(catalog.vendors.begin(), catalog.vendors.end(),
                         [](const auto& kv) { return kv.second.hasLoc; });

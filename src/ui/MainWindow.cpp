@@ -794,6 +794,7 @@ void MainWindow::RefreshRowsIfNeeded() {
         unknownRows_ = rowsFor(cfg_.selectedTradeskill);
     }
     SortRows();
+    toolRows_ = engine_.Tools(cfg_.selectedTradeskill == kAllTradeskills ? 0 : cfg_.selectedTradeskill, cfg_);
 }
 
 void MainWindow::SortRows() {
@@ -2349,6 +2350,12 @@ void MainWindow::DrawRecipes() {
             DrawRecentTable();
             ImGui::EndTabItem();
         }
+        char toolsLabel[64];
+        std::snprintf(toolsLabel, sizeof(toolsLabel), "Tools (%zu)###tools", toolRows_.size());
+        if (ImGui::BeginTabItem(toolsLabel)) {
+            DrawToolsTable();
+            ImGui::EndTabItem();
+        }
         ImGui::EndTabBar();
     }
     ImGui::End();
@@ -2482,6 +2489,7 @@ void MainWindow::DrawUnknownTable() {
     }
 
     int skipRequest = 0;
+    int unskipRequest = 0;
     ImGuiListClipper clipper;
     clipper.Begin(static_cast<int>(unknownRows_.size()));
     while (clipper.Step()) {
@@ -2541,7 +2549,11 @@ void MainWindow::DrawUnknownTable() {
             ImGui::TableNextColumn();
             DrawRecipeLinks(r);
             ImGui::TableNextColumn();
-            if (ImGui::SmallButton("Skip")) {
+            if (cfg_.userSkippedRecipes.count(r.id)) {
+                if (ImGui::SmallButton("Unskip")) {
+                    unskipRequest = r.id;
+                }
+            } else if (ImGui::SmallButton("Skip")) {
                 skipRequest = r.id;
             }
             ImGui::PopID();
@@ -2552,6 +2564,10 @@ void MainWindow::DrawUnknownTable() {
         cfg_.userSkippedRecipes.insert(skipRequest);
         QueueRemove(skipRequest);
         SetStatus("Skipped recipe " + std::to_string(skipRequest) + ". Untick 'Skip skipped' to see it again.");
+    }
+    if (unskipRequest != 0) {
+        cfg_.userSkippedRecipes.erase(unskipRequest);
+        SetStatus("Recipe " + std::to_string(unskipRequest) + " is no longer skipped.");
     }
 }
 
@@ -2674,6 +2690,185 @@ void MainWindow::DrawRecentTable() {
     ImGui::SameLine();
     ImGui::TextDisabled("Ordered by how recently and how often you opened them.");
     DrawRecipeListTable("recent", recent);
+}
+
+void MainWindow::DrawToolsTable() {
+    if (toolRows_.empty()) {
+        ImGui::TextDisabled("No recipes in this skill and expansion use a tool.");
+        return;
+    }
+    size_t missingCount = 0;
+    for (const ToolRow& t : toolRows_) {
+        missingCount += t.owned == 0 ? 1 : 0;
+    }
+    ImGui::Checkbox("Missing only", &toolsMissingOnly_);
+    ImGui::SetItemTooltip("Only show tools you don't have in the storage counted under Settings.");
+    ImGui::SameLine();
+    ImGui::TextDisabled("%zu of %zu missing. Most used first; tools come back after each combine, so one is enough.",
+                        missingCount, toolRows_.size());
+    if (!characterLoaded_) {
+        ImGui::TextColored(kOrange, "Select a character to see which tools you have.");
+    }
+
+    const ImGuiTableFlags flags = ImGuiTableFlags_RowBg | ImGuiTableFlags_BordersOuter | ImGuiTableFlags_BordersV |
+                                  ImGuiTableFlags_Resizable | ImGuiTableFlags_ScrollY;
+    if (!ImGui::BeginTable("tools", 7, flags)) {
+        return;
+    }
+    ImGui::TableSetupScrollFreeze(0, 1);
+    ImGui::TableSetupColumn("Tool", ImGuiTableColumnFlags_WidthStretch, 2.0f);
+    ImGui::TableSetupColumn("Used by", ImGuiTableColumnFlags_WidthFixed);
+    ImGui::TableSetupColumn("Have", ImGuiTableColumnFlags_WidthFixed);
+    ImGui::TableSetupColumn("Buy at", ImGuiTableColumnFlags_WidthStretch, 2.0f);
+    ImGui::TableSetupColumn("Price", ImGuiTableColumnFlags_WidthFixed);
+    ImGui::TableSetupColumn("Make or farm", ImGuiTableColumnFlags_WidthStretch, 2.0f);
+    ImGui::TableSetupColumn("Links", ImGuiTableColumnFlags_WidthFixed);
+    ImGui::TableHeadersRow();
+    for (const ToolRow& t : toolRows_) {
+        if (toolsMissingOnly_ && t.owned > 0) {
+            continue;
+        }
+        ImGui::PushID(t.itemId);
+        ImGui::TableNextRow();
+
+        ImGui::TableNextColumn();
+        if (ImGui::Selectable(t.itemName.c_str(), lookupItem_ == t.itemId, ImGuiSelectableFlags_AllowOverlap)) {
+            ShowInLookup(t.itemId, t.itemName);
+        }
+        ImGui::SetItemTooltip("Click to see every recipe that uses %s", t.itemName.c_str());
+
+        ImGui::TableNextColumn();
+        ImGui::Text("%d", t.recipeCount);
+        ImGui::SetItemTooltip("Recipes in the selected skill and expansion that need it");
+
+        ImGui::TableNextColumn();
+        const ItemHoldings& h = t.holdings;
+        if (t.owned > 0) {
+            ImGui::TextColored(kGreen, "%d", t.owned);
+        } else {
+            ImGui::TextColored(kRed, "0");
+        }
+        const std::pair<const char*, int> buckets[] = {
+            {"Inventory", h.inventory}, {"Keyring", h.keyring},     {"Bank", h.bank},
+            {"Shared bank", h.sharedBank}, {"Dragon's Hoard", h.hoard}, {"Depot", h.depot},
+            {"Real estate", h.realEstate}, {"Alts", h.alt},          {"Guild bank", h.guildBank},
+        };
+        if (std::any_of(std::begin(buckets), std::end(buckets), [](const auto& b) { return b.second > 0; }) &&
+            ImGui::BeginItemTooltip()) {
+            for (const auto& [name, count] : buckets) {
+                if (count > 0) {
+                    ImGui::Text("%s: %d", name, count);
+                }
+            }
+            if (t.owned == 0) {
+                ImGui::TextDisabled("Not in the storage counted under Settings.");
+            }
+            ImGui::EndTooltip();
+        }
+
+        ImGui::TableNextColumn();
+        const ShoppingLine* best = t.vendors.empty() ? nullptr : &t.vendors.front();
+        if (best) {
+            char buyText[256];
+            std::snprintf(buyText, sizeof(buyText), "%s (%s)", best->vendorName.c_str(), best->zoneShort.c_str());
+            ImGui::PushStyleColor(ImGuiCol_Text, kYellow);
+            if (ImGui::Selectable(buyText, false, ImGuiSelectableFlags_AllowOverlap) && !best->loc.empty()) {
+                CopyWaypoint(best->loc, best->vendorName);
+            }
+            ImGui::PopStyleColor();
+            if (ImGui::BeginItemTooltip()) {
+                if (!best->loc.empty()) {
+                    ImGui::TextColored(kGreen, "Click to copy: /waypoint %s", best->loc.c_str());
+                } else {
+                    ImGui::TextDisabled("No location known for this vendor.");
+                }
+                if (const char* route = FindZoneRoute(best->zoneShort)) {
+                    ImGui::Text("How to get there: %s", route);
+                }
+                ImGui::Separator();
+                ImGui::TextUnformatted("Sold by (PoK first):");
+                for (const ShoppingLine& v : t.vendors) {
+                    std::string text = v.vendorName + " - " + v.zoneFull + " - " +
+                                       (v.isFree                ? std::string("Free")
+                                        : v.priceEachCp > 0     ? FormatCopper(v.priceEachCp)
+                                                                : std::string("price unknown"));
+                    if (v.isLimited) {
+                        text += " - limited stock";
+                    }
+                    if (!v.faction.empty()) {
+                        text += " - needs " + v.faction + " faction";
+                    }
+                    ImGui::BulletText("%s", text.c_str());
+                }
+                ImGui::EndTooltip();
+            }
+            if (t.vendors.size() > 1) {
+                ImGui::SameLine();
+                ImGui::TextDisabled("+%zu", t.vendors.size() - 1);
+            }
+            if (!best->faction.empty()) {
+                ImGui::SameLine();
+                ui::Pill("Faction", kRed);
+                ImGui::SetItemTooltip("Only sells to you at %s.", best->faction.c_str());
+            }
+        } else if (t.farmAction == "Vendor") {
+            // The catalog only knows it is sold somewhere ("7 zones"), not by whom.
+            ImGui::TextColored(kYellow, "Vendor: %s", t.farmZone.empty() ? "see ZAM" : t.farmZone.c_str());
+            ImGui::SetItemTooltip("No vendor location in the catalog. Use the ZAM link to see who sells it.%s%s",
+                                  t.farmMob.empty() ? "" : "\nSold by: ", t.farmMob.c_str());
+        } else {
+            ImGui::TextDisabled("not sold");
+        }
+
+        ImGui::TableNextColumn();
+        if (!best) {
+            ImGui::TextDisabled("-");
+        } else if (best->isFree) {
+            ImGui::TextColored(kGreen, "Free");
+        } else if (best->priceEachCp > 0) {
+            ImGui::TextUnformatted(FormatCopper(best->priceEachCp).c_str());
+        } else {
+            ImGui::TextDisabled("unknown");
+        }
+
+        ImGui::TableNextColumn();
+        if (!t.makers.empty()) {
+            const Recipe& maker = *t.makers.front();
+            char makeText[256];
+            std::snprintf(makeText, sizeof(makeText), "Make: %s %s", SkillName(maker.tradeskillId).c_str(),
+                          TrivialText(maker.trivial).c_str());
+            ImGui::PushStyleColor(ImGuiCol_Text, kCyan);
+            if (ImGui::Selectable(makeText, selectedRecipe_ == maker.id, ImGuiSelectableFlags_AllowOverlap)) {
+                OpenGuide(maker.id);
+            }
+            ImGui::PopStyleColor();
+            if (ImGui::BeginItemTooltip()) {
+                DrawComponentTooltip(maker);
+                if (t.makers.size() > 1) {
+                    ImGui::TextDisabled("%zu other recipes make it too (see Item Lookup).", t.makers.size() - 1);
+                }
+                ImGui::TextDisabled("Click to open the crafting guide.");
+                ImGui::EndTooltip();
+            }
+            if (engine_.IsKnown(maker.id)) {
+                ImGui::SameLine();
+                ui::Pill("learned", kGreen);
+            }
+        } else if (!t.farmAction.empty() && t.farmAction != "Vendor") {
+            ImGui::TextColored(kOrange, "%s%s%s", t.farmAction.c_str(), t.farmZone.empty() ? "" : ": ",
+                               t.farmZone.c_str());
+            if (!t.farmMob.empty()) {
+                ImGui::SetItemTooltip("%s: %s", MobTooltipLabel(t.farmAction), t.farmMob.c_str());
+            }
+        } else {
+            ImGui::TextDisabled("-");
+        }
+
+        ImGui::TableNextColumn();
+        DrawZamItemLink(t.itemName, t.itemId, t.zamItemId);
+        ImGui::PopID();
+    }
+    ImGui::EndTable();
 }
 
 void MainWindow::DrawRecipeListTable(const char* tableId, const std::vector<const Recipe*>& recipes) {
@@ -2893,6 +3088,15 @@ void MainWindow::DrawCraftGuide() {
             cfg_.subCombineMode = SubCombineMode::Recursive;
         }
         ImGui::SetItemTooltip("Turns on Recursive sub-combines in Planning options.");
+    }
+
+    if (cfg_.guideTreeView) {
+        ImGui::SeparatorText("Ingredient tree");
+        ImGui::PushID(r.id);
+        DrawGuideTree(*guide);
+        ImGui::PopID();
+        ImGui::End();
+        return;
     }
 
     char heading[64];
@@ -3180,18 +3384,18 @@ void MainWindow::DrawGuideHeader(const CraftGuide& guide, bool inQueue) {
         detail("Notes", r.notes, nullptr);
     }
 
-    if (!known) {
-        bool skipped = cfg_.userSkippedRecipes.count(r.id) > 0;
-        if (ImGui::Checkbox("Skip this recipe", &skipped)) {
-            if (skipped) {
-                cfg_.userSkippedRecipes.insert(r.id);
-                QueueRemove(r.id);
-            } else {
-                cfg_.userSkippedRecipes.erase(r.id);
-            }
-        }
-        ImGui::SetItemTooltip("Hides it from the Unknown list and takes it out of the queue.");
+    ImGui::AlignTextToFramePadding();
+    ImGui::TextDisabled("View");
+    ImGui::SameLine();
+    if (ImGui::RadioButton("Steps", !cfg_.guideTreeView)) {
+        cfg_.guideTreeView = false;
     }
+    ImGui::SetItemTooltip("Numbered steps in crafting order, with a shopping table for each.");
+    ImGui::SameLine();
+    if (ImGui::RadioButton("Tree", cfg_.guideTreeView)) {
+        cfg_.guideTreeView = true;
+    }
+    ImGui::SetItemTooltip("Every ingredient nested under the item it goes into, like ShareCraft.");
 }
 
 void MainWindow::DrawGuideStep(const CraftStep& step, int number, int count, const std::vector<CraftStep>& steps) {
@@ -3516,6 +3720,101 @@ void MainWindow::DrawGuideStep(const CraftStep& step, int number, int count, con
     }
     ImGui::Spacing();
     ImGui::PopID();
+}
+
+void MainWindow::DrawGuideTree(const CraftGuide& guide) {
+    if (guide.steps.empty()) {
+        return;
+    }
+    std::map<int, const CraftStep*> stepsById;
+    for (const CraftStep& step : guide.steps) {
+        stepsById[step.recipe->id] = &step;
+    }
+    ImGui::TextDisabled("Amounts are per combine. Hover an ingredient for totals, click it to look it up.");
+    if (ImGui::BeginChild("tree", ImVec2(0.0f, 0.0f), ImGuiChildFlags_Borders)) {
+        const CraftStep& root = guide.steps.back();
+        DrawGuideTreeNode(root, root.combines * root.recipe->outputQuantity, stepsById, 0);
+    }
+    ImGui::EndChild();
+}
+
+void MainWindow::DrawGuideTreeNode(const CraftStep& step, int amount,
+                                   const std::map<int, const CraftStep*>& stepsById, int depth) {
+    const Recipe& r = *step.recipe;
+    std::string recipeTag;
+    if (r.id < 0) {
+        recipeTag = "(Enchant, " + r.container + ")";
+    } else {
+        const Tradeskill* skill = catalog_.FindTradeskill(r.tradeskillId);
+        const std::string where = !r.container.empty() ? r.container : skill ? skill->name : "Craft";
+        recipeTag = "(" + where + ", " + TrivialText(r.trivial) + ", Yield " + std::to_string(r.outputQuantity) + ")";
+    }
+    const bool open = ImGui::TreeNodeEx("##recipe",
+                                        ImGuiTreeNodeFlags_DefaultOpen | ImGuiTreeNodeFlags_DrawLinesToNodes |
+                                            ImGuiTreeNodeFlags_SpanLabelWidth,
+                                        "%dx %s", amount, r.name.c_str());
+    ImGui::SetItemTooltip("%d combine%s in total", step.combines, step.combines == 1 ? "" : "s");
+    ImGui::SameLine();
+    ImGui::TextColored(kGold, "%s", recipeTag.c_str());
+    if (!open) {
+        return;
+    }
+
+    for (size_t i = 0; i < step.parts.size(); ++i) {
+        const StepPart& part = step.parts[i];
+        const RecipeComponent& comp = *part.component;
+        ImGui::PushID(static_cast<int>(i));
+        const auto sub = part.toCraft > 0 ? stepsById.find(part.craftRecipeId) : stepsById.end();
+        if (sub != stepsById.end() && sub->second != &step && depth < 32) {
+            DrawGuideTreeNode(*sub->second, comp.quantity, stepsById, depth + 1);
+            ImGui::PopID();
+            continue;
+        }
+
+        ImGui::TreeNodeEx("##item",
+                          ImGuiTreeNodeFlags_Leaf | ImGuiTreeNodeFlags_NoTreePushOnOpen |
+                              ImGuiTreeNodeFlags_SpanLabelWidth,
+                          "%dx %s", comp.quantity, comp.itemName.c_str());
+        if (ImGui::IsItemClicked()) {
+            ShowInLookup(comp.itemId, comp.itemName);
+        }
+        ImGui::SetItemTooltip("Need %lld in total, own %d", part.need, engine_.Available(comp.itemId, cfg_));
+
+        // The last source added is the hardest one, so it picks the colour.
+        std::string tag;
+        ImVec4 color = kGreen;
+        auto add = [&](const std::string& source, const ImVec4& c) {
+            tag += (tag.empty() ? "(" : ", ") + source;
+            color = c;
+        };
+        if (part.toolCovered) {
+            add("Tool, planned earlier", kGrey);
+        }
+        if (part.fromStock > 0) {
+            add("Owned", kGreen);
+        }
+        if (part.fromLeftover > 0) {
+            add("Leftover", kCyan);
+        }
+        if (part.toBuy > 0) {
+            add("Buy", kYellow);
+        }
+        if (part.missing > 0) {
+            const Item* item = catalog_.FindItem(comp.itemId);
+            add(item && !item->farmAction.empty() ? item->farmAction : "Find", kOrange);
+        }
+        if (!tag.empty()) {
+            ImGui::SameLine();
+            ImGui::TextColored(color, "%s)", tag.c_str());
+        }
+        if (comp.isReturned) {
+            ImGui::SameLine();
+            ui::Pill("tool", kGrey);
+            ImGui::SetItemTooltip("Returned after the combine, so one is enough.");
+        }
+        ImGui::PopID();
+    }
+    ImGui::TreePop();
 }
 
 void MainWindow::DrawItemLookup() {

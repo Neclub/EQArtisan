@@ -2061,6 +2061,92 @@ std::vector<const Recipe*> RecipeEngine::RecipesUsing(int itemId) const {
     return out;
 }
 
+std::vector<ToolRow> RecipeEngine::Tools(int tradeskillId, const AppConfig& cfg) const {
+    std::vector<ToolRow> rows;
+    if (!catalog_) {
+        return rows;
+    }
+    std::unordered_set<std::string> containers;
+    for (const auto& [id, recipe] : catalog_->recipes) {
+        if (!recipe.container.empty()) {
+            containers.insert(NormalizeName(recipe.container));
+            containers.insert(NormalizeName(StationName(recipe)));
+        }
+    }
+    std::unordered_map<int, int> uses;
+    for (const auto& [id, recipe] : catalog_->recipes) {
+        if (tradeskillId != 0 && recipe.tradeskillId != tradeskillId) {
+            continue;
+        }
+        if (!cfg.expansionFilter.empty() && recipe.expansion != cfg.expansionFilter) {
+            continue;
+        }
+        if (!IsRecipeAllowed(recipe, cfg)) {
+            continue;
+        }
+        for (const auto& comp : recipe.components) {
+            if (comp.isReturned) {
+                ++uses[comp.itemId];
+            }
+        }
+    }
+    for (const auto& [itemId, count] : uses) {
+        const std::string name = catalog_->ItemName(itemId);
+        if (containers.count(NormalizeName(name))) {
+            continue;
+        }
+        ToolRow row;
+        row.itemId = itemId;
+        row.itemName = name;
+        row.recipeCount = count;
+        row.holdings = Holdings(itemId);
+        row.owned = Available(itemId, cfg);
+        if (const Item* item = catalog_->FindItem(itemId)) {
+            row.farmAction = item->farmAction;
+            row.farmZone = item->farmZone;
+            row.farmMob = item->farmMob;
+            row.zamItemId = item->zamItemId;
+        }
+        const auto offers = catalog_->offersByItem.find(itemId);
+        if (offers != catalog_->offersByItem.end()) {
+            for (const VendorOffer& offer : offers->second) {
+                ShoppingLine line;
+                line.itemId = itemId;
+                line.itemName = name;
+                line.count = 1;
+                line.priceEachCp = offer.priceCp;
+                line.totalCp = offer.priceCp;
+                line.isFree = offer.isFree;
+                line.isLimited = offer.isLimited;
+                line.vendorId = offer.vendorId;
+                const auto v = catalog_->vendors.find(offer.vendorId);
+                if (v != catalog_->vendors.end()) {
+                    line.vendorName = v->second.name;
+                    line.zoneShort = v->second.zoneShortName;
+                    line.zoneFull = v->second.zoneFullName.empty() ? v->second.zoneShortName : v->second.zoneFullName;
+                    line.loc = FormatLoc(v->second);
+                    line.vendorNotes = v->second.notes;
+                    line.faction = v->second.FactionRequirement();
+                }
+                row.vendors.push_back(std::move(line));
+            }
+            auto rank = [](const ShoppingLine& s) {
+                return std::make_tuple(s.zoneShort == kPokZone ? 0 : 1, s.isLimited ? 1 : 0, s.faction.empty() ? 0 : 1,
+                                       (s.isFree || s.priceEachCp > 0) ? 0 : 1, s.priceEachCp, s.zoneFull,
+                                       s.vendorName);
+            };
+            std::sort(row.vendors.begin(), row.vendors.end(),
+                      [&](const ShoppingLine& a, const ShoppingLine& b) { return rank(a) < rank(b); });
+        }
+        row.makers = RecipesMaking(itemId);
+        rows.push_back(std::move(row));
+    }
+    std::sort(rows.begin(), rows.end(), [](const ToolRow& a, const ToolRow& b) {
+        return std::tie(b.recipeCount, a.itemName) < std::tie(a.recipeCount, b.itemName);
+    });
+    return rows;
+}
+
 std::string RecipeEngine::ShoppingCsv(const Plan& plan) {
     std::ostringstream out;
     out << "Item,Count,Price Each (cp),Total (cp),Total,Stock,Vendor,Zone,Loc,Notes\n";

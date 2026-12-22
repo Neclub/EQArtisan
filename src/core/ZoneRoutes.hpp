@@ -24,6 +24,8 @@ inline constexpr ZoneRoute kZoneRoutes[] = {
     {"potranquility", "The Plane of Tranquility", "PoK: Plane of Tranquility book -> Plane of Tranquility"},
     {"stratos", "Stratos: Zephyr's Flight",
      "PoK: Plane of Tranquility book -> Plane of Tranquility -> Stratos: Zephyr's Flight"},
+    {"amaranth", "Amaranth, Plane of Love",
+     "PoK: Plane of Tranquility book -> Plane of Tranquility -> rift at /way -119, -1372, -911 -> Amaranth"},
     {"blightfire", "Blightfire Moors", "PoK: Blightfire Moors book -> Blightfire Moors"},
     {"crescent", "Crescent Reach", "PoK: Blightfire Moors book -> Blightfire Moors -> Crescent Reach"},
     {"guildlobby", "The Guild Lobby", "PoK: Guild Lobby door -> The Guild Lobby"},

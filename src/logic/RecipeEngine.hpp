@@ -175,6 +175,21 @@ struct MissingBook {
     int owned = 0;               // Copies held anywhere (bags, bank, depot...).
 };
 
+// A tool: a component handed back after the combine (Smithy Hammer, Pliers...). Never a container.
+struct ToolRow {
+    int itemId = 0;
+    std::string itemName;
+    int recipeCount = 0;  // Recipes in the chosen skill(s) and expansion that use it.
+    ItemHoldings holdings;
+    int owned = 0;        // Copies in the storage the settings count.
+    std::vector<ShoppingLine> vendors; // PoK first, then unlimited stock, no faction, cheapest. count is 1.
+    std::vector<const Recipe*> makers; // Recipes that make it, by skill, trivial and name.
+    std::string farmAction;
+    std::string farmZone;
+    std::string farmMob;
+    int zamItemId = 0;
+};
+
 // A saved queue read back from `Runs,RecipeID,Recipe` CSV (ShareCraft's craft list format).
 struct QueueImport {
     std::vector<std::pair<int, int>> rows; // Recipe id, runs (combines). In file order, no repeats.
@@ -233,6 +248,9 @@ public:
     // Every recipe book that teaches at least one recipe the character can learn
     // but has not. Sorted by zone, vendor, then title.
     std::vector<MissingBook> MissingBooks(const AppConfig& cfg) const;
+    // Tools used by recipes of one tradeskill (0 = every available skill) that pass the class, race
+    // and expansion filters, most used first. Items that are also a recipe container are left out.
+    std::vector<ToolRow> Tools(int tradeskillId, const AppConfig& cfg) const;
 
     // Planning. `itemsWanted` maps a recipe id to how many items to make (Crafting
     // mode); recipes not in it get one combine, which is all learning needs.

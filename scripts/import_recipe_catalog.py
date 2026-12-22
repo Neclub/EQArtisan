@@ -102,6 +102,18 @@ BOOK_VENDORS = [
     ("Garik Nogflop", "neighborhood", "Sunrise Hills", -2792.0, 2043.0, 7.0, ""),
 ]
 
+# Newest-expansion vendors missing from the source catalog. Location is Y, X, Z as /loc prints it.
+EXTRA_VENDORS = [
+    ("a melancholic merchandiser", "amaranth", "Amaranth, Plane of Love", 232.1947, -1914.0165, 22.5438,
+     "Favors of Fortune tradeskill merchant"),
+]
+
+# Offers for EXTRA_VENDORS: (vendor name lowercase, zone_short_name, item_id, item_name, price_cp).
+# A price of 0 means the price is not known yet (EQTraders lists the item without one).
+EXTRA_VENDOR_OFFERS = [
+    ("a melancholic merchandiser", "amaranth", 8893, "Etching Tools", 0),
+]
+
 # Component vendors missing VendorLocations in the source catalog (from EQTraders / Allakhazam).
 # (vendor name lowercase, zone_short_name) -> (loc_y, loc_x, loc_z, note)
 VENDOR_LOCATION_FIXES = {
@@ -521,6 +533,20 @@ class Importer:
             if offer_key not in prices or (price > 0 and (prices[offer_key] == 0 or price < prices[offer_key])):
                 prices[offer_key] = price
             self.need_item(item_id, row["VendorItemName"])
+
+        extra_vendor_ids: dict[tuple[str, str], int] = {}
+        for name, short, full, loc_y, loc_x, loc_z, notes in EXTRA_VENDORS:
+            cur = self.out.execute(
+                "INSERT INTO vendors (name, zone_short_name, zone_full_name, loc_y, loc_x, loc_z, notes) "
+                "VALUES (?, ?, ?, ?, ?, ?, ?)",
+                (name, short, full, loc_y, loc_x, loc_z, notes),
+            )
+            extra_vendor_ids[(name.lower(), short)] = cur.lastrowid
+            vendor_ids[(name.lower(), -cur.lastrowid)] = cur.lastrowid  # Keeps the name out of the BOOK_VENDORS check.
+            self.stats["vendors"] += 1
+        for vname, zshort, item_id, item_name, price in EXTRA_VENDOR_OFFERS:
+            prices.setdefault((extra_vendor_ids[(vname, zshort)], item_id), price)
+            self.need_item(item_id, item_name)
 
         limited_keys: set[tuple[int, int]] = {
             (v, i) for (v, i) in prices if i in LIMITED_VENDOR_ITEMS

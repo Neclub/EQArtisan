@@ -113,6 +113,7 @@ private:
     void DrawKnownTable();
     void DrawFavoritesTable();
     void DrawRecentTable();
+    void DrawToolsTable();
     void DrawRecipeListTable(const char* tableId, const std::vector<const Recipe*>& recipes);
     void FavoriteToggle(int recipeId);
     void OpenGuide(int recipeId);
@@ -121,6 +122,9 @@ private:
     void DrawGuidePager(int page);
     void DrawGuideHeader(const CraftGuide& guide, bool inQueue);
     void DrawGuideStep(const CraftStep& step, int number, int count, const std::vector<CraftStep>& steps);
+    void DrawGuideTree(const CraftGuide& guide);
+    void DrawGuideTreeNode(const CraftStep& step, int amount, const std::map<int, const CraftStep*>& stepsById,
+                           int depth);
     void ShowInLookup(int itemId, const std::string& name);
     void DrawResults();
     void DrawShoppingTab();
@@ -193,6 +197,8 @@ private:
 
     int dataGeneration_ = 0;
     std::vector<RecipeRow> unknownRows_;
+    std::vector<ToolRow> toolRows_; // Rebuilt with unknownRows_.
+    bool toolsMissingOnly_ = false;
     std::string rowsKey_;
     int sortColumn_ = 1; // Trivial
     bool sortAscending_ = true;

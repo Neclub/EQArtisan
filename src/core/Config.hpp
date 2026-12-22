@@ -155,6 +155,7 @@ struct AppConfig {
     bool craftBookRecipes = false; // Off: recipes taught by a recipe book are scribed, not crafted.
     bool groupByContainer = false; // Queue and crafting guide ordered by station instead of by skill.
     SubCombineMode subCombineMode = SubCombineMode::Recursive; // On by default; can be turned off in Planning options.
+    bool guideTreeView = false; // Crafting guide shows a nested ingredient tree instead of numbered steps.
     int minTrivial = 0;
     int maxTrivial = 1000;
     std::string expansionFilter; // Empty means all expansions.
@@ -225,6 +226,7 @@ struct AppConfig {
         subCombineMode = j.value("recursiveSubCombines", subCombineMode == SubCombineMode::Recursive)
                              ? SubCombineMode::Recursive
                              : SubCombineMode::Direct;
+        guideTreeView = j.value("guideTreeView", guideTreeView);
         minTrivial = j.value("minTrivial", minTrivial);
         maxTrivial = j.value("maxTrivial", maxTrivial);
         expansionFilter = j.value("expansionFilter", expansionFilter);
@@ -339,6 +341,7 @@ struct AppConfig {
         j["craftBookRecipes"] = craftBookRecipes;
         j["groupByContainer"] = groupByContainer;
         j["recursiveSubCombines"] = subCombineMode == SubCombineMode::Recursive;
+        j["guideTreeView"] = guideTreeView;
         j["minTrivial"] = minTrivial;
         j["maxTrivial"] = maxTrivial;
         j["expansionFilter"] = expansionFilter;
