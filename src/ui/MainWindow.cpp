@@ -747,6 +747,50 @@ void MainWindow::DrawQuantityInput(const Recipe& recipe) {
     ImGui::PopID();
 }
 
+void MainWindow::MakeMax(const Recipe& recipe) {
+    const int yield = std::max(1, recipe.outputQuantity);
+    // Each run is a full trial plan, so keep the scan short; the Make box tops out at 100000 items.
+    const int maxRuns = std::min(1000, 100000 / yield);
+    const MakeCountReadout readout = engine_.CountInventoryRuns(recipe.id, cfg_, maxRuns, true);
+    if (!readout.hasData) {
+        SetStatus("No component list for " + recipe.name + ", so Max can't be worked out");
+        return;
+    }
+    if (readout.runsFromStock == 0) {
+        SetStatus("Max: you don't have the farmed materials for even one " + recipe.name + " (" +
+                  std::to_string(readout.missingDropped) + " to farm)");
+        return;
+    }
+    if (readout.capped) {
+        SetStatus("Max: nothing farmed limits " + recipe.name + " (everything can be bought), so the amount "
+                  "was left as is");
+        return;
+    }
+
+    const int items = readout.runsFromStock * yield;
+    if (const auto it = cfg_.craftQueue.find(recipe.id); it != cfg_.craftQueue.end()) {
+        it->second = items;
+    } else {
+        pendingMakeRecipe_ = recipe.id;
+        pendingMake_ = items;
+        QueueAdd(recipe.id);
+        guideOnQueue_ = true;
+    }
+    std::string message = "Max: " + std::to_string(items) + " x " + recipe.name + " (" +
+                          std::to_string(readout.runsFromStock) + " combine" +
+                          (readout.runsFromStock == 1 ? "" : "s") + ")";
+    if (readout.needsVendor) {
+        planSource_ = PlanSource::Queue;
+        if (!shoppingOpen_) {
+            shoppingSetOpen_ = 2;
+        }
+        shoppingOpen_ = true;
+        shoppingFocus_ = true;
+        message += "; vendor items are on the shopping list";
+    }
+    SetStatus(message);
+}
+
 bool MainWindow::InQueue(int recipeId) const {
     return Crafting() ? cfg_.craftQueue.count(recipeId) > 0 : cfg_.queuedRecipes.count(recipeId) > 0;
 }
@@ -3288,14 +3332,25 @@ void MainWindow::DrawGuidePager(int page) {
     const char* label = inQueue ? "Remove from queue" : "Add to queue";
     const float buttonWidth = ButtonWidth(label);
     if (Crafting()) {
-        // "Make [ n ] [-][+]  [Add to queue]", right-aligned as one group.
+        // "Make [ n ] [-][+] [Max]  [Add to queue]", right-aligned as one group.
         const float inputWidth = font * 6.0f;
-        const float makeWidth = ImGui::CalcTextSize("Make").x + style.ItemSpacing.x + inputWidth + style.ItemSpacing.x;
+        const float maxWidth = ButtonWidth("Max");
+        const float makeWidth = ImGui::CalcTextSize("Make").x + style.ItemSpacing.x + inputWidth + style.ItemSpacing.x +
+                                maxWidth + style.ItemSpacing.x;
         SameLineRightAligned(makeWidth + buttonWidth);
         ImGui::AlignTextToFramePadding();
         ImGui::TextDisabled("Make");
         SameLineIfFits(inputWidth);
         DrawQuantityInput(it->second);
+        SameLineIfFits(maxWidth);
+        ImGui::BeginDisabled(!it->second.HasComponentData());
+        if (ImGui::Button("Max")) {
+            MakeMax(it->second);
+        }
+        ImGui::EndDisabled();
+        ImGui::SetItemTooltip("Make as many as your farmed materials allow (sub-combines included).\n"
+                              "Vendor items are counted as bought; if any are needed, the shopping\n"
+                              "list opens. Adds the recipe to the queue.");
         SameLineIfFits(buttonWidth);
     } else {
         SameLineRightAligned(buttonWidth);

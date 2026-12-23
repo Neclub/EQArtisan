@@ -170,6 +170,9 @@ private:
     RecipeEngine::Quantities QueueQuantities() const;
     // Crafting mode: edit how many of a queued recipe's item to make.
     void DrawQuantityInput(const Recipe& recipe);
+    // Crafting Guide "Max": queue as many of the item as owned farmed materials allow (vendor
+    // items bought), and open the shopping list when something must be bought.
+    void MakeMax(const Recipe& recipe);
 
     std::filesystem::path appDir_;
     std::filesystem::path configPath_;

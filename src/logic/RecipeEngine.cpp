@@ -1603,7 +1603,8 @@ std::vector<int> RecipeEngine::SelectCraftableSet(int tradeskillId, const AppCon
     return picked;
 }
 
-MakeCountReadout RecipeEngine::CountInventoryRuns(int recipeId, const AppConfig& cfg, int maxRuns) const {
+MakeCountReadout RecipeEngine::CountInventoryRuns(int recipeId, const AppConfig& cfg, int maxRuns,
+                                                  bool allowVendorBuys) const {
     MakeCountReadout out;
     if (!catalog_ || maxRuns <= 0) {
         return out;
@@ -1619,12 +1620,27 @@ MakeCountReadout RecipeEngine::CountInventoryRuns(int recipeId, const AppConfig&
     runCfg.craftBookRecipes = true;
 
     Ledger ledger;
+    if (allowVendorBuys) {
+        runCfg.subCombineMode = SubCombineMode::Recursive;
+        if (cfg.batchReservation) {
+            for (const auto& [qid, items] : cfg.craftQueue) {
+                const auto q = catalog_->recipes.find(qid);
+                if (qid != recipeId && q != catalog_->recipes.end() && q->second.HasComponentData()) {
+                    PlanRecipe(q->second, CombinesFor(q->second, {{qid, items}}), runCfg, ledger);
+                }
+            }
+            ledger.missing.clear();
+            ledger.buy.clear();
+        }
+    }
+
     PlanRecipe(recipe, 1, runCfg, ledger);
-    if (!ledger.missing.empty() || !ledger.buy.empty()) {
+    if (!ledger.missing.empty() || (!allowVendorBuys && !ledger.buy.empty())) {
         out.missingDropped = static_cast<int>(ledger.missing.size());
         out.missingVendor = static_cast<int>(ledger.buy.size());
         return out;
     }
+    out.needsVendor = !ledger.buy.empty();
 
     int runs = 1;
     TrialJournal journal;
@@ -1632,9 +1648,10 @@ MakeCountReadout RecipeEngine::CountInventoryRuns(int recipeId, const AppConfig&
     while (runs < maxRuns) {
         journal.Reset();
         PlanRecipe(recipe, 1, runCfg, ledger);
-        if (journal.hadMissing || journal.hadBuy) {
+        if (journal.hadMissing || (!allowVendorBuys && journal.hadBuy)) {
             break;
         }
+        out.needsVendor = out.needsVendor || journal.hadBuy;
         ++runs;
     }
     out.runsFromStock = runs;

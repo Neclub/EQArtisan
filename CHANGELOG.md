@@ -8,6 +8,12 @@ version starts with `0.`, anything may change between releases.
 
 ## [Unreleased]
 
+## [0.3.5] - 2026-12-22
+
+### Added
+
+- Crafting Guide: a **Max** button next to the **Make** amount sets it to the most finished items your farmed materials allow (sub-combines included). Vendor items count as bought, so the farmed item you run out of first sets the limit (if it only covers 5, Max is 5). The recipe is added to the queue, and the Shopping List opens when vendor items are needed. Stock already reserved by other queued crafts is held back. When everything can be bought, nothing limits the amount, so it is left as is.
+
 ## [0.3.4] - 2026-12-22
 
 ### Added

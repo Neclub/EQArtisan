@@ -204,6 +204,7 @@ struct MakeCountReadout {
     int missingDropped = 0;
     int missingVendor = 0;
     bool hasData = false;
+    bool needsVendor = false; // Some vendor items must be bought (only when buys are allowed).
 };
 
 class RecipeEngine {
@@ -262,8 +263,11 @@ public:
     // (`allowVendorBuys == true`, respecting `cfg.pokOnly`). Pass `tradeskillId == 0`
     // to scan all available non-maxed tradeskills.
     std::vector<int> SelectCraftableSet(int tradeskillId, const AppConfig& cfg, bool allowVendorBuys) const;
-    // Simulate repeated combines from owned stock alone (up to `maxRuns`).
-    MakeCountReadout CountInventoryRuns(int recipeId, const AppConfig& cfg, int maxRuns = 1000) const;
+    // Simulate repeated combines from owned stock alone (up to `maxRuns`). With `allowVendorBuys`,
+    // vendor items are bought as needed, so only farmed/dropped items limit the count; sub-combines
+    // are always expanded and stock reserved by other queued crafts (`cfg.craftQueue`) is held back.
+    MakeCountReadout CountInventoryRuns(int recipeId, const AppConfig& cfg, int maxRuns = 1000,
+                                        bool allowVendorBuys = false) const;
     // Step-by-step crafting guides, one per recipe, in the given order. Sub-combines
     // are always expanded. With batch reservation on, owned items are shared out
     // across the recipes the same way BuildPlan does.
