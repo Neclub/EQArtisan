@@ -8,6 +8,12 @@ version starts with `0.`, anything may change between releases.
 
 ## [Unreleased]
 
+## [0.3.6] - 2026-12-22
+
+### Changed
+
+- Crafting Guide: the quantity in a step's header ("Make **12** x Item", "Final: make **12** x Item", "Enchant **12** x Item") is now gold while you still need to make it, and turns green once the EverQuest log shows the step's combines are all made.
+
 ## [0.3.5] - 2026-12-22
 
 ### Added

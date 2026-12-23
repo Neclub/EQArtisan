@@ -3548,26 +3548,41 @@ void MainWindow::DrawGuideStep(const CraftStep& step, int number, int count, con
         return 0;
     };
 
-    char label[320];
+    // The header text is split in three so the quantity can be drawn in its own colour:
+    // headPre + headNum + headPost. (headNum is empty when the step has no "make N" quantity.)
     const int made = step.combines * r.outputQuantity;
     const bool isEnchant = r.id < 0;
+    const std::string madeText = std::to_string(made);
+    std::string headPre;
+    std::string headNum;
+    std::string headPost;
     if (count == 1) {
         if (step.combines > 1) {
-            std::snprintf(label, sizeof(label), "Make %d x %s###step", made, r.name.c_str());
+            headPre = "Make ";
+            headNum = madeText;
+            headPost = " x " + r.name;
         } else {
-            std::snprintf(label, sizeof(label), "Combine %s###step", r.name.c_str());
+            headPre = "Combine " + r.name;
         }
     } else if (isFinal) {
         if (step.combines > 1) {
-            std::snprintf(label, sizeof(label), "Step %d  -  Final: make %d x %s###step", number, made, r.name.c_str());
+            headPre = "Step " + std::to_string(number) + "  -  Final: make ";
+            headNum = madeText;
+            headPost = " x " + r.name;
         } else {
-            std::snprintf(label, sizeof(label), "Step %d  -  Final combine: %s###step", number, r.name.c_str());
+            headPre = "Step " + std::to_string(number) + "  -  Final combine: " + r.name;
         }
     } else if (isEnchant) {
-        std::snprintf(label, sizeof(label), "Step %d  -  Enchant %d x %s###step", number, made, r.name.c_str());
+        headPre = "Step " + std::to_string(number) + "  -  Enchant ";
+        headNum = madeText;
+        headPost = " x " + r.name;
     } else {
-        std::snprintf(label, sizeof(label), "Step %d  -  Make %d x %s###step", number, made, r.name.c_str());
+        headPre = "Step " + std::to_string(number) + "  -  Make ";
+        headNum = madeText;
+        headPost = " x " + r.name;
     }
+    // The visible text is drawn by hand after the header, so the header itself only carries an ID.
+    const char* label = "###step";
     ImGui::PushID(r.id);
     if (isFinal) {
         ImGui::PushStyleColor(ImGuiCol_Header, ImVec4(kAccent.x, kAccent.y, kAccent.z, 0.35f));
@@ -3592,6 +3607,25 @@ void MainWindow::DrawGuideStep(const CraftStep& step, int number, int count, con
     const bool open = ImGui::CollapsingHeader(label, number == 1 ? ImGuiTreeNodeFlags_DefaultOpen : 0);
     if (isFinal) {
         ImGui::PopStyleColor();
+    }
+    {
+        // Draw the header text over the (empty) header. The quantity is gold while still to make, green once made.
+        const ImGuiStyle& style = ImGui::GetStyle();
+        const ImVec2 rectMin = ImGui::GetItemRectMin();
+        const ImVec2 rectMax = ImGui::GetItemRectMax();
+        ImVec2 pos(rectMin.x + ImGui::GetFontSize() + style.FramePadding.x * 3.0f, rectMin.y + style.FramePadding.y);
+        ImDrawList* dl = ImGui::GetWindowDrawList();
+        const ImU32 textCol = ImGui::GetColorU32(ImGuiCol_Text);
+        const ImU32 numCol = ImGui::GetColorU32(stepDone(step) ? kGreen : kGold);
+        dl->PushClipRect(rectMin, rectMax, true);
+        dl->AddText(pos, textCol, headPre.c_str());
+        pos.x += ImGui::CalcTextSize(headPre.c_str()).x;
+        if (!headNum.empty()) {
+            dl->AddText(pos, numCol, headNum.c_str());
+            pos.x += ImGui::CalcTextSize(headNum.c_str()).x;
+            dl->AddText(pos, textCol, headPost.c_str());
+        }
+        dl->PopClipRect();
     }
     if (!open) {
         ImGui::PopID();
