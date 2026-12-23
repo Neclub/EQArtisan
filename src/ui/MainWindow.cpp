@@ -8,6 +8,8 @@
 #include <fstream>
 #include <sstream>
 
+#define GLFW_INCLUDE_NONE
+#include <GLFW/glfw3.h>
 #include <imgui.h>
 #include <imgui_internal.h>
 
@@ -75,10 +77,47 @@ void HelpMarker(const char* text) {
 }
 
 // Puts the next item on the current line, pushed against the right edge.
+// When the line has no room left for it, the item starts a new line instead.
 void SameLineRightAligned(float itemWidth) {
     const float lineEnd = ImGui::GetItemRectMax().x - ImGui::GetWindowPos().x + ImGui::GetStyle().ItemSpacing.x;
     const float right = ImGui::GetCursorPosX() + ImGui::GetContentRegionAvail().x - itemWidth;
-    ImGui::SameLine(std::max(lineEnd, right));
+    if (right >= lineEnd) {
+        ImGui::SameLine(right);
+    }
+}
+
+// Keeps the next item on the current line when `width` still fits there, otherwise
+// lets it start a new line, so rows of buttons, pills and text wrap in narrow windows.
+void SameLineIfFits(float width, float spacing = -1.0f) {
+    const float right = ImGui::GetCursorScreenPos().x + ImGui::GetContentRegionAvail().x;
+    const float gap = spacing < 0.0f ? ImGui::GetStyle().ItemSpacing.x : spacing;
+    if (ImGui::GetItemRectMax().x + gap + width <= right) {
+        ImGui::SameLine(0.0f, gap);
+    }
+}
+
+// SameLineIfFits for wrapping text: it stays on the line while a short run of it fits.
+void SameLineForText(const char* text, float spacing = -1.0f) {
+    SameLineIfFits(std::min(ImGui::CalcTextSize(text).x, ImGui::GetFontSize() * 8.0f), spacing);
+}
+
+float ButtonWidth(const char* label) {
+    return ImGui::CalcTextSize(label, nullptr, true).x + ImGui::GetStyle().FramePadding.x * 2.0f;
+}
+
+float PillWidth(const char* text) {
+    return ImGui::CalcTextSize(text).x + ImGui::GetFontSize();
+}
+
+// Selectable whose text wraps at the right edge of the column or window instead of being cut off.
+bool WrappedSelectable(const char* id, const char* text, const ImVec4& color) {
+    const float wrapWidth = std::max(ImGui::GetContentRegionAvail().x, ImGui::GetFontSize());
+    const ImVec2 size = ImGui::CalcTextSize(text, nullptr, false, wrapWidth);
+    const ImVec2 pos = ImGui::GetCursorScreenPos();
+    const bool clicked = ImGui::Selectable(id, false, ImGuiSelectableFlags_AllowOverlap, size);
+    ImGui::GetWindowDrawList()->AddText(ImGui::GetFont(), ImGui::GetFontSize(), pos, ImGui::GetColorU32(color), text,
+                                        nullptr, wrapWidth);
+    return clicked;
 }
 
 // Checkbox with its explanation on the line below, for option popups.
@@ -1245,16 +1284,16 @@ void MainWindow::DrawToolbar() {
     ImGui::SameLine(0.0f, ImGui::GetFontSize() * 1.5f);
 
     ImGui::PushStyleVar(ImGuiStyleVar_ItemSpacing, ImVec2(2.0f, style.ItemSpacing.y));
-    if (ui::ToggleButton("AP mode", !Crafting())) {
-        cfg_.appMode = AppMode::Prize;
-    }
-    ImGui::SetItemTooltip("Artisan's Prize: find recipes you haven't made yet and learn them for skill points.");
-    ImGui::SameLine();
     if (ui::ToggleButton("Crafting mode", Crafting())) {
         cfg_.appMode = AppMode::Crafting;
     }
     ImGui::SetItemTooltip("General crafting: pick any recipe, known or not, set how many to make, and get the\n"
                           "shopping list and crafting guide for that amount. Each mode keeps its own queue.");
+    ImGui::SameLine();
+    if (ui::ToggleButton("AP mode", !Crafting())) {
+        cfg_.appMode = AppMode::Prize;
+    }
+    ImGui::SetItemTooltip("Artisan's Prize: find recipes you haven't made yet and learn them for skill points.");
     ImGui::PopStyleVar();
     ImGui::SameLine(0.0f, ImGui::GetFontSize() * 1.5f);
 
@@ -2151,7 +2190,7 @@ void MainWindow::DrawRecipeLinks(const Recipe& recipe, bool withItemLink) {
     }
     if (recipe.zamRecipeId > 0) {
         if (any) {
-            ImGui::SameLine();
+            SameLineIfFits(ImGui::CalcTextSize("ZAM").x);
         }
         std::snprintf(url, sizeof(url), "https://everquest.allakhazam.com/db/recipe.html?recipe=%d",
                       recipe.zamRecipeId);
@@ -2162,7 +2201,7 @@ void MainWindow::DrawRecipeLinks(const Recipe& recipe, bool withItemLink) {
     // catalog placeholders are far above that and have no page.
     if (withItemLink && recipe.outputItemId > 0 && recipe.outputItemId < 400000) {
         if (any) {
-            ImGui::SameLine();
+            SameLineIfFits(ImGui::CalcTextSize("EQResource").x);
         }
         std::snprintf(url, sizeof(url), "https://items.eqresource.com/items.php?id=%d", recipe.outputItemId);
         ImGui::TextLinkOpenURL("EQResource", url);
@@ -3009,7 +3048,8 @@ void MainWindow::DrawCraftGuide() {
     const float font = ImGui::GetFontSize();
     ImGui::SetNextWindowPos(ImGui::GetMainViewport()->GetCenter(), ImGuiCond_FirstUseEver, ImVec2(0.5f, 0.5f));
     ImGui::SetNextWindowSize(ImVec2(font * 54.0f, font * 40.0f), ImGuiCond_FirstUseEver);
-    ImGui::SetNextWindowSizeConstraints(ImVec2(font * 36.0f, font * 20.0f), ImVec2(FLT_MAX, FLT_MAX));
+    // Narrow enough to sit in a strip beside the game; everything inside wraps to fit.
+    ImGui::SetNextWindowSizeConstraints(ImVec2(font * 16.0f, font * 10.0f), ImVec2(FLT_MAX, FLT_MAX));
     if (guideFocus_) {
         ImGui::SetNextWindowFocus();
         guideFocus_ = false;
@@ -3018,6 +3058,11 @@ void MainWindow::DrawCraftGuide() {
     ImGuiWindowClass windowClass;
     windowClass.ViewportFlagsOverrideSet = ImGuiViewportFlags_NoAutoMerge;
     windowClass.ViewportFlagsOverrideClear = ImGuiViewportFlags_NoDecoration | ImGuiViewportFlags_NoTaskBarIcon;
+    if (cfg_.guideOnTop) {
+        windowClass.ViewportFlagsOverrideSet |= ImGuiViewportFlags_TopMost;
+    } else {
+        windowClass.ViewportFlagsOverrideClear |= ImGuiViewportFlags_TopMost;
+    }
     ImGui::SetNextWindowClass(&windowClass);
     ImGui::PushStyleVar(ImGuiStyleVar_WindowRounding, 0.0f);
     ImGui::PushStyleVar(ImGuiStyleVar_WindowBorderSize, 0.0f);
@@ -3031,11 +3076,44 @@ void MainWindow::DrawCraftGuide() {
     if (ImGui::IsWindowFocused(ImGuiFocusedFlags_RootAndChildWindows) && ImGui::IsKeyPressed(ImGuiKey_Escape, false)) {
         guideOpen_ = false;
     }
+    ApplyGuideOnTop(ImGui::GetCurrentWindow());
 
     DrawGuidePager(page);
     ImGui::Separator();
     ImGui::Spacing();
+    // The pager stays put; the recipe below scrolls as one piece, so a small window still reaches the steps.
+    if (ImGui::BeginChild("guideBody", ImVec2(0.0f, 0.0f))) {
+        ImGui::PushTextWrapPos(0.0f);
+        DrawGuideBody(guide);
+        ImGui::PopTextWrapPos();
+    }
+    ImGui::EndChild();
+    ImGui::End();
+}
 
+void MainWindow::ApplyGuideOnTop(ImGuiWindow* guideWindow) {
+    // The GLFW backend only reads ImGuiViewportFlags_TopMost when it creates an OS window,
+    // so turning the option on or off while the guide is open is applied here directly.
+    auto setOnTop = [](ImGuiViewport* viewport, bool onTop) {
+        auto* window = static_cast<GLFWwindow*>(viewport->PlatformHandle);
+        if (window && viewport != ImGui::GetMainViewport() &&
+            (glfwGetWindowAttrib(window, GLFW_FLOATING) != 0) != onTop) {
+            glfwSetWindowAttrib(window, GLFW_FLOATING, onTop ? GLFW_TRUE : GLFW_FALSE);
+        }
+    };
+    setOnTop(guideWindow->Viewport, cfg_.guideOnTop);
+    // Dropdowns that spill out of the guide get OS windows of their own; without this they
+    // would open behind it. Tooltips are already kept on top by Dear ImGui.
+    for (ImGuiViewport* viewport : ImGui::GetPlatformIO().Viewports) {
+        const ImGuiWindow* owner = static_cast<ImGuiViewportP*>(viewport)->Window;
+        if (owner && owner != guideWindow && owner->RootWindowPopupTree == guideWindow &&
+            !(owner->Flags & ImGuiWindowFlags_Tooltip)) {
+            setOnTop(viewport, cfg_.guideOnTop);
+        }
+    }
+}
+
+void MainWindow::DrawGuideBody(const CraftGuide* guide) {
     if (!guide) {
         const char* empty = "Every queued recipe is learned or comes from a recipe book. Nothing to craft.";
         if (QueueSize() == 0) {
@@ -3043,7 +3121,6 @@ void MainWindow::DrawCraftGuide() {
                                : "Your queue is empty. Tick recipes in the Unknown list or use +1 Skill Point.";
         }
         ImGui::TextDisabled("%s", empty);
-        ImGui::End();
         return;
     }
     const Recipe& r = *guide->recipe;
@@ -3059,12 +3136,10 @@ void MainWindow::DrawCraftGuide() {
             selectedRecipe_ = host->second;
             guideOnQueue_ = true;
         }
-        ImGui::End();
         return;
     }
     if (!Crafting() && engine_.IsKnown(r.id)) {
         ImGui::TextColored(kGreen, "You already know this recipe, so there is nothing to craft.");
-        ImGui::End();
         return;
     }
     if (guide->status == Craftability::ScribeBook) {
@@ -3072,18 +3147,16 @@ void MainWindow::DrawCraftGuide() {
         std::replace(book.begin(), book.end(), '_', ' ');
         ImGui::TextColored(kCyan, "Learned by scribing %s - no crafting needed.", book.c_str());
         ImGui::TextDisabled("Turn on 'Craft book recipes' in Planning options to craft it anyway.");
-        ImGui::End();
         return;
     }
     if (guide->status == Craftability::NoData) {
         ImGui::TextColored(kGrey, "The catalog has no component list for this recipe yet.");
-        ImGui::End();
         return;
     }
     if (guide->steps.size() > 1 && cfg_.subCombineMode == SubCombineMode::Direct) {
         ImGui::AlignTextToFramePadding();
         ImGui::TextColored(kYellow, "The shopping list leaves sub-combine ingredients out.");
-        ImGui::SameLine();
+        SameLineIfFits(ButtonWidth("Include them"));
         if (ImGui::SmallButton("Include them")) {
             cfg_.subCombineMode = SubCombineMode::Recursive;
         }
@@ -3095,7 +3168,6 @@ void MainWindow::DrawCraftGuide() {
         ImGui::PushID(r.id);
         DrawGuideTree(*guide);
         ImGui::PopID();
-        ImGui::End();
         return;
     }
 
@@ -3104,15 +3176,10 @@ void MainWindow::DrawCraftGuide() {
                   guide->steps.size() == 1 ? "" : "s");
     ImGui::SeparatorText(heading);
     ImGui::PushID(r.id);
-    if (ImGui::BeginChild("steps", ImVec2(0.0f, 0.0f))) {
-        for (size_t i = 0; i < guide->steps.size(); ++i) {
-            DrawGuideStep(guide->steps[i], static_cast<int>(i) + 1, static_cast<int>(guide->steps.size()),
-                          guide->steps);
-        }
+    for (size_t i = 0; i < guide->steps.size(); ++i) {
+        DrawGuideStep(guide->steps[i], static_cast<int>(i) + 1, static_cast<int>(guide->steps.size()), guide->steps);
     }
-    ImGui::EndChild();
     ImGui::PopID();
-    ImGui::End();
 }
 
 void MainWindow::DrawGuidePager(int page) {
@@ -3131,14 +3198,20 @@ void MainWindow::DrawGuidePager(int page) {
         go(page - 1);
     }
     ImGui::EndDisabled();
-    ImGui::SameLine();
+    char position[48];
+    if (page >= 0) {
+        std::snprintf(position, sizeof(position), "Recipe %d of %d", page + 1, count);
+    } else {
+        std::snprintf(position, sizeof(position), "%s", count > 0 ? "Not in the queue" : "Queue is empty");
+    }
+    SameLineIfFits(ImGui::CalcTextSize(position).x);
     ImGui::AlignTextToFramePadding();
     if (page >= 0) {
-        ImGui::Text("Recipe %d of %d", page + 1, count);
+        ImGui::TextUnformatted(position);
     } else {
-        ImGui::TextDisabled("%s", count > 0 ? "Not in the queue" : "Queue is empty");
+        ImGui::TextDisabled("%s", position);
     }
-    ImGui::SameLine();
+    SameLineIfFits(ButtonWidth("Next  >"));
     ImGui::BeginDisabled(!canNext);
     if (ImGui::Button("Next  >")) {
         go(page < 0 ? 0 : page + 1);
@@ -3152,8 +3225,9 @@ void MainWindow::DrawGuidePager(int page) {
         }
     }
 
-    ImGui::SameLine(0.0f, ImGui::GetFontSize());
-    ImGui::SetNextItemWidth(ImGui::GetFontSize() * 16.0f);
+    const float font = ImGui::GetFontSize();
+    SameLineIfFits(font * 10.0f, font);
+    ImGui::SetNextItemWidth(std::min(font * 16.0f, ImGui::GetContentRegionAvail().x));
     const char* jumpPreview = page >= 0 ? pages[static_cast<size_t>(page)].recipe->name.c_str() : "Jump to...";
     if (ImGui::BeginCombo("##jump", jumpPreview, ImGuiComboFlags_HeightLarge)) {
         for (int i = 0; i < count; ++i) {
@@ -3174,14 +3248,16 @@ void MainWindow::DrawGuidePager(int page) {
         ImGui::EndCombo();
     }
     if (!guides_.bookRecipes.empty()) {
-        ImGui::SameLine();
-        ui::Pill((std::to_string(guides_.bookRecipes.size()) + " from books").c_str(), kCyan);
+        const std::string pill = std::to_string(guides_.bookRecipes.size()) + " from books";
+        SameLineIfFits(PillWidth(pill.c_str()));
+        ui::Pill(pill.c_str(), kCyan);
         ImGui::SetItemTooltip("Queued recipes taught by a recipe book are scribed, not crafted, so they get no "
                               "page here. See the Books tab in Results.");
     }
     if (!guides_.learnedInSteps.empty()) {
-        ImGui::SameLine();
-        ui::Pill((std::to_string(guides_.learnedInSteps.size()) + " inside other recipes").c_str(), kCyan);
+        const std::string pill = std::to_string(guides_.learnedInSteps.size()) + " inside other recipes";
+        SameLineIfFits(PillWidth(pill.c_str()));
+        ui::Pill(pill.c_str(), kCyan);
         if (ImGui::BeginItemTooltip()) {
             ImGui::TextUnformatted("These queued recipes are sub-combines of other queued recipes.\n"
                                    "You learn them while working through those pages:");
@@ -3192,6 +3268,12 @@ void MainWindow::DrawGuidePager(int page) {
             ImGui::EndTooltip();
         }
     }
+
+    const ImGuiStyle& style = ImGui::GetStyle();
+    SameLineIfFits(ImGui::GetFrameHeight() + style.ItemInnerSpacing.x + ImGui::CalcTextSize("Keep on top").x, font);
+    ImGui::Checkbox("Keep on top", &cfg_.guideOnTop);
+    ImGui::SetItemTooltip("Keep this window above every other window, so it can stay over the game.\n"
+                          "Make it narrow to leave room to play. Works with EverQuest in windowed mode.");
 
     // Queue action, right-aligned.
     const auto it = catalog_.recipes.find(selectedRecipe_);
@@ -3204,18 +3286,17 @@ void MainWindow::DrawGuidePager(int page) {
         return;
     }
     const char* label = inQueue ? "Remove from queue" : "Add to queue";
-    const ImGuiStyle& style = ImGui::GetStyle();
-    const float buttonWidth = ImGui::CalcTextSize(label).x + style.FramePadding.x * 2.0f;
+    const float buttonWidth = ButtonWidth(label);
     if (Crafting()) {
         // "Make [ n ] [-][+]  [Add to queue]", right-aligned as one group.
-        const float makeWidth = ImGui::CalcTextSize("Make").x + style.ItemSpacing.x + ImGui::GetFontSize() * 6.0f +
-                                style.ItemSpacing.x;
+        const float inputWidth = font * 6.0f;
+        const float makeWidth = ImGui::CalcTextSize("Make").x + style.ItemSpacing.x + inputWidth + style.ItemSpacing.x;
         SameLineRightAligned(makeWidth + buttonWidth);
         ImGui::AlignTextToFramePadding();
         ImGui::TextDisabled("Make");
-        ImGui::SameLine();
+        SameLineIfFits(inputWidth);
         DrawQuantityInput(it->second);
-        ImGui::SameLine();
+        SameLineIfFits(buttonWidth);
     } else {
         SameLineRightAligned(buttonWidth);
     }
@@ -3253,23 +3334,24 @@ void MainWindow::DrawGuideHeader(const CraftGuide& guide, bool inQueue) {
         ui::Pill(CraftabilityLabel(guide.status), StatusColor(guide.status));
     }
     if (!inQueue && !known) {
-        ImGui::SameLine();
+        SameLineIfFits(PillWidth("Not queued"));
         ui::Pill("Not queued", kGrey);
     }
     if (r.isBugged) {
-        ImGui::SameLine();
+        SameLineIfFits(PillWidth("Bugged"));
         ui::Pill("Bugged", kOrange);
     }
-    ImGui::SameLine(0.0f, ImGui::GetFontSize());
+    SameLineIfFits(ImGui::CalcTextSize("EQTC ZAM EQResource").x, ImGui::GetFontSize());
     DrawRecipeLinks(r, true);
     ImGui::Spacing();
 
     // The containers are what you need to have on hand, so make them stand out.
+    const char* container = r.container.empty() ? "-" : r.container.c_str();
     ImGui::AlignTextToFramePadding();
     ImGui::TextDisabled("Container");
-    ImGui::SameLine();
+    SameLineForText(container);
     ui::PushBold(1.15f);
-    ImGui::TextColored(kGold, "%s", r.container.empty() ? "-" : r.container.c_str());
+    ImGui::TextColored(kGold, "%s", container);
     ui::PopBold();
     std::vector<std::string> others;
     for (const CraftStep& step : guide.steps) {
@@ -3280,41 +3362,42 @@ void MainWindow::DrawGuideHeader(const CraftGuide& guide, bool inQueue) {
     }
     if (!others.empty()) {
         std::string list;
-        for (const auto& c : others) {
-            list += (list.empty() ? "" : ", ") + c;
-        }
-        ImGui::SameLine();
-        ImGui::TextColored(kGold, "+ %s", list.c_str());
+        list = "+ " + list;
+        SameLineForText(list.c_str());
+        ImGui::TextColored(kGold, "%s", list.c_str());
         ImGui::SetItemTooltip("Sub-combines in this guide use these containers too.");
     }
-    ImGui::SameLine(0.0f, gap);
-    ImGui::TextDisabled("Yield");
-    ImGui::SameLine();
-    ImGui::Text("%d", r.outputQuantity);
+
+    // "Label value" pairs that stay together and move to the next line as a unit.
+    auto stat = [&](const char* label, const std::string& value, const ImVec4& color, bool newLine) {
+        const ImGuiStyle& style = ImGui::GetStyle();
+        if (!newLine) {
+            SameLineIfFits(ImGui::CalcTextSize(label).x + style.ItemSpacing.x + ImGui::CalcTextSize(value.c_str()).x,
+                           gap);
+        }
+        ImGui::TextDisabled("%s", label);
+        ImGui::SameLine();
+        ImGui::TextColored(color, "%s", value.c_str());
+    };
+    const ImVec4 textColor = ImGui::GetStyleColorVec4(ImGuiCol_Text);
+    stat("Yield", std::to_string(r.outputQuantity), textColor, false);
 
     if (!guide.steps.empty()) {
         int combines = 0;
         for (const CraftStep& step : guide.steps) {
             combines += step.combines;
         }
-        ImGui::TextDisabled("Combines");
-        ImGui::SameLine();
-        ImGui::Text("%d", combines);
-        ImGui::SameLine(0.0f, gap);
-        ImGui::TextDisabled("To buy");
-        ImGui::SameLine();
+        stat("Combines", std::to_string(combines), textColor, true);
         if (guide.buyCostCp > 0) {
-            ImGui::TextColored(kGold, "%s", FormatCopper(guide.buyCostCp).c_str());
+            stat("To buy", FormatCopper(guide.buyCostCp), kGold, false);
         } else {
-            ImGui::TextColored(kGreen, "nothing");
+            stat("To buy", "nothing", kGreen, false);
         }
-        ImGui::SameLine(0.0f, gap);
-        ImGui::TextDisabled("To farm");
-        ImGui::SameLine();
         if (guide.itemsToFarm > 0) {
-            ImGui::TextColored(kOrange, "%d item%s", guide.itemsToFarm, guide.itemsToFarm == 1 ? "" : "s");
+            stat("To farm", std::to_string(guide.itemsToFarm) + (guide.itemsToFarm == 1 ? " item" : " items"),
+                 kOrange, false);
         } else {
-            ImGui::TextColored(kGreen, "nothing");
+            stat("To farm", "nothing", kGreen, false);
         }
     }
 
@@ -3327,7 +3410,7 @@ void MainWindow::DrawGuideHeader(const CraftGuide& guide, bool inQueue) {
         if (makeReadout_.hasData) {
             if (makeReadout_.runsFromStock > 0) {
                 ImGui::TextDisabled("From inventory");
-                ImGui::SameLine();
+                SameLineIfFits(ImGui::GetFontSize() * 8.0f);
                 const int runs = makeReadout_.runsFromStock;
                 if (r.outputQuantity > 1) {
                     ImGui::TextColored(kGreen, "You can make this %d%s time%s from inventory (%d%s items)", runs,
@@ -3339,7 +3422,7 @@ void MainWindow::DrawGuideHeader(const CraftGuide& guide, bool inQueue) {
                 }
             } else {
                 ImGui::TextDisabled("Missing for one combine");
-                ImGui::SameLine();
+                SameLineIfFits(ImGui::GetFontSize() * 6.0f);
                 std::string parts;
                 if (makeReadout_.missingDropped > 0) {
                     parts += std::to_string(makeReadout_.missingDropped) + " dropped";
@@ -3358,7 +3441,7 @@ void MainWindow::DrawGuideHeader(const CraftGuide& guide, bool inQueue) {
 
     auto detail = [](const char* label, const std::string& value, const ImVec4* color) {
         ImGui::TextDisabled("%s", label);
-        ImGui::SameLine();
+        SameLineForText(value.c_str());
         ImGui::PushTextWrapPos(0.0f);
         if (color) {
             ImGui::TextColored(*color, "%s", value.c_str());
@@ -3391,7 +3474,7 @@ void MainWindow::DrawGuideHeader(const CraftGuide& guide, bool inQueue) {
         cfg_.guideTreeView = false;
     }
     ImGui::SetItemTooltip("Numbered steps in crafting order, with a shopping table for each.");
-    ImGui::SameLine();
+    SameLineIfFits(ImGui::GetFrameHeight() + ImGui::GetStyle().ItemInnerSpacing.x + ImGui::CalcTextSize("Tree").x);
     if (ImGui::RadioButton("Tree", cfg_.guideTreeView)) {
         cfg_.guideTreeView = true;
     }
@@ -3462,34 +3545,39 @@ void MainWindow::DrawGuideStep(const CraftStep& step, int number, int count, con
 
     const Tradeskill* skill = catalog_.FindTradeskill(r.tradeskillId);
     ImGui::TextColored(kGold, "%s", r.container.empty() ? "No container listed" : r.container.c_str());
-    ImGui::SameLine();
+    char info[256];
     if (isEnchant) {
-        ImGui::TextDisabled("|  Enchant  |  %d cast%s, yields %d each", step.combines, step.combines == 1 ? "" : "s",
-                            r.outputQuantity);
+        std::snprintf(info, sizeof(info), "|  Enchant  |  %d cast%s, yields %d each", step.combines,
+                      step.combines == 1 ? "" : "s", r.outputQuantity);
     } else {
-        ImGui::TextDisabled("|  %s  |  Trivial %s  |  %d combine%s, yields %d each",
-                            skill ? skill->name.c_str() : "", TrivialText(r.trivial).c_str(), step.combines,
-                            step.combines == 1 ? "" : "s", r.outputQuantity);
+        std::snprintf(info, sizeof(info), "|  %s  |  Trivial %s  |  %d combine%s, yields %d each",
+                      skill ? skill->name.c_str() : "", TrivialText(r.trivial).c_str(), step.combines,
+                      step.combines == 1 ? "" : "s", r.outputQuantity);
     }
+    SameLineForText(info);
+    ImGui::TextDisabled("%s", info);
     if (const int done = MadeThisSession(r); done > 0) {
-        ImGui::SameLine();
         const bool finished = done >= step.combines;
-        ui::Pill((std::to_string(std::min(done, step.combines)) + " / " + std::to_string(step.combines) + " made").c_str(),
-                 finished ? kGreen : kCyan);
+        const std::string progress =
+            std::to_string(std::min(done, step.combines)) + " / " + std::to_string(step.combines) + " made";
+        SameLineIfFits(PillWidth(progress.c_str()));
+        ui::Pill(progress.c_str(), finished ? kGreen : kCyan);
         ImGui::SetItemTooltip("Successful combines of this item seen in the EverQuest log this session (%d in total).",
                               done);
     }
     if (!isFinal) {
-        ImGui::SameLine();
         if (isEnchant) {
+            SameLineIfFits(PillWidth("Enchant spell"));
             ui::Pill("Enchant spell", kCyan);
             ImGui::SetItemTooltip("Caster enchantment step (does not count toward tradeskill 350).");
         } else {
             const bool known = engine_.IsKnown(r.id);
             if (!Crafting() && InQueue(r.id) && !known) {
+                SameLineIfFits(PillWidth("In your queue"));
                 ui::Pill("In your queue", kGreen);
                 ImGui::SetItemTooltip("Making it here learns it, so it has no page of its own.");
             } else {
+                SameLineIfFits(PillWidth(known ? "Learned" : "Not learned"));
                 ui::Pill(known ? "Learned" : "Not learned", known ? kGreen : kCyan);
                 if (!known) {
                     ImGui::SetItemTooltip("A successful combine also teaches you this sub-combine.");
@@ -3506,12 +3594,13 @@ void MainWindow::DrawGuideStep(const CraftStep& step, int number, int count, con
             }
         }
         if (!feeds.empty()) {
-            ImGui::SameLine();
-            ImGui::TextDisabled("-> used in step %s", feeds.c_str());
+            feeds = "-> used in step " + feeds;
+            SameLineForText(feeds.c_str());
+            ImGui::TextDisabled("%s", feeds.c_str());
         }
     }
     if (!isEnchant) {
-        ImGui::SameLine(0.0f, ImGui::GetFontSize());
+        SameLineIfFits(ImGui::CalcTextSize("EQTC ZAM EQResource").x, ImGui::GetFontSize());
         DrawRecipeLinks(r, true);
     }
 
@@ -3539,8 +3628,8 @@ void MainWindow::DrawGuideStep(const CraftStep& step, int number, int count, con
             }
             ImGui::AlignTextToFramePadding();
             ImGui::TextDisabled("Sub-recipe");
-            ImGui::SameLine();
-            ImGui::SetNextItemWidth(ImGui::GetFontSize() * 26.0f);
+            SameLineIfFits(ImGui::GetFontSize() * 12.0f);
+            ImGui::SetNextItemWidth(std::min(ImGui::GetFontSize() * 26.0f, ImGui::GetContentRegionAvail().x));
             if (ImGui::BeginCombo("##altSubRecipe", preview.c_str())) {
                 if (ImGui::Selectable("Auto (fewest missing, lowest vendor cost)", pinnedId == 0)) {
                     cfg_.preferredSubRecipes.erase(r.outputItemId);
@@ -3576,12 +3665,12 @@ void MainWindow::DrawGuideStep(const CraftStep& step, int number, int count, con
             ImGui::TableNextRow();
 
             ImGui::TableNextColumn();
-            if (ImGui::Selectable(comp.itemName.c_str(), false, ImGuiSelectableFlags_AllowOverlap)) {
+            if (WrappedSelectable("##item", comp.itemName.c_str(), ImGui::GetStyleColorVec4(ImGuiCol_Text))) {
                 ShowInLookup(comp.itemId, comp.itemName);
             }
             ImGui::SetItemTooltip("Click to see other recipes that use %s", comp.itemName.c_str());
             if (comp.isReturned) {
-                ImGui::SameLine();
+                SameLineIfFits(PillWidth("tool"));
                 ui::Pill("tool", kGrey);
                 ImGui::SetItemTooltip("Returned after the combine, so one is enough.");
             }
@@ -3643,15 +3732,12 @@ void MainWindow::DrawGuideStep(const CraftStep& step, int number, int count, con
                     std::snprintf(buyText, sizeof(buyText), "Buy %lld - %s - %s (%s)", part.toBuy,
                                   costText.c_str(), v->second.name.c_str(), v->second.zoneShortName.c_str());
                     ImGui::PushID(static_cast<int>(comp.itemId));
-                    ImGui::PushStyleColor(ImGuiCol_Text, kYellow);
-                    if (ImGui::Selectable(buyText, false, ImGuiSelectableFlags_None, ImGui::CalcTextSize(buyText)) &&
-                        v->second.hasLoc) {
+                    if (WrappedSelectable("##buy", buyText, kYellow) && v->second.hasLoc) {
                         char loc[96];
                         std::snprintf(loc, sizeof(loc), "%.0f, %.0f, %.0f", v->second.locY, v->second.locX,
                                       v->second.locZ);
                         CopyWaypoint(loc, v->second.name);
                     }
-                    ImGui::PopStyleColor();
                     ImGui::PopID();
                     if (ImGui::BeginItemTooltip()) {
                         if (offer->isFree) {
@@ -3682,7 +3768,7 @@ void MainWindow::DrawGuideStep(const CraftStep& step, int number, int count, con
                         ImGui::EndTooltip();
                     }
                     if (offer->isLimited) {
-                        ImGui::SameLine();
+                        SameLineIfFits(PillWidth("limited"));
                         ui::Pill("limited", kOrange);
                         ImGui::SetItemTooltip("Vendor starts with a limited stock per server/zone reset.");
                     }
@@ -3711,7 +3797,7 @@ void MainWindow::DrawGuideStep(const CraftStep& step, int number, int count, con
                 if (item && !item->farmMob.empty()) {
                     ImGui::SetItemTooltip("%s: %s", MobTooltipLabel(item->farmAction), item->farmMob.c_str());
                 }
-                ImGui::SameLine();
+                SameLineIfFits(ImGui::CalcTextSize("ZAM").x);
                 DrawZamItemLink(comp.itemName, comp.itemId, item ? item->zamItemId : 0);
             }
             ImGui::PopID();
@@ -3731,9 +3817,11 @@ void MainWindow::DrawGuideTree(const CraftGuide& guide) {
         stepsById[step.recipe->id] = &step;
     }
     ImGui::TextDisabled("Amounts are per combine. Hover an ingredient for totals, click it to look it up.");
-    if (ImGui::BeginChild("tree", ImVec2(0.0f, 0.0f), ImGuiChildFlags_Borders)) {
+    if (ImGui::BeginChild("tree", ImVec2(0.0f, 0.0f), ImGuiChildFlags_Borders | ImGuiChildFlags_AutoResizeY)) {
+        ImGui::PushTextWrapPos(0.0f);
         const CraftStep& root = guide.steps.back();
         DrawGuideTreeNode(root, root.combines * root.recipe->outputQuantity, stepsById, 0);
+        ImGui::PopTextWrapPos();
     }
     ImGui::EndChild();
 }
@@ -3754,7 +3842,7 @@ void MainWindow::DrawGuideTreeNode(const CraftStep& step, int amount,
                                             ImGuiTreeNodeFlags_SpanLabelWidth,
                                         "%dx %s", amount, r.name.c_str());
     ImGui::SetItemTooltip("%d combine%s in total", step.combines, step.combines == 1 ? "" : "s");
-    ImGui::SameLine();
+    SameLineForText(recipeTag.c_str());
     ImGui::TextColored(kGold, "%s", recipeTag.c_str());
     if (!open) {
         return;
@@ -3804,11 +3892,12 @@ void MainWindow::DrawGuideTreeNode(const CraftStep& step, int amount,
             add(item && !item->farmAction.empty() ? item->farmAction : "Find", kOrange);
         }
         if (!tag.empty()) {
-            ImGui::SameLine();
-            ImGui::TextColored(color, "%s)", tag.c_str());
+            tag += ')';
+            SameLineForText(tag.c_str());
+            ImGui::TextColored(color, "%s", tag.c_str());
         }
         if (comp.isReturned) {
-            ImGui::SameLine();
+            SameLineIfFits(PillWidth("tool"));
             ui::Pill("tool", kGrey);
             ImGui::SetItemTooltip("Returned after the combine, so one is enough.");
         }

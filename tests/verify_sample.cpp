@@ -286,6 +286,7 @@ int main(int argc, char** argv) {
     engine.SetCatalog(&catalog);
     engine.SetCharacter(&state);
     eq::AppConfig cfg;
+    cfg.appMode = eq::AppMode::Prize; // The checks below cover AP mode; Crafting mode is the app's default.
 
     std::printf("\nProgress for %s:\n", character.c_str());
     for (const auto& skill : catalog.tradeskills) {
@@ -753,6 +754,7 @@ int main(int argc, char** argv) {
         eq::RecipeEngine smallEngine;
         smallEngine.SetCatalog(&small);
         eq::AppConfig deepCfg;
+        deepCfg.appMode = eq::AppMode::Prize;
         deepCfg.subCombineMode = eq::SubCombineMode::Recursive;
         const eq::Plan shared = smallEngine.BuildPlan({20, 21}, deepCfg);
         Check(shared.subCombines.size() == 1 && shared.subCombines[0].combines == 1 && shared.missing.size() == 1 &&
@@ -1072,6 +1074,7 @@ int main(int argc, char** argv) {
         eq::RecipeEngine altEngine;
         altEngine.SetCatalog(&altCat);
         eq::AppConfig altCfg;
+        altCfg.appMode = eq::AppMode::Prize;
         const eq::Plan autoPlan = altEngine.BuildPlan({300}, altCfg);
         Check(autoPlan.missing.empty() && autoPlan.totalCostCp == 50 && autoPlan.subCombines.size() == 1 &&
                   autoPlan.subCombines[0].recipeId == 202,

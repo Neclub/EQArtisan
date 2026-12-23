@@ -125,7 +125,7 @@ struct AppConfig {
     bool autoReload = true;
     bool watchLog = true; // Follow eqlog_<Name>_<server>.txt for learned recipes and combines.
     bool checkForUpdates = true; // Ask GitHub for a newer release on startup.
-    AppMode appMode = AppMode::Prize;
+    AppMode appMode = AppMode::Crafting;
 
     // Restricted tradeskills only show when the character can use them.
     bool isShaman = false;      // Alchemy
@@ -156,6 +156,7 @@ struct AppConfig {
     bool groupByContainer = false; // Queue and crafting guide ordered by station instead of by skill.
     SubCombineMode subCombineMode = SubCombineMode::Recursive; // On by default; can be turned off in Planning options.
     bool guideTreeView = false; // Crafting guide shows a nested ingredient tree instead of numbered steps.
+    bool guideOnTop = false;    // Crafting guide stays above other windows, such as the game.
     int minTrivial = 0;
     int maxTrivial = 1000;
     std::string expansionFilter; // Empty means all expansions.
@@ -200,7 +201,7 @@ struct AppConfig {
         autoReload = j.value("autoReload", autoReload);
         watchLog = j.value("watchLog", watchLog);
         checkForUpdates = j.value("checkForUpdates", checkForUpdates);
-        appMode = j.value("appMode", 0) == 1 ? AppMode::Crafting : AppMode::Prize;
+        appMode = j.value("appMode", 1) == 1 ? AppMode::Crafting : AppMode::Prize;
         isShaman = j.value("isShaman", isShaman);
         isRogue = j.value("isRogue", isRogue);
         isGnome = j.value("isGnome", isGnome);
@@ -227,6 +228,7 @@ struct AppConfig {
                              ? SubCombineMode::Recursive
                              : SubCombineMode::Direct;
         guideTreeView = j.value("guideTreeView", guideTreeView);
+        guideOnTop = j.value("guideOnTop", guideOnTop);
         minTrivial = j.value("minTrivial", minTrivial);
         maxTrivial = j.value("maxTrivial", maxTrivial);
         expansionFilter = j.value("expansionFilter", expansionFilter);
@@ -342,6 +344,7 @@ struct AppConfig {
         j["groupByContainer"] = groupByContainer;
         j["recursiveSubCombines"] = subCombineMode == SubCombineMode::Recursive;
         j["guideTreeView"] = guideTreeView;
+        j["guideOnTop"] = guideOnTop;
         j["minTrivial"] = minTrivial;
         j["maxTrivial"] = maxTrivial;
         j["expansionFilter"] = expansionFilter;

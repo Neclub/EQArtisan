@@ -15,6 +15,8 @@
 #include "models/CharacterState.hpp"
 #include "parsers/EQFileParser.hpp"
 
+struct ImGuiWindow;
+
 namespace eq {
 
 // A vendor purchase seen in the EverQuest log ("You purchased 2 Angelica from ...").
@@ -119,6 +121,9 @@ private:
     void OpenGuide(int recipeId);
     void OpenQueueGuide();
     void DrawCraftGuide();
+    // Keeps the guide's OS window (and dropdowns opened from it) above other windows when cfg_.guideOnTop is set.
+    void ApplyGuideOnTop(ImGuiWindow* guideWindow);
+    void DrawGuideBody(const CraftGuide* guide);
     void DrawGuidePager(int page);
     void DrawGuideHeader(const CraftGuide& guide, bool inQueue);
     void DrawGuideStep(const CraftStep& step, int number, int count, const std::vector<CraftStep>& steps);

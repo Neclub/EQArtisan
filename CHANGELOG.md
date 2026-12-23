@@ -8,6 +8,18 @@ version starts with `0.`, anything may change between releases.
 
 ## [Unreleased]
 
+## [0.3.4] - 2026-12-22
+
+### Added
+
+- Crafting Guide: a **Keep on top** checkbox in the top row keeps the guide above every other window, so it can sit over EverQuest (windowed mode). Dropdowns opened from the guide also stay on top. The choice is saved.
+
+### Changed
+
+- The main window's mode buttons are swapped: **Crafting mode** now comes first and is the default for new installs. Existing saved choices are kept.
+- Crafting Guide: the window can now be made much narrower (less than half its old minimum width), and everything inside wraps to fit: the top row of buttons, the recipe header, step details, and the ingredient table's item names and "How to get it" text. Everything below the top row now scrolls as one area, so a small window still reaches the steps. The recipe header therefore scrolls away with the steps instead of staying pinned.
+- Right-aligned buttons that no longer fit on their row (for example in the Crafting Guide's top row) now move to the next line instead of being clipped.
+
 ## [0.3.3] - 2026-12-22
 
 ### Added
