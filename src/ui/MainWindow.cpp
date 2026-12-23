@@ -1385,10 +1385,9 @@ void MainWindow::DrawToolbar() {
     ImGui::SameLine(0.0f, ImGui::GetFontSize() * 1.5f);
     ImGui::SetNextItemWidth(ImGui::GetFontSize() * 16.0f);
     InputString("##search", ui::WithIcon(Icon::Search, "Search recipes or components").c_str(), cfg_.searchText);
-    ImGui::SetItemTooltip("Searches recipe and component names.\n"
-                          "  velium, !enchanted     both parts must match; ! excludes\n"
-                          "  cultural OR template   either side matches\n"
-                          "  #12345                 exact recipe or item ID");
+    ImGui::SetItemTooltip("Type a recipe, component or drop name.\n"
+                          "Use a comma to match both words, ! to leave one out,\n"
+                          "or OR to match either.");
     if (!Crafting()) {
         ImGui::SameLine();
         int bookCount = 0;
@@ -4026,17 +4025,26 @@ void MainWindow::DrawItemLookup() {
     const std::string itemName = catalog_.ItemName(lookupItem_);
     const auto making = engine_.RecipesMaking(lookupItem_);
     const auto using_ = engine_.RecipesUsing(lookupItem_);
-    if (making.empty() && using_.empty()) {
+    const auto containers = engine_.ContainerRecipesForDrop(lookupItem_);
+    if (making.empty() && using_.empty() && containers.empty()) {
         ImGui::TextWrapped("No recipe makes or uses %s.", itemName.c_str());
         ImGui::SameLine();
         DrawZamItemLink(itemName, lookupItem_, selectedItem ? selectedItem->zamItemId : 0);
         return;
     }
-    // Split the remaining height between the two lists when both have rows.
+    // Split the remaining height between the lists that have rows.
+    const int lists = int(!making.empty()) + int(!using_.empty()) + int(!containers.empty());
     const float textRow = ImGui::GetTextLineHeightWithSpacing();
-    const float listHeight = making.empty() || using_.empty()
-                                 ? 0.0f
-                                 : std::max(textRow * 4.0f, (ImGui::GetContentRegionAvail().y - textRow * 2.0f) * 0.5f);
+    const float listHeight =
+        lists < 2 ? 0.0f
+                  : std::max(textRow * 4.0f, (ImGui::GetContentRegionAvail().y - textRow * float(lists)) / float(lists));
+    if (!containers.empty()) {
+        ImGui::Text("Containers to make: %zu recipe%s", containers.size(), containers.size() == 1 ? "" : "s");
+        ImGui::SetItemTooltip("%s goes into these crafted containers (No Skill combine).\n"
+                              "Click a recipe to open its Crafting Guide.",
+                              itemName.c_str());
+        DrawLookupRecipeTable("lookupContainers", containers, listHeight);
+    }
     if (!making.empty()) {
         ImGui::Text("Made by %zu recipe%s", making.size(), making.size() == 1 ? "" : "s");
         DrawLookupRecipeTable("lookupMaking", making, listHeight);

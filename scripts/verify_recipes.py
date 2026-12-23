@@ -141,7 +141,33 @@ CHECKS = [
     ("error", "Enchantment has no components",
      "SELECT e.enchant_id, e.name FROM enchantments e "
      "WHERE NOT EXISTS (SELECT 1 FROM enchantment_components ec WHERE ec.enchant_id = e.enchant_id)"),
+    ("error", "Group/raid drop mapped to a container is missing from the items table",
+     "SELECT d.drop_item_id, d.container_item_id FROM container_drops d "
+     "LEFT JOIN items i ON i.item_id = d.drop_item_id WHERE i.item_id IS NULL"),
+    ("error", "Container a group/raid drop goes in has no recipe that makes it",
+     "SELECT d.container_item_id, d.drop_item_id FROM container_drops d "
+     "WHERE NOT EXISTS (SELECT 1 FROM recipes r WHERE r.output_item_id = d.container_item_id)"),
+    ("error", "Group/raid drop is mapped for an expansion outside Night of Shadows to Favors of Fortune",
+     "SELECT drop_item_id, expansion FROM container_drops WHERE expansion NOT IN "
+     "('Night of Shadows', 'Laurion''s Song', 'The Outer Brood', 'Shattering of Ro', 'Favors of Fortune')"),
 ]
+
+# Favors of Fortune drops from the EQ Traders guide's Armor, Gear and Weapons tables.
+FOF_GUIDE_DROPS = [
+    f"{tier} {slot} Armor Lining" for tier in ("Mirrored", "Gilded")
+    for slot in ("Arm", "Chest", "Feet", "Hand", "Head", "Leg", "Wrist")
+] + [
+    f"{tier} {part}" for tier in ("Mirrored", "Gilded")
+    for part in ("Earring Clasp", "Ring Polishing Cloth", "Necklace Clasp", "Charm Polishing Cloth",
+                 "Idol Polishing Cloth", "Mask Fastener", "Cloak Fastener", "Amice Fastener", "Belt Buckle",
+                 "Essence of Finesse", "Essence of Power", "Shield Enarmes", "String Serving")
+] + ["Mirrored Focus of Heroism", "Mirrored Focus of Fortitude"]
+
+
+def missing_guide_drops(con: sqlite3.Connection) -> list[str]:
+    mapped = {name.lower() for (name,) in con.execute(
+        "SELECT DISTINCT i.name FROM container_drops d JOIN items i ON i.item_id = d.drop_item_id")}
+    return [name for name in FOF_GUIDE_DROPS if name.lower() not in mapped]
 
 
 def find_sub_combine_cycles(con: sqlite3.Connection) -> list[list[int]]:
@@ -270,6 +296,13 @@ def main() -> int:
         if level != "info" and RECIPE_ID_COLUMN.match(query):
             for row in rows:
                 problems.setdefault(row[0], set()).add((level, description))
+
+    missing_drops = missing_guide_drops(con)
+    print(f"[{'OK  ' if not missing_drops else 'ERRO'}] {len(missing_drops):>6}  "
+          f"Favors of Fortune guide drop is not mapped to any container")
+    for name in missing_drops[: args.show]:
+        print(f"               {name}")
+    errors += bool(missing_drops)
 
     cycles = find_sub_combine_cycles(con)
     print(f"[{'OK  ' if not cycles else 'ERRO'}] {len(cycles):>6}  Sub-combine links form a loop")

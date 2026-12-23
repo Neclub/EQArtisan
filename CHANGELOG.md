@@ -8,6 +8,16 @@ version starts with `0.`, anything may change between releases.
 
 ## [Unreleased]
 
+## [0.3.7] - 2026-12-23
+
+### Added
+
+- Search and Item Lookup: searching for a group or raid drop from Night of Shadows to Favors of Fortune (armor linings, belt buckles, clasps, essences, weapon parts…) lists the tradeskill recipes for the containers it goes in. For example, **Gilded Belt Buckle** shows Forlorn Belt of the Acrobat, Forlorn Defender's Waistguard and Forlorn Mystic's Sash. Item Lookup shows these in a new **Containers to make** list. The mapping comes from EQ Traders' No Skill pages through the new `scripts/fetch_container_drops.py`, and is stored in `data/container_drops.json`.
+
+### Changed
+
+- The search box tooltip is shorter and simpler: type a recipe, component or drop name, use a comma to match both words, `!` to leave one out, or `OR` to match either.
+
 ## [0.3.6] - 2026-12-22
 
 ### Changed

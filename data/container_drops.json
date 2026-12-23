@@ -1,0 +1,5701 @@
+{
+ "source": "eqtraders.com",
+ "drops": [
+  {
+   "drop_item_id": 172733,
+   "drop_name": "Gilded Amice Fastener",
+   "container_item_id": 172648,
+   "container_name": "Forlorn Amice of the Sage",
+   "expansion": "Favors of Fortune",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 172733,
+   "drop_name": "Gilded Amice Fastener",
+   "container_item_id": 172647,
+   "container_name": "Forlorn Pauldrons of the Guardian",
+   "expansion": "Favors of Fortune",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 172733,
+   "drop_name": "Gilded Amice Fastener",
+   "container_item_id": 172646,
+   "container_name": "Forlorn Spaulders of the Duelist",
+   "expansion": "Favors of Fortune",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 172718,
+   "drop_name": "Gilded Arm Armor Lining",
+   "container_item_id": 172633,
+   "container_name": "Forlorn Arms Armor",
+   "expansion": "Favors of Fortune",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 172737,
+   "drop_name": "Gilded Belt Buckle",
+   "container_item_id": 172660,
+   "container_name": "Forlorn Belt of the Acrobat",
+   "expansion": "Favors of Fortune",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 172737,
+   "drop_name": "Gilded Belt Buckle",
+   "container_item_id": 172658,
+   "container_name": "Forlorn Defender's Waistguard",
+   "expansion": "Favors of Fortune",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 172737,
+   "drop_name": "Gilded Belt Buckle",
+   "container_item_id": 172659,
+   "container_name": "Forlorn Mystic's Sash",
+   "expansion": "Favors of Fortune",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 172738,
+   "drop_name": "Gilded Charm Polishing Cloth",
+   "container_item_id": 172661,
+   "container_name": "Forlorn Charm of the Defender",
+   "expansion": "Favors of Fortune",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 172738,
+   "drop_name": "Gilded Charm Polishing Cloth",
+   "container_item_id": 172663,
+   "container_name": "Forlorn Charm of the Duelist",
+   "expansion": "Favors of Fortune",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 172738,
+   "drop_name": "Gilded Charm Polishing Cloth",
+   "container_item_id": 172662,
+   "container_name": "Forlorn Charm of the Mystic",
+   "expansion": "Favors of Fortune",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 172720,
+   "drop_name": "Gilded Chest Armor Lining",
+   "container_item_id": 172635,
+   "container_name": "Forlorn Chest Armor",
+   "expansion": "Favors of Fortune",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 172734,
+   "drop_name": "Gilded Cloak Fastener",
+   "container_item_id": 172650,
+   "container_name": "Forlorn Cloak of the Acrobat",
+   "expansion": "Favors of Fortune",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 172734,
+   "drop_name": "Gilded Cloak Fastener",
+   "container_item_id": 172651,
+   "container_name": "Forlorn Cloak of the Guardian",
+   "expansion": "Favors of Fortune",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 172734,
+   "drop_name": "Gilded Cloak Fastener",
+   "container_item_id": 172649,
+   "container_name": "Forlorn Cloak of the Mystic",
+   "expansion": "Favors of Fortune",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 172730,
+   "drop_name": "Gilded Earring Clasp",
+   "container_item_id": 172638,
+   "container_name": "Forlorn Earring of the Acrobat",
+   "expansion": "Favors of Fortune",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 172730,
+   "drop_name": "Gilded Earring Clasp",
+   "container_item_id": 172637,
+   "container_name": "Forlorn Earring of the Defender",
+   "expansion": "Favors of Fortune",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 172730,
+   "drop_name": "Gilded Earring Clasp",
+   "container_item_id": 172639,
+   "container_name": "Forlorn Earring of the Mystic",
+   "expansion": "Favors of Fortune",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 172730,
+   "drop_name": "Gilded Earring Clasp",
+   "container_item_id": 172636,
+   "container_name": "Forlorn Earring of the Summoner",
+   "expansion": "Favors of Fortune",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 172744,
+   "drop_name": "Gilded Essence of Finesse",
+   "container_item_id": 172680,
+   "container_name": "Forlorn Athame",
+   "expansion": "Favors of Fortune",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 172744,
+   "drop_name": "Gilded Essence of Finesse",
+   "container_item_id": 172668,
+   "container_name": "Forlorn Axe",
+   "expansion": "Favors of Fortune",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 172744,
+   "drop_name": "Gilded Essence of Finesse",
+   "container_item_id": 172676,
+   "container_name": "Forlorn Baton",
+   "expansion": "Favors of Fortune",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 172744,
+   "drop_name": "Gilded Essence of Finesse",
+   "container_item_id": 172674,
+   "container_name": "Forlorn Broadsword",
+   "expansion": "Favors of Fortune",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 172744,
+   "drop_name": "Gilded Essence of Finesse",
+   "container_item_id": 172671,
+   "container_name": "Forlorn Dagger",
+   "expansion": "Favors of Fortune",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 172744,
+   "drop_name": "Gilded Essence of Finesse",
+   "container_item_id": 172679,
+   "container_name": "Forlorn Flanged Mace",
+   "expansion": "Favors of Fortune",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 172744,
+   "drop_name": "Gilded Essence of Finesse",
+   "container_item_id": 172669,
+   "container_name": "Forlorn Hammer",
+   "expansion": "Favors of Fortune",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 172744,
+   "drop_name": "Gilded Essence of Finesse",
+   "container_item_id": 172677,
+   "container_name": "Forlorn Injection Dagger",
+   "expansion": "Favors of Fortune",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 172744,
+   "drop_name": "Gilded Essence of Finesse",
+   "container_item_id": 172675,
+   "container_name": "Forlorn Knuckles",
+   "expansion": "Favors of Fortune",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 172744,
+   "drop_name": "Gilded Essence of Finesse",
+   "container_item_id": 172667,
+   "container_name": "Forlorn Longsword",
+   "expansion": "Favors of Fortune",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 172744,
+   "drop_name": "Gilded Essence of Finesse",
+   "container_item_id": 172670,
+   "container_name": "Forlorn Mace",
+   "expansion": "Favors of Fortune",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 172744,
+   "drop_name": "Gilded Essence of Finesse",
+   "container_item_id": 172683,
+   "container_name": "Forlorn Ritual Spear",
+   "expansion": "Favors of Fortune",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 172744,
+   "drop_name": "Gilded Essence of Finesse",
+   "container_item_id": 172682,
+   "container_name": "Forlorn Scimitar",
+   "expansion": "Favors of Fortune",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 172744,
+   "drop_name": "Gilded Essence of Finesse",
+   "container_item_id": 172672,
+   "container_name": "Forlorn Short Spear",
+   "expansion": "Favors of Fortune",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 172744,
+   "drop_name": "Gilded Essence of Finesse",
+   "container_item_id": 172678,
+   "container_name": "Forlorn Spiked Mace",
+   "expansion": "Favors of Fortune",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 172744,
+   "drop_name": "Gilded Essence of Finesse",
+   "container_item_id": 172673,
+   "container_name": "Forlorn Sword Breaker",
+   "expansion": "Favors of Fortune",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 172744,
+   "drop_name": "Gilded Essence of Finesse",
+   "container_item_id": 172681,
+   "container_name": "Forlorn Wand",
+   "expansion": "Favors of Fortune",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 172745,
+   "drop_name": "Gilded Essence of Power",
+   "container_item_id": 172690,
+   "container_name": "Forlorn Arcane Staff",
+   "expansion": "Favors of Fortune",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 172745,
+   "drop_name": "Gilded Essence of Power",
+   "container_item_id": 172684,
+   "container_name": "Forlorn Bardiche",
+   "expansion": "Favors of Fortune",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 172745,
+   "drop_name": "Gilded Essence of Power",
+   "container_item_id": 172688,
+   "container_name": "Forlorn Bo Staff",
+   "expansion": "Favors of Fortune",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 172745,
+   "drop_name": "Gilded Essence of Power",
+   "container_item_id": 172691,
+   "container_name": "Forlorn Greataxe",
+   "expansion": "Favors of Fortune",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 172745,
+   "drop_name": "Gilded Essence of Power",
+   "container_item_id": 172687,
+   "container_name": "Forlorn Greatsword",
+   "expansion": "Favors of Fortune",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 172745,
+   "drop_name": "Gilded Essence of Power",
+   "container_item_id": 172686,
+   "container_name": "Forlorn Long Spear",
+   "expansion": "Favors of Fortune",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 172745,
+   "drop_name": "Gilded Essence of Power",
+   "container_item_id": 172689,
+   "container_name": "Forlorn Lucern Hammer",
+   "expansion": "Favors of Fortune",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 172745,
+   "drop_name": "Gilded Essence of Power",
+   "container_item_id": 172685,
+   "container_name": "Forlorn Maul",
+   "expansion": "Favors of Fortune",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 172716,
+   "drop_name": "Gilded Feet Armor Lining",
+   "container_item_id": 172631,
+   "container_name": "Forlorn Feet Armor",
+   "expansion": "Favors of Fortune",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 172715,
+   "drop_name": "Gilded Hand Armor Lining",
+   "container_item_id": 172630,
+   "container_name": "Forlorn Hands Armor",
+   "expansion": "Favors of Fortune",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 172717,
+   "drop_name": "Gilded Head Armor Lining",
+   "container_item_id": 172632,
+   "container_name": "Forlorn Head Armor",
+   "expansion": "Favors of Fortune",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 172735,
+   "drop_name": "Gilded Idol Polishing Cloth",
+   "container_item_id": 172652,
+   "container_name": "Forlorn Chalice",
+   "expansion": "Favors of Fortune",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 172735,
+   "drop_name": "Gilded Idol Polishing Cloth",
+   "container_item_id": 172653,
+   "container_name": "Forlorn Tome",
+   "expansion": "Favors of Fortune",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 172735,
+   "drop_name": "Gilded Idol Polishing Cloth",
+   "container_item_id": 172654,
+   "container_name": "Forlorn Totem",
+   "expansion": "Favors of Fortune",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 172719,
+   "drop_name": "Gilded Leg Armor Lining",
+   "container_item_id": 172634,
+   "container_name": "Forlorn Legs Armor",
+   "expansion": "Favors of Fortune",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 172731,
+   "drop_name": "Gilded Mask Fastener",
+   "container_item_id": 172641,
+   "container_name": "Forlorn Mask of the Acrobat",
+   "expansion": "Favors of Fortune",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 172731,
+   "drop_name": "Gilded Mask Fastener",
+   "container_item_id": 172640,
+   "container_name": "Forlorn Mask of the Defender",
+   "expansion": "Favors of Fortune",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 172731,
+   "drop_name": "Gilded Mask Fastener",
+   "container_item_id": 172642,
+   "container_name": "Forlorn Mask of the Mystic",
+   "expansion": "Favors of Fortune",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 172732,
+   "drop_name": "Gilded Necklace Clasp",
+   "container_item_id": 172644,
+   "container_name": "Forlorn Necklace of the Acrobat",
+   "expansion": "Favors of Fortune",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 172732,
+   "drop_name": "Gilded Necklace Clasp",
+   "container_item_id": 172645,
+   "container_name": "Forlorn Necklace of the Defender",
+   "expansion": "Favors of Fortune",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 172732,
+   "drop_name": "Gilded Necklace Clasp",
+   "container_item_id": 172643,
+   "container_name": "Forlorn Necklace of the Sage",
+   "expansion": "Favors of Fortune",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 172736,
+   "drop_name": "Gilded Ring Polishing Cloth",
+   "container_item_id": 172655,
+   "container_name": "Forlorn Ring of the Duelist",
+   "expansion": "Favors of Fortune",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 172736,
+   "drop_name": "Gilded Ring Polishing Cloth",
+   "container_item_id": 172656,
+   "container_name": "Forlorn Ring of the Guardian",
+   "expansion": "Favors of Fortune",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 172736,
+   "drop_name": "Gilded Ring Polishing Cloth",
+   "container_item_id": 172657,
+   "container_name": "Forlorn Ring of the Sage",
+   "expansion": "Favors of Fortune",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 172743,
+   "drop_name": "Gilded Shield Enarmes",
+   "container_item_id": 172666,
+   "container_name": "Forlorn Buckler",
+   "expansion": "Favors of Fortune",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 172743,
+   "drop_name": "Gilded Shield Enarmes",
+   "container_item_id": 172665,
+   "container_name": "Forlorn Shield",
+   "expansion": "Favors of Fortune",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 172743,
+   "drop_name": "Gilded Shield Enarmes",
+   "container_item_id": 172664,
+   "container_name": "Forlorn Tower Shield",
+   "expansion": "Favors of Fortune",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 172746,
+   "drop_name": "Gilded String Serving",
+   "container_item_id": 172692,
+   "container_name": "Forlorn Longbow",
+   "expansion": "Favors of Fortune",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 172746,
+   "drop_name": "Gilded String Serving",
+   "container_item_id": 172693,
+   "container_name": "Forlorn Short Bow",
+   "expansion": "Favors of Fortune",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 172714,
+   "drop_name": "Gilded Wrist Armor Lining",
+   "container_item_id": 172629,
+   "container_name": "Forlorn Wrist Armor",
+   "expansion": "Favors of Fortune",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 172724,
+   "drop_name": "Mirrored Amice Fastener",
+   "container_item_id": 172648,
+   "container_name": "Forlorn Amice of the Sage",
+   "expansion": "Favors of Fortune",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 172724,
+   "drop_name": "Mirrored Amice Fastener",
+   "container_item_id": 172647,
+   "container_name": "Forlorn Pauldrons of the Guardian",
+   "expansion": "Favors of Fortune",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 172724,
+   "drop_name": "Mirrored Amice Fastener",
+   "container_item_id": 172646,
+   "container_name": "Forlorn Spaulders of the Duelist",
+   "expansion": "Favors of Fortune",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 172711,
+   "drop_name": "Mirrored Arm Armor Lining",
+   "container_item_id": 172633,
+   "container_name": "Forlorn Arms Armor",
+   "expansion": "Favors of Fortune",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 172728,
+   "drop_name": "Mirrored Belt Buckle",
+   "container_item_id": 172660,
+   "container_name": "Forlorn Belt of the Acrobat",
+   "expansion": "Favors of Fortune",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 172728,
+   "drop_name": "Mirrored Belt Buckle",
+   "container_item_id": 172658,
+   "container_name": "Forlorn Defender's Waistguard",
+   "expansion": "Favors of Fortune",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 172728,
+   "drop_name": "Mirrored Belt Buckle",
+   "container_item_id": 172659,
+   "container_name": "Forlorn Mystic's Sash",
+   "expansion": "Favors of Fortune",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 172729,
+   "drop_name": "Mirrored Charm Polishing Cloth",
+   "container_item_id": 172661,
+   "container_name": "Forlorn Charm of the Defender",
+   "expansion": "Favors of Fortune",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 172729,
+   "drop_name": "Mirrored Charm Polishing Cloth",
+   "container_item_id": 172663,
+   "container_name": "Forlorn Charm of the Duelist",
+   "expansion": "Favors of Fortune",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 172729,
+   "drop_name": "Mirrored Charm Polishing Cloth",
+   "container_item_id": 172662,
+   "container_name": "Forlorn Charm of the Mystic",
+   "expansion": "Favors of Fortune",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 172713,
+   "drop_name": "Mirrored Chest Armor Lining",
+   "container_item_id": 172635,
+   "container_name": "Forlorn Chest Armor",
+   "expansion": "Favors of Fortune",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 172725,
+   "drop_name": "Mirrored Cloak Fastener",
+   "container_item_id": 172650,
+   "container_name": "Forlorn Cloak of the Acrobat",
+   "expansion": "Favors of Fortune",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 172725,
+   "drop_name": "Mirrored Cloak Fastener",
+   "container_item_id": 172651,
+   "container_name": "Forlorn Cloak of the Guardian",
+   "expansion": "Favors of Fortune",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 172725,
+   "drop_name": "Mirrored Cloak Fastener",
+   "container_item_id": 172649,
+   "container_name": "Forlorn Cloak of the Mystic",
+   "expansion": "Favors of Fortune",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 172721,
+   "drop_name": "Mirrored Earring Clasp",
+   "container_item_id": 172638,
+   "container_name": "Forlorn Earring of the Acrobat",
+   "expansion": "Favors of Fortune",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 172721,
+   "drop_name": "Mirrored Earring Clasp",
+   "container_item_id": 172637,
+   "container_name": "Forlorn Earring of the Defender",
+   "expansion": "Favors of Fortune",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 172721,
+   "drop_name": "Mirrored Earring Clasp",
+   "container_item_id": 172639,
+   "container_name": "Forlorn Earring of the Mystic",
+   "expansion": "Favors of Fortune",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 172721,
+   "drop_name": "Mirrored Earring Clasp",
+   "container_item_id": 172636,
+   "container_name": "Forlorn Earring of the Summoner",
+   "expansion": "Favors of Fortune",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 172740,
+   "drop_name": "Mirrored Essence of Finesse",
+   "container_item_id": 172680,
+   "container_name": "Forlorn Athame",
+   "expansion": "Favors of Fortune",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 172740,
+   "drop_name": "Mirrored Essence of Finesse",
+   "container_item_id": 172668,
+   "container_name": "Forlorn Axe",
+   "expansion": "Favors of Fortune",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 172740,
+   "drop_name": "Mirrored Essence of Finesse",
+   "container_item_id": 172676,
+   "container_name": "Forlorn Baton",
+   "expansion": "Favors of Fortune",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 172740,
+   "drop_name": "Mirrored Essence of Finesse",
+   "container_item_id": 172674,
+   "container_name": "Forlorn Broadsword",
+   "expansion": "Favors of Fortune",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 172740,
+   "drop_name": "Mirrored Essence of Finesse",
+   "container_item_id": 172671,
+   "container_name": "Forlorn Dagger",
+   "expansion": "Favors of Fortune",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 172740,
+   "drop_name": "Mirrored Essence of Finesse",
+   "container_item_id": 172679,
+   "container_name": "Forlorn Flanged Mace",
+   "expansion": "Favors of Fortune",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 172740,
+   "drop_name": "Mirrored Essence of Finesse",
+   "container_item_id": 172669,
+   "container_name": "Forlorn Hammer",
+   "expansion": "Favors of Fortune",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 172740,
+   "drop_name": "Mirrored Essence of Finesse",
+   "container_item_id": 172677,
+   "container_name": "Forlorn Injection Dagger",
+   "expansion": "Favors of Fortune",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 172740,
+   "drop_name": "Mirrored Essence of Finesse",
+   "container_item_id": 172675,
+   "container_name": "Forlorn Knuckles",
+   "expansion": "Favors of Fortune",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 172740,
+   "drop_name": "Mirrored Essence of Finesse",
+   "container_item_id": 172667,
+   "container_name": "Forlorn Longsword",
+   "expansion": "Favors of Fortune",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 172740,
+   "drop_name": "Mirrored Essence of Finesse",
+   "container_item_id": 172670,
+   "container_name": "Forlorn Mace",
+   "expansion": "Favors of Fortune",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 172740,
+   "drop_name": "Mirrored Essence of Finesse",
+   "container_item_id": 172682,
+   "container_name": "Forlorn Scimitar",
+   "expansion": "Favors of Fortune",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 172740,
+   "drop_name": "Mirrored Essence of Finesse",
+   "container_item_id": 172672,
+   "container_name": "Forlorn Short Spear",
+   "expansion": "Favors of Fortune",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 172740,
+   "drop_name": "Mirrored Essence of Finesse",
+   "container_item_id": 172678,
+   "container_name": "Forlorn Spiked Mace",
+   "expansion": "Favors of Fortune",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 172740,
+   "drop_name": "Mirrored Essence of Finesse",
+   "container_item_id": 172673,
+   "container_name": "Forlorn Sword Breaker",
+   "expansion": "Favors of Fortune",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 172740,
+   "drop_name": "Mirrored Essence of Finesse",
+   "container_item_id": 172681,
+   "container_name": "Forlorn Wand",
+   "expansion": "Favors of Fortune",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 172741,
+   "drop_name": "Mirrored Essence of Power",
+   "container_item_id": 172690,
+   "container_name": "Forlorn Arcane Staff",
+   "expansion": "Favors of Fortune",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 172741,
+   "drop_name": "Mirrored Essence of Power",
+   "container_item_id": 172684,
+   "container_name": "Forlorn Bardiche",
+   "expansion": "Favors of Fortune",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 172741,
+   "drop_name": "Mirrored Essence of Power",
+   "container_item_id": 172688,
+   "container_name": "Forlorn Bo Staff",
+   "expansion": "Favors of Fortune",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 172741,
+   "drop_name": "Mirrored Essence of Power",
+   "container_item_id": 172691,
+   "container_name": "Forlorn Greataxe",
+   "expansion": "Favors of Fortune",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 172741,
+   "drop_name": "Mirrored Essence of Power",
+   "container_item_id": 172687,
+   "container_name": "Forlorn Greatsword",
+   "expansion": "Favors of Fortune",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 172741,
+   "drop_name": "Mirrored Essence of Power",
+   "container_item_id": 172686,
+   "container_name": "Forlorn Long Spear",
+   "expansion": "Favors of Fortune",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 172741,
+   "drop_name": "Mirrored Essence of Power",
+   "container_item_id": 172689,
+   "container_name": "Forlorn Lucern Hammer",
+   "expansion": "Favors of Fortune",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 172741,
+   "drop_name": "Mirrored Essence of Power",
+   "container_item_id": 172685,
+   "container_name": "Forlorn Maul",
+   "expansion": "Favors of Fortune",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 172741,
+   "drop_name": "Mirrored Essence of Power",
+   "container_item_id": 172683,
+   "container_name": "Forlorn Ritual Spear",
+   "expansion": "Favors of Fortune",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 172709,
+   "drop_name": "Mirrored Feet Armor Lining",
+   "container_item_id": 172631,
+   "container_name": "Forlorn Feet Armor",
+   "expansion": "Favors of Fortune",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 172747,
+   "drop_name": "Mirrored Focus of Fortitude",
+   "container_item_id": 172695,
+   "container_name": "Forlorn Gem of the Acrobat",
+   "expansion": "Favors of Fortune",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 172747,
+   "drop_name": "Mirrored Focus of Fortitude",
+   "container_item_id": 172694,
+   "container_name": "Forlorn Gem of the Defender",
+   "expansion": "Favors of Fortune",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 172747,
+   "drop_name": "Mirrored Focus of Fortitude",
+   "container_item_id": 172698,
+   "container_name": "Forlorn Gem of the Honed",
+   "expansion": "Favors of Fortune",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 172747,
+   "drop_name": "Mirrored Focus of Fortitude",
+   "container_item_id": 172696,
+   "container_name": "Forlorn Gem of the Mystic",
+   "expansion": "Favors of Fortune",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 172747,
+   "drop_name": "Mirrored Focus of Fortitude",
+   "container_item_id": 172697,
+   "container_name": "Forlorn Gem of the Protector",
+   "expansion": "Favors of Fortune",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 172747,
+   "drop_name": "Mirrored Focus of Fortitude",
+   "container_item_id": 172699,
+   "container_name": "Forlorn Gem of the Sharpened",
+   "expansion": "Favors of Fortune",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 172748,
+   "drop_name": "Mirrored Focus of Heroism",
+   "container_item_id": 172700,
+   "container_name": "Forlorn Gem of the Balanced",
+   "expansion": "Favors of Fortune",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 172748,
+   "drop_name": "Mirrored Focus of Heroism",
+   "container_item_id": 172705,
+   "container_name": "Forlorn Gem of the Brilliant",
+   "expansion": "Favors of Fortune",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 172748,
+   "drop_name": "Mirrored Focus of Heroism",
+   "container_item_id": 172706,
+   "container_name": "Forlorn Gem of the Empathetic",
+   "expansion": "Favors of Fortune",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 172748,
+   "drop_name": "Mirrored Focus of Heroism",
+   "container_item_id": 172703,
+   "container_name": "Forlorn Gem of the Flowing",
+   "expansion": "Favors of Fortune",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 172748,
+   "drop_name": "Mirrored Focus of Heroism",
+   "container_item_id": 172701,
+   "container_name": "Forlorn Gem of the Mighty",
+   "expansion": "Favors of Fortune",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 172748,
+   "drop_name": "Mirrored Focus of Heroism",
+   "container_item_id": 172702,
+   "container_name": "Forlorn Gem of the Nimble",
+   "expansion": "Favors of Fortune",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 172748,
+   "drop_name": "Mirrored Focus of Heroism",
+   "container_item_id": 172704,
+   "container_name": "Forlorn Gem of the Steadfast",
+   "expansion": "Favors of Fortune",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 172708,
+   "drop_name": "Mirrored Hand Armor Lining",
+   "container_item_id": 172630,
+   "container_name": "Forlorn Hands Armor",
+   "expansion": "Favors of Fortune",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 172710,
+   "drop_name": "Mirrored Head Armor Lining",
+   "container_item_id": 172632,
+   "container_name": "Forlorn Head Armor",
+   "expansion": "Favors of Fortune",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 172726,
+   "drop_name": "Mirrored Idol Polishing Cloth",
+   "container_item_id": 172652,
+   "container_name": "Forlorn Chalice",
+   "expansion": "Favors of Fortune",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 172726,
+   "drop_name": "Mirrored Idol Polishing Cloth",
+   "container_item_id": 172653,
+   "container_name": "Forlorn Tome",
+   "expansion": "Favors of Fortune",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 172726,
+   "drop_name": "Mirrored Idol Polishing Cloth",
+   "container_item_id": 172654,
+   "container_name": "Forlorn Totem",
+   "expansion": "Favors of Fortune",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 172712,
+   "drop_name": "Mirrored Leg Armor Lining",
+   "container_item_id": 172634,
+   "container_name": "Forlorn Legs Armor",
+   "expansion": "Favors of Fortune",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 172722,
+   "drop_name": "Mirrored Mask Fastener",
+   "container_item_id": 172641,
+   "container_name": "Forlorn Mask of the Acrobat",
+   "expansion": "Favors of Fortune",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 172722,
+   "drop_name": "Mirrored Mask Fastener",
+   "container_item_id": 172640,
+   "container_name": "Forlorn Mask of the Defender",
+   "expansion": "Favors of Fortune",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 172722,
+   "drop_name": "Mirrored Mask Fastener",
+   "container_item_id": 172642,
+   "container_name": "Forlorn Mask of the Mystic",
+   "expansion": "Favors of Fortune",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 172723,
+   "drop_name": "Mirrored Necklace Clasp",
+   "container_item_id": 172644,
+   "container_name": "Forlorn Necklace of the Acrobat",
+   "expansion": "Favors of Fortune",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 172723,
+   "drop_name": "Mirrored Necklace Clasp",
+   "container_item_id": 172645,
+   "container_name": "Forlorn Necklace of the Defender",
+   "expansion": "Favors of Fortune",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 172723,
+   "drop_name": "Mirrored Necklace Clasp",
+   "container_item_id": 172643,
+   "container_name": "Forlorn Necklace of the Sage",
+   "expansion": "Favors of Fortune",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 172727,
+   "drop_name": "Mirrored Ring Polishing Cloth",
+   "container_item_id": 172655,
+   "container_name": "Forlorn Ring of the Duelist",
+   "expansion": "Favors of Fortune",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 172727,
+   "drop_name": "Mirrored Ring Polishing Cloth",
+   "container_item_id": 172656,
+   "container_name": "Forlorn Ring of the Guardian",
+   "expansion": "Favors of Fortune",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 172727,
+   "drop_name": "Mirrored Ring Polishing Cloth",
+   "container_item_id": 172657,
+   "container_name": "Forlorn Ring of the Sage",
+   "expansion": "Favors of Fortune",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 172739,
+   "drop_name": "Mirrored Shield Enarmes",
+   "container_item_id": 172666,
+   "container_name": "Forlorn Buckler",
+   "expansion": "Favors of Fortune",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 172739,
+   "drop_name": "Mirrored Shield Enarmes",
+   "container_item_id": 172665,
+   "container_name": "Forlorn Shield",
+   "expansion": "Favors of Fortune",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 172739,
+   "drop_name": "Mirrored Shield Enarmes",
+   "container_item_id": 172664,
+   "container_name": "Forlorn Tower Shield",
+   "expansion": "Favors of Fortune",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 172742,
+   "drop_name": "Mirrored String Serving",
+   "container_item_id": 172692,
+   "container_name": "Forlorn Longbow",
+   "expansion": "Favors of Fortune",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 172742,
+   "drop_name": "Mirrored String Serving",
+   "container_item_id": 172693,
+   "container_name": "Forlorn Short Bow",
+   "expansion": "Favors of Fortune",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 172707,
+   "drop_name": "Mirrored Wrist Armor Lining",
+   "container_item_id": 172629,
+   "container_name": "Forlorn Wrist Armor",
+   "expansion": "Favors of Fortune",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 151960,
+   "drop_name": "Gallant Amice Fastener",
+   "container_item_id": 151538,
+   "container_name": "Fading Memory Amice of Adroitness",
+   "expansion": "Laurion's Song",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 151960,
+   "drop_name": "Gallant Amice Fastener",
+   "container_item_id": 151540,
+   "container_name": "Fading Memory Amice of Brilliance",
+   "expansion": "Laurion's Song",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 151960,
+   "drop_name": "Gallant Amice Fastener",
+   "container_item_id": 151539,
+   "container_name": "Fading Memory Amice of Vigor",
+   "expansion": "Laurion's Song",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 151947,
+   "drop_name": "Gallant Arm Armor Lining",
+   "container_item_id": 151525,
+   "container_name": "Fading Memory Arms Armor",
+   "expansion": "Laurion's Song",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 151964,
+   "drop_name": "Gallant Belt Buckle",
+   "container_item_id": 151552,
+   "container_name": "Fading Memory Belt of Adroitness",
+   "expansion": "Laurion's Song",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 151964,
+   "drop_name": "Gallant Belt Buckle",
+   "container_item_id": 151551,
+   "container_name": "Fading Memory Belt of Brilliance",
+   "expansion": "Laurion's Song",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 151964,
+   "drop_name": "Gallant Belt Buckle",
+   "container_item_id": 151550,
+   "container_name": "Fading Memory Belt of Vigor",
+   "expansion": "Laurion's Song",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 151965,
+   "drop_name": "Gallant Charm Polishing Cloth",
+   "container_item_id": 151554,
+   "container_name": "Fading Memory Charm of Brilliance",
+   "expansion": "Laurion's Song",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 151965,
+   "drop_name": "Gallant Charm Polishing Cloth",
+   "container_item_id": 151555,
+   "container_name": "Fading Memory Charm of Security",
+   "expansion": "Laurion's Song",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 151965,
+   "drop_name": "Gallant Charm Polishing Cloth",
+   "container_item_id": 151553,
+   "container_name": "Fading Memory Charm of Vigor",
+   "expansion": "Laurion's Song",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 151949,
+   "drop_name": "Gallant Chest Armor Lining",
+   "container_item_id": 151527,
+   "container_name": "Fading Memory Chest Armor",
+   "expansion": "Laurion's Song",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 151961,
+   "drop_name": "Gallant Cloak Fastener",
+   "container_item_id": 151542,
+   "container_name": "Fading Memory Cloak of Adroitness",
+   "expansion": "Laurion's Song",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 151961,
+   "drop_name": "Gallant Cloak Fastener",
+   "container_item_id": 151541,
+   "container_name": "Fading Memory Cloak of Brilliance",
+   "expansion": "Laurion's Song",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 151961,
+   "drop_name": "Gallant Cloak Fastener",
+   "container_item_id": 151543,
+   "container_name": "Fading Memory Cloak of Security",
+   "expansion": "Laurion's Song",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 151957,
+   "drop_name": "Gallant Earring Clasp",
+   "container_item_id": 151530,
+   "container_name": "Fading Memory Earring of Adroitness",
+   "expansion": "Laurion's Song",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 151957,
+   "drop_name": "Gallant Earring Clasp",
+   "container_item_id": 151531,
+   "container_name": "Fading Memory Earring of Brilliance",
+   "expansion": "Laurion's Song",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 151957,
+   "drop_name": "Gallant Earring Clasp",
+   "container_item_id": 151529,
+   "container_name": "Fading Memory Earring of Vigor",
+   "expansion": "Laurion's Song",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 151957,
+   "drop_name": "Gallant Earring Clasp",
+   "container_item_id": 151528,
+   "container_name": "Summoner's Fading Memory Earring",
+   "expansion": "Laurion's Song",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 151976,
+   "drop_name": "Gallant Essence of Finesse",
+   "container_item_id": 151572,
+   "container_name": "Fading Memory Athame",
+   "expansion": "Laurion's Song",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 151976,
+   "drop_name": "Gallant Essence of Finesse",
+   "container_item_id": 151560,
+   "container_name": "Fading Memory Axe",
+   "expansion": "Laurion's Song",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 151976,
+   "drop_name": "Gallant Essence of Finesse",
+   "container_item_id": 151565,
+   "container_name": "Fading Memory Broadsword",
+   "expansion": "Laurion's Song",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 151976,
+   "drop_name": "Gallant Essence of Finesse",
+   "container_item_id": 151568,
+   "container_name": "Fading Memory Club",
+   "expansion": "Laurion's Song",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 151976,
+   "drop_name": "Gallant Essence of Finesse",
+   "container_item_id": 151571,
+   "container_name": "Fading Memory Flanged Mace",
+   "expansion": "Laurion's Song",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 151976,
+   "drop_name": "Gallant Essence of Finesse",
+   "container_item_id": 151561,
+   "container_name": "Fading Memory Hammer",
+   "expansion": "Laurion's Song",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 151976,
+   "drop_name": "Gallant Essence of Finesse",
+   "container_item_id": 151564,
+   "container_name": "Fading Memory Hooked Dagger",
+   "expansion": "Laurion's Song",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 151976,
+   "drop_name": "Gallant Essence of Finesse",
+   "container_item_id": 151569,
+   "container_name": "Fading Memory Injection Dagger",
+   "expansion": "Laurion's Song",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 151976,
+   "drop_name": "Gallant Essence of Finesse",
+   "container_item_id": 151567,
+   "container_name": "Fading Memory Katar",
+   "expansion": "Laurion's Song",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 151976,
+   "drop_name": "Gallant Essence of Finesse",
+   "container_item_id": 151562,
+   "container_name": "Fading Memory Mace",
+   "expansion": "Laurion's Song",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 151976,
+   "drop_name": "Gallant Essence of Finesse",
+   "container_item_id": 151563,
+   "container_name": "Fading Memory Rapier",
+   "expansion": "Laurion's Song",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 151976,
+   "drop_name": "Gallant Essence of Finesse",
+   "container_item_id": 151573,
+   "container_name": "Fading Memory Ritual Dagger",
+   "expansion": "Laurion's Song",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 151976,
+   "drop_name": "Gallant Essence of Finesse",
+   "container_item_id": 151574,
+   "container_name": "Fading Memory Scimitar",
+   "expansion": "Laurion's Song",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 151976,
+   "drop_name": "Gallant Essence of Finesse",
+   "container_item_id": 151575,
+   "container_name": "Fading Memory Short Spear",
+   "expansion": "Laurion's Song",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 151976,
+   "drop_name": "Gallant Essence of Finesse",
+   "container_item_id": 151559,
+   "container_name": "Fading Memory Sword",
+   "expansion": "Laurion's Song",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 151976,
+   "drop_name": "Gallant Essence of Finesse",
+   "container_item_id": 151570,
+   "container_name": "Fading Memory War Hammer",
+   "expansion": "Laurion's Song",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 151976,
+   "drop_name": "Gallant Essence of Finesse",
+   "container_item_id": 151566,
+   "container_name": "Fading Memory War Sword",
+   "expansion": "Laurion's Song",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 151977,
+   "drop_name": "Gallant Essence of Power",
+   "container_item_id": 151582,
+   "container_name": "Fading Memory Arcane Staff",
+   "expansion": "Laurion's Song",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 151977,
+   "drop_name": "Gallant Essence of Power",
+   "container_item_id": 151576,
+   "container_name": "Fading Memory Bardiche",
+   "expansion": "Laurion's Song",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 151977,
+   "drop_name": "Gallant Essence of Power",
+   "container_item_id": 151580,
+   "container_name": "Fading Memory Fighting Staff",
+   "expansion": "Laurion's Song",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 151977,
+   "drop_name": "Gallant Essence of Power",
+   "container_item_id": 151581,
+   "container_name": "Fading Memory Great Censer",
+   "expansion": "Laurion's Song",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 151977,
+   "drop_name": "Gallant Essence of Power",
+   "container_item_id": 151579,
+   "container_name": "Fading Memory Great Sword",
+   "expansion": "Laurion's Song",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 151977,
+   "drop_name": "Gallant Essence of Power",
+   "container_item_id": 151577,
+   "container_name": "Fading Memory Maul",
+   "expansion": "Laurion's Song",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 151977,
+   "drop_name": "Gallant Essence of Power",
+   "container_item_id": 151598,
+   "container_name": "Fading Memory Poleaxe",
+   "expansion": "Laurion's Song",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 151977,
+   "drop_name": "Gallant Essence of Power",
+   "container_item_id": 151578,
+   "container_name": "Fading Memory Spear",
+   "expansion": "Laurion's Song",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 151945,
+   "drop_name": "Gallant Feet Armor Lining",
+   "container_item_id": 151523,
+   "container_name": "Fading Memory Feet Armor",
+   "expansion": "Laurion's Song",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 151983,
+   "drop_name": "Gallant Focus of Fortitude",
+   "container_item_id": 151586,
+   "container_name": "Fading Memory Gem of Adroitness",
+   "expansion": "Laurion's Song",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 151983,
+   "drop_name": "Gallant Focus of Fortitude",
+   "container_item_id": 151587,
+   "container_name": "Fading Memory Gem of Brilliance",
+   "expansion": "Laurion's Song",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 151983,
+   "drop_name": "Gallant Focus of Fortitude",
+   "container_item_id": 151590,
+   "container_name": "Fading Memory Gem of Devastation",
+   "expansion": "Laurion's Song",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 151983,
+   "drop_name": "Gallant Focus of Fortitude",
+   "container_item_id": 151588,
+   "container_name": "Fading Memory Gem of Security",
+   "expansion": "Laurion's Song",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 151983,
+   "drop_name": "Gallant Focus of Fortitude",
+   "container_item_id": 151589,
+   "container_name": "Fading Memory Gem of Striking",
+   "expansion": "Laurion's Song",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 151983,
+   "drop_name": "Gallant Focus of Fortitude",
+   "container_item_id": 151585,
+   "container_name": "Fading Memory Gem of Vigor",
+   "expansion": "Laurion's Song",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 151984,
+   "drop_name": "Gallant Focus of Heroism",
+   "container_item_id": 151594,
+   "container_name": "Fading Memory Stone of Celerity",
+   "expansion": "Laurion's Song",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 151984,
+   "drop_name": "Gallant Focus of Heroism",
+   "container_item_id": 151591,
+   "container_name": "Fading Memory Stone of Harmony",
+   "expansion": "Laurion's Song",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 151984,
+   "drop_name": "Gallant Focus of Heroism",
+   "container_item_id": 151596,
+   "container_name": "Fading Memory Stone of Ingenuity",
+   "expansion": "Laurion's Song",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 151984,
+   "drop_name": "Gallant Focus of Heroism",
+   "container_item_id": 151592,
+   "container_name": "Fading Memory Stone of Intensity",
+   "expansion": "Laurion's Song",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 151984,
+   "drop_name": "Gallant Focus of Heroism",
+   "container_item_id": 151593,
+   "container_name": "Fading Memory Stone of Proficiency",
+   "expansion": "Laurion's Song",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 151984,
+   "drop_name": "Gallant Focus of Heroism",
+   "container_item_id": 151595,
+   "container_name": "Fading Memory Stone of Resilience",
+   "expansion": "Laurion's Song",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 151984,
+   "drop_name": "Gallant Focus of Heroism",
+   "container_item_id": 151597,
+   "container_name": "Fading Memory Stone of Savviness",
+   "expansion": "Laurion's Song",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 151944,
+   "drop_name": "Gallant Hand Armor Lining",
+   "container_item_id": 151522,
+   "container_name": "Fading Memory Hands Armor",
+   "expansion": "Laurion's Song",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 151946,
+   "drop_name": "Gallant Head Armor Lining",
+   "container_item_id": 151524,
+   "container_name": "Fading Memory Head Armor",
+   "expansion": "Laurion's Song",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 151962,
+   "drop_name": "Gallant Idol Polishing Cloth",
+   "container_item_id": 151545,
+   "container_name": "Fading Memory Idol of Adroitness",
+   "expansion": "Laurion's Song",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 151962,
+   "drop_name": "Gallant Idol Polishing Cloth",
+   "container_item_id": 151544,
+   "container_name": "Fading Memory Idol of Brilliance",
+   "expansion": "Laurion's Song",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 151962,
+   "drop_name": "Gallant Idol Polishing Cloth",
+   "container_item_id": 151546,
+   "container_name": "Fading Memory Idol of Vigor",
+   "expansion": "Laurion's Song",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 151948,
+   "drop_name": "Gallant Leg Armor Lining",
+   "container_item_id": 151526,
+   "container_name": "Fading Memory Legs Armor",
+   "expansion": "Laurion's Song",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 151958,
+   "drop_name": "Gallant Mask Fastener",
+   "container_item_id": 151533,
+   "container_name": "Fading Memory Mask of Adroitness",
+   "expansion": "Laurion's Song",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 151958,
+   "drop_name": "Gallant Mask Fastener",
+   "container_item_id": 151534,
+   "container_name": "Fading Memory Mask of Brilliance",
+   "expansion": "Laurion's Song",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 151958,
+   "drop_name": "Gallant Mask Fastener",
+   "container_item_id": 151532,
+   "container_name": "Guardian's Fading Memory Mask",
+   "expansion": "Laurion's Song",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 151959,
+   "drop_name": "Gallant Necklace Clasp",
+   "container_item_id": 151536,
+   "container_name": "Fading Memory Necklace of Adroitness",
+   "expansion": "Laurion's Song",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 151959,
+   "drop_name": "Gallant Necklace Clasp",
+   "container_item_id": 151535,
+   "container_name": "Fading Memory Necklace of Security",
+   "expansion": "Laurion's Song",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 151959,
+   "drop_name": "Gallant Necklace Clasp",
+   "container_item_id": 151537,
+   "container_name": "Fading Memory Necklace of Vigor",
+   "expansion": "Laurion's Song",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 151963,
+   "drop_name": "Gallant Ring Polishing Cloth",
+   "container_item_id": 151547,
+   "container_name": "Fading Memory Ring of Adroitness",
+   "expansion": "Laurion's Song",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 151963,
+   "drop_name": "Gallant Ring Polishing Cloth",
+   "container_item_id": 151549,
+   "container_name": "Fading Memory Ring of Brilliance",
+   "expansion": "Laurion's Song",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 151963,
+   "drop_name": "Gallant Ring Polishing Cloth",
+   "container_item_id": 151548,
+   "container_name": "Fading Memory Ring of Vigor",
+   "expansion": "Laurion's Song",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 151975,
+   "drop_name": "Gallant Shield Enarmes",
+   "container_item_id": 151558,
+   "container_name": "Fading Memory Buckler",
+   "expansion": "Laurion's Song",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 151975,
+   "drop_name": "Gallant Shield Enarmes",
+   "container_item_id": 151557,
+   "container_name": "Fading Memory Spiked Shield",
+   "expansion": "Laurion's Song",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 151975,
+   "drop_name": "Gallant Shield Enarmes",
+   "container_item_id": 151556,
+   "container_name": "Fading Memory Tower Shield",
+   "expansion": "Laurion's Song",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 151978,
+   "drop_name": "Gallant String Serving",
+   "container_item_id": 151583,
+   "container_name": "Fading Memory Longbow",
+   "expansion": "Laurion's Song",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 151978,
+   "drop_name": "Gallant String Serving",
+   "container_item_id": 151584,
+   "container_name": "Fading Memory Riding Bow",
+   "expansion": "Laurion's Song",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 151943,
+   "drop_name": "Gallant Wrist Armor Lining",
+   "container_item_id": 151521,
+   "container_name": "Fading Memory Wrist Armor",
+   "expansion": "Laurion's Song",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 151969,
+   "drop_name": "Valiant Amice Fastener",
+   "container_item_id": 151538,
+   "container_name": "Fading Memory Amice of Adroitness",
+   "expansion": "Laurion's Song",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 151969,
+   "drop_name": "Valiant Amice Fastener",
+   "container_item_id": 151540,
+   "container_name": "Fading Memory Amice of Brilliance",
+   "expansion": "Laurion's Song",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 151969,
+   "drop_name": "Valiant Amice Fastener",
+   "container_item_id": 151539,
+   "container_name": "Fading Memory Amice of Vigor",
+   "expansion": "Laurion's Song",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 151954,
+   "drop_name": "Valiant Arm Armor Lining",
+   "container_item_id": 151525,
+   "container_name": "Fading Memory Arms Armor",
+   "expansion": "Laurion's Song",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 151973,
+   "drop_name": "Valiant Belt Buckle",
+   "container_item_id": 151552,
+   "container_name": "Fading Memory Belt of Adroitness",
+   "expansion": "Laurion's Song",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 151973,
+   "drop_name": "Valiant Belt Buckle",
+   "container_item_id": 151551,
+   "container_name": "Fading Memory Belt of Brilliance",
+   "expansion": "Laurion's Song",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 151973,
+   "drop_name": "Valiant Belt Buckle",
+   "container_item_id": 151550,
+   "container_name": "Fading Memory Belt of Vigor",
+   "expansion": "Laurion's Song",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 151974,
+   "drop_name": "Valiant Charm Polishing Cloth",
+   "container_item_id": 151554,
+   "container_name": "Fading Memory Charm of Brilliance",
+   "expansion": "Laurion's Song",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 151974,
+   "drop_name": "Valiant Charm Polishing Cloth",
+   "container_item_id": 151555,
+   "container_name": "Fading Memory Charm of Security",
+   "expansion": "Laurion's Song",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 151974,
+   "drop_name": "Valiant Charm Polishing Cloth",
+   "container_item_id": 151553,
+   "container_name": "Fading Memory Charm of Vigor",
+   "expansion": "Laurion's Song",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 151956,
+   "drop_name": "Valiant Chest Armor Lining",
+   "container_item_id": 151527,
+   "container_name": "Fading Memory Chest Armor",
+   "expansion": "Laurion's Song",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 151970,
+   "drop_name": "Valiant Cloak Fastener",
+   "container_item_id": 151542,
+   "container_name": "Fading Memory Cloak of Adroitness",
+   "expansion": "Laurion's Song",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 151970,
+   "drop_name": "Valiant Cloak Fastener",
+   "container_item_id": 151541,
+   "container_name": "Fading Memory Cloak of Brilliance",
+   "expansion": "Laurion's Song",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 151970,
+   "drop_name": "Valiant Cloak Fastener",
+   "container_item_id": 151543,
+   "container_name": "Fading Memory Cloak of Security",
+   "expansion": "Laurion's Song",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 151966,
+   "drop_name": "Valiant Earring Clasp",
+   "container_item_id": 151530,
+   "container_name": "Fading Memory Earring of Adroitness",
+   "expansion": "Laurion's Song",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 151966,
+   "drop_name": "Valiant Earring Clasp",
+   "container_item_id": 151531,
+   "container_name": "Fading Memory Earring of Brilliance",
+   "expansion": "Laurion's Song",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 151966,
+   "drop_name": "Valiant Earring Clasp",
+   "container_item_id": 151529,
+   "container_name": "Fading Memory Earring of Vigor",
+   "expansion": "Laurion's Song",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 151966,
+   "drop_name": "Valiant Earring Clasp",
+   "container_item_id": 151528,
+   "container_name": "Summoner's Fading Memory Earring",
+   "expansion": "Laurion's Song",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 151980,
+   "drop_name": "Valiant Essence of Finesse",
+   "container_item_id": 151572,
+   "container_name": "Fading Memory Athame",
+   "expansion": "Laurion's Song",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 151980,
+   "drop_name": "Valiant Essence of Finesse",
+   "container_item_id": 151560,
+   "container_name": "Fading Memory Axe",
+   "expansion": "Laurion's Song",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 151980,
+   "drop_name": "Valiant Essence of Finesse",
+   "container_item_id": 151565,
+   "container_name": "Fading Memory Broadsword",
+   "expansion": "Laurion's Song",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 151980,
+   "drop_name": "Valiant Essence of Finesse",
+   "container_item_id": 151568,
+   "container_name": "Fading Memory Club",
+   "expansion": "Laurion's Song",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 151980,
+   "drop_name": "Valiant Essence of Finesse",
+   "container_item_id": 151571,
+   "container_name": "Fading Memory Flanged Mace",
+   "expansion": "Laurion's Song",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 151980,
+   "drop_name": "Valiant Essence of Finesse",
+   "container_item_id": 151561,
+   "container_name": "Fading Memory Hammer",
+   "expansion": "Laurion's Song",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 151980,
+   "drop_name": "Valiant Essence of Finesse",
+   "container_item_id": 151564,
+   "container_name": "Fading Memory Hooked Dagger",
+   "expansion": "Laurion's Song",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 151980,
+   "drop_name": "Valiant Essence of Finesse",
+   "container_item_id": 151569,
+   "container_name": "Fading Memory Injection Dagger",
+   "expansion": "Laurion's Song",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 151980,
+   "drop_name": "Valiant Essence of Finesse",
+   "container_item_id": 151567,
+   "container_name": "Fading Memory Katar",
+   "expansion": "Laurion's Song",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 151980,
+   "drop_name": "Valiant Essence of Finesse",
+   "container_item_id": 151562,
+   "container_name": "Fading Memory Mace",
+   "expansion": "Laurion's Song",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 151980,
+   "drop_name": "Valiant Essence of Finesse",
+   "container_item_id": 151563,
+   "container_name": "Fading Memory Rapier",
+   "expansion": "Laurion's Song",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 151980,
+   "drop_name": "Valiant Essence of Finesse",
+   "container_item_id": 151573,
+   "container_name": "Fading Memory Ritual Dagger",
+   "expansion": "Laurion's Song",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 151980,
+   "drop_name": "Valiant Essence of Finesse",
+   "container_item_id": 151574,
+   "container_name": "Fading Memory Scimitar",
+   "expansion": "Laurion's Song",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 151980,
+   "drop_name": "Valiant Essence of Finesse",
+   "container_item_id": 151575,
+   "container_name": "Fading Memory Short Spear",
+   "expansion": "Laurion's Song",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 151980,
+   "drop_name": "Valiant Essence of Finesse",
+   "container_item_id": 151559,
+   "container_name": "Fading Memory Sword",
+   "expansion": "Laurion's Song",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 151980,
+   "drop_name": "Valiant Essence of Finesse",
+   "container_item_id": 151570,
+   "container_name": "Fading Memory War Hammer",
+   "expansion": "Laurion's Song",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 151980,
+   "drop_name": "Valiant Essence of Finesse",
+   "container_item_id": 151566,
+   "container_name": "Fading Memory War Sword",
+   "expansion": "Laurion's Song",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 151981,
+   "drop_name": "Valiant Essence of Power",
+   "container_item_id": 151582,
+   "container_name": "Fading Memory Arcane Staff",
+   "expansion": "Laurion's Song",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 151981,
+   "drop_name": "Valiant Essence of Power",
+   "container_item_id": 151576,
+   "container_name": "Fading Memory Bardiche",
+   "expansion": "Laurion's Song",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 151981,
+   "drop_name": "Valiant Essence of Power",
+   "container_item_id": 151580,
+   "container_name": "Fading Memory Fighting Staff",
+   "expansion": "Laurion's Song",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 151981,
+   "drop_name": "Valiant Essence of Power",
+   "container_item_id": 151581,
+   "container_name": "Fading Memory Great Censer",
+   "expansion": "Laurion's Song",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 151981,
+   "drop_name": "Valiant Essence of Power",
+   "container_item_id": 151579,
+   "container_name": "Fading Memory Great Sword",
+   "expansion": "Laurion's Song",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 151981,
+   "drop_name": "Valiant Essence of Power",
+   "container_item_id": 151577,
+   "container_name": "Fading Memory Maul",
+   "expansion": "Laurion's Song",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 151981,
+   "drop_name": "Valiant Essence of Power",
+   "container_item_id": 151598,
+   "container_name": "Fading Memory Poleaxe",
+   "expansion": "Laurion's Song",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 151981,
+   "drop_name": "Valiant Essence of Power",
+   "container_item_id": 151578,
+   "container_name": "Fading Memory Spear",
+   "expansion": "Laurion's Song",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 151952,
+   "drop_name": "Valiant Feet Armor Lining",
+   "container_item_id": 151523,
+   "container_name": "Fading Memory Feet Armor",
+   "expansion": "Laurion's Song",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 151951,
+   "drop_name": "Valiant Hand Armor Lining",
+   "container_item_id": 151522,
+   "container_name": "Fading Memory Hands Armor",
+   "expansion": "Laurion's Song",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 151953,
+   "drop_name": "Valiant Head Armor Lining",
+   "container_item_id": 151524,
+   "container_name": "Fading Memory Head Armor",
+   "expansion": "Laurion's Song",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 151971,
+   "drop_name": "Valiant Idol Polishing Cloth",
+   "container_item_id": 151545,
+   "container_name": "Fading Memory Idol of Adroitness",
+   "expansion": "Laurion's Song",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 151971,
+   "drop_name": "Valiant Idol Polishing Cloth",
+   "container_item_id": 151544,
+   "container_name": "Fading Memory Idol of Brilliance",
+   "expansion": "Laurion's Song",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 151971,
+   "drop_name": "Valiant Idol Polishing Cloth",
+   "container_item_id": 151546,
+   "container_name": "Fading Memory Idol of Vigor",
+   "expansion": "Laurion's Song",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 151955,
+   "drop_name": "Valiant Leg Armor Lining",
+   "container_item_id": 151526,
+   "container_name": "Fading Memory Legs Armor",
+   "expansion": "Laurion's Song",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 151967,
+   "drop_name": "Valiant Mask Fastener",
+   "container_item_id": 151533,
+   "container_name": "Fading Memory Mask of Adroitness",
+   "expansion": "Laurion's Song",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 151967,
+   "drop_name": "Valiant Mask Fastener",
+   "container_item_id": 151534,
+   "container_name": "Fading Memory Mask of Brilliance",
+   "expansion": "Laurion's Song",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 151967,
+   "drop_name": "Valiant Mask Fastener",
+   "container_item_id": 151532,
+   "container_name": "Guardian's Fading Memory Mask",
+   "expansion": "Laurion's Song",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 151968,
+   "drop_name": "Valiant Necklace Clasp",
+   "container_item_id": 151536,
+   "container_name": "Fading Memory Necklace of Adroitness",
+   "expansion": "Laurion's Song",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 151968,
+   "drop_name": "Valiant Necklace Clasp",
+   "container_item_id": 151535,
+   "container_name": "Fading Memory Necklace of Security",
+   "expansion": "Laurion's Song",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 151968,
+   "drop_name": "Valiant Necklace Clasp",
+   "container_item_id": 151537,
+   "container_name": "Fading Memory Necklace of Vigor",
+   "expansion": "Laurion's Song",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 151972,
+   "drop_name": "Valiant Ring Polishing Cloth",
+   "container_item_id": 151547,
+   "container_name": "Fading Memory Ring of Adroitness",
+   "expansion": "Laurion's Song",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 151972,
+   "drop_name": "Valiant Ring Polishing Cloth",
+   "container_item_id": 151549,
+   "container_name": "Fading Memory Ring of Brilliance",
+   "expansion": "Laurion's Song",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 151972,
+   "drop_name": "Valiant Ring Polishing Cloth",
+   "container_item_id": 151548,
+   "container_name": "Fading Memory Ring of Vigor",
+   "expansion": "Laurion's Song",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 151979,
+   "drop_name": "Valiant Shield Enarmes",
+   "container_item_id": 151558,
+   "container_name": "Fading Memory Buckler",
+   "expansion": "Laurion's Song",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 151979,
+   "drop_name": "Valiant Shield Enarmes",
+   "container_item_id": 151557,
+   "container_name": "Fading Memory Spiked Shield",
+   "expansion": "Laurion's Song",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 151979,
+   "drop_name": "Valiant Shield Enarmes",
+   "container_item_id": 151556,
+   "container_name": "Fading Memory Tower Shield",
+   "expansion": "Laurion's Song",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 151982,
+   "drop_name": "Valiant String Serving",
+   "container_item_id": 151583,
+   "container_name": "Fading Memory Longbow",
+   "expansion": "Laurion's Song",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 151982,
+   "drop_name": "Valiant String Serving",
+   "container_item_id": 151584,
+   "container_name": "Fading Memory Riding Bow",
+   "expansion": "Laurion's Song",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 151950,
+   "drop_name": "Valiant Wrist Armor Lining",
+   "container_item_id": 151521,
+   "container_name": "Fading Memory Wrist Armor",
+   "expansion": "Laurion's Song",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 159870,
+   "drop_name": "Apparitional Amice Fastener",
+   "container_item_id": 159766,
+   "container_name": "Spiritually Faded Luclinite Amice of Adroitness",
+   "expansion": "Night of Shadows",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 159870,
+   "drop_name": "Apparitional Amice Fastener",
+   "container_item_id": 159768,
+   "container_name": "Spiritually Faded Luclinite Amice of Brilliance",
+   "expansion": "Night of Shadows",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 159870,
+   "drop_name": "Apparitional Amice Fastener",
+   "container_item_id": 159767,
+   "container_name": "Spiritually Faded Luclinite Amice of Vigor",
+   "expansion": "Night of Shadows",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 159855,
+   "drop_name": "Apparitional Arm Armor Lining",
+   "container_item_id": 159753,
+   "container_name": "Spiritually Faded Luclinite Arms Armor",
+   "expansion": "Night of Shadows",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 159874,
+   "drop_name": "Apparitional Belt Buckle",
+   "container_item_id": 159780,
+   "container_name": "Spiritually Faded Luclinite Belt of Adroitness",
+   "expansion": "Night of Shadows",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 159874,
+   "drop_name": "Apparitional Belt Buckle",
+   "container_item_id": 159779,
+   "container_name": "Spiritually Faded Luclinite Belt of Brilliance",
+   "expansion": "Night of Shadows",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 159874,
+   "drop_name": "Apparitional Belt Buckle",
+   "container_item_id": 159778,
+   "container_name": "Spiritually Faded Luclinite Belt of Vigor",
+   "expansion": "Night of Shadows",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 159875,
+   "drop_name": "Apparitional Charm Polishing Cloth",
+   "container_item_id": 159782,
+   "container_name": "Spiritually Faded Luclinite Charm of Brilliance",
+   "expansion": "Night of Shadows",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 159875,
+   "drop_name": "Apparitional Charm Polishing Cloth",
+   "container_item_id": 159783,
+   "container_name": "Spiritually Faded Luclinite Charm of Security",
+   "expansion": "Night of Shadows",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 159875,
+   "drop_name": "Apparitional Charm Polishing Cloth",
+   "container_item_id": 159781,
+   "container_name": "Spiritually Faded Luclinite Charm of Vigor",
+   "expansion": "Night of Shadows",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 159857,
+   "drop_name": "Apparitional Chest Armor Lining",
+   "container_item_id": 159755,
+   "container_name": "Spiritually Faded Luclinite Chest Armor",
+   "expansion": "Night of Shadows",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 159871,
+   "drop_name": "Apparitional Cloak Fastener",
+   "container_item_id": 159770,
+   "container_name": "Spiritually Faded Luclinite Cloak of Adroitness",
+   "expansion": "Night of Shadows",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 159871,
+   "drop_name": "Apparitional Cloak Fastener",
+   "container_item_id": 159769,
+   "container_name": "Spiritually Faded Luclinite Cloak of Brilliance",
+   "expansion": "Night of Shadows",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 159871,
+   "drop_name": "Apparitional Cloak Fastener",
+   "container_item_id": 159771,
+   "container_name": "Spiritually Faded Luclinite Cloak of Security",
+   "expansion": "Night of Shadows",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 159867,
+   "drop_name": "Apparitional Earring Clasp",
+   "container_item_id": 159758,
+   "container_name": "Spiritually Faded Luclinite Earring of Adroitness",
+   "expansion": "Night of Shadows",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 159867,
+   "drop_name": "Apparitional Earring Clasp",
+   "container_item_id": 159759,
+   "container_name": "Spiritually Faded Luclinite Earring of Brilliance",
+   "expansion": "Night of Shadows",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 159867,
+   "drop_name": "Apparitional Earring Clasp",
+   "container_item_id": 159757,
+   "container_name": "Spiritually Faded Luclinite Earring of Vigor",
+   "expansion": "Night of Shadows",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 159867,
+   "drop_name": "Apparitional Earring Clasp",
+   "container_item_id": 159756,
+   "container_name": "Summoner's Spiritually Faded Luclinite Earring",
+   "expansion": "Night of Shadows",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 159881,
+   "drop_name": "Apparitional Essence of Finesse",
+   "container_item_id": 159800,
+   "container_name": "Spiritually Faded Luclinite Athame",
+   "expansion": "Night of Shadows",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 159881,
+   "drop_name": "Apparitional Essence of Finesse",
+   "container_item_id": 159788,
+   "container_name": "Spiritually Faded Luclinite Axe",
+   "expansion": "Night of Shadows",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 159881,
+   "drop_name": "Apparitional Essence of Finesse",
+   "container_item_id": 159793,
+   "container_name": "Spiritually Faded Luclinite Broadsword",
+   "expansion": "Night of Shadows",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 159881,
+   "drop_name": "Apparitional Essence of Finesse",
+   "container_item_id": 159798,
+   "container_name": "Spiritually Faded Luclinite Censer",
+   "expansion": "Night of Shadows",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 159881,
+   "drop_name": "Apparitional Essence of Finesse",
+   "container_item_id": 159796,
+   "container_name": "Spiritually Faded Luclinite Club",
+   "expansion": "Night of Shadows",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 159881,
+   "drop_name": "Apparitional Essence of Finesse",
+   "container_item_id": 159799,
+   "container_name": "Spiritually Faded Luclinite Flanged Mace",
+   "expansion": "Night of Shadows",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 159881,
+   "drop_name": "Apparitional Essence of Finesse",
+   "container_item_id": 159789,
+   "container_name": "Spiritually Faded Luclinite Hammer",
+   "expansion": "Night of Shadows",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 159881,
+   "drop_name": "Apparitional Essence of Finesse",
+   "container_item_id": 159792,
+   "container_name": "Spiritually Faded Luclinite Hooked Dagger",
+   "expansion": "Night of Shadows",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 159881,
+   "drop_name": "Apparitional Essence of Finesse",
+   "container_item_id": 159795,
+   "container_name": "Spiritually Faded Luclinite Katar",
+   "expansion": "Night of Shadows",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 159881,
+   "drop_name": "Apparitional Essence of Finesse",
+   "container_item_id": 159790,
+   "container_name": "Spiritually Faded Luclinite Mace",
+   "expansion": "Night of Shadows",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 159881,
+   "drop_name": "Apparitional Essence of Finesse",
+   "container_item_id": 159791,
+   "container_name": "Spiritually Faded Luclinite Rapier",
+   "expansion": "Night of Shadows",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 159881,
+   "drop_name": "Apparitional Essence of Finesse",
+   "container_item_id": 159802,
+   "container_name": "Spiritually Faded Luclinite Scimitar",
+   "expansion": "Night of Shadows",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 159881,
+   "drop_name": "Apparitional Essence of Finesse",
+   "container_item_id": 159803,
+   "container_name": "Spiritually Faded Luclinite Short Spear",
+   "expansion": "Night of Shadows",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 159881,
+   "drop_name": "Apparitional Essence of Finesse",
+   "container_item_id": 159797,
+   "container_name": "Spiritually Faded Luclinite Spiral Dagger",
+   "expansion": "Night of Shadows",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 159881,
+   "drop_name": "Apparitional Essence of Finesse",
+   "container_item_id": 159787,
+   "container_name": "Spiritually Faded Luclinite Sword",
+   "expansion": "Night of Shadows",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 159881,
+   "drop_name": "Apparitional Essence of Finesse",
+   "container_item_id": 159801,
+   "container_name": "Spiritually Faded Luclinite Wand",
+   "expansion": "Night of Shadows",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 159881,
+   "drop_name": "Apparitional Essence of Finesse",
+   "container_item_id": 159794,
+   "container_name": "Spiritually Faded Luclinite War Sword",
+   "expansion": "Night of Shadows",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 159882,
+   "drop_name": "Apparitional Essence of Power",
+   "container_item_id": 159810,
+   "container_name": "Spiritually Faded Luclinite Arcane Staff",
+   "expansion": "Night of Shadows",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 159882,
+   "drop_name": "Apparitional Essence of Power",
+   "container_item_id": 159804,
+   "container_name": "Spiritually Faded Luclinite Bardiche",
+   "expansion": "Night of Shadows",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 159882,
+   "drop_name": "Apparitional Essence of Power",
+   "container_item_id": 159808,
+   "container_name": "Spiritually Faded Luclinite Fighting Staff",
+   "expansion": "Night of Shadows",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 159882,
+   "drop_name": "Apparitional Essence of Power",
+   "container_item_id": 159809,
+   "container_name": "Spiritually Faded Luclinite Great Censer",
+   "expansion": "Night of Shadows",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 159882,
+   "drop_name": "Apparitional Essence of Power",
+   "container_item_id": 159805,
+   "container_name": "Spiritually Faded Luclinite Maul",
+   "expansion": "Night of Shadows",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 159882,
+   "drop_name": "Apparitional Essence of Power",
+   "container_item_id": 159902,
+   "container_name": "Spiritually Faded Luclinite Poleaxe",
+   "expansion": "Night of Shadows",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 159882,
+   "drop_name": "Apparitional Essence of Power",
+   "container_item_id": 159806,
+   "container_name": "Spiritually Faded Luclinite Spear",
+   "expansion": "Night of Shadows",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 159882,
+   "drop_name": "Apparitional Essence of Power",
+   "container_item_id": 159807,
+   "container_name": "Spiritually Faded Luclinite Two Headed Spear",
+   "expansion": "Night of Shadows",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 159853,
+   "drop_name": "Apparitional Feet Armor Lining",
+   "container_item_id": 159751,
+   "container_name": "Spiritually Faded Luclinite Feet Armor",
+   "expansion": "Night of Shadows",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 159852,
+   "drop_name": "Apparitional Hand Armor Lining",
+   "container_item_id": 159750,
+   "container_name": "Spiritually Faded Luclinite Hands Armor",
+   "expansion": "Night of Shadows",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 159854,
+   "drop_name": "Apparitional Head Armor Lining",
+   "container_item_id": 159752,
+   "container_name": "Spiritually Faded Luclinite Head Armor",
+   "expansion": "Night of Shadows",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 159872,
+   "drop_name": "Apparitional Idol Polishing Cloth",
+   "container_item_id": 159773,
+   "container_name": "Spiritually Faded Luclinite Idol of Adroitness",
+   "expansion": "Night of Shadows",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 159872,
+   "drop_name": "Apparitional Idol Polishing Cloth",
+   "container_item_id": 159772,
+   "container_name": "Spiritually Faded Luclinite Idol of Brilliance",
+   "expansion": "Night of Shadows",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 159872,
+   "drop_name": "Apparitional Idol Polishing Cloth",
+   "container_item_id": 159774,
+   "container_name": "Spiritually Faded Luclinite Idol of Vigor",
+   "expansion": "Night of Shadows",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 159856,
+   "drop_name": "Apparitional Leg Armor Lining",
+   "container_item_id": 159754,
+   "container_name": "Spiritually Faded Luclinite Legs Armor",
+   "expansion": "Night of Shadows",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 159868,
+   "drop_name": "Apparitional Mask Fastener",
+   "container_item_id": 159760,
+   "container_name": "Guardian's Spiritually Faded Luclinite Mask",
+   "expansion": "Night of Shadows",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 159868,
+   "drop_name": "Apparitional Mask Fastener",
+   "container_item_id": 159761,
+   "container_name": "Spiritually Faded Luclinite Mask of Adroitness",
+   "expansion": "Night of Shadows",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 159868,
+   "drop_name": "Apparitional Mask Fastener",
+   "container_item_id": 159762,
+   "container_name": "Spiritually Faded Luclinite Mask of Brilliance",
+   "expansion": "Night of Shadows",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 159869,
+   "drop_name": "Apparitional Necklace Clasp",
+   "container_item_id": 159764,
+   "container_name": "Spiritually Faded Luclinite Necklace of Adroitness",
+   "expansion": "Night of Shadows",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 159869,
+   "drop_name": "Apparitional Necklace Clasp",
+   "container_item_id": 159763,
+   "container_name": "Spiritually Faded Luclinite Necklace of Security",
+   "expansion": "Night of Shadows",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 159869,
+   "drop_name": "Apparitional Necklace Clasp",
+   "container_item_id": 159765,
+   "container_name": "Spiritually Faded Luclinite Necklace of Vigor",
+   "expansion": "Night of Shadows",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 159873,
+   "drop_name": "Apparitional Ring Polishing Cloth",
+   "container_item_id": 159775,
+   "container_name": "Spiritually Faded Luclinite Ring of Adroitness",
+   "expansion": "Night of Shadows",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 159873,
+   "drop_name": "Apparitional Ring Polishing Cloth",
+   "container_item_id": 159777,
+   "container_name": "Spiritually Faded Luclinite Ring of Brilliance",
+   "expansion": "Night of Shadows",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 159873,
+   "drop_name": "Apparitional Ring Polishing Cloth",
+   "container_item_id": 159776,
+   "container_name": "Spiritually Faded Luclinite Ring of Vigor",
+   "expansion": "Night of Shadows",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 159880,
+   "drop_name": "Apparitional Shield Enarmes",
+   "container_item_id": 159786,
+   "container_name": "Spiritually Faded Luclinite Buckler",
+   "expansion": "Night of Shadows",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 159880,
+   "drop_name": "Apparitional Shield Enarmes",
+   "container_item_id": 159785,
+   "container_name": "Spiritually Faded Luclinite Spiked Shield",
+   "expansion": "Night of Shadows",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 159880,
+   "drop_name": "Apparitional Shield Enarmes",
+   "container_item_id": 159784,
+   "container_name": "Spiritually Faded Luclinite Tower Shield",
+   "expansion": "Night of Shadows",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 159883,
+   "drop_name": "Apparitional String Serving",
+   "container_item_id": 159811,
+   "container_name": "Spiritually Faded Luclinite Longbow",
+   "expansion": "Night of Shadows",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 159883,
+   "drop_name": "Apparitional String Serving",
+   "container_item_id": 159812,
+   "container_name": "Spiritually Faded Luclinite Riding Bow",
+   "expansion": "Night of Shadows",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 159851,
+   "drop_name": "Apparitional Wrist Armor Lining",
+   "container_item_id": 159749,
+   "container_name": "Spiritually Faded Luclinite Wrist Armor",
+   "expansion": "Night of Shadows",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 159861,
+   "drop_name": "Otherworldly Amice Fastener",
+   "container_item_id": 159766,
+   "container_name": "Spiritually Faded Luclinite Amice of Adroitness",
+   "expansion": "Night of Shadows",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 159861,
+   "drop_name": "Otherworldly Amice Fastener",
+   "container_item_id": 159768,
+   "container_name": "Spiritually Faded Luclinite Amice of Brilliance",
+   "expansion": "Night of Shadows",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 159861,
+   "drop_name": "Otherworldly Amice Fastener",
+   "container_item_id": 159767,
+   "container_name": "Spiritually Faded Luclinite Amice of Vigor",
+   "expansion": "Night of Shadows",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 159848,
+   "drop_name": "Otherworldly Arm Armor Lining",
+   "container_item_id": 159753,
+   "container_name": "Spiritually Faded Luclinite Arms Armor",
+   "expansion": "Night of Shadows",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 159865,
+   "drop_name": "Otherworldly Belt Buckle",
+   "container_item_id": 159780,
+   "container_name": "Spiritually Faded Luclinite Belt of Adroitness",
+   "expansion": "Night of Shadows",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 159865,
+   "drop_name": "Otherworldly Belt Buckle",
+   "container_item_id": 159779,
+   "container_name": "Spiritually Faded Luclinite Belt of Brilliance",
+   "expansion": "Night of Shadows",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 159865,
+   "drop_name": "Otherworldly Belt Buckle",
+   "container_item_id": 159778,
+   "container_name": "Spiritually Faded Luclinite Belt of Vigor",
+   "expansion": "Night of Shadows",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 159866,
+   "drop_name": "Otherworldly Charm Polishing Cloth",
+   "container_item_id": 159782,
+   "container_name": "Spiritually Faded Luclinite Charm of Brilliance",
+   "expansion": "Night of Shadows",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 159866,
+   "drop_name": "Otherworldly Charm Polishing Cloth",
+   "container_item_id": 159783,
+   "container_name": "Spiritually Faded Luclinite Charm of Security",
+   "expansion": "Night of Shadows",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 159866,
+   "drop_name": "Otherworldly Charm Polishing Cloth",
+   "container_item_id": 159781,
+   "container_name": "Spiritually Faded Luclinite Charm of Vigor",
+   "expansion": "Night of Shadows",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 159850,
+   "drop_name": "Otherworldly Chest Armor Lining",
+   "container_item_id": 159755,
+   "container_name": "Spiritually Faded Luclinite Chest Armor",
+   "expansion": "Night of Shadows",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 159862,
+   "drop_name": "Otherworldly Cloak Fastener",
+   "container_item_id": 159770,
+   "container_name": "Spiritually Faded Luclinite Cloak of Adroitness",
+   "expansion": "Night of Shadows",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 159862,
+   "drop_name": "Otherworldly Cloak Fastener",
+   "container_item_id": 159769,
+   "container_name": "Spiritually Faded Luclinite Cloak of Brilliance",
+   "expansion": "Night of Shadows",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 159862,
+   "drop_name": "Otherworldly Cloak Fastener",
+   "container_item_id": 159771,
+   "container_name": "Spiritually Faded Luclinite Cloak of Security",
+   "expansion": "Night of Shadows",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 159858,
+   "drop_name": "Otherworldly Earring Clasp",
+   "container_item_id": 159758,
+   "container_name": "Spiritually Faded Luclinite Earring of Adroitness",
+   "expansion": "Night of Shadows",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 159858,
+   "drop_name": "Otherworldly Earring Clasp",
+   "container_item_id": 159759,
+   "container_name": "Spiritually Faded Luclinite Earring of Brilliance",
+   "expansion": "Night of Shadows",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 159858,
+   "drop_name": "Otherworldly Earring Clasp",
+   "container_item_id": 159757,
+   "container_name": "Spiritually Faded Luclinite Earring of Vigor",
+   "expansion": "Night of Shadows",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 159858,
+   "drop_name": "Otherworldly Earring Clasp",
+   "container_item_id": 159756,
+   "container_name": "Summoner's Spiritually Faded Luclinite Earring",
+   "expansion": "Night of Shadows",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 159877,
+   "drop_name": "Otherworldly Essence of Finesse",
+   "container_item_id": 159800,
+   "container_name": "Spiritually Faded Luclinite Athame",
+   "expansion": "Night of Shadows",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 159877,
+   "drop_name": "Otherworldly Essence of Finesse",
+   "container_item_id": 159788,
+   "container_name": "Spiritually Faded Luclinite Axe",
+   "expansion": "Night of Shadows",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 159877,
+   "drop_name": "Otherworldly Essence of Finesse",
+   "container_item_id": 159793,
+   "container_name": "Spiritually Faded Luclinite Broadsword",
+   "expansion": "Night of Shadows",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 159877,
+   "drop_name": "Otherworldly Essence of Finesse",
+   "container_item_id": 159798,
+   "container_name": "Spiritually Faded Luclinite Censer",
+   "expansion": "Night of Shadows",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 159877,
+   "drop_name": "Otherworldly Essence of Finesse",
+   "container_item_id": 159796,
+   "container_name": "Spiritually Faded Luclinite Club",
+   "expansion": "Night of Shadows",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 159877,
+   "drop_name": "Otherworldly Essence of Finesse",
+   "container_item_id": 159799,
+   "container_name": "Spiritually Faded Luclinite Flanged Mace",
+   "expansion": "Night of Shadows",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 159877,
+   "drop_name": "Otherworldly Essence of Finesse",
+   "container_item_id": 159789,
+   "container_name": "Spiritually Faded Luclinite Hammer",
+   "expansion": "Night of Shadows",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 159877,
+   "drop_name": "Otherworldly Essence of Finesse",
+   "container_item_id": 159792,
+   "container_name": "Spiritually Faded Luclinite Hooked Dagger",
+   "expansion": "Night of Shadows",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 159877,
+   "drop_name": "Otherworldly Essence of Finesse",
+   "container_item_id": 159795,
+   "container_name": "Spiritually Faded Luclinite Katar",
+   "expansion": "Night of Shadows",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 159877,
+   "drop_name": "Otherworldly Essence of Finesse",
+   "container_item_id": 159790,
+   "container_name": "Spiritually Faded Luclinite Mace",
+   "expansion": "Night of Shadows",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 159877,
+   "drop_name": "Otherworldly Essence of Finesse",
+   "container_item_id": 159791,
+   "container_name": "Spiritually Faded Luclinite Rapier",
+   "expansion": "Night of Shadows",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 159877,
+   "drop_name": "Otherworldly Essence of Finesse",
+   "container_item_id": 159802,
+   "container_name": "Spiritually Faded Luclinite Scimitar",
+   "expansion": "Night of Shadows",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 159877,
+   "drop_name": "Otherworldly Essence of Finesse",
+   "container_item_id": 159803,
+   "container_name": "Spiritually Faded Luclinite Short Spear",
+   "expansion": "Night of Shadows",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 159877,
+   "drop_name": "Otherworldly Essence of Finesse",
+   "container_item_id": 159797,
+   "container_name": "Spiritually Faded Luclinite Spiral Dagger",
+   "expansion": "Night of Shadows",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 159877,
+   "drop_name": "Otherworldly Essence of Finesse",
+   "container_item_id": 159787,
+   "container_name": "Spiritually Faded Luclinite Sword",
+   "expansion": "Night of Shadows",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 159877,
+   "drop_name": "Otherworldly Essence of Finesse",
+   "container_item_id": 159801,
+   "container_name": "Spiritually Faded Luclinite Wand",
+   "expansion": "Night of Shadows",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 159877,
+   "drop_name": "Otherworldly Essence of Finesse",
+   "container_item_id": 159794,
+   "container_name": "Spiritually Faded Luclinite War Sword",
+   "expansion": "Night of Shadows",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 159878,
+   "drop_name": "Otherworldly Essence of Power",
+   "container_item_id": 159810,
+   "container_name": "Spiritually Faded Luclinite Arcane Staff",
+   "expansion": "Night of Shadows",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 159878,
+   "drop_name": "Otherworldly Essence of Power",
+   "container_item_id": 159804,
+   "container_name": "Spiritually Faded Luclinite Bardiche",
+   "expansion": "Night of Shadows",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 159878,
+   "drop_name": "Otherworldly Essence of Power",
+   "container_item_id": 159808,
+   "container_name": "Spiritually Faded Luclinite Fighting Staff",
+   "expansion": "Night of Shadows",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 159878,
+   "drop_name": "Otherworldly Essence of Power",
+   "container_item_id": 159809,
+   "container_name": "Spiritually Faded Luclinite Great Censer",
+   "expansion": "Night of Shadows",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 159878,
+   "drop_name": "Otherworldly Essence of Power",
+   "container_item_id": 159805,
+   "container_name": "Spiritually Faded Luclinite Maul",
+   "expansion": "Night of Shadows",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 159878,
+   "drop_name": "Otherworldly Essence of Power",
+   "container_item_id": 159902,
+   "container_name": "Spiritually Faded Luclinite Poleaxe",
+   "expansion": "Night of Shadows",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 159878,
+   "drop_name": "Otherworldly Essence of Power",
+   "container_item_id": 159806,
+   "container_name": "Spiritually Faded Luclinite Spear",
+   "expansion": "Night of Shadows",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 159878,
+   "drop_name": "Otherworldly Essence of Power",
+   "container_item_id": 159807,
+   "container_name": "Spiritually Faded Luclinite Two Headed Spear",
+   "expansion": "Night of Shadows",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 159846,
+   "drop_name": "Otherworldly Feet Armor Lining",
+   "container_item_id": 159751,
+   "container_name": "Spiritually Faded Luclinite Feet Armor",
+   "expansion": "Night of Shadows",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 159884,
+   "drop_name": "Otherworldly Focus of Fortitude",
+   "container_item_id": 159814,
+   "container_name": "Spiritually Faded Luclinite Gem of Adroitness",
+   "expansion": "Night of Shadows",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 159884,
+   "drop_name": "Otherworldly Focus of Fortitude",
+   "container_item_id": 159815,
+   "container_name": "Spiritually Faded Luclinite Gem of Brilliance",
+   "expansion": "Night of Shadows",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 159884,
+   "drop_name": "Otherworldly Focus of Fortitude",
+   "container_item_id": 159818,
+   "container_name": "Spiritually Faded Luclinite Gem of Devastation",
+   "expansion": "Night of Shadows",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 159884,
+   "drop_name": "Otherworldly Focus of Fortitude",
+   "container_item_id": 159816,
+   "container_name": "Spiritually Faded Luclinite Gem of Security",
+   "expansion": "Night of Shadows",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 159884,
+   "drop_name": "Otherworldly Focus of Fortitude",
+   "container_item_id": 159817,
+   "container_name": "Spiritually Faded Luclinite Gem of Striking",
+   "expansion": "Night of Shadows",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 159884,
+   "drop_name": "Otherworldly Focus of Fortitude",
+   "container_item_id": 159813,
+   "container_name": "Spiritually Faded Luclinite Gem of Vigor",
+   "expansion": "Night of Shadows",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 159885,
+   "drop_name": "Otherworldly Focus of Heroism",
+   "container_item_id": 159822,
+   "container_name": "Spiritually Faded Luclinite Stone of Celerity",
+   "expansion": "Night of Shadows",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 159885,
+   "drop_name": "Otherworldly Focus of Heroism",
+   "container_item_id": 159819,
+   "container_name": "Spiritually Faded Luclinite Stone of Harmony",
+   "expansion": "Night of Shadows",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 159885,
+   "drop_name": "Otherworldly Focus of Heroism",
+   "container_item_id": 159824,
+   "container_name": "Spiritually Faded Luclinite Stone of Ingenuity",
+   "expansion": "Night of Shadows",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 159885,
+   "drop_name": "Otherworldly Focus of Heroism",
+   "container_item_id": 159820,
+   "container_name": "Spiritually Faded Luclinite Stone of Intensity",
+   "expansion": "Night of Shadows",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 159885,
+   "drop_name": "Otherworldly Focus of Heroism",
+   "container_item_id": 159821,
+   "container_name": "Spiritually Faded Luclinite Stone of Proficiency",
+   "expansion": "Night of Shadows",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 159885,
+   "drop_name": "Otherworldly Focus of Heroism",
+   "container_item_id": 159823,
+   "container_name": "Spiritually Faded Luclinite Stone of Resilience",
+   "expansion": "Night of Shadows",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 159885,
+   "drop_name": "Otherworldly Focus of Heroism",
+   "container_item_id": 159825,
+   "container_name": "Spiritually Faded Luclinite Stone of Savviness",
+   "expansion": "Night of Shadows",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 159845,
+   "drop_name": "Otherworldly Hand Armor Lining",
+   "container_item_id": 159750,
+   "container_name": "Spiritually Faded Luclinite Hands Armor",
+   "expansion": "Night of Shadows",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 159847,
+   "drop_name": "Otherworldly Head Armor Lining",
+   "container_item_id": 159752,
+   "container_name": "Spiritually Faded Luclinite Head Armor",
+   "expansion": "Night of Shadows",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 159863,
+   "drop_name": "Otherworldly Idol Polishing Cloth",
+   "container_item_id": 159773,
+   "container_name": "Spiritually Faded Luclinite Idol of Adroitness",
+   "expansion": "Night of Shadows",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 159863,
+   "drop_name": "Otherworldly Idol Polishing Cloth",
+   "container_item_id": 159772,
+   "container_name": "Spiritually Faded Luclinite Idol of Brilliance",
+   "expansion": "Night of Shadows",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 159863,
+   "drop_name": "Otherworldly Idol Polishing Cloth",
+   "container_item_id": 159774,
+   "container_name": "Spiritually Faded Luclinite Idol of Vigor",
+   "expansion": "Night of Shadows",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 159849,
+   "drop_name": "Otherworldly Leg Armor Lining",
+   "container_item_id": 159754,
+   "container_name": "Spiritually Faded Luclinite Legs Armor",
+   "expansion": "Night of Shadows",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 159859,
+   "drop_name": "Otherworldly Mask Fastener",
+   "container_item_id": 159760,
+   "container_name": "Guardian's Spiritually Faded Luclinite Mask",
+   "expansion": "Night of Shadows",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 159859,
+   "drop_name": "Otherworldly Mask Fastener",
+   "container_item_id": 159761,
+   "container_name": "Spiritually Faded Luclinite Mask of Adroitness",
+   "expansion": "Night of Shadows",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 159859,
+   "drop_name": "Otherworldly Mask Fastener",
+   "container_item_id": 159762,
+   "container_name": "Spiritually Faded Luclinite Mask of Brilliance",
+   "expansion": "Night of Shadows",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 159860,
+   "drop_name": "Otherworldly Necklace Clasp",
+   "container_item_id": 159764,
+   "container_name": "Spiritually Faded Luclinite Necklace of Adroitness",
+   "expansion": "Night of Shadows",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 159860,
+   "drop_name": "Otherworldly Necklace Clasp",
+   "container_item_id": 159763,
+   "container_name": "Spiritually Faded Luclinite Necklace of Security",
+   "expansion": "Night of Shadows",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 159860,
+   "drop_name": "Otherworldly Necklace Clasp",
+   "container_item_id": 159765,
+   "container_name": "Spiritually Faded Luclinite Necklace of Vigor",
+   "expansion": "Night of Shadows",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 159864,
+   "drop_name": "Otherworldly Ring Polishing Cloth",
+   "container_item_id": 159775,
+   "container_name": "Spiritually Faded Luclinite Ring of Adroitness",
+   "expansion": "Night of Shadows",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 159864,
+   "drop_name": "Otherworldly Ring Polishing Cloth",
+   "container_item_id": 159777,
+   "container_name": "Spiritually Faded Luclinite Ring of Brilliance",
+   "expansion": "Night of Shadows",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 159864,
+   "drop_name": "Otherworldly Ring Polishing Cloth",
+   "container_item_id": 159776,
+   "container_name": "Spiritually Faded Luclinite Ring of Vigor",
+   "expansion": "Night of Shadows",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 159876,
+   "drop_name": "Otherworldly Shield Enarmes",
+   "container_item_id": 159786,
+   "container_name": "Spiritually Faded Luclinite Buckler",
+   "expansion": "Night of Shadows",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 159876,
+   "drop_name": "Otherworldly Shield Enarmes",
+   "container_item_id": 159785,
+   "container_name": "Spiritually Faded Luclinite Spiked Shield",
+   "expansion": "Night of Shadows",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 159876,
+   "drop_name": "Otherworldly Shield Enarmes",
+   "container_item_id": 159784,
+   "container_name": "Spiritually Faded Luclinite Tower Shield",
+   "expansion": "Night of Shadows",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 159879,
+   "drop_name": "Otherworldly String Serving",
+   "container_item_id": 159811,
+   "container_name": "Spiritually Faded Luclinite Longbow",
+   "expansion": "Night of Shadows",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 159879,
+   "drop_name": "Otherworldly String Serving",
+   "container_item_id": 159812,
+   "container_name": "Spiritually Faded Luclinite Riding Bow",
+   "expansion": "Night of Shadows",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 159844,
+   "drop_name": "Otherworldly Wrist Armor Lining",
+   "container_item_id": 159749,
+   "container_name": "Spiritually Faded Luclinite Wrist Armor",
+   "expansion": "Night of Shadows",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 170804,
+   "drop_name": "Fractured Amice Fastener",
+   "container_item_id": 170719,
+   "container_name": "Diminished Amice of the Sage",
+   "expansion": "Shattering of Ro",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 170804,
+   "drop_name": "Fractured Amice Fastener",
+   "container_item_id": 170718,
+   "container_name": "Diminished Pauldrons of the Guardian",
+   "expansion": "Shattering of Ro",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 170804,
+   "drop_name": "Fractured Amice Fastener",
+   "container_item_id": 170717,
+   "container_name": "Diminished Spaulders of the Duelist",
+   "expansion": "Shattering of Ro",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 170789,
+   "drop_name": "Fractured Arm Armor Lining",
+   "container_item_id": 170704,
+   "container_name": "Diminished Arms Armor",
+   "expansion": "Shattering of Ro",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 170808,
+   "drop_name": "Fractured Belt Buckle",
+   "container_item_id": 170731,
+   "container_name": "Diminished Belt of the Acrobat",
+   "expansion": "Shattering of Ro",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 170808,
+   "drop_name": "Fractured Belt Buckle",
+   "container_item_id": 170730,
+   "container_name": "Diminished Sash of the Mystic",
+   "expansion": "Shattering of Ro",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 170808,
+   "drop_name": "Fractured Belt Buckle",
+   "container_item_id": 170729,
+   "container_name": "Diminished Waistguard of the Defender",
+   "expansion": "Shattering of Ro",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 170809,
+   "drop_name": "Fractured Charm Polishing Cloth",
+   "container_item_id": 170732,
+   "container_name": "Diminished Charm of the Defender",
+   "expansion": "Shattering of Ro",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 170809,
+   "drop_name": "Fractured Charm Polishing Cloth",
+   "container_item_id": 170734,
+   "container_name": "Diminished Charm of the Duelist",
+   "expansion": "Shattering of Ro",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 170809,
+   "drop_name": "Fractured Charm Polishing Cloth",
+   "container_item_id": 170733,
+   "container_name": "Diminished Charm of the Mystic",
+   "expansion": "Shattering of Ro",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 170791,
+   "drop_name": "Fractured Chest Armor Lining",
+   "container_item_id": 170706,
+   "container_name": "Diminished Chest Armor",
+   "expansion": "Shattering of Ro",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 170805,
+   "drop_name": "Fractured Cloak Fastener",
+   "container_item_id": 170721,
+   "container_name": "Diminished Cloak of the Acrobat",
+   "expansion": "Shattering of Ro",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 170805,
+   "drop_name": "Fractured Cloak Fastener",
+   "container_item_id": 170722,
+   "container_name": "Diminished Cloak of the Guardian",
+   "expansion": "Shattering of Ro",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 170805,
+   "drop_name": "Fractured Cloak Fastener",
+   "container_item_id": 170720,
+   "container_name": "Diminished Cloak of the Mystic",
+   "expansion": "Shattering of Ro",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 170801,
+   "drop_name": "Fractured Earring Clasp",
+   "container_item_id": 170709,
+   "container_name": "Diminished Earring of the Acrobat",
+   "expansion": "Shattering of Ro",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 170801,
+   "drop_name": "Fractured Earring Clasp",
+   "container_item_id": 170708,
+   "container_name": "Diminished Earring of the Defender",
+   "expansion": "Shattering of Ro",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 170801,
+   "drop_name": "Fractured Earring Clasp",
+   "container_item_id": 170710,
+   "container_name": "Diminished Earring of the Mystic",
+   "expansion": "Shattering of Ro",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 170801,
+   "drop_name": "Fractured Earring Clasp",
+   "container_item_id": 170707,
+   "container_name": "Diminished Earring of the Summoner",
+   "expansion": "Shattering of Ro",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 170815,
+   "drop_name": "Fractured Essence of Finesse",
+   "container_item_id": 170751,
+   "container_name": "Diminished Athame",
+   "expansion": "Shattering of Ro",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 170815,
+   "drop_name": "Fractured Essence of Finesse",
+   "container_item_id": 170739,
+   "container_name": "Diminished Axe",
+   "expansion": "Shattering of Ro",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 170815,
+   "drop_name": "Fractured Essence of Finesse",
+   "container_item_id": 170746,
+   "container_name": "Diminished Baton",
+   "expansion": "Shattering of Ro",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 170815,
+   "drop_name": "Fractured Essence of Finesse",
+   "container_item_id": 170745,
+   "container_name": "Diminished Broadsword",
+   "expansion": "Shattering of Ro",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 170815,
+   "drop_name": "Fractured Essence of Finesse",
+   "container_item_id": 170742,
+   "container_name": "Diminished Dagger",
+   "expansion": "Shattering of Ro",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 170815,
+   "drop_name": "Fractured Essence of Finesse",
+   "container_item_id": 170750,
+   "container_name": "Diminished Flanged Mace",
+   "expansion": "Shattering of Ro",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 170815,
+   "drop_name": "Fractured Essence of Finesse",
+   "container_item_id": 170740,
+   "container_name": "Diminished Hammer",
+   "expansion": "Shattering of Ro",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 170815,
+   "drop_name": "Fractured Essence of Finesse",
+   "container_item_id": 170748,
+   "container_name": "Diminished Injection Dagger",
+   "expansion": "Shattering of Ro",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 170815,
+   "drop_name": "Fractured Essence of Finesse",
+   "container_item_id": 170747,
+   "container_name": "Diminished Knuckles",
+   "expansion": "Shattering of Ro",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 170815,
+   "drop_name": "Fractured Essence of Finesse",
+   "container_item_id": 170738,
+   "container_name": "Diminished Longsword",
+   "expansion": "Shattering of Ro",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 170815,
+   "drop_name": "Fractured Essence of Finesse",
+   "container_item_id": 170741,
+   "container_name": "Diminished Mace",
+   "expansion": "Shattering of Ro",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 170815,
+   "drop_name": "Fractured Essence of Finesse",
+   "container_item_id": 170754,
+   "container_name": "Diminished Ritual Spear",
+   "expansion": "Shattering of Ro",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 170815,
+   "drop_name": "Fractured Essence of Finesse",
+   "container_item_id": 170753,
+   "container_name": "Diminished Scimitar",
+   "expansion": "Shattering of Ro",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 170815,
+   "drop_name": "Fractured Essence of Finesse",
+   "container_item_id": 170743,
+   "container_name": "Diminished Short Spear",
+   "expansion": "Shattering of Ro",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 170815,
+   "drop_name": "Fractured Essence of Finesse",
+   "container_item_id": 170749,
+   "container_name": "Diminished Spiked Mace",
+   "expansion": "Shattering of Ro",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 170815,
+   "drop_name": "Fractured Essence of Finesse",
+   "container_item_id": 170744,
+   "container_name": "Diminished Sword Breaker",
+   "expansion": "Shattering of Ro",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 170815,
+   "drop_name": "Fractured Essence of Finesse",
+   "container_item_id": 170752,
+   "container_name": "Diminished Wand",
+   "expansion": "Shattering of Ro",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 170816,
+   "drop_name": "Fractured Essence of Power",
+   "container_item_id": 170761,
+   "container_name": "Diminished Arcane Staff",
+   "expansion": "Shattering of Ro",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 170816,
+   "drop_name": "Fractured Essence of Power",
+   "container_item_id": 170755,
+   "container_name": "Diminished Bardiche",
+   "expansion": "Shattering of Ro",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 170816,
+   "drop_name": "Fractured Essence of Power",
+   "container_item_id": 170759,
+   "container_name": "Diminished Bo Staff",
+   "expansion": "Shattering of Ro",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 170816,
+   "drop_name": "Fractured Essence of Power",
+   "container_item_id": 170762,
+   "container_name": "Diminished Greataxe",
+   "expansion": "Shattering of Ro",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 170816,
+   "drop_name": "Fractured Essence of Power",
+   "container_item_id": 170758,
+   "container_name": "Diminished Greatsword",
+   "expansion": "Shattering of Ro",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 170816,
+   "drop_name": "Fractured Essence of Power",
+   "container_item_id": 170757,
+   "container_name": "Diminished Long Spear",
+   "expansion": "Shattering of Ro",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 170816,
+   "drop_name": "Fractured Essence of Power",
+   "container_item_id": 170760,
+   "container_name": "Diminished Lucern Hammer",
+   "expansion": "Shattering of Ro",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 170816,
+   "drop_name": "Fractured Essence of Power",
+   "container_item_id": 170756,
+   "container_name": "Diminished Maul",
+   "expansion": "Shattering of Ro",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 170787,
+   "drop_name": "Fractured Feet Armor Lining",
+   "container_item_id": 170702,
+   "container_name": "Diminished Feet Armor",
+   "expansion": "Shattering of Ro",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 170786,
+   "drop_name": "Fractured Hand Armor Lining",
+   "container_item_id": 170701,
+   "container_name": "Diminished Hands Armor",
+   "expansion": "Shattering of Ro",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 170788,
+   "drop_name": "Fractured Head Armor Lining",
+   "container_item_id": 170703,
+   "container_name": "Diminished Head Armor",
+   "expansion": "Shattering of Ro",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 170806,
+   "drop_name": "Fractured Idol Polishing Cloth",
+   "container_item_id": 170723,
+   "container_name": "Diminished Orb",
+   "expansion": "Shattering of Ro",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 170806,
+   "drop_name": "Fractured Idol Polishing Cloth",
+   "container_item_id": 170725,
+   "container_name": "Diminished Sigil",
+   "expansion": "Shattering of Ro",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 170806,
+   "drop_name": "Fractured Idol Polishing Cloth",
+   "container_item_id": 170724,
+   "container_name": "Diminished Talisman",
+   "expansion": "Shattering of Ro",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 170790,
+   "drop_name": "Fractured Leg Armor Lining",
+   "container_item_id": 170705,
+   "container_name": "Diminished Legs Armor",
+   "expansion": "Shattering of Ro",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 170802,
+   "drop_name": "Fractured Mask Fastener",
+   "container_item_id": 170712,
+   "container_name": "Diminished Mask of the Acrobat",
+   "expansion": "Shattering of Ro",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 170802,
+   "drop_name": "Fractured Mask Fastener",
+   "container_item_id": 170711,
+   "container_name": "Diminished Mask of the Defender",
+   "expansion": "Shattering of Ro",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 170802,
+   "drop_name": "Fractured Mask Fastener",
+   "container_item_id": 170713,
+   "container_name": "Diminished Mask of the Mystic",
+   "expansion": "Shattering of Ro",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 170803,
+   "drop_name": "Fractured Necklace Clasp",
+   "container_item_id": 170715,
+   "container_name": "Diminished Necklace of the Acrobat",
+   "expansion": "Shattering of Ro",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 170803,
+   "drop_name": "Fractured Necklace Clasp",
+   "container_item_id": 170716,
+   "container_name": "Diminished Necklace of the Defender",
+   "expansion": "Shattering of Ro",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 170803,
+   "drop_name": "Fractured Necklace Clasp",
+   "container_item_id": 170714,
+   "container_name": "Diminished Necklace of the Sage",
+   "expansion": "Shattering of Ro",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 170807,
+   "drop_name": "Fractured Ring Polishing Cloth",
+   "container_item_id": 170726,
+   "container_name": "Diminished Ring of the Duelist",
+   "expansion": "Shattering of Ro",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 170807,
+   "drop_name": "Fractured Ring Polishing Cloth",
+   "container_item_id": 170727,
+   "container_name": "Diminished Ring of the Guardian",
+   "expansion": "Shattering of Ro",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 170807,
+   "drop_name": "Fractured Ring Polishing Cloth",
+   "container_item_id": 170728,
+   "container_name": "Diminished Ring of the Sage",
+   "expansion": "Shattering of Ro",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 170814,
+   "drop_name": "Fractured Shield Enarmes",
+   "container_item_id": 170737,
+   "container_name": "Diminished Buckler",
+   "expansion": "Shattering of Ro",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 170814,
+   "drop_name": "Fractured Shield Enarmes",
+   "container_item_id": 170736,
+   "container_name": "Diminished Shield",
+   "expansion": "Shattering of Ro",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 170814,
+   "drop_name": "Fractured Shield Enarmes",
+   "container_item_id": 170735,
+   "container_name": "Diminished Tower Shield",
+   "expansion": "Shattering of Ro",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 170817,
+   "drop_name": "Fractured String Serving",
+   "container_item_id": 170763,
+   "container_name": "Diminished Longbow",
+   "expansion": "Shattering of Ro",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 170817,
+   "drop_name": "Fractured String Serving",
+   "container_item_id": 170764,
+   "container_name": "Diminished Short Bow",
+   "expansion": "Shattering of Ro",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 170785,
+   "drop_name": "Fractured Wrist Armor Lining",
+   "container_item_id": 170700,
+   "container_name": "Diminished Wrist Armor",
+   "expansion": "Shattering of Ro",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 170795,
+   "drop_name": "Unraveling Amice Fastener",
+   "container_item_id": 170719,
+   "container_name": "Diminished Amice of the Sage",
+   "expansion": "Shattering of Ro",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 170795,
+   "drop_name": "Unraveling Amice Fastener",
+   "container_item_id": 170718,
+   "container_name": "Diminished Pauldrons of the Guardian",
+   "expansion": "Shattering of Ro",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 170795,
+   "drop_name": "Unraveling Amice Fastener",
+   "container_item_id": 170717,
+   "container_name": "Diminished Spaulders of the Duelist",
+   "expansion": "Shattering of Ro",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 170782,
+   "drop_name": "Unraveling Arm Armor Lining",
+   "container_item_id": 170704,
+   "container_name": "Diminished Arms Armor",
+   "expansion": "Shattering of Ro",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 170799,
+   "drop_name": "Unraveling Belt Buckle",
+   "container_item_id": 170731,
+   "container_name": "Diminished Belt of the Acrobat",
+   "expansion": "Shattering of Ro",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 170799,
+   "drop_name": "Unraveling Belt Buckle",
+   "container_item_id": 170730,
+   "container_name": "Diminished Sash of the Mystic",
+   "expansion": "Shattering of Ro",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 170799,
+   "drop_name": "Unraveling Belt Buckle",
+   "container_item_id": 170729,
+   "container_name": "Diminished Waistguard of the Defender",
+   "expansion": "Shattering of Ro",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 170800,
+   "drop_name": "Unraveling Charm Polishing Cloth",
+   "container_item_id": 170732,
+   "container_name": "Diminished Charm of the Defender",
+   "expansion": "Shattering of Ro",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 170800,
+   "drop_name": "Unraveling Charm Polishing Cloth",
+   "container_item_id": 170734,
+   "container_name": "Diminished Charm of the Duelist",
+   "expansion": "Shattering of Ro",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 170800,
+   "drop_name": "Unraveling Charm Polishing Cloth",
+   "container_item_id": 170733,
+   "container_name": "Diminished Charm of the Mystic",
+   "expansion": "Shattering of Ro",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 170784,
+   "drop_name": "Unraveling Chest Armor Lining",
+   "container_item_id": 170706,
+   "container_name": "Diminished Chest Armor",
+   "expansion": "Shattering of Ro",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 170796,
+   "drop_name": "Unraveling Cloak Fastener",
+   "container_item_id": 170721,
+   "container_name": "Diminished Cloak of the Acrobat",
+   "expansion": "Shattering of Ro",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 170796,
+   "drop_name": "Unraveling Cloak Fastener",
+   "container_item_id": 170722,
+   "container_name": "Diminished Cloak of the Guardian",
+   "expansion": "Shattering of Ro",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 170796,
+   "drop_name": "Unraveling Cloak Fastener",
+   "container_item_id": 170720,
+   "container_name": "Diminished Cloak of the Mystic",
+   "expansion": "Shattering of Ro",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 170792,
+   "drop_name": "Unraveling Earring Clasp",
+   "container_item_id": 170721,
+   "container_name": "Diminished Cloak of the Acrobat",
+   "expansion": "Shattering of Ro",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 170792,
+   "drop_name": "Unraveling Earring Clasp",
+   "container_item_id": 170708,
+   "container_name": "Diminished Earring of the Defender",
+   "expansion": "Shattering of Ro",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 170792,
+   "drop_name": "Unraveling Earring Clasp",
+   "container_item_id": 170710,
+   "container_name": "Diminished Earring of the Mystic",
+   "expansion": "Shattering of Ro",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 170792,
+   "drop_name": "Unraveling Earring Clasp",
+   "container_item_id": 170707,
+   "container_name": "Diminished Earring of the Summoner",
+   "expansion": "Shattering of Ro",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 170811,
+   "drop_name": "Unraveling Essence of Finesse",
+   "container_item_id": 170751,
+   "container_name": "Diminished Athame",
+   "expansion": "Shattering of Ro",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 170811,
+   "drop_name": "Unraveling Essence of Finesse",
+   "container_item_id": 170739,
+   "container_name": "Diminished Axe",
+   "expansion": "Shattering of Ro",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 170811,
+   "drop_name": "Unraveling Essence of Finesse",
+   "container_item_id": 170746,
+   "container_name": "Diminished Baton",
+   "expansion": "Shattering of Ro",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 170811,
+   "drop_name": "Unraveling Essence of Finesse",
+   "container_item_id": 170745,
+   "container_name": "Diminished Broadsword",
+   "expansion": "Shattering of Ro",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 170811,
+   "drop_name": "Unraveling Essence of Finesse",
+   "container_item_id": 170742,
+   "container_name": "Diminished Dagger",
+   "expansion": "Shattering of Ro",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 170811,
+   "drop_name": "Unraveling Essence of Finesse",
+   "container_item_id": 170750,
+   "container_name": "Diminished Flanged Mace",
+   "expansion": "Shattering of Ro",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 170811,
+   "drop_name": "Unraveling Essence of Finesse",
+   "container_item_id": 170740,
+   "container_name": "Diminished Hammer",
+   "expansion": "Shattering of Ro",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 170811,
+   "drop_name": "Unraveling Essence of Finesse",
+   "container_item_id": 170748,
+   "container_name": "Diminished Injection Dagger",
+   "expansion": "Shattering of Ro",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 170811,
+   "drop_name": "Unraveling Essence of Finesse",
+   "container_item_id": 170747,
+   "container_name": "Diminished Knuckles",
+   "expansion": "Shattering of Ro",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 170811,
+   "drop_name": "Unraveling Essence of Finesse",
+   "container_item_id": 170738,
+   "container_name": "Diminished Longsword",
+   "expansion": "Shattering of Ro",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 170811,
+   "drop_name": "Unraveling Essence of Finesse",
+   "container_item_id": 170741,
+   "container_name": "Diminished Mace",
+   "expansion": "Shattering of Ro",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 170811,
+   "drop_name": "Unraveling Essence of Finesse",
+   "container_item_id": 170754,
+   "container_name": "Diminished Ritual Spear",
+   "expansion": "Shattering of Ro",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 170811,
+   "drop_name": "Unraveling Essence of Finesse",
+   "container_item_id": 170753,
+   "container_name": "Diminished Scimitar",
+   "expansion": "Shattering of Ro",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 170811,
+   "drop_name": "Unraveling Essence of Finesse",
+   "container_item_id": 170743,
+   "container_name": "Diminished Short Spear",
+   "expansion": "Shattering of Ro",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 170811,
+   "drop_name": "Unraveling Essence of Finesse",
+   "container_item_id": 170749,
+   "container_name": "Diminished Spiked Mace",
+   "expansion": "Shattering of Ro",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 170811,
+   "drop_name": "Unraveling Essence of Finesse",
+   "container_item_id": 170744,
+   "container_name": "Diminished Sword Breaker",
+   "expansion": "Shattering of Ro",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 170811,
+   "drop_name": "Unraveling Essence of Finesse",
+   "container_item_id": 170752,
+   "container_name": "Diminished Wand",
+   "expansion": "Shattering of Ro",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 170812,
+   "drop_name": "Unraveling Essence of Power",
+   "container_item_id": 170761,
+   "container_name": "Diminished Arcane Staff",
+   "expansion": "Shattering of Ro",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 170812,
+   "drop_name": "Unraveling Essence of Power",
+   "container_item_id": 170755,
+   "container_name": "Diminished Bardiche",
+   "expansion": "Shattering of Ro",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 170812,
+   "drop_name": "Unraveling Essence of Power",
+   "container_item_id": 170759,
+   "container_name": "Diminished Bo Staff",
+   "expansion": "Shattering of Ro",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 170812,
+   "drop_name": "Unraveling Essence of Power",
+   "container_item_id": 170762,
+   "container_name": "Diminished Greataxe",
+   "expansion": "Shattering of Ro",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 170812,
+   "drop_name": "Unraveling Essence of Power",
+   "container_item_id": 170758,
+   "container_name": "Diminished Greatsword",
+   "expansion": "Shattering of Ro",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 170812,
+   "drop_name": "Unraveling Essence of Power",
+   "container_item_id": 170757,
+   "container_name": "Diminished Long Spear",
+   "expansion": "Shattering of Ro",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 170812,
+   "drop_name": "Unraveling Essence of Power",
+   "container_item_id": 170760,
+   "container_name": "Diminished Lucern Hammer",
+   "expansion": "Shattering of Ro",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 170812,
+   "drop_name": "Unraveling Essence of Power",
+   "container_item_id": 170756,
+   "container_name": "Diminished Maul",
+   "expansion": "Shattering of Ro",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 170780,
+   "drop_name": "Unraveling Feet Armor Lining",
+   "container_item_id": 170702,
+   "container_name": "Diminished Feet Armor",
+   "expansion": "Shattering of Ro",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 170818,
+   "drop_name": "Unraveling Focus of Fortitude",
+   "container_item_id": 170766,
+   "container_name": "Diminished Gem of the Acrobat",
+   "expansion": "Shattering of Ro",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 170818,
+   "drop_name": "Unraveling Focus of Fortitude",
+   "container_item_id": 170765,
+   "container_name": "Diminished Gem of the Defender",
+   "expansion": "Shattering of Ro",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 170818,
+   "drop_name": "Unraveling Focus of Fortitude",
+   "container_item_id": 170769,
+   "container_name": "Diminished Gem of the Honed",
+   "expansion": "Shattering of Ro",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 170818,
+   "drop_name": "Unraveling Focus of Fortitude",
+   "container_item_id": 170767,
+   "container_name": "Diminished Gem of the Mystic",
+   "expansion": "Shattering of Ro",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 170818,
+   "drop_name": "Unraveling Focus of Fortitude",
+   "container_item_id": 170768,
+   "container_name": "Diminished Gem of the Protector",
+   "expansion": "Shattering of Ro",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 170818,
+   "drop_name": "Unraveling Focus of Fortitude",
+   "container_item_id": 170770,
+   "container_name": "Diminished Gem of the Sharpened",
+   "expansion": "Shattering of Ro",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 170819,
+   "drop_name": "Unraveling Focus of Heroism",
+   "container_item_id": 170771,
+   "container_name": "Diminished Gem of the Balanced",
+   "expansion": "Shattering of Ro",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 170819,
+   "drop_name": "Unraveling Focus of Heroism",
+   "container_item_id": 170776,
+   "container_name": "Diminished Gem of the Brilliant",
+   "expansion": "Shattering of Ro",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 170819,
+   "drop_name": "Unraveling Focus of Heroism",
+   "container_item_id": 170777,
+   "container_name": "Diminished Gem of the Empathetic",
+   "expansion": "Shattering of Ro",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 170819,
+   "drop_name": "Unraveling Focus of Heroism",
+   "container_item_id": 170774,
+   "container_name": "Diminished Gem of the Flowing",
+   "expansion": "Shattering of Ro",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 170819,
+   "drop_name": "Unraveling Focus of Heroism",
+   "container_item_id": 170772,
+   "container_name": "Diminished Gem of the Mighty",
+   "expansion": "Shattering of Ro",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 170819,
+   "drop_name": "Unraveling Focus of Heroism",
+   "container_item_id": 170773,
+   "container_name": "Diminished Gem of the Nimble",
+   "expansion": "Shattering of Ro",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 170819,
+   "drop_name": "Unraveling Focus of Heroism",
+   "container_item_id": 170775,
+   "container_name": "Diminished Gem of the Steadfast",
+   "expansion": "Shattering of Ro",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 170779,
+   "drop_name": "Unraveling Hand Armor Lining",
+   "container_item_id": 170701,
+   "container_name": "Diminished Hands Armor",
+   "expansion": "Shattering of Ro",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 170781,
+   "drop_name": "Unraveling Head Armor Lining",
+   "container_item_id": 170703,
+   "container_name": "Diminished Head Armor",
+   "expansion": "Shattering of Ro",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 170797,
+   "drop_name": "Unraveling Idol Polishing Cloth",
+   "container_item_id": 170723,
+   "container_name": "Diminished Orb",
+   "expansion": "Shattering of Ro",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 170797,
+   "drop_name": "Unraveling Idol Polishing Cloth",
+   "container_item_id": 170725,
+   "container_name": "Diminished Sigil",
+   "expansion": "Shattering of Ro",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 170797,
+   "drop_name": "Unraveling Idol Polishing Cloth",
+   "container_item_id": 170724,
+   "container_name": "Diminished Talisman",
+   "expansion": "Shattering of Ro",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 170783,
+   "drop_name": "Unraveling Leg Armor Lining",
+   "container_item_id": 170705,
+   "container_name": "Diminished Legs Armor",
+   "expansion": "Shattering of Ro",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 170793,
+   "drop_name": "Unraveling Mask Fastener",
+   "container_item_id": 170712,
+   "container_name": "Diminished Mask of the Acrobat",
+   "expansion": "Shattering of Ro",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 170793,
+   "drop_name": "Unraveling Mask Fastener",
+   "container_item_id": 170711,
+   "container_name": "Diminished Mask of the Defender",
+   "expansion": "Shattering of Ro",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 170793,
+   "drop_name": "Unraveling Mask Fastener",
+   "container_item_id": 170713,
+   "container_name": "Diminished Mask of the Mystic",
+   "expansion": "Shattering of Ro",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 170794,
+   "drop_name": "Unraveling Necklace Clasp",
+   "container_item_id": 170715,
+   "container_name": "Diminished Necklace of the Acrobat",
+   "expansion": "Shattering of Ro",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 170794,
+   "drop_name": "Unraveling Necklace Clasp",
+   "container_item_id": 170716,
+   "container_name": "Diminished Necklace of the Defender",
+   "expansion": "Shattering of Ro",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 170794,
+   "drop_name": "Unraveling Necklace Clasp",
+   "container_item_id": 170714,
+   "container_name": "Diminished Necklace of the Sage",
+   "expansion": "Shattering of Ro",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 170798,
+   "drop_name": "Unraveling Ring Polishing Cloth",
+   "container_item_id": 170726,
+   "container_name": "Diminished Ring of the Duelist",
+   "expansion": "Shattering of Ro",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 170798,
+   "drop_name": "Unraveling Ring Polishing Cloth",
+   "container_item_id": 170727,
+   "container_name": "Diminished Ring of the Guardian",
+   "expansion": "Shattering of Ro",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 170798,
+   "drop_name": "Unraveling Ring Polishing Cloth",
+   "container_item_id": 170728,
+   "container_name": "Diminished Ring of the Sage",
+   "expansion": "Shattering of Ro",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 170810,
+   "drop_name": "Unraveling Shield Enarmes",
+   "container_item_id": 170737,
+   "container_name": "Diminished Buckler",
+   "expansion": "Shattering of Ro",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 170810,
+   "drop_name": "Unraveling Shield Enarmes",
+   "container_item_id": 170736,
+   "container_name": "Diminished Shield",
+   "expansion": "Shattering of Ro",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 170810,
+   "drop_name": "Unraveling Shield Enarmes",
+   "container_item_id": 170735,
+   "container_name": "Diminished Tower Shield",
+   "expansion": "Shattering of Ro",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 170813,
+   "drop_name": "Unraveling String Serving",
+   "container_item_id": 170763,
+   "container_name": "Diminished Longbow",
+   "expansion": "Shattering of Ro",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 170813,
+   "drop_name": "Unraveling String Serving",
+   "container_item_id": 170764,
+   "container_name": "Diminished Short Bow",
+   "expansion": "Shattering of Ro",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 170778,
+   "drop_name": "Unraveling Wrist Armor Lining",
+   "container_item_id": 170700,
+   "container_name": "Diminished Wrist Armor",
+   "expansion": "Shattering of Ro",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 170429,
+   "drop_name": "Arm Armor Lining of Rebellion",
+   "container_item_id": 170344,
+   "container_name": "Nascent Arms Armor",
+   "expansion": "The Outer Brood",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 170422,
+   "drop_name": "Arm Armor Lining of Uprising",
+   "container_item_id": 170344,
+   "container_name": "Nascent Arms Armor",
+   "expansion": "The Outer Brood",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 170448,
+   "drop_name": "Belt Buckle of Rebellion",
+   "container_item_id": 170371,
+   "container_name": "Nascent Acrobat's Belt (Adroitness)",
+   "expansion": "The Outer Brood",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 170448,
+   "drop_name": "Belt Buckle of Rebellion",
+   "container_item_id": 170369,
+   "container_name": "Nascent Defender's Waistguard (Vigor)",
+   "expansion": "The Outer Brood",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 170448,
+   "drop_name": "Belt Buckle of Rebellion",
+   "container_item_id": 170370,
+   "container_name": "Nascent Mystic's Sash (Brilliance)",
+   "expansion": "The Outer Brood",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 170439,
+   "drop_name": "Belt Buckle of Uprising",
+   "container_item_id": 170371,
+   "container_name": "Nascent Acrobat's Belt (Adroitness)",
+   "expansion": "The Outer Brood",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 170439,
+   "drop_name": "Belt Buckle of Uprising",
+   "container_item_id": 170369,
+   "container_name": "Nascent Defender's Waistguard (Vigor)",
+   "expansion": "The Outer Brood",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 170439,
+   "drop_name": "Belt Buckle of Uprising",
+   "container_item_id": 170370,
+   "container_name": "Nascent Mystic's Sash (Brilliance)",
+   "expansion": "The Outer Brood",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 170449,
+   "drop_name": "Charm Polishing Cloth of Rebellion",
+   "container_item_id": 170372,
+   "container_name": "Nascent Defender's Charm (Vigor)",
+   "expansion": "The Outer Brood",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 170449,
+   "drop_name": "Charm Polishing Cloth of Rebellion",
+   "container_item_id": 170374,
+   "container_name": "Nascent Duelist's Charm (Security)",
+   "expansion": "The Outer Brood",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 170449,
+   "drop_name": "Charm Polishing Cloth of Rebellion",
+   "container_item_id": 170373,
+   "container_name": "Nascent Mystic's Charm (Brilliance)",
+   "expansion": "The Outer Brood",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 170440,
+   "drop_name": "Charm Polishing Cloth of Uprising",
+   "container_item_id": 170372,
+   "container_name": "Nascent Defender's Charm (Vigor)",
+   "expansion": "The Outer Brood",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 170440,
+   "drop_name": "Charm Polishing Cloth of Uprising",
+   "container_item_id": 170374,
+   "container_name": "Nascent Duelist's Charm (Security)",
+   "expansion": "The Outer Brood",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 170440,
+   "drop_name": "Charm Polishing Cloth of Uprising",
+   "container_item_id": 170373,
+   "container_name": "Nascent Mystic's Charm (Brilliance)",
+   "expansion": "The Outer Brood",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 170431,
+   "drop_name": "Chest Armor Lining of Rebellion",
+   "container_item_id": 170346,
+   "container_name": "Nascent Chest Armor",
+   "expansion": "The Outer Brood",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 170424,
+   "drop_name": "Chest Armor Lining of Uprising",
+   "container_item_id": 170346,
+   "container_name": "Nascent Chest Armor",
+   "expansion": "The Outer Brood",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 170445,
+   "drop_name": "Cloak Fastener of Rebellion",
+   "container_item_id": 170362,
+   "container_name": "Nascent Acrobat's Cloak (Adroitness)",
+   "expansion": "The Outer Brood",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 170445,
+   "drop_name": "Cloak Fastener of Rebellion",
+   "container_item_id": 170360,
+   "container_name": "Nascent Guardian's Cloak (Security)",
+   "expansion": "The Outer Brood",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 170445,
+   "drop_name": "Cloak Fastener of Rebellion",
+   "container_item_id": 170361,
+   "container_name": "Nascent Mystic's Cloak (Brilliance)",
+   "expansion": "The Outer Brood",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 170436,
+   "drop_name": "Cloak Fastener of Uprising",
+   "container_item_id": 170362,
+   "container_name": "Nascent Acrobat's Cloak (Adroitness)",
+   "expansion": "The Outer Brood",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 170436,
+   "drop_name": "Cloak Fastener of Uprising",
+   "container_item_id": 170360,
+   "container_name": "Nascent Guardian's Cloak (Security)",
+   "expansion": "The Outer Brood",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 170436,
+   "drop_name": "Cloak Fastener of Uprising",
+   "container_item_id": 170361,
+   "container_name": "Nascent Mystic's Cloak (Brilliance)",
+   "expansion": "The Outer Brood",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 170441,
+   "drop_name": "Earring Clasp of Rebellion",
+   "container_item_id": 170350,
+   "container_name": "Nascent Acrobat's Earring (Adroitness)",
+   "expansion": "The Outer Brood",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 170441,
+   "drop_name": "Earring Clasp of Rebellion",
+   "container_item_id": 170348,
+   "container_name": "Nascent Defender's Earring (Vigor)",
+   "expansion": "The Outer Brood",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 170441,
+   "drop_name": "Earring Clasp of Rebellion",
+   "container_item_id": 170349,
+   "container_name": "Nascent Mystic's Earring (Brilliance)",
+   "expansion": "The Outer Brood",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 170441,
+   "drop_name": "Earring Clasp of Rebellion",
+   "container_item_id": 170347,
+   "container_name": "Nascent Summoner's Earring",
+   "expansion": "The Outer Brood",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 170432,
+   "drop_name": "Earring Clasp of Uprising",
+   "container_item_id": 170350,
+   "container_name": "Nascent Acrobat's Earring (Adroitness)",
+   "expansion": "The Outer Brood",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 170432,
+   "drop_name": "Earring Clasp of Uprising",
+   "container_item_id": 170348,
+   "container_name": "Nascent Defender's Earring (Vigor)",
+   "expansion": "The Outer Brood",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 170432,
+   "drop_name": "Earring Clasp of Uprising",
+   "container_item_id": 170349,
+   "container_name": "Nascent Mystic's Earring (Brilliance)",
+   "expansion": "The Outer Brood",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 170432,
+   "drop_name": "Earring Clasp of Uprising",
+   "container_item_id": 170347,
+   "container_name": "Nascent Summoner's Earring",
+   "expansion": "The Outer Brood",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 170427,
+   "drop_name": "Feet Armor Lining of Rebellion",
+   "container_item_id": 170342,
+   "container_name": "Nascent Feet Armor",
+   "expansion": "The Outer Brood",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 170420,
+   "drop_name": "Feet Armor Lining of Uprising",
+   "container_item_id": 170342,
+   "container_name": "Nascent Feet Armor",
+   "expansion": "The Outer Brood",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 170455,
+   "drop_name": "Finesse Core of Rebellion",
+   "container_item_id": 170391,
+   "container_name": "Nascent Athame",
+   "expansion": "The Outer Brood",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 170455,
+   "drop_name": "Finesse Core of Rebellion",
+   "container_item_id": 170379,
+   "container_name": "Nascent Axe",
+   "expansion": "The Outer Brood",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 170455,
+   "drop_name": "Finesse Core of Rebellion",
+   "container_item_id": 170387,
+   "container_name": "Nascent Baton",
+   "expansion": "The Outer Brood",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 170455,
+   "drop_name": "Finesse Core of Rebellion",
+   "container_item_id": 170385,
+   "container_name": "Nascent Broadsword",
+   "expansion": "The Outer Brood",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 170455,
+   "drop_name": "Finesse Core of Rebellion",
+   "container_item_id": 170382,
+   "container_name": "Nascent Dagger",
+   "expansion": "The Outer Brood",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 170455,
+   "drop_name": "Finesse Core of Rebellion",
+   "container_item_id": 170390,
+   "container_name": "Nascent Flanged Mace",
+   "expansion": "The Outer Brood",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 170455,
+   "drop_name": "Finesse Core of Rebellion",
+   "container_item_id": 170388,
+   "container_name": "Nascent Injection Dagger",
+   "expansion": "The Outer Brood",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 170455,
+   "drop_name": "Finesse Core of Rebellion",
+   "container_item_id": 170386,
+   "container_name": "Nascent Knuckles",
+   "expansion": "The Outer Brood",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 170455,
+   "drop_name": "Finesse Core of Rebellion",
+   "container_item_id": 170378,
+   "container_name": "Nascent Longsword",
+   "expansion": "The Outer Brood",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 170455,
+   "drop_name": "Finesse Core of Rebellion",
+   "container_item_id": 170381,
+   "container_name": "Nascent Mace",
+   "expansion": "The Outer Brood",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 170455,
+   "drop_name": "Finesse Core of Rebellion",
+   "container_item_id": 170394,
+   "container_name": "Nascent Ritual Spear",
+   "expansion": "The Outer Brood",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 170455,
+   "drop_name": "Finesse Core of Rebellion",
+   "container_item_id": 170393,
+   "container_name": "Nascent Scimitar",
+   "expansion": "The Outer Brood",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 170455,
+   "drop_name": "Finesse Core of Rebellion",
+   "container_item_id": 170383,
+   "container_name": "Nascent Short Spear",
+   "expansion": "The Outer Brood",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 170455,
+   "drop_name": "Finesse Core of Rebellion",
+   "container_item_id": 170389,
+   "container_name": "Nascent Spiked Mace",
+   "expansion": "The Outer Brood",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 170455,
+   "drop_name": "Finesse Core of Rebellion",
+   "container_item_id": 170384,
+   "container_name": "Nascent Sword Breaker",
+   "expansion": "The Outer Brood",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 170455,
+   "drop_name": "Finesse Core of Rebellion",
+   "container_item_id": 170392,
+   "container_name": "Nascent Wand",
+   "expansion": "The Outer Brood",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 170451,
+   "drop_name": "Finesse Core of Uprising",
+   "container_item_id": 170391,
+   "container_name": "Nascent Athame",
+   "expansion": "The Outer Brood",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 170451,
+   "drop_name": "Finesse Core of Uprising",
+   "container_item_id": 170379,
+   "container_name": "Nascent Axe",
+   "expansion": "The Outer Brood",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 170451,
+   "drop_name": "Finesse Core of Uprising",
+   "container_item_id": 170395,
+   "container_name": "Nascent Bardiche",
+   "expansion": "The Outer Brood",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 170451,
+   "drop_name": "Finesse Core of Uprising",
+   "container_item_id": 170387,
+   "container_name": "Nascent Baton",
+   "expansion": "The Outer Brood",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 170451,
+   "drop_name": "Finesse Core of Uprising",
+   "container_item_id": 170385,
+   "container_name": "Nascent Broadsword",
+   "expansion": "The Outer Brood",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 170451,
+   "drop_name": "Finesse Core of Uprising",
+   "container_item_id": 170382,
+   "container_name": "Nascent Dagger",
+   "expansion": "The Outer Brood",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 170451,
+   "drop_name": "Finesse Core of Uprising",
+   "container_item_id": 170390,
+   "container_name": "Nascent Flanged Mace",
+   "expansion": "The Outer Brood",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 170451,
+   "drop_name": "Finesse Core of Uprising",
+   "container_item_id": 170380,
+   "container_name": "Nascent Hammer",
+   "expansion": "The Outer Brood",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 170451,
+   "drop_name": "Finesse Core of Uprising",
+   "container_item_id": 170388,
+   "container_name": "Nascent Injection Dagger",
+   "expansion": "The Outer Brood",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 170451,
+   "drop_name": "Finesse Core of Uprising",
+   "container_item_id": 170386,
+   "container_name": "Nascent Knuckles",
+   "expansion": "The Outer Brood",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 170451,
+   "drop_name": "Finesse Core of Uprising",
+   "container_item_id": 170378,
+   "container_name": "Nascent Longsword",
+   "expansion": "The Outer Brood",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 170451,
+   "drop_name": "Finesse Core of Uprising",
+   "container_item_id": 170381,
+   "container_name": "Nascent Mace",
+   "expansion": "The Outer Brood",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 170451,
+   "drop_name": "Finesse Core of Uprising",
+   "container_item_id": 170394,
+   "container_name": "Nascent Ritual Spear",
+   "expansion": "The Outer Brood",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 170451,
+   "drop_name": "Finesse Core of Uprising",
+   "container_item_id": 170393,
+   "container_name": "Nascent Scimitar",
+   "expansion": "The Outer Brood",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 170451,
+   "drop_name": "Finesse Core of Uprising",
+   "container_item_id": 170383,
+   "container_name": "Nascent Short Spear",
+   "expansion": "The Outer Brood",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 170451,
+   "drop_name": "Finesse Core of Uprising",
+   "container_item_id": 170389,
+   "container_name": "Nascent Spiked Mace",
+   "expansion": "The Outer Brood",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 170451,
+   "drop_name": "Finesse Core of Uprising",
+   "container_item_id": 170384,
+   "container_name": "Nascent Sword Breaker",
+   "expansion": "The Outer Brood",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 170451,
+   "drop_name": "Finesse Core of Uprising",
+   "container_item_id": 170392,
+   "container_name": "Nascent Wand",
+   "expansion": "The Outer Brood",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 170458,
+   "drop_name": "Fortitude Focus of Uprising",
+   "container_item_id": 170406,
+   "container_name": "Nascent Acrobat's Gem (Adroitness)",
+   "expansion": "The Outer Brood",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 170458,
+   "drop_name": "Fortitude Focus of Uprising",
+   "container_item_id": 170405,
+   "container_name": "Nascent Defender's Gem (Vigor)",
+   "expansion": "The Outer Brood",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 170458,
+   "drop_name": "Fortitude Focus of Uprising",
+   "container_item_id": 170409,
+   "container_name": "Nascent Honed Gem (Striking)",
+   "expansion": "The Outer Brood",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 170458,
+   "drop_name": "Fortitude Focus of Uprising",
+   "container_item_id": 170407,
+   "container_name": "Nascent Mystic's Gem (Brilliance)",
+   "expansion": "The Outer Brood",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 170458,
+   "drop_name": "Fortitude Focus of Uprising",
+   "container_item_id": 170408,
+   "container_name": "Nascent Protector's Gem (Security)",
+   "expansion": "The Outer Brood",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 170458,
+   "drop_name": "Fortitude Focus of Uprising",
+   "container_item_id": 170410,
+   "container_name": "Nascent Sharpened Gem (Devastation)",
+   "expansion": "The Outer Brood",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 170426,
+   "drop_name": "Hand Armor Lining of Rebellion",
+   "container_item_id": 170341,
+   "container_name": "Nascent Hands Armor",
+   "expansion": "The Outer Brood",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 170419,
+   "drop_name": "Hand Armor Lining of Uprising",
+   "container_item_id": 170341,
+   "container_name": "Nascent Hands Armor",
+   "expansion": "The Outer Brood",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 170428,
+   "drop_name": "Head Armor Lining of Rebellion",
+   "container_item_id": 170343,
+   "container_name": "Nascent Head Armor",
+   "expansion": "The Outer Brood",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 170421,
+   "drop_name": "Head Armor Lining of Uprising",
+   "container_item_id": 170343,
+   "container_name": "Nascent Head Armor",
+   "expansion": "The Outer Brood",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 170459,
+   "drop_name": "Heroic Focus of Uprising",
+   "container_item_id": 170411,
+   "container_name": "Nascent Balanced Gem (Harmony)",
+   "expansion": "The Outer Brood",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 170459,
+   "drop_name": "Heroic Focus of Uprising",
+   "container_item_id": 170416,
+   "container_name": "Nascent Brilliant Gem (Ingenuity)",
+   "expansion": "The Outer Brood",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 170459,
+   "drop_name": "Heroic Focus of Uprising",
+   "container_item_id": 170417,
+   "container_name": "Nascent Empathetic Gem (Resilience)",
+   "expansion": "The Outer Brood",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 170459,
+   "drop_name": "Heroic Focus of Uprising",
+   "container_item_id": 170414,
+   "container_name": "Nascent Flowing Gem (Celerity)",
+   "expansion": "The Outer Brood",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 170459,
+   "drop_name": "Heroic Focus of Uprising",
+   "container_item_id": 170412,
+   "container_name": "Nascent Mighty Gem (Intensity)",
+   "expansion": "The Outer Brood",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 170459,
+   "drop_name": "Heroic Focus of Uprising",
+   "container_item_id": 170413,
+   "container_name": "Nascent Nimble Gem (Proficiency)",
+   "expansion": "The Outer Brood",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 170459,
+   "drop_name": "Heroic Focus of Uprising",
+   "container_item_id": 170415,
+   "container_name": "Nascent Steadfast Gem (Resilience)",
+   "expansion": "The Outer Brood",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 170446,
+   "drop_name": "Idol Polishing Cloth of Rebellion",
+   "container_item_id": 170364,
+   "container_name": "Nascent Orb (Brilliance)",
+   "expansion": "The Outer Brood",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 170446,
+   "drop_name": "Idol Polishing Cloth of Rebellion",
+   "container_item_id": 170363,
+   "container_name": "Nascent Sigil (Vigor)",
+   "expansion": "The Outer Brood",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 170446,
+   "drop_name": "Idol Polishing Cloth of Rebellion",
+   "container_item_id": 170365,
+   "container_name": "Nascent Talisman (Adroitness)",
+   "expansion": "The Outer Brood",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 170437,
+   "drop_name": "Idol Polishing Cloth of Uprising",
+   "container_item_id": 170364,
+   "container_name": "Nascent Orb (Brilliance)",
+   "expansion": "The Outer Brood",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 170437,
+   "drop_name": "Idol Polishing Cloth of Uprising",
+   "container_item_id": 170363,
+   "container_name": "Nascent Sigil (Vigor)",
+   "expansion": "The Outer Brood",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 170437,
+   "drop_name": "Idol Polishing Cloth of Uprising",
+   "container_item_id": 170365,
+   "container_name": "Nascent Talisman (Adroitness)",
+   "expansion": "The Outer Brood",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 170430,
+   "drop_name": "Leg Armor Lining of Rebellion",
+   "container_item_id": 170345,
+   "container_name": "Nascent Legs Armor",
+   "expansion": "The Outer Brood",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 170423,
+   "drop_name": "Leg Armor Lining of Uprising",
+   "container_item_id": 170345,
+   "container_name": "Nascent Legs Armor",
+   "expansion": "The Outer Brood",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 170442,
+   "drop_name": "Mask Fastener of Rebellion",
+   "container_item_id": 170353,
+   "container_name": "Nascent Acrobat's Mask (Adroitness)",
+   "expansion": "The Outer Brood",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 170442,
+   "drop_name": "Mask Fastener of Rebellion",
+   "container_item_id": 170351,
+   "container_name": "Nascent Defender's Mask (Guardian)",
+   "expansion": "The Outer Brood",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 170442,
+   "drop_name": "Mask Fastener of Rebellion",
+   "container_item_id": 170352,
+   "container_name": "Nascent Mystic's Mask (Brilliance)",
+   "expansion": "The Outer Brood",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 170433,
+   "drop_name": "Mask Fastener of Uprising",
+   "container_item_id": 170353,
+   "container_name": "Nascent Acrobat's Mask (Adroitness)",
+   "expansion": "The Outer Brood",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 170433,
+   "drop_name": "Mask Fastener of Uprising",
+   "container_item_id": 170351,
+   "container_name": "Nascent Defender's Mask (Guardian)",
+   "expansion": "The Outer Brood",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 170433,
+   "drop_name": "Mask Fastener of Uprising",
+   "container_item_id": 170352,
+   "container_name": "Nascent Mystic's Mask (Brilliance)",
+   "expansion": "The Outer Brood",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 170443,
+   "drop_name": "Necklace Clasp of Rebellion",
+   "container_item_id": 170356,
+   "container_name": "Nascent Acrobat's Necklace",
+   "expansion": "The Outer Brood",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 170443,
+   "drop_name": "Necklace Clasp of Rebellion",
+   "container_item_id": 170355,
+   "container_name": "Nascent Defender's Necklace",
+   "expansion": "The Outer Brood",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 170443,
+   "drop_name": "Necklace Clasp of Rebellion",
+   "container_item_id": 170354,
+   "container_name": "Nascent Sage's Necklace",
+   "expansion": "The Outer Brood",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 170434,
+   "drop_name": "Necklace Clasp of Uprising",
+   "container_item_id": 170356,
+   "container_name": "Nascent Acrobat's Necklace",
+   "expansion": "The Outer Brood",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 170434,
+   "drop_name": "Necklace Clasp of Uprising",
+   "container_item_id": 170355,
+   "container_name": "Nascent Defender's Necklace",
+   "expansion": "The Outer Brood",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 170434,
+   "drop_name": "Necklace Clasp of Uprising",
+   "container_item_id": 170354,
+   "container_name": "Nascent Sage's Necklace",
+   "expansion": "The Outer Brood",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 170456,
+   "drop_name": "Power Core of Rebellion",
+   "container_item_id": 170402,
+   "container_name": "Nascent Arcane Staff",
+   "expansion": "The Outer Brood",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 170456,
+   "drop_name": "Power Core of Rebellion",
+   "container_item_id": 170395,
+   "container_name": "Nascent Bardiche",
+   "expansion": "The Outer Brood",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 170456,
+   "drop_name": "Power Core of Rebellion",
+   "container_item_id": 170399,
+   "container_name": "Nascent Bo Staff",
+   "expansion": "The Outer Brood",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 170456,
+   "drop_name": "Power Core of Rebellion",
+   "container_item_id": 170400,
+   "container_name": "Nascent Greataxe",
+   "expansion": "The Outer Brood",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 170456,
+   "drop_name": "Power Core of Rebellion",
+   "container_item_id": 170398,
+   "container_name": "Nascent Greatsword",
+   "expansion": "The Outer Brood",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 170456,
+   "drop_name": "Power Core of Rebellion",
+   "container_item_id": 170397,
+   "container_name": "Nascent Long Spear",
+   "expansion": "The Outer Brood",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 170456,
+   "drop_name": "Power Core of Rebellion",
+   "container_item_id": 170401,
+   "container_name": "Nascent Lucern Hammer",
+   "expansion": "The Outer Brood",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 170456,
+   "drop_name": "Power Core of Rebellion",
+   "container_item_id": 170396,
+   "container_name": "Nascent Maul",
+   "expansion": "The Outer Brood",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 170452,
+   "drop_name": "Power Core of Uprising",
+   "container_item_id": 170402,
+   "container_name": "Nascent Arcane Staff",
+   "expansion": "The Outer Brood",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 170452,
+   "drop_name": "Power Core of Uprising",
+   "container_item_id": 170399,
+   "container_name": "Nascent Bo Staff",
+   "expansion": "The Outer Brood",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 170452,
+   "drop_name": "Power Core of Uprising",
+   "container_item_id": 170400,
+   "container_name": "Nascent Greataxe",
+   "expansion": "The Outer Brood",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 170452,
+   "drop_name": "Power Core of Uprising",
+   "container_item_id": 170398,
+   "container_name": "Nascent Greatsword",
+   "expansion": "The Outer Brood",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 170452,
+   "drop_name": "Power Core of Uprising",
+   "container_item_id": 170397,
+   "container_name": "Nascent Long Spear",
+   "expansion": "The Outer Brood",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 170452,
+   "drop_name": "Power Core of Uprising",
+   "container_item_id": 170401,
+   "container_name": "Nascent Lucern Hammer",
+   "expansion": "The Outer Brood",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 170452,
+   "drop_name": "Power Core of Uprising",
+   "container_item_id": 170396,
+   "container_name": "Nascent Maul",
+   "expansion": "The Outer Brood",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 170447,
+   "drop_name": "Ring Polishing Cloth of Rebellion",
+   "container_item_id": 170368,
+   "container_name": "Nascent Duelist's Ring (Adroitness)",
+   "expansion": "The Outer Brood",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 170447,
+   "drop_name": "Ring Polishing Cloth of Rebellion",
+   "container_item_id": 170366,
+   "container_name": "Nascent Guardian's Ring (Vigor)",
+   "expansion": "The Outer Brood",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 170447,
+   "drop_name": "Ring Polishing Cloth of Rebellion",
+   "container_item_id": 170367,
+   "container_name": "Nascent Sage's Ring (Brilliance)",
+   "expansion": "The Outer Brood",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 170438,
+   "drop_name": "Ring Polishing Cloth of Uprising",
+   "container_item_id": 170368,
+   "container_name": "Nascent Duelist's Ring (Adroitness)",
+   "expansion": "The Outer Brood",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 170438,
+   "drop_name": "Ring Polishing Cloth of Uprising",
+   "container_item_id": 170366,
+   "container_name": "Nascent Guardian's Ring (Vigor)",
+   "expansion": "The Outer Brood",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 170438,
+   "drop_name": "Ring Polishing Cloth of Uprising",
+   "container_item_id": 170367,
+   "container_name": "Nascent Sage's Ring (Brilliance)",
+   "expansion": "The Outer Brood",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 170454,
+   "drop_name": "Shield Enarmes of Rebellion",
+   "container_item_id": 170377,
+   "container_name": "Nascent Buckler",
+   "expansion": "The Outer Brood",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 170454,
+   "drop_name": "Shield Enarmes of Rebellion",
+   "container_item_id": 170376,
+   "container_name": "Nascent Shield",
+   "expansion": "The Outer Brood",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 170454,
+   "drop_name": "Shield Enarmes of Rebellion",
+   "container_item_id": 170375,
+   "container_name": "Nascent Tower Shield",
+   "expansion": "The Outer Brood",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 170450,
+   "drop_name": "Shield Enarmes of Uprising",
+   "container_item_id": 170377,
+   "container_name": "Nascent Buckler",
+   "expansion": "The Outer Brood",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 170444,
+   "drop_name": "Shoulder Fastener of Rebellion",
+   "container_item_id": 170359,
+   "container_name": "Nascent Duelist's Spaulders (Adroitness)",
+   "expansion": "The Outer Brood",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 170444,
+   "drop_name": "Shoulder Fastener of Rebellion",
+   "container_item_id": 170357,
+   "container_name": "Nascent Guardian's Pauldrons (Vigor)",
+   "expansion": "The Outer Brood",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 170444,
+   "drop_name": "Shoulder Fastener of Rebellion",
+   "container_item_id": 170358,
+   "container_name": "Nascent Sage's Amice (Brilliance)",
+   "expansion": "The Outer Brood",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 170435,
+   "drop_name": "Shoulder Fastener of Uprising",
+   "container_item_id": 170359,
+   "container_name": "Nascent Duelist's Spaulders (Adroitness)",
+   "expansion": "The Outer Brood",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 170435,
+   "drop_name": "Shoulder Fastener of Uprising",
+   "container_item_id": 170357,
+   "container_name": "Nascent Guardian's Pauldrons (Vigor)",
+   "expansion": "The Outer Brood",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 170435,
+   "drop_name": "Shoulder Fastener of Uprising",
+   "container_item_id": 170358,
+   "container_name": "Nascent Sage's Amice (Brilliance)",
+   "expansion": "The Outer Brood",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 170457,
+   "drop_name": "String Serving of Rebellion",
+   "container_item_id": 170403,
+   "container_name": "Nascent Longbow",
+   "expansion": "The Outer Brood",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 170457,
+   "drop_name": "String Serving of Rebellion",
+   "container_item_id": 170404,
+   "container_name": "Nascent Short Bow",
+   "expansion": "The Outer Brood",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 170453,
+   "drop_name": "String Serving of Uprising",
+   "container_item_id": 170403,
+   "container_name": "Nascent Longbow",
+   "expansion": "The Outer Brood",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 170453,
+   "drop_name": "String Serving of Uprising",
+   "container_item_id": 170404,
+   "container_name": "Nascent Short Bow",
+   "expansion": "The Outer Brood",
+   "tier": "Group"
+  },
+  {
+   "drop_item_id": 170425,
+   "drop_name": "Wrist Armor Lining of Rebellion",
+   "container_item_id": 170340,
+   "container_name": "Nascent Wrist Armor",
+   "expansion": "The Outer Brood",
+   "tier": "Raid"
+  },
+  {
+   "drop_item_id": 170418,
+   "drop_name": "Wrist Armor Lining of Uprising",
+   "container_item_id": 170340,
+   "container_name": "Nascent Wrist Armor",
+   "expansion": "The Outer Brood",
+   "tier": "Group"
+  }
+ ]
+}

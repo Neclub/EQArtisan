@@ -130,10 +130,19 @@ CREATE TABLE IF NOT EXISTS catalog_info (
     value TEXT
 );
 
+CREATE TABLE IF NOT EXISTS container_drops (
+    drop_item_id INTEGER NOT NULL,
+    container_item_id INTEGER NOT NULL,
+    expansion TEXT,
+    tier TEXT,
+    PRIMARY KEY (drop_item_id, container_item_id)
+);
+
 CREATE INDEX IF NOT EXISTS idx_recipes_tradeskill ON recipes(tradeskill_id);
 CREATE INDEX IF NOT EXISTS idx_vendors_zone ON vendors(zone_short_name);
 CREATE INDEX IF NOT EXISTS idx_components_item ON recipe_components(item_id);
 CREATE INDEX IF NOT EXISTS idx_recipes_output ON recipes(output_item_id);
+CREATE INDEX IF NOT EXISTS idx_container_drops_container ON container_drops(container_item_id);
 """
 
 # (id, name, base_cap, max_cap, recipes_per_point, is_restricted)

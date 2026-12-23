@@ -10,7 +10,7 @@ one-line entry under the right release in **Completed**, and move its full write
 [ROADMAP-ARCHIVE.md](ROADMAP-ARCHIVE.md). Each write-up lists why it matters, where the idea came from, what
 exists today, which files to touch, a suggested approach, and how to know it is done.
 
-Last reviewed: 2026-12-22 (app version 0.3.6). A second scan of `Project Design INFO/` added items 26–31.
+Last reviewed: 2026-12-22 (app version 0.3.7). A second scan of `Project Design INFO/` added items 26–31.
 
 **Status:** 29 of 31 items are done. Open: #25 and #27, both need in-game checks.
 
@@ -132,6 +132,12 @@ Both items need a character in game, so they cannot be settled from the files al
 ## Completed
 
 One line per item. Full write-ups are in [ROADMAP-ARCHIVE.md](ROADMAP-ARCHIVE.md).
+
+### 0.3.7 (2026-12-23)
+
+- [x] Searching a Night of Shadows to Favors of Fortune group/raid drop (e.g. Gilded Belt Buckle) lists the
+  recipes for the containers it goes in; Item Lookup gets a **Containers to make** list; simpler search
+  tooltip. (2026-12-23, 0.3.7)
 
 ### 0.3.6 (2026-12-22)
 

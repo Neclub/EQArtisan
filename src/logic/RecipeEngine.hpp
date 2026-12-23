@@ -295,6 +295,9 @@ public:
     std::vector<const Item*> SearchItems(const std::string& text, size_t limit) const;
     std::vector<const Recipe*> RecipesUsing(int itemId) const;
     std::vector<const Recipe*> RecipesMaking(int itemId) const;
+    // Tradeskill recipes for the containers a group/raid drop goes in (Gilded Belt Buckle ->
+    // Forlorn Belt of the Acrobat, ...), by name.
+    std::vector<const Recipe*> ContainerRecipesForDrop(int dropItemId) const;
     std::vector<const Recipe*> AlternateSubRecipes(int itemId, const AppConfig& cfg) const;
     const Recipe* ChooseSubRecipe(int itemId, const AppConfig& cfg, int preferredRecipeId = 0) const;
 

@@ -529,15 +529,27 @@ bool RecipeEngine::PassesFilters(const Recipe& recipe, const AppConfig& cfg) con
             searchCacheText_ = cfg.searchText;
             searchCache_ = ParseSearchQuery(cfg.searchText);
         }
+        // A container recipe also matches the group/raid drops that go in what it makes.
+        const std::vector<int>* drops = nullptr;
+        if (catalog_ && recipe.outputItemId > 0) {
+            if (const auto it = catalog_->dropsForContainer.find(recipe.outputItemId);
+                it != catalog_->dropsForContainer.end()) {
+                drops = &it->second;
+            }
+        }
         const bool match = searchCache_.Matches([&](const SearchQuery::Term& term) {
             if (term.id != 0) {
                 return recipe.id == term.id || recipe.outputItemId == term.id ||
                        std::any_of(recipe.components.begin(), recipe.components.end(),
-                                   [&](const RecipeComponent& c) { return c.itemId == term.id; });
+                                   [&](const RecipeComponent& c) { return c.itemId == term.id; }) ||
+                       (drops && std::find(drops->begin(), drops->end(), term.id) != drops->end());
             }
             return ContainsCaseInsensitive(recipe.name, term.text) ||
                    std::any_of(recipe.components.begin(), recipe.components.end(),
-                               [&](const RecipeComponent& c) { return ContainsCaseInsensitive(c.itemName, term.text); });
+                               [&](const RecipeComponent& c) { return ContainsCaseInsensitive(c.itemName, term.text); }) ||
+                   (drops && std::any_of(drops->begin(), drops->end(), [&](int dropId) {
+                        return ContainsCaseInsensitive(catalog_->ItemName(dropId), term.text);
+                    }));
         });
         if (!match) {
             return false;
@@ -2053,6 +2065,29 @@ std::vector<const Recipe*> RecipeEngine::RecipesMaking(int itemId) const {
     }
     std::sort(out.begin(), out.end(), [](const Recipe* a, const Recipe* b) {
         return std::tie(a->tradeskillId, a->trivial, a->name) < std::tie(b->tradeskillId, b->trivial, b->name);
+    });
+    return out;
+}
+
+std::vector<const Recipe*> RecipeEngine::ContainerRecipesForDrop(int dropItemId) const {
+    std::vector<const Recipe*> out;
+    if (!catalog_) {
+        return out;
+    }
+    const auto it = catalog_->containersForDrop.find(dropItemId);
+    if (it == catalog_->containersForDrop.end()) {
+        return out;
+    }
+    std::unordered_set<int> seen;
+    for (int containerId : it->second) {
+        for (const Recipe* r : RecipesMaking(containerId)) {
+            if (seen.insert(r->id).second) {
+                out.push_back(r);
+            }
+        }
+    }
+    std::sort(out.begin(), out.end(), [](const Recipe* a, const Recipe* b) {
+        return std::tie(a->name, a->tradeskillId) < std::tie(b->name, b->tradeskillId);
     });
     return out;
 }

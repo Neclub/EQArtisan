@@ -18,7 +18,7 @@ Usage:
     py -3 scripts/import_recipe_catalog.py --catalog "path/to/catalog.db"
         [--recipe-lists "path/to/RecipeFiles"] [--eqtraders data/eqtraders_recipes.json]
         [--expansions data/eqtraders_expansions.json] [--item-sources data/item_sources.json]
-        [--out data/eq_tradeskills.db]
+        [--container-drops data/container_drops.json] [--out data/eq_tradeskills.db]
 """
 
 from __future__ import annotations
@@ -36,6 +36,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import eqtc_fixes  # noqa: E402
+from fetch_container_drops import apply_container_drops  # noqa: E402
 from fetch_eqtraders_expansions import apply_expansions  # noqa: E402
 from fetch_zam_sources import DEFAULT_LUCY_LIST, apply_item_sources, load_lucy_itemlist  # noqa: E402
 from seed_db import DEFAULT_DB, apply_schema, skill_id_for  # noqa: E402
@@ -858,6 +859,8 @@ def main() -> int:
                         help="JSON file written by fetch_eqtraders_expansions.py; fills blank expansions")
     parser.add_argument("--item-sources", type=Path,
                         help="JSON file written by fetch_zam_sources.py; fills blank item sources and ZAM ids")
+    parser.add_argument("--container-drops", type=Path,
+                        help="JSON file written by fetch_container_drops.py; maps group/raid drops to containers")
     parser.add_argument("--lucy-items", type=Path, default=DEFAULT_LUCY_LIST,
                         help="Lucy itemlist.txt used to mark verified Lucy item links (skipped if absent)")
     parser.add_argument("--out", type=Path, default=DEFAULT_DB, help="Database to (re)create")
@@ -877,6 +880,9 @@ def main() -> int:
         return 1
     if args.item_sources and not args.item_sources.is_file():
         print(f"Item sources file not found: {args.item_sources}")
+        return 1
+    if args.container_drops and not args.container_drops.is_file():
+        print(f"Container drops file not found: {args.container_drops}")
         return 1
 
     args.out.parent.mkdir(parents=True, exist_ok=True)
@@ -922,6 +928,11 @@ def main() -> int:
             source_stats = apply_item_sources(out, source_entries, lucy_ids)
             print(f"  {source_stats['sources_filled']} sources filled, {source_stats['zam_ids_set']} ZAM ids set, "
                   f"{source_stats['lucy_links_set']} verified Lucy links set")
+        if args.container_drops:
+            print("Mapping group/raid drops to their containers...")
+            drop_entries = json.loads(args.container_drops.read_text(encoding="utf-8"))["drops"]
+            drop_stats = apply_container_drops(out, drop_entries)
+            print(f"  {drop_stats['mappings']} mappings, {drop_stats['drop_items_added']} drop items added")
         print("Applying EQ Traders data fixes...")
         fixed = eqtc_fixes.apply(out)
         print("  " + (", ".join(f"{v} {k}" for k, v in sorted(fixed.items())) or "nothing to fix"))

@@ -1279,6 +1279,46 @@ int main(int argc, char** argv) {
                                          [&](const eq::RecipeComponent& c) { return c.itemId == sample.outputItemId; });
                   }),
               "#id finds the exact recipe ID and recipes making or using that item ID");
+
+        // Group/raid drops find the recipes for the containers they go in (NoS to FoF).
+        auto namesFor = [&](const std::set<int>& ids) {
+            std::set<std::string> names;
+            for (int id : ids) {
+                names.insert(catalog.recipes.at(id).name);
+            }
+            return names;
+        };
+        const std::set<std::string> fofBelts = {"Forlorn Belt of the Acrobat", "Forlorn Defender's Waistguard",
+                                                "Forlorn Mystic's Sash"};
+        Check(namesFor(idsFor("Gilded Belt Buckle")) == fofBelts,
+              "'Gilded Belt Buckle' finds the three Forlorn belt container recipes");
+        Check(idsFor("Gilded Arm Armor Lining") == std::set<int>{74390, 74397},
+              "'Gilded Arm Armor Lining' finds both Forlorn Arms Armor recipes (Smithing and Tailoring)");
+        Check(namesFor(idsFor("Apparitional Belt Buckle")) ==
+                  std::set<std::string>{"Spiritually Faded Luclinite Belt of Adroitness",
+                                        "Spiritually Faded Luclinite Belt of Brilliance",
+                                        "Spiritually Faded Luclinite Belt of Vigor"},
+              "'Apparitional Belt Buckle' (Night of Shadows) finds its three belt containers");
+
+        int gildedBuckle = 0;
+        bool oldOreMapped = false;
+        for (const auto& [id, item] : catalog.items) {
+            if (item.name == "Gilded Belt Buckle") {
+                gildedBuckle = id;
+            }
+            if ((item.name == "Crystallized Velium Ore" || item.name == "Calcified Bloodied Ore") &&
+                catalog.containersForDrop.count(id)) {
+                oldOreMapped = true;
+            }
+        }
+        std::set<std::string> lookupNames;
+        for (const eq::Recipe* r : engine.ContainerRecipesForDrop(gildedBuckle)) {
+            lookupNames.insert(r->name);
+        }
+        Check(gildedBuckle != 0 && lookupNames == fofBelts &&
+                  namesFor(idsFor("#" + std::to_string(gildedBuckle))) == fofBelts,
+              "Item Lookup and '#id' find the containers for the Gilded Belt Buckle item");
+        Check(!oldOreMapped, "Generic ores from Torment of Velious to Terror of Luclin are not mapped to containers");
     }
 
     // Item #20: vendor faction warnings.
