@@ -39,7 +39,8 @@ CREATE TABLE IF NOT EXISTS items (
     farm_action TEXT,
     farm_zone TEXT,
     farm_mob TEXT,
-    zam_item_id INTEGER DEFAULT 0
+    zam_item_id INTEGER DEFAULT 0,
+    eqtc_item_id INTEGER DEFAULT 0
 );
 
 CREATE TABLE IF NOT EXISTS vendors (

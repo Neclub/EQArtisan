@@ -1,0 +1,53 @@
+5140	Combine Soldier's Ring
+5141	Ring of Lost Seas
+5142	Arx Mentis Stud
+5143	Tunare's Earring
+5144	Forgotten Relic Necklace
+5145	Amulet of the Drowned Mariner
+5146	Ancient Ritual Mask
+5147	Thuliasaur Mask
+15398	Acolyte's Fortification of the Harbinger
+15402	Devotee's Fortification of the Harbinger
+15404	Acolyte's Attacker of the Harbinger
+15415	Devotee's Attacker of the Harbinger
+20579	Small Stone Carved Bed
+20624	Stone Furniture Leg
+20625	Stone Furniture Frame
+23218	Marquise Cut Velium Diamond
+23220	Pear Cut Velium Diamond
+23221	Half-Moon Cut Velium Diamond
+23222	Trillion Cut Velium Diamond
+23789	Purified Velium-Platinum Bar
+23821	Acolyte's Stealth of the Selenelion
+23823	Acolyte's Fortification of the Selenelion
+23827	Devotee's Fortification of the Selenelion
+23831	Acolyte's Fortification of Legacies Lost
+25738	Acolyte's Attacker of Legacies Lost
+25747	Acolyte's Enhancement of Legacies Lost
+31121	Pear Cut Spiritual Luclinite Topaz
+31122	Half-Moon Cut Spiritual Luclinite Topaz
+31123	Trillion Cut Spiritual Luclinite Topaz
+34653	Jewelers Glass
+34654	Jewelers Glass Lens
+34655	Jewelers Glass Cup
+34656	Glass Disk
+39113	Marquise Cut Reflective Emberquartz Crystal
+39114	Square Cut Reflective Emberquartz Crystal
+39115	Pear Cut Reflective Emberquartz Crystal
+39117	Trillion Cut Reflective Emberquartz Crystal
+39118	Round Cut Reflective Emberquartz Crystal
+49896	Fireshard Ring
+49897	Icesliver Jewel
+49898	Mask of Time's Corruption
+63942	Simple Clasp
+63943	Simple Copper Ring
+63944	Simple Brass Armband
+66317	Duo Riven Arcana Ring
+66318	Marquise Cut Riven Arcana Crystal
+66319	Square Cut Riven Arcana Crystal
+66320	Pear Cut Riven Arcana Crystal
+66321	Half-Moon Cut Riven Arcana Crystal
+66322	Trillion Cut Riven Arcana Crystal
+66323	Round Cut Riven Arcana Crystal
+66324	Oval Cut Riven Arcana Crystal
+66370	Diminished Ring of the Guardian

@@ -219,6 +219,38 @@ inline std::string ZamItemSearchUrl(std::string_view itemName) {
     return url;
 }
 
+// EQ Traders Corner uses its own item numbers, not in-game IDs. Items whose EQ Traders number
+// is not known yet fall back to its item search, which accepts the name in the query string.
+inline std::string EqtcItemSearchUrl(std::string_view itemName) {
+    constexpr char kHex[] = "0123456789ABCDEF";
+    const std::string trimmed = Trim(itemName);
+    std::string url = "https://eqtraders.com/search/search.php?menustr=035000000000&min=0&hits=0&data%5Bitem%5D=";
+    url.reserve(url.size() + trimmed.size() * 3);
+    for (char raw : trimmed) {
+        unsigned char c = static_cast<unsigned char>(raw == '`' ? '\'' : raw);
+        if ((c >= 'A' && c <= 'Z') || (c >= 'a' && c <= 'z') || (c >= '0' && c <= '9') || c == '-' || c == '_' ||
+            c == '.' || c == '~') {
+            url += static_cast<char>(c);
+        } else if (c == ' ') {
+            url += '+';
+        } else {
+            url += '%';
+            url += kHex[(c >> 4) & 0x0F];
+            url += kHex[c & 0x0F];
+        }
+    }
+    return url;
+}
+
+// The item's own EQ Traders page when its number is known, otherwise the name search.
+inline std::string EqtcItemUrl(std::string_view itemName, int eqtcItemId = 0) {
+    if (eqtcItemId > 0) {
+        return "https://eqtraders.com/items/show_item.php?item=" + std::to_string(eqtcItemId) +
+               "&menustr=035000000000";
+    }
+    return EqtcItemSearchUrl(itemName);
+}
+
 // Direct ZAM item page when zamItemId > 0; verified Lucy item page when zamItemId < 0
 // (set from Lucy's itemlist.txt so newer items not on Lucy yet never hit a 404);
 // otherwise ZAM name search.

@@ -1,0 +1,115 @@
+Location	Name	ID	Count	Permission
+Bank-001	Enchanted Refined Velium	163701	19	View Only
+Bank-002	Fading Memory Amice of Adroitness	151538	1	View Only
+Bank-003	Emerald	10029	1000	Memberone
+Bank-004	Amulet of Necropotence	11646	1	View Only
+Bank-005	Gleaming Silver Slayer Source	111673	1	View Only
+Bank-006	Fading Memory Arms Armor	151525	1	View Only
+Bank-007	Emerald	10029	1000	Memberone
+Bank-008	Gleaming Silver Wayfarer Source	111669	1	View Only
+Bank-009	Emerald	10029	1000	Membertwo
+Bank-011	Suit of Scalemail of the Ascendent	172326	1	View Only
+Bank-013	Light Shedding Crystal	162058	1	View Only
+Bank-014	Crushed Aurelian Armor Plate	162062	3	View Only
+Bank-015	Bowl	145345	18	Public
+Bank-016	Fading Memory Chest Armor	151527	1	View Only
+Bank-017	Amulet of Necropotence	11646	1	View Only
+Bank-018	Diminished Cloak of the Guardian	170722	1	View Only
+Bank-019	Invasion Force's Sabre	162984	1	View Only
+Bank-020	Fading Memory Belt of Adroitness	151552	1	View Only
+Bank-021	Anizok's Minimizing Device	9176	1	View Only
+Bank-022	Fractured Starrock	172458	7	View Only
+Bank-023	Tome: Phantom Aggressor Rk. II	88902	1	View Only
+Bank-024	Fading Memory Amice of Vigor	151539	1	View Only
+Bank-026	Invasion Force's Club	162979	1	View Only
+Bank-027	Fading Memory Cloak of Adroitness	151542	1	View Only
+Bank-028	Prize: Ping's Punctual Potion Package	114929	1	View Only
+Bank-029	Fading Memory Cloak of Security	151543	1	View Only
+Bank-030	Fading Memory Head Armor	151524	1	View Only
+Bank-031	Icesliver Jewel	83442	1	View Only
+Bank-032	Tunarian Coin	162969	1	View Only
+Bank-033	Worg Collar	153073	1	View Only
+Bank-034	Restless Locust	153633	1	View Only
+Bank-035	Restless Monarch Butterfly	153636	1	View Only
+Bank-036	Faded Parchment	172020	1	View Only
+Bank-037	Scrapped Kerra Isle Iced Tea Recipe	150468	2	View Only
+Bank-038	Binned Pal'Lomen Mead Recipe	150469	1	View Only
+Bank-039	Etched Skyshard	172462	5	View Only
+Bank-040	Failed Kaladim Pilsner Recipe	150467	1	View Only
+Bank-041	Compass	145348	3	Public
+Bank-042	Fading Memory Belt of Vigor	151550	1	View Only
+Bank-043	Gleaming Silver Wayfarer Source	111669	1	View Only
+Bank-044	Scroll: Illusion: Guardian of Ro	177454	1	View Only
+Bank-045	Odylic Vial	17186	1	View Only
+Bank-046	Cracked Focus Crystal	172481	1	View Only
+Bank-047	Gleaming Silver Wayfarer Source	111669	1	View Only
+Bank-048	Gleaming Silver Wayfarer Source	111669	1	View Only
+Bank-049	Emerald	10029	1000	Membertwo
+Bank-050	Cracked Tooth	172069	31	View Only
+Bank-051	Wax Hardened Dagger	172072	30	View Only
+Bank-052	Emerald	10029	1000	Memberthree
+Bank-053	Fading Memory Legs Armor	151526	1	View Only
+Bank-054	Cracked Geode	172001	1	View Only
+Bank-055	Fused Crystalline Shell	172517	2	View Only
+Bank-057	Dirty Scrap of Hide	172018	2	View Only
+Bank-058	Thrashed Letter	172017	2	View Only
+Bank-059	Gleaming Silver Slayer Source	111673	1	View Only
+Bank-060	Zombified Scapula	172026	3	View Only
+Bank-061	Emerald	10029	1000	View Only
+Bank-062	Encoded Journal Entry	172022	1	View Only
+Bank-063	Forgotten Wrench	172057	1	View Only
+Bank-065	Torn and Stained Notes	172019	2	View Only
+Bank-068	Emerald	10029	1000	Memberfour
+Bank-071	Warped Knight's Helmet	88671	3	View Only
+Bank-072	Blood-Soaked Bandage	171987	2	View Only
+Bank-073	Bone Charm	172065	42	View Only
+Bank-074	Molten Rock Clump	172067	43	View Only
+Bank-075	Inert Greater Engram	170293	3	View Only
+Bank-076	Median Etched Rune of Nokk	164578	1	View Only
+Bank-077	Anarchic Shatter	172469	3	View Only
+Bank-078	Amulet of Necropotence	11646	1	View Only
+Bank-079	Amulet of Necropotence	11646	1	View Only
+Bank-080	Prize: Ping's Protective Potion Pack	114868	1	View Only
+Bank-081	Amulet of Necropotence	11646	1	View Only
+Bank-082	Amulet of Necropotence	11646	1	View Only
+Bank-083	Amulet of Necropotence	11646	1	View Only
+Bank-084	Visage of the Somnium Minion	121330	1	View Only
+Bank-085	Gleaming Silver Wayfarer Source	111669	1	View Only
+Bank-087	Bloodied Pauldrons	172071	20	View Only
+Bank-088	Destroyed Eye Socket	172070	40	View Only
+Bank-089	Gleaming Silver Wayfarer Source	111669	1	View Only
+Bank-090	Broken Carapace Shard	172068	48	View Only
+Bank-091	Fungal Stipe	172066	51	View Only
+Bank-092	Unexploded Ordnance Shell	162060	1	View Only
+Bank-093	Emerald	10029	1000	Memberfive
+Bank-094	Broken Staff	166635	1	View Only
+Bank-095	Blasted Piece of Behemoth Scale	162064	2	View Only
+Bank-097	Sharpened Obsidian	172004	1	View Only
+Bank-110	Tent Peg	145346	8	Public
+Bank-113	Nascent Orb	170364	1	View Only
+Bank-122	Fading Memory Mask of Brilliance	151534	1	View Only
+Bank-131	Fading Memory Hands Armor	151522	1	View Only
+Bank-132	Fading Memory Hands Armor	151522	1	View Only
+Bank-134	Broken Lantern	172060	5	View Only
+Bank-139	Serene Spring Water	154770	5	View Only
+Bank-140	Pure Drop	116891	14	Public If Usable
+Bank-154	Scalewrought's Voidstone Blight	170498	1	View Only
+Bank-155	Scalewrought's Voidstone Pestilence	170500	1	View Only
+Bank-156	Scalewrought's Voidstone Bane	170497	2	View Only
+Bank-157	Scalewrought's Voidstone Contaminant	170501	2	View Only
+Bank-165	Steamjet Pack	76432	1	View Only
+Bank-166	Steamjet Pack	76432	1	View Only
+Deposit-01	Prize: Draconic Dagger Ornamentation	114891	1	View Only
+Deposit-02	Ancient Stone Brazier	84705	1	View Only
+Deposit-04	Arcana Imbued Oleander	170885	2	View Only
+Deposit-05	Tolapumj's Robe	1624	1	View Only
+Deposit-06	Short Odds	145359	1	View Only
+Deposit-07	Frayed Leather Sling	113414	1	View Only
+Deposit-08	Prize: Rallosian Claw Ornamentation	114872	1	View Only
+Deposit-10	Insignia of Zethon	111572	2	View Only
+Deposit-11	Petrified Leather Bracer	113416	2	View Only
+Deposit-13	Cracked Burda Club	113413	1	View Only
+Deposit-16	Fungal Stipe	172066	1	View Only
+Deposit-17	Transport Tie-Down Strap	166366	2	View Only
+Deposit-20	Hangar Lift Crank Handle	166364	1	View Only
+Deposit-21	Snapped Transport Hook	166368	1	View Only

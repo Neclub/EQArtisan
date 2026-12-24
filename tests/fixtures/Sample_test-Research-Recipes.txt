@@ -1,0 +1,580 @@
+33145	Parchment Solution
+33149	Runic Parchment Solution
+33150	Aqua Regia
+33153	Aqua Fortis
+33155	Vial of Pure Water
+33157	Celestial Cleanser
+33170	Quill of the Arcane
+33219	Highland Sludge Drying Powder
+36081	Fine Runic Papyrus Solution
+49893	Guidestone
+62529	Rough Sortilege Sheet Solution
+62530	Sortilege Sheet Solution
+62531	Fine Sortilege Sheet Solution
+62532	Runic Sortilege Sheet Solution
+62533	Fine Runic Sortilege Sheet Solution
+62534	Rough Sortilege Sheet
+62535	Sortilege Sheet
+62536	Fine Sortilege Sheet
+62537	Runic Sortilege Sheet
+62538	Fine Runic Sortilege Sheet
+62539	Rough Battle Diagram
+62540	Battle Diagram
+62541	Fine Battle Diagram
+62542	Runic Battle Diagram
+62543	Fine Runic Battle Diagram
+62544	Tome: Rest Rk. II
+62545	Tome: Seventh Wind Rk. II
+62546	Tome: Weapon Covenant Rk. II
+62547	Tome: Armor of Stalwart Runes Rk. II
+62548	Tome: Krondal's Roar Rk. II
+62549	Tome: Unbroken Attention Rk. II
+62550	Tome: Ridicule Rk. II
+62551	Tome: Stormwheel Blades Rk. II
+62552	Tome: Field Guardian Rk. II
+62553	Tome: Steadfast Defense Rk. II
+62554	Tome: Offensive Discipline Rk. II
+62555	Tome: Harassing Shout Rk. II
+62556	Tome: Warrior's Auspice Rk. II
+62557	Tome: Tempestuous Defense Discipline Rk. II
+62558	Scroll: Abrogate the Undead Rk. II
+62559	Scroll: Shackle Rk. II
+62560	Scroll: Thwart Corruption Rk. II
+62561	Scroll: Cleansed Blood Rk. II
+62562	Scroll: Tectonic Temblor Rk. II
+62563	Scroll: Aweclash Rk. II
+62564	Scroll: Soothing Glow Rk. II
+62565	Scroll: Acquittal Rk. II
+62566	Scroll: Graceful Remedy Rk. II
+62567	Scroll: Unity of Gezat Rk. II
+62568	Scroll: Vow of Vitality Rk. II
+62569	Scroll: Word of Renewal Rk. II
+62570	Scroll: Yaulp XIII Rk. II
+62571	Scroll: Divine Haven Rk. II
+62572	Scroll: Divine Interposition Rk. II
+62573	Scroll: Reverent Elixir Rk. II
+62574	Scroll: Mark of Tohan Rk. II
+62575	Scroll: Castigation Rk. II
+62576	Scroll: Fifteenth Emblem Rk. II
+62577	Scroll: Unified Certitude Rk. II
+62578	Scroll: Ward of Indictment Rk. II
+62579	Scroll: Reverent Light Rk. II
+62580	Scroll: Virtuous Intervention Rk. II
+62581	Scroll: Issuance of Grace Rk. II
+62582	Scroll: Bastion of Vie Rk. II
+62583	Scroll: Promised Reformation Rk. II
+62584	Scroll: Sermon of Rebuke Rk. II
+62585	Scroll: Sound of Plangency Rk. II
+62586	Scroll: Vow of Vehemence Rk. II
+62587	Scroll: Chromacrush Rk. II
+62588	Scroll: Mark of the Zealot Rk. II
+62589	Scroll: Infallible Hammer of Reverence Rk. II
+62590	Scroll: Abrogate Corruption Rk. II
+62591	Scroll: Glorious Rebuke Rk. II
+62592	Scroll: Silent Order Rk. II
+62593	Scroll: Armor of the Reverent Rk. II
+62594	Scroll: Unified Hand of Gezat Rk. II
+62595	Scroll: Olsif's Retort Rk. II
+62596	Scroll: Reforming Splash Rk. II
+62597	Scroll: Fraught Renewal Rk. II
+62598	Scroll: Unified Hand of Certitude Rk. II
+62599	Scroll: Virtuous Contravention Rk. II
+62600	Scroll: Elixir of the Acquittal Rk. II
+62601	Scroll: Rallied Bastion of Vie Rk. II
+62602	Scroll: Word of Reformation Rk. II
+62603	Scroll: Infusion of the Graceful Rk. II
+62604	Scroll: Ward of Certitude Rk. II
+62605	Scroll: Glorified Ground Rk. II
+62606	Scroll: Shining Bastion Rk. II
+62607	Scroll: Hand of Graceful Infusion Rk. II
+62608	Scroll: Aura of the Reverent Rk. II
+62609	Tome: Reprove Rk. II
+62610	Scroll: Steadfast Stance Rk. II
+62611	Scroll: Expurgate Rk. II
+62612	Scroll: Reverent Purity Rk. II
+62613	Scroll: Reverent Touch Rk. II
+62614	Scroll: Reverent Force Rk. II
+62615	Scroll: Laudation Rk. II
+62616	Scroll: Mark of Olsif Rk. II
+62617	Scroll: Reconcile Rk. II
+62618	Scroll: Pledged Keeper Rk. II
+62619	Scroll: Demand for Honor Rk. II
+62620	Scroll: Crush of the Iceclad Rk. II
+62621	Scroll: Ostracize Rk. II
+62622	Scroll: Dazzling Light Rk. II
+62623	Scroll: Lesson of Sorrow Rk. II
+62624	Scroll: Symbol of Burim Rk. II
+62625	Scroll: Devout Audacity Rk. II
+62626	Tome: Armor of Reverence Rk. II
+62627	Scroll: Armor of Formidable Grace Rk. II
+62628	Scroll: Burst of Sunrise Rk. II
+62629	Scroll: Reverent Cleansing Rk. II
+62630	Tome: Brightwing Mantle Rk. II
+62631	Tome: Righteous Umbrage Rk. II
+62632	Scroll: Splash of Cleansing Rk. II
+62633	Scroll: Brell's Steadfast Bulwark Rk. II
+62634	Scroll: Mark of the Exemplar Rk. II
+62635	Scroll: Reinvigorating Steel Rk. II
+62636	Scroll: Sorrow Rk. II
+62637	Tome: Unbroken Affirmation Rk. II
+62638	Scroll: Wave of Sorrow Rk. II
+62639	Scroll: Aurora of Sunrise Rk. II
+62640	Scroll: Crush of Tarew Rk. II
+62641	Scroll: Reverent Fury Rk. II
+62642	Scroll: Force of the Iceclad Rk. II
+62643	Scroll: Glorious Expurgation Rk. II
+62644	Scroll: Hand of the Pledged Keeper Rk. II
+62645	Scroll: Preservation of the Iceclad Rk. II
+62646	Scroll: Protective Allegiance Rk. II
+62647	Scroll: Force of Reverence Rk. II
+62648	Tome: Holy Guardian Discipline Rk. II
+62649	Tome: Reflexive Righteousness Rk. II
+62650	Scroll: Forecasted Shots Rk. II
+62651	Scroll: Drifting Shadow Rk. II
+62652	Scroll: Arbor Veil Rk. II
+62653	Scroll: Cloudburst Rk. II
+62654	Scroll: Dreadbeetle Swarm Rk. II
+62655	Scroll: Shield of Nettlespines Rk. II
+62656	Scroll: Cloak of Spurs Rk. II
+62657	Tome: Enraging Heel Kicks Rk. II
+62658	Tome: Jolting Heel Kicks Rk. II
+62659	Scroll: Jolting Shock Rk. II
+62660	Scroll: Strength of the Bosquestalker Rk. II
+62661	Scroll: Bitter Wind Rk. II
+62662	Scroll: Swarm of Vespines Rk. II
+62663	Scroll: Herbal Balm Rk. II
+62664	Scroll: Vileoak Ash Rk. II
+62665	Scroll: Heartspike Rk. II
+62666	Scroll: Lingering Shadow Rk. II
+62667	Scroll: Shout of the Predator Rk. II
+62668	Scroll: Spurcoat Rk. II
+62669	Scroll: Bosquestalker's Vigor Rk. II
+62670	Scroll: Vinelash Assault Rk. II
+62671	Scroll: Desperate Drenching Rk. II
+62672	Scroll: Devastating Impact Rk. II
+62673	Scroll: Eyes of the Howler Rk. II
+62674	Scroll: Squall of Arrows Rk. II
+62675	Scroll: Shared Cloak of Spurs Rk. II
+62676	Scroll: Shadowscale Rk. II
+62677	Scroll: Summer's Gale Rk. II
+62678	Scroll: Deafening Weapons Rk. II
+62679	Tome: Bosquestalker's Discipline Rk. II
+62680	Scroll: Heartcarve Rk. II
+62681	Scroll: Protection of the Bosque Rk. II
+62682	Scroll: Angering Shot Rk. II
+62683	Scroll: Inspired by the Hunt Rk. II
+62684	Scroll: Rain of Arrows Rk. II
+62685	Scroll: Focused Rain of Arrows Rk. II
+62686	Tome: Reflexive Bladespurs Rk. II
+62687	Scroll: Windblast Boon Rk. II
+62688	Scroll: Ashcloud Boon Rk. II
+62689	Scroll: Grelleth's Horror Rk. II
+62690	Scroll: Zombie Skin Rk. II
+62691	Scroll: Bond of Ralstok Rk. II
+62692	Scroll: Ralstok's Bite Rk. II
+62693	Scroll: Terror of Poira Rk. II
+62694	Scroll: Blood of Ralstok Rk. II
+62695	Scroll: Demand for Power Rk. II
+62696	Scroll: Smoldering Darkness Rk. II
+62697	Scroll: Duplicitous Audacity Rk. II
+62698	Scroll: Plague of Klonda Rk. II
+62699	Scroll: Shroud of the Darksworn Rk. II
+62700	Tome: Gashing Blade Rk. II
+62701	Scroll: Gift of Falsin Rk. II
+62702	Scroll: Falhotep's Covenant Rk. II
+62703	Tome: Grelleth's Carapace Rk. II
+62704	Tome: Bonebrood Mantle Rk. II
+62705	Scroll: Minion of Grelleth Rk. II
+62706	Scroll: Call of Gloomhaze Rk. II
+62707	Scroll: Drape of the Fallen Rk. II
+62708	Scroll: Spear of Grelleth Rk. II
+62709	Scroll: Surreptitious Blight Rk. II
+62710	Scroll: Repugnance Rk. II
+62711	Tome: Unbroken Acrimony Rk. II
+62712	Scroll: Dire Insinuation Rk. II
+62713	Scroll: Dire Stricture Rk. II
+62714	Scroll: Grelleth's Skin Rk. II
+62715	Tome: Terminal Breath Rk. II
+62716	Tome: Scarlet Blade Rk. II
+62717	Scroll: Touch of Falsin Rk. II
+62718	Scroll: Touch of Klonda Rk. II
+62719	Tome: Reflexive Rancor Rk. II
+62720	Scroll: Repugnant Bargain Rk. II
+62721	Tome: Unholy Guardian Discipline Rk. II
+62722	Scroll: Spirit of the Steadfast Rk. II
+62723	Scroll: Rampant Growth Rk. II
+62724	Scroll: Exterminate the Unnatural Rk. II
+62725	Scroll: Chant of Jaerol Rk. II
+62726	Scroll: Talisman of the Steadfast Rk. II
+62727	Scroll: Beast's Bespelling Rk. II
+62728	Scroll: Hailstorm Rk. II
+62729	Scroll: Heliacal Fire Rk. II
+62730	Scroll: Bosquetender's Breeze Rk. II
+62731	Scroll: Nature's Repose Rk. II
+62732	Scroll: Stemfang Rk. II
+62733	Scroll: Incinerating Sunray Rk. II
+62734	Scroll: Whirlwind of the Stormborn Rk. II
+62735	Scroll: Frosthowl Breath Rk. II
+62736	Scroll: Spikethistle Bulwark Rk. II
+62737	Scroll: Granitebark Skin Rk. II
+62738	Scroll: Sterivida Rk. II
+62739	Scroll: Frosthowl Chill Rk. II
+62740	Scroll: Beastsnag Guard Rk. II
+62741	Scroll: Promised Recovery Rk. II
+62742	Scroll: Wildspark Aura Rk. II
+62743	Scroll: Horde of Mutillids Rk. II
+62744	Scroll: Spikethistle Coat Rk. II
+62745	Scroll: Frostone Aura Rk. II
+62746	Scroll: Remote Sunfire Rk. II
+62747	Scroll: Skin to Seedlings Rk. II
+62748	Scroll: Survival of the Fortuitous Rk. II
+62749	Scroll: Winter's Wildfire Rk. II
+62750	Scroll: Lustrous Frost Rk. II
+62751	Scroll: Frigid Moonbeam Rk. II
+62752	Scroll: Sporali Assault Rk. II
+62753	Scroll: Husk of the Reptile Rk. II
+62754	Scroll: Sunbeam Blessing Rk. II
+62755	Scroll: Sunblaze Rk. II
+62756	Scroll: Summer Suncrest Rk. II
+62757	Scroll: Legacy of Spikethistles Rk. II
+62758	Scroll: Granitebark Blessing Rk. II
+62759	Scroll: Gelid Crystals Rk. II
+62760	Scroll: Mask of the Bosquetender Rk. II
+62761	Scroll: Adrenaline Rush Rk. II
+62762	Scroll: Lunassuage Rk. II
+62763	Scroll: Chill of the Visionary Rk. II
+62764	Scroll: Vivification Rk. II
+62765	Scroll: Nature's Withering Wrath Rk. II
+62766	Scroll: Clutch of Ro Rk. II
+62767	Scroll: Thornmaw Vines Rk. II
+62768	Scroll: Katabatic Roar Rk. II
+62769	Scroll: Frigid Thornmaw Rk. II
+62770	Scroll: Stemfang Rush Rk. II
+62771	Tome: Shadewalker's Synergy Rk. II
+62772	Tome: Shaded Apparition Rk. II
+62773	Tome: Eagle's Balance Rk. II
+62774	Tome: Shaded Step Rk. II
+62775	Tome: Eye of the Storm Rk. II
+62776	Tome: Echo of Prevarication Rk. II
+62777	Tome: Terrorpalm Discipline Rk. II
+62778	Tome: Eight-Step Pattern Rk. II
+62779	Tome: Forestall Death Rk. II
+62780	Tome: Seven Breaths Rk. II
+62781	Tome: Heel of Zagali Rk. II
+62782	Tome: Earthforce Discipline Rk. II
+62783	Tome: Swift Reflexes Rk. II
+62784	Tome: Zalikor's Fang Rk. II
+62785	Tome: Protection of the Shadewalker Rk. II
+62786	Song: Aria of Absolution Rk. II
+62787	Song: Aria of Va'Ker Rk. II
+62788	Song: Lullaby of the Forsaken Rk. II
+62789	Song: Pulse of Salarra Rk. II
+62790	Song: Resounding Barrier Rk. II
+62791	Song: Siavonn's Chant of Disease Rk. II
+62792	Song: Silence of the Forsaken Rk. II
+62793	Song: Aura of Salarra Rk. II
+62794	Song: Echo of Salarra Rk. II
+62795	Song: Fatesong of Protan Rk. II
+62796	Song: Edoth's Chant of Frost Rk. II
+62797	Song: Ameliorating Accelerando Rk. II
+62798	Song: Chorus of Salarra Rk. II
+62799	Song: Siavonn's Psalm of Potency Rk. II
+62800	Song: Ruaabri's Reckless Renewal Rk. II
+62801	Song: Kaficus' Song of Suffering Rk. II
+62802	Song: Doben's Spry Sonata Rk. II
+62803	Song: Gosik's Aria Rk. II
+62804	Song: Slaunk's Chant of Poison Rk. II
+62805	Song: Dirge of Salubra Rk. II
+62806	Song: Slumber of Motlak Rk. II
+62807	Song: Voice of Motlak Rk. II
+62808	Song: War March of Protan Rk. II
+62809	Song: Arcane Hymn Rk. II
+62810	Song: Aura of Va'Ker Rk. II
+62811	Song: Echo of Va'Ker Rk. II
+62812	Song: Kaficus' Insult Rk. II
+62813	Song: Kaficus' Spiteful Lyric Rk. II
+62814	Song: Motlak's Lively Crescendo Rk. II
+62815	Song: Gosik's Chant of Flame Rk. II
+62816	Song: Wave of Quietude Rk. II
+62817	Tome: Reflexive Retort Rk. II
+62818	Song: Harmony of Tone Rk. II
+62819	Song: Protan's Melodic Binding Rk. II
+62820	Tome: Beset Rk. II
+62821	Tome: Blinding Blaze Rk. II
+62822	Tome: Gullible Mark Rk. II
+62823	Tome: Jugular Lacerate Rk. II
+62824	Tome: Indiscernible Discipline Rk. II
+62825	Tome: Asp Blade Rk. II
+62826	Tome: Energetic Dagger-Throw Rk. II
+62827	Tome: Gash Rk. II
+62828	Tome: Agile-Footed Discipline Rk. II
+62829	Tome: Deceit Rk. II
+62830	Tome: Pinpoint Deficiencies Rk. II
+62831	Tome: Incursion Rk. II
+62832	Tome: Daggerthrust Rk. II
+62833	Tome: Daring Escape Rk. II
+62834	Tome: Smokecloud Rk. II
+62835	Tome: Venomous Spike Trap Rk. II
+62836	Tome: Spell Evasion Discipline Rk. II
+62837	Tome: Fatal Aim Discipline Rk. II
+62838	Tome: Aspbleeder Discipline Rk. II
+62839	Tome: Executioner Discipline Rk. II
+62840	Scroll: Malosenia Rk. II
+62841	Scroll: Breath of Natigo Rk. II
+62842	Scroll: Slaunk's Spear of Venom Rk. II
+62843	Scroll: Talisman of the Snow Leopard Rk. II
+62844	Scroll: Unity of the Courageous Rk. II
+62845	Scroll: Feralisenia Rk. II
+62846	Scroll: Fatigue Rk. II
+62847	Scroll: Elsrop's Malady Rk. II
+62848	Scroll: Falhotep's Affliction Rk. II
+62849	Scroll: Enalam's Drowse Rk. II
+62850	Scroll: Kriegas' Faithful Rk. II
+62851	Scroll: Ancestral Pact Rk. II
+62852	Scroll: Antecessor's Intervention Rk. II
+62853	Scroll: Seedspitter's Bite Rk. II
+62854	Scroll: Halcyon Shear Rk. II
+62855	Scroll: Vilefeaster's Pandemic Rk. II
+62856	Scroll: Blezon's Mending Rk. II
+62857	Scroll: Falhotep's Rain of Venom Rk. II
+62858	Scroll: Naganaga Rk. II
+62859	Scroll: Ice Burst Rk. II
+62860	Scroll: Nectar of Anguish Rk. II
+62861	Scroll: Banescale's Venom Rk. II
+62862	Scroll: Blood of Sanera Rk. II
+62863	Scroll: Frigid Gift Rk. II
+62864	Scroll: Pack of Kriegas Rk. II
+62865	Scroll: Wisp of Renewal Rk. II
+62866	Scroll: Reckless Restoration Rk. II
+62867	Scroll: Phase Spider Blood Rk. II
+62868	Scroll: Talisman of the Courageous Rk. II
+62869	Scroll: Ward of Rejuvenation Rk. II
+62870	Scroll: Curse of Insects Rk. II
+62871	Scroll: Blezon's Recourse Rk. II
+62872	Scroll: Restoring Counterbias Rk. II
+62873	Scroll: Falhotep's Malosenia Rk. II
+62874	Scroll: Enalam's Curse Rk. II
+62875	Scroll: Shield of the Dauntless Rk. II
+62876	Scroll: Dissolving Venin Rk. II
+62877	Scroll: Plunder Essence Rk. II
+62878	Scroll: Vollmondnacht Orb Rk. II
+62879	Scroll: Wuran's Decay Rk. II
+62880	Scroll: Grip of Zalikor Rk. II
+62881	Scroll: Slaunk's Swift Venom Rk. II
+62882	Scroll: Halstor's Grasp Rk. II
+62883	Scroll: Bonefuse Fetish Rk. II
+62884	Scroll: Termination Rk. II
+62885	Scroll: Dissolution Rk. II
+62886	Scroll: Itkari's Swift Deconstruction Rk. II
+62887	Scroll: Scent of Dread Rk. II
+62888	Scroll: Sigil of the Sundered Rk. II
+62889	Scroll: Bestow Mortality Rk. II
+62890	Scroll: Chaotic Corruption Rk. II
+62891	Scroll: Foreboding Rk. II
+62892	Scroll: Algid Mending Rk. II
+62893	Scroll: Zombieskin Rk. II
+62894	Scroll: Deathclutch Manacles Rk. II
+62895	Scroll: Osalur's Flashblaze Rk. II
+62896	Scroll: Pyre of the Forsaken Rk. II
+62897	Scroll: Sphere of Dissolution Rk. II
+62898	Scroll: Halstor's Pallid Haze Rk. II
+62899	Scroll: Forsakenside Rk. II
+62900	Scroll: Necrotic Cysts Rk. II
+62901	Scroll: Pyre of Marnek Rk. II
+62902	Scroll: Bora's Swift Sickness Rk. II
+62903	Scroll: Conscripted Sacrifice Rk. II
+62904	Scroll: Clutching Darkness Rk. II
+62905	Scroll: Ignite Thoughts Rk. II
+62906	Scroll: Mind Strip Rk. II
+62907	Scroll: Halstor's Command Rk. II
+62908	Scroll: Binaesa Venom Rk. II
+62909	Scroll: Coruscating Shadow Rk. II
+62910	Scroll: Call Skeleton Throng Rk. II
+62911	Scroll: Impel for Blood Rk. II
+62912	Scroll: Sanction Ally Rk. II
+62913	Scroll: Itkari's Swift Lifedraw Rk. II
+62914	Scroll: Scintillate Bones Rk. II
+62915	Scroll: Pernicious Wounds Rk. II
+62916	Scroll: Crippling Incapacity Rk. II
+62917	Scroll: Cascading Boneshield Rk. II
+62918	Scroll: Phantasmal Ward Rk. II
+62919	Scroll: Aegis of Nefori Rk. II
+62920	Scroll: Binding of Itkari Rk. II
+62921	Scroll: Aegis of Velishan Rk. II
+62922	Scroll: Claw of the Ashwing Rk. II
+62923	Scroll: Concussive Salvo Rk. II
+62924	Scroll: Incinerating Beam Rk. II
+62925	Scroll: Lure of the Wastes Rk. II
+62926	Scroll: Tears of Gosik Rk. II
+62927	Scroll: Katelanaka Rk. II
+62928	Scroll: Wildether Barrage Rk. II
+62929	Scroll: Skullfreeze Rk. II
+62930	Scroll: Ethereal Salvo Rk. II
+62931	Scroll: Icebound Pillar Rk. II
+62932	Scroll: Leap of Static Sparks Rk. II
+62933	Scroll: Circle of Flame Rk. II
+62934	Scroll: Bucolic Harvest Rk. II
+62935	Scroll: Armor of the Stonescale Rk. II
+62936	Scroll: Frigid Beam Rk. II
+62937	Scroll: Magmalure Rk. II
+62938	Scroll: Claw of the Flamewing Rk. II
+62939	Scroll: Flashfreeze Rk. II
+62940	Scroll: Lightning Squall Rk. II
+62941	Scroll: Barbed Lightning Rk. II
+62942	Scroll: Flamelocked Pillar Rk. II
+62943	Scroll: Chaos Incandescence Rk. II
+62944	Scroll: Stonescale Husk Rk. II
+62945	Scroll: Ethereal Hoarfrost Rk. II
+62946	Scroll: Flashsear Rk. II
+62947	Scroll: Hoarfrost Cascade Rk. II
+62948	Scroll: Mul's Pyroblade Rk. II
+62949	Scroll: Magmatic Vent Rk. II
+62950	Scroll: Ethereal Incandescence Rk. II
+62951	Scroll: Claw of the Icewing Rk. II
+62952	Scroll: Tamagrist Torrent Rk. II
+62953	Scroll: Gosik's Fire Rk. II
+62954	Scroll: Self-Destruction Rk. II
+62955	Scroll: Telanaga Rk. II
+62956	Scroll: Thricewoven Mana Rk. II
+62957	Scroll: Incandescent Vortex Rk. II
+62958	Scroll: Cloudburst Thunderbolt Rk. II
+62959	Scroll: Ether Vortex Rk. II
+62960	Scroll: Bleakmist Guard Rk. II
+62961	Scroll: Ice Slab Rk. II
+62962	Scroll: Hoarfrost Vortex Rk. II
+62963	Scroll: Ethereal Weave Rk. II
+62964	Scroll: Promised Amelioration Rk. II
+62965	Scroll: Bolt of Molten Magma Rk. II
+62966	Scroll: Burnout XI Rk. II
+62967	Scroll: Flameskin Rk. II
+62968	Scroll: Beam of Brimstone Rk. II
+62969	Scroll: Salvo of Many Rk. II
+62970	Scroll: Phantasmal Guardian Rk. II
+62971	Scroll: Shock of Blistersteel Rk. II
+62972	Scroll: Wand of Phantasmal Modulation Rk. II
+62973	Scroll: Broiling Sands Rk. II
+62974	Scroll: Infernal Skin Rk. II
+62975	Scroll: Renewal of Hererra Rk. II
+62976	Scroll: Summon Imperious Servant Rk. II
+62977	Scroll: Groundswell Stance Rk. II
+62978	Scroll: Magmatic Veil Rk. II
+62979	Scroll: Circle of Flameskin Rk. II
+62980	Scroll: Iceflame Eminence Rk. II
+62981	Scroll: Grant Icebound Paradox Rk. II
+62982	Scroll: Rain of Scythes Rk. II
+62983	Scroll: Broiling Blast Rk. II
+62984	Scroll: Fickle Magma Rk. II
+62985	Scroll: Gather Magnitude Rk. II
+62986	Scroll: Mass Phantasmal Transvergence Rk. II
+62987	Scroll: Relentless Servant Rk. II
+62988	Scroll: Spear of Blistersteel Rk. II
+62989	Scroll: Phantasmal Symbiosis Rk. II
+62990	Scroll: Summon Imperious Minion Rk. II
+62991	Scroll: Groundswell Bodyguard Rk. II
+62992	Scroll: Blast of Sand Rk. II
+62993	Scroll: Auspice of Shadows Rk. II
+62994	Scroll: Rain of Blistersteel Rk. II
+62995	Scroll: Beam of Scythes Rk. II
+62996	Scroll: Chaotic Benevolence Rk. II
+62997	Scroll: Blistersteel Malosenia Rk. II
+62998	Scroll: Surge of Shadow Rk. II
+62999	Scroll: Confound Rk. II
+63000	Scroll: Xorlex's Animation Rk. II
+63001	Scroll: Rune of Xolok Rk. II
+63002	Scroll: Mastermind's Rune Rk. II
+63003	Scroll: Speed of Sviir Rk. II
+63004	Scroll: Demolished Consciousness Rk. II
+63005	Scroll: Confounding Flash Rk. II
+63006	Scroll: Mastermind's Aura Rk. II
+63007	Scroll: Mastermind's Echo Rk. II
+63008	Scroll: Quiescent Mind Rk. II
+63009	Scroll: Remote Color Confluence Rk. II
+63010	Scroll: Chromaclash Rk. II
+63011	Scroll: Enunciation of Tashan Rk. II
+63012	Scroll: Temptation Rk. II
+63013	Scroll: Tempting Aura Rk. II
+63014	Scroll: Aegis of Xorbb Rk. II
+63015	Scroll: Quiescent Issuance Rk. II
+63016	Scroll: Chaotic Confounding Rk. II
+63017	Scroll: Stifle Rk. II
+63018	Scroll: Diminishing Helix Rk. II
+63019	Scroll: Foresight Rk. II
+63020	Scroll: Mana Reverberation Rk. II
+63021	Scroll: Disorientation Rk. II
+63022	Scroll: Phantasmal Assault Rk. II
+63023	Scroll: Terrifying Rune Rk. II
+63024	Scroll: Confounding Constriction Rk. II
+63025	Scroll: Brimstone Eminence Rk. II
+63026	Scroll: Color Confluence Rk. II
+63027	Scroll: Dizzying Squall Rk. II
+63028	Scroll: Echo of Temptation Rk. II
+63029	Scroll: Legion of Xolok Rk. II
+63030	Scroll: Slackening Wave Rk. II
+63031	Scroll: Umbral Rune Rk. II
+63032	Scroll: Hastening of Sviir Rk. II
+63033	Scroll: Mana Reverberation Aura Rk. II
+63034	Scroll: Mind Squall Rk. II
+63035	Scroll: Mindcleave Rk. II
+63036	Scroll: Mesmerizing Stare Rk. II
+63037	Scroll: Polyiridescent Rune Rk. II
+63038	Scroll: Phantasmal Unity Rk. II
+63039	Scroll: Impose Rk. II
+63040	Scroll: Tears of Syrkl Rk. II
+63041	Scroll: Voice of Foresight Rk. II
+63042	Scroll: Ward of the Mastermind Rk. II
+63043	Scroll: Issuance of Mana Reverberation Rk. II
+63044	Scroll: Chromatic Percussion Rk. II
+63045	Scroll: Runic Radiance Aura Rk. II
+63046	Scroll: Amplifying Aura Rk. II
+63047	Scroll: Umbral Auspice Rk. II
+63048	Scroll: Perilous Disorientation Rk. II
+63049	Tome: Bestial Evulsing Rk. II
+63050	Scroll: Focus of Sanera Rk. II
+63051	Scroll: Plakt's Aggression Rk. II
+63052	Scroll: Plakt's Protection Rk. II
+63053	Scroll: Salve of Blezon Rk. II
+63054	Scroll: Asp Blood Rk. II
+63055	Scroll: Merciless Ferocity Rk. II
+63056	Tome: Clamor of Claws Rk. II
+63057	Scroll: Jaerol's Mending Rk. II
+63058	Scroll: Natigo's Endemic Rk. II
+63059	Scroll: Spiritual Vindication Rk. II
+63060	Scroll: Huaene's Melioration Rk. II
+63061	Scroll: Invigorating Warder Rk. II
+63062	Scroll: Extraordinary Velocity Rk. II
+63063	Tome: Ruaabri's Fury Rk. II
+63064	Scroll: Poantaar's Bite Rk. II
+63065	Tome: Savage Rage Rk. II
+63066	Scroll: Frozen Carbomate Rk. II
+63067	Scroll: Kromrif Lance Rk. II
+63068	Scroll: Kromrif Roar Rk. II
+63069	Scroll: Growl of the Snow Leopard Rk. II
+63070	Scroll: Spirit of Nak Rk. II
+63071	Scroll: Spiritual Evolution Rk. II
+63072	Scroll: Shared Merciless Ferocity Rk. II
+63073	Tome: Pummel Rk. II
+63074	Scroll: Yell at the Moon Rk. II
+63075	Scroll: Spellbreaker's Ward Rk. II
+63076	Scroll: Kesar's Feralgia Rk. II
+63077	Tome: Reflexive Rending Rk. II
+63078	Scroll: Natural Cooperation Rk. II
+63079	Scroll: Withering Bite Rk. II
+63080	Scroll: Edoth's Chill Rk. II
+63081	Scroll: Nak's Maelstrom Rk. II
+63082	Tome: Advanced Retaliation Rk. II
+63083	Tome: Vanquishing Frenzy Rk. II
+63084	Tome: Tendon Gash Rk. II
+63085	Tome: Punch in the Throat Rk. II
+63086	Tome: Blood Brand Rk. II
+63087	Tome: Brutal Axe Throw Rk. II
+63088	Tome: Temple Crush Rk. II
+63089	Tome: Brutal Volley Rk. II
+63090	Tome: Jarring Crush Rk. II
+63091	Tome: Brutal Discipline Rk. II
+63092	Tome: Fearless Frenzy Rk. II
+63093	Tome: Shared Viciousness Rk. II
+63094	Tome: Capricious Rage Discipline Rk. II
+63095	Tome: Vicious Spiral Rk. II
+63096	Tome: Cry Carnage Rk. II
+63097	Tome: Augmented Frenzy Rk. II
+63098	Tome: Axe of Zurel Rk. II

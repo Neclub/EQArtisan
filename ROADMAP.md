@@ -133,6 +133,13 @@ Both items need a character in game, so they cannot be settled from the files al
 
 One line per item. Full write-ups are in [ROADMAP-ARCHIVE.md](ROADMAP-ARCHIVE.md).
 
+### 0.3.9 (2026-12-24)
+
+- [x] **Needs farming** chip in the recipe lists opens the farming list; Needs Farming items link to their
+  EQ Traders item page; settings save safely with a backup and fall back to `%AppData%` when the app folder is
+  read-only; installer downloads are checked against GitHub's SHA-256; `MainWindow.cpp` split by feature;
+  tests use sample fixtures and run in GitHub Actions. (2026-12-24, 0.3.9)
+
 ### 0.3.8 (2026-12-23)
 
 - [x] Jewelcrafting Duo recipes: Enchanted Refined/Honed bars plan the bar plus an Enchanter hand-off (or the

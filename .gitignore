@@ -7,6 +7,8 @@ data/*.before_fixes.db
 data/eqtraders_cache/
 data/zam_cache/
 eq_artisan_tracker.json
+eq_artisan_tracker.json.*
+eq_artisan_tracker.corrupt.json
 imgui_layout.ini
 __pycache__/
 Project Design INFO/

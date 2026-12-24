@@ -1,0 +1,32 @@
+2158	CLASS 3 Wood Silver Tip Arrow (Small Groove)
+5127	Charged Ethernere Arrow
+5129	Manashot Crossbow
+5130	Manashot Crossbow Bolts
+5210	Bleakwood Tonfa
+5212	Etherwood Greatclub
+5213	Ethercharged Quarterstaff
+5218	Ethernere Charged Pike
+5219	Spear of Lost Time
+5220	Fieldsplitter Shortbow
+5221	Longbow of Time's Reflection
+5223	Etherpiercer Javelin
+5227	Petrified Wood Shield
+5270	Fatespinner
+5272	Lance of Emptiness
+5274	Etherfire Bow
+6623	Extravagant Recurve Bow String
+6624	Recurve Bow Inlay (Diamond)
+6654	Extravagant Staff
+6793	Glorious Recurve Bow String
+6846	Glorious Staff
+23205	Velium Infused Plank
+23763	Velium Wood Chisel
+23782	Marrow Hardened Etching Tool
+23786	Velium and Platinum with Wood Primer
+27577	Bloodied Luclinite Board
+33562	Runic Longflight Javelin Shafts
+35127	Desiccated Treant Laminate (Dry Treant Branch)
+49313	Regal Recurve Bow String
+49366	Regal Staff
+66306	Riven Arcana Lumber
+66402	Diminished Bo Staff

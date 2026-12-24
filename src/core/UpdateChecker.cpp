@@ -11,6 +11,7 @@
 
 #ifdef _WIN32
 #include <windows.h>
+#include <bcrypt.h>
 #include <shellapi.h>
 #include <winhttp.h>
 #endif
@@ -64,6 +65,28 @@ bool EndsWithNoCase(const std::string& text, const std::string& suffix) {
 std::string JsonText(const nlohmann::json& object, const char* key) {
     const auto it = object.find(key);
     return it != object.end() && it->is_string() ? it->get<std::string>() : std::string();
+}
+
+// "sha256:<64 hex digits>" as lowercase hex; empty for any other algorithm or a malformed value.
+std::string Sha256FromDigest(const std::string& digest) {
+    const std::string prefix = "sha256:";
+    if (digest.size() != prefix.size() + 64) {
+        return {};
+    }
+    std::string hex;
+    for (size_t i = 0; i < digest.size(); ++i) {
+        const char c = static_cast<char>(std::tolower(static_cast<unsigned char>(digest[i])));
+        if (i < prefix.size()) {
+            if (c != prefix[i]) {
+                return {};
+            }
+        } else if (std::isxdigit(static_cast<unsigned char>(c))) {
+            hex += c;
+        } else {
+            return {};
+        }
+    }
+    return hex;
 }
 
 // Receives each chunk of the response body plus the total size (0 if unknown).
@@ -227,11 +250,60 @@ std::optional<ReleaseInfo> ParseLatestRelease(const std::string& json) {
             if (EndsWithNoCase(name, ".msi") && !url.empty()) {
                 release.installerName = name;
                 release.installerUrl = url;
+                release.installerSha256 = Sha256FromDigest(JsonText(asset, "digest"));
                 break;
             }
         }
     }
     return release;
+}
+
+std::string Sha256FileHex(const fs::path& file) {
+#ifdef _WIN32
+    std::ifstream in(file, std::ios::binary);
+    if (!in) {
+        return {};
+    }
+    BCRYPT_ALG_HANDLE alg = nullptr;
+    if (!BCRYPT_SUCCESS(BCryptOpenAlgorithmProvider(&alg, BCRYPT_SHA256_ALGORITHM, nullptr, 0))) {
+        return {};
+    }
+    std::string result;
+    BCRYPT_HASH_HANDLE hash = nullptr;
+    if (BCRYPT_SUCCESS(BCryptCreateHash(alg, &hash, nullptr, 0, nullptr, 0, 0))) {
+        std::vector<char> buffer(64 * 1024);
+        bool ok = true;
+        while (ok && in) {
+            in.read(buffer.data(), static_cast<std::streamsize>(buffer.size()));
+            const std::streamsize got = in.gcount();
+            if (got > 0) {
+                ok = BCRYPT_SUCCESS(
+                    BCryptHashData(hash, reinterpret_cast<PUCHAR>(buffer.data()), static_cast<ULONG>(got), 0));
+            }
+        }
+        unsigned char digest[32];
+        if (ok && !in.bad() && BCRYPT_SUCCESS(BCryptFinishHash(hash, digest, sizeof(digest), 0))) {
+            constexpr const char* kHex = "0123456789abcdef";
+            for (const unsigned char b : digest) {
+                result += kHex[b >> 4];
+                result += kHex[b & 0x0F];
+            }
+        }
+        BCryptDestroyHash(hash);
+    }
+    BCryptCloseAlgorithmProvider(alg, 0);
+    return result;
+#else
+    (void)file;
+    return {};
+#endif
+}
+
+bool InstallerDigestMatches(const ReleaseInfo& release, const fs::path& file) {
+    if (release.installerSha256.empty()) {
+        return true;
+    }
+    return Sha256FileHex(file) == release.installerSha256;
 }
 
 UpdateChecker::~UpdateChecker() {
@@ -389,6 +461,12 @@ void UpdateChecker::StartDownload(const fs::path& dir) {
             } else {
                 Fail(State::DownloadFailed, error);
             }
+            return;
+        }
+        if (!InstallerDigestMatches(release, partial)) {
+            fs::remove(partial, ec);
+            Fail(State::DownloadFailed, "The download was damaged or changed on the way, so it was not installed. "
+                                        "Try again, or download it from the release page.");
             return;
         }
         fs::remove(target, ec);

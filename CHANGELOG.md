@@ -8,6 +8,28 @@ version starts with `0.`, anything may change between releases.
 
 ## [Unreleased]
 
+## [0.3.9] - 2026-12-24
+
+### Added
+
+- Recipes: the orange **Needs farming** Status chip in the Unknown (All recipes), Favorites and Recent lists is now clickable. It opens the same **Needs Farming** list as the Crafting Guide, showing the materials you still have to farm for that recipe. The list now also shows the recipe's name.
+
+### Fixed
+
+- If the app's folder can't be written to (for example, it was copied into `Program Files`), settings, window layout, saved queues and exports now go to `%AppData%\EQArtisansPrizeTracker` instead of failing to save. The normal installer setup is unchanged and keeps them next to the app.
+
+- Settings are saved safely: the app writes a temporary file and swaps it in, and keeps the previous copy as `eq_artisan_tracker.json.bak`. If the settings file is damaged (for example after a crash or power cut) or has a wrong value typed in by hand, the app no longer closes or quietly resets everything. It restores the backup, keeps the damaged file as `eq_artisan_tracker.corrupt.json`, and says so in the status bar.
+
+### Changed
+
+- The **Needs Farming** list now links each item to its EQ Traders Corner item page (**EQTC**) instead of ZAM. Items EQ Traders doesn't list open an EQTC name search instead. New script `scripts/fetch_eqtc_item_ids.py` finds the page numbers (`import_recipe_catalog.py --eqtc-items data/eqtc_item_ids.json` applies them on a rebuild).
+- For developers: `src/ui/MainWindow.cpp` (about 5,200 lines) is split by feature into `MainWindow.cpp` plus `MainWindowGuide.cpp`, `MainWindowRecipes.cpp`, `MainWindowShopping.cpp`, `MainWindowQueue.cpp`, `MainWindowSettings.cpp`, `MainWindowBooks.cpp` and `MainWindowDashboard.cpp`, with shared helpers in `MainWindowUtil.hpp`. The app works exactly as before.
+- For developers: `ctest` now runs against anonymized sample dumps in `tests/fixtures/`, so the tests work on a fresh clone, and a GitHub Actions workflow builds and tests every push and pull request.
+
+### Security
+
+- **Download and install** now checks the installer's SHA-256 fingerprint against the one GitHub publishes for the release file. If they differ, the file is deleted and not run. Releases without a published fingerprint install as before.
+
 ## [0.3.8] - 2026-12-23
 
 ### Added

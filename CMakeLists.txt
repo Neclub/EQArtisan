@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.21)
 
-project(EQArtisansPrizeTracker VERSION 0.3.8 LANGUAGES CXX)
+project(EQArtisansPrizeTracker VERSION 0.3.9 LANGUAGES CXX)
 
 if(WIN32)
     enable_language(RC)
@@ -36,13 +36,20 @@ add_library(eq_core STATIC
 target_include_directories(eq_core PUBLIC ${CMAKE_CURRENT_SOURCE_DIR}/src)
 target_link_libraries(eq_core PUBLIC unofficial::sqlite3::sqlite3 nlohmann_json::nlohmann_json)
 if(WIN32)
-    target_link_libraries(eq_core PUBLIC winhttp shell32)
+    target_link_libraries(eq_core PUBLIC winhttp bcrypt shell32)
 endif()
 eq_set_warnings(eq_core)
 
 add_executable(EQArtisansPrizeTracker
     src/main.cpp
     src/ui/MainWindow.cpp
+    src/ui/MainWindowBooks.cpp
+    src/ui/MainWindowDashboard.cpp
+    src/ui/MainWindowGuide.cpp
+    src/ui/MainWindowQueue.cpp
+    src/ui/MainWindowRecipes.cpp
+    src/ui/MainWindowSettings.cpp
+    src/ui/MainWindowShopping.cpp
     src/ui/Theme.cpp
 )
 target_link_libraries(EQArtisansPrizeTracker PRIVATE eq_core imgui::imgui glfw OpenGL::GL)
@@ -86,6 +93,6 @@ add_test(NAME verify_update COMMAND eq_verify_update)
 add_test(NAME verify_sample
     COMMAND eq_verify
             --db ${CMAKE_CURRENT_SOURCE_DIR}/data/eq_tradeskills.db
-            --dir "${CMAKE_CURRENT_SOURCE_DIR}/Project Design INFO/Outputfiles"
-            --character Deflub_bristle
+            --dir ${CMAKE_CURRENT_SOURCE_DIR}/tests/fixtures
+            --character Sample_test
 )

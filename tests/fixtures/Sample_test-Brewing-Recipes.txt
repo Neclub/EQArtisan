@@ -1,0 +1,19 @@
+3943	Combine Acrylia Temper
+6154	Time Twister
+6155	Improbable Brew
+6156	Blackburrow Special
+6224	Pure Mana Alcohol
+6225	Relic Tea
+6226	Island Coffee
+6227	Seafruit Daiquiri
+6228	Enhanced Sailor's Grog
+6229	Brewed Chocolate
+6230	Ancient Distilled Cider
+6231	Mana Infusion
+6232	Crystilla's Signature Ale
+6233	Crystilla's Special Ale
+23781	Fermented Restless Bone Marrow
+23785	Filtered Velium and Platinum
+31230	Luclin Elderberry Juice
+64004	Grilling Sauce
+64018	Lemonade

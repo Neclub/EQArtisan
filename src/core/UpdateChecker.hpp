@@ -19,6 +19,8 @@ struct ReleaseInfo {
     std::string pageUrl;       // The release page in a browser.
     std::string installerName; // e.g. "EQArtisansPrizeTracker-0.2.0.msi". Empty if no .msi is attached.
     std::string installerUrl;
+    // Lowercase hex SHA-256 from the asset's "digest" ("sha256:<hex>"). Empty if GitHub gave none.
+    std::string installerSha256;
 };
 
 // True when `candidate` is a higher version than `current`. Both may start with "v";
@@ -27,6 +29,12 @@ bool IsNewerVersion(const std::string& candidate, const std::string& current);
 
 // Reads the JSON returned by GitHub's "latest release" API.
 std::optional<ReleaseInfo> ParseLatestRelease(const std::string& json);
+
+// SHA-256 of a file as lowercase hex, or an empty string if it could not be read (or off Windows).
+std::string Sha256FileHex(const std::filesystem::path& file);
+
+// True when the release gives no SHA-256 for its installer, or `file` matches it.
+bool InstallerDigestMatches(const ReleaseInfo& release, const std::filesystem::path& file);
 
 // Checks GitHub for a newer release and downloads its installer, each on a
 // background thread so the UI keeps running. Poll State() every frame.

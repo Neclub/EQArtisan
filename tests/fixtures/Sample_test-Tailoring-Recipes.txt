@@ -1,0 +1,1451 @@
+1720	Tailored Large Bag (Low Quality Bear Skin)
+5202	Ethernere Coated Whip
+5224	Ethercharged Bola
+5228	Ethernere Shimmering Cloak
+5229	Warping Cloak
+5230	Cloak of the Past
+5231	Chronomage Hood
+5232	Chronomage Armwraps
+5233	Chronomage Robe
+5234	Chronomage Trousers
+5235	Chronomage Shawl
+5236	Chronomage Sash
+5237	Chronomage Wristband
+5238	Chronomage Gloves
+5239	Chronomage Shoes
+5240	Ethernere Traveler Cap
+5241	Ethernere Traveler Armguards
+5242	Ethernere Traveler Jerkin
+5243	Ethernere Traveler Pants
+5244	Ethernere Traveler Shoulderpad
+5245	Ethernere Traveler Belt
+5246	Ethernere Traveler Bracer
+5247	Ethernere Traveler Gloves
+5248	Ethernere Traveler Boots
+5273	Touch of the Forgotten
+5276	Cloak of Realms
+5277	Cap of Mirrors
+5278	Ethermist Robes
+5279	Belt of the Lost
+5280	Knifemaster's Vest
+5281	Pugilist's Gloves
+5282	Silent Step Boots
+6649	Fantastic Hilt Wrap
+6841	Exotic Hilt Wrap
+7669	Unexpanded Tailored Supreme Sack
+7672	Unexpanded Tailored Flawless Sack
+7675	Unexpanded Tailored Supreme Tool Belt
+7678	Unexpanded Tailored Flawless Tool Belt
+7681	Unexpanded Tailored Supreme Belt Pouch
+7684	Unexpanded Tailored Flawless Belt Pouch
+7687	Unexpanded Tailored Supreme Rucksack
+7690	Unexpanded Tailored Flawless Rucksack
+7693	Unexpanded Tailored Supreme Satchel
+7696	Unexpanded Tailored Flawless Satchel
+7699	Unexpanded Tailored Supreme Haversack
+7702	Unexpanded Tailored Flawless Haversack
+7705	Unexpanded Tailored Supreme Bag
+7708	Unexpanded Tailored Flawless Bag
+7711	Unexpanded Tailored Supreme Backpack
+7714	Unexpanded Tailored Flawless Backpack
+7753	Unexpanded Tailored Supreme Pack
+7756	Unexpanded Tailored Flawless Pack
+7795	Unexpanded Tailored Transcendent Sack
+7798	Unexpanded Tailored Transcendent Tool Belt
+7801	Unexpanded Tailored Transcendent Belt Pouch
+7804	Unexpanded Tailored Transcendent Rucksack
+7807	Unexpanded Tailored Transcendent Satchel
+7810	Unexpanded Tailored Transcendent Haversack
+7813	Unexpanded Tailored Transcendent Bag
+7816	Unexpanded Tailored Transcendent Backpack
+7837	Unexpanded Tailored Transcendent Pack
+16829	Crystalline Silk Collar
+16833	Crystalline Silk Sash
+16894	Wu's Fighting Mantle
+16899	Wu's Fighting Pantaloons
+16900	Wu's Fighting Slippers
+23761	Ry'Gorr Parley Totem
+23784	Velium and Platinum Filter
+24107	Immaculate Silk Cap Template
+24108	Immaculate Silk Mask Template
+24109	Immaculate Silk Gorget Template
+24110	Immaculate Silk Tunic Template
+24111	Immaculate Silk Robe Template
+24112	Immaculate Silk Shoulderpad Template
+24113	Immaculate Silk Cloak Template
+24114	Immaculate Silk Belt Template
+24115	Immaculate Silk Sleeve Template
+24116	Immaculate Silk Wristband Template
+24117	Immaculate Silk Glove Template
+24118	Immaculate Silk Pant Template
+24119	Immaculate Silk Boot Template
+24120	Immaculate Leather Skullcap Template
+24121	Immaculate Leather Mask Template
+24122	Immaculate Leather Gorget Template
+24123	Immaculate Leather Tunic Template
+24124	Immaculate Leather Shoulderpads Template
+24125	Immaculate Leather Cloak Template
+24126	Immaculate Leather Belt Template
+24127	Immaculate Leather Sleeves Template
+24128	Immaculate Leather Wristbands Template
+24129	Immaculate Leather Gloves Template
+24130	Immaculate Leather Leggings Template
+24131	Immaculate Leather Boots Template
+26864	Restless Velium Leather
+27573	Bloodied Luclinite Leather
+31103	Spiritual Luclinite Leather
+31104	Spiritual Luclinite Heavy Fabric
+40536	Folded Medicine Bag
+43000	Coarse Silk Cap Template
+43001	Coarse Silk Mask Template
+43002	Coarse Silk Gorget Template
+43003	Coarse Silk Tunic Template
+43004	Coarse Silk Robe Template
+43005	Coarse Silk Shoulderpad Template
+43006	Coarse Silk Cloak Template
+43007	Coarse Silk Belt Template
+43008	Coarse Silk Sleeve Template
+43009	Coarse Silk Wristband Template
+43010	Coarse Silk Glove Template
+43011	Coarse Silk Pant Template
+43012	Coarse Silk Boot Template
+43013	Rough Silk Cap Template
+43014	Rough Silk Mask Template
+43015	Rough Silk Gorget Template
+43016	Rough Silk Tunic Template
+43017	Rough Silk Robe Template
+43018	Rough Silk Shoulderpad Template
+43019	Rough Silk Cloak Template
+43020	Rough Silk Belt Template
+43021	Rough Silk Sleeve Template
+43022	Rough Silk Wristband Template
+43023	Rough Silk Glove Template
+43024	Rough Silk Pant Template
+43025	Rough Silk Boot Template
+43026	Tacky Silk Cap Template
+43027	Tacky Silk Mask Template
+43028	Tacky Silk Gorget Template
+43029	Tacky Silk Tunic Template
+43030	Tacky Silk Robe Template
+43031	Tacky Silk Shoulderpad Template
+43032	Tacky Silk Cloak Template
+43033	Tacky Silk Belt Template
+43034	Tacky Silk Sleeve Template
+43035	Tacky Silk Wristband Template
+43036	Tacky Silk Glove Template
+43037	Tacky Silk Pant Template
+43038	Tacky Silk Boot Template
+43039	Sullied Silk Cap Template
+43040	Sullied Silk Mask Template
+43041	Sullied Silk Gorget Template
+43042	Sullied Silk Tunic Template
+43043	Sullied Silk Robe Template
+43044	Sullied Silk Shoulderpad Template
+43045	Sullied Silk Cloak Template
+43046	Sullied Silk Belt Template
+43047	Sullied Silk Sleeve Template
+43048	Sullied Silk Wristband Template
+43049	Sullied Silk Glove Template
+43050	Sullied Silk Pant Template
+43051	Sullied Silk Boot Template
+43052	Thick Silk Cap Template
+43053	Thick Silk Mask Template
+43054	Thick Silk Gorget Template
+43055	Thick Silk Tunic Template
+43056	Thick Silk Robe Template
+43057	Thick Silk Shoulderpad Template
+43058	Thick Silk Cloak Template
+43059	Thick Silk Belt Template
+43060	Thick Silk Sleeve Template
+43061	Thick Silk Wristband Template
+43062	Thick Silk Glove Template
+43063	Thick Silk Pant Template
+43064	Thick Silk Boot Template
+43065	Crude Silk Cap Template
+43066	Crude Silk Mask Template
+43067	Crude Silk Gorget Template
+43068	Crude Silk Tunic Template
+43069	Crude Silk Robe Template
+43070	Crude Silk Shoulderpad Template
+43071	Crude Silk Cloak Template
+43072	Crude Silk Belt Template
+43073	Crude Silk Sleeve Template
+43074	Crude Silk Wristband Template
+43075	Crude Silk Glove Template
+43076	Crude Silk Pant Template
+43077	Crude Silk Boot Template
+43078	Natural Silk Cap Template
+43079	Natural Silk Mask Template
+43080	Natural Silk Gorget Template
+43081	Natural Silk Tunic Template
+43082	Natural Silk Robe Template
+43083	Natural Silk Shoulderpad Template
+43084	Natural Silk Cloak Template
+43085	Natural Silk Belt Template
+43086	Natural Silk Sleeve Template
+43087	Natural Silk Wristband Template
+43088	Natural Silk Glove Template
+43089	Natural Silk Pant Template
+43090	Natural Silk Boot Template
+43091	Pristine Silk Cap Template
+43092	Pristine Silk Mask Template
+43093	Pristine Silk Gorget Template
+43094	Pristine Silk Tunic Template
+43095	Pristine Silk Robe Template
+43096	Pristine Silk Shoulderpad Template
+43097	Pristine Silk Cloak Template
+43098	Pristine Silk Belt Template
+43099	Pristine Silk Sleeve Template
+43100	Pristine Silk Wristband Template
+43101	Pristine Silk Glove Template
+43102	Pristine Silk Pant Template
+43103	Pristine Silk Boot Template
+43104	Fine Silk Cap Template
+43105	Fine Silk Mask Template
+43106	Fine Silk Gorget Template
+43107	Fine Silk Tunic Template
+43108	Fine Silk Robe Template
+43109	Fine Silk Shoulderpad Template
+43110	Fine Silk Cloak Template
+43111	Fine Silk Belt Template
+43112	Fine Silk Sleeve Template
+43113	Fine Silk Wristband Template
+43114	Fine Silk Glove Template
+43115	Fine Silk Pant Template
+43116	Fine Silk Boot Template
+43117	Excellent Silk Cap Template
+43118	Excellent Silk Mask Template
+43119	Excellent Silk Gorget Template
+43120	Excellent Silk Tunic Template
+43121	Excellent Silk Robe Template
+43122	Excellent Silk Shoulderpad Template
+43123	Excellent Silk Cloak Template
+43124	Excellent Silk Belt Template
+43125	Excellent Silk Sleeve Template
+43126	Excellent Silk Wristband Template
+43127	Excellent Silk Glove Template
+43128	Excellent Silk Pant Template
+43129	Excellent Silk Boot Template
+43130	Superb Silk Cap Template
+43131	Superb Silk Mask Template
+43132	Superb Silk Gorget Template
+43133	Superb Silk Tunic Template
+43134	Superb Silk Robe Template
+43135	Superb Silk Shoulderpad Template
+43136	Superb Silk Cloak Template
+43137	Superb Silk Belt Template
+43138	Superb Silk Sleeve Template
+43139	Superb Silk Wristband Template
+43140	Superb Silk Glove Template
+43141	Superb Silk Pant Template
+43142	Superb Silk Boot Template
+43143	Flawless Silk Cap Template
+43144	Flawless Silk Mask Template
+43145	Flawless Silk Gorget Template
+43146	Flawless Silk Tunic Template
+43147	Flawless Silk Robe Template
+43148	Flawless Silk Shoulderpad Template
+43149	Flawless Silk Cloak Template
+43150	Flawless Silk Belt Template
+43151	Flawless Silk Sleeve Template
+43152	Flawless Silk Wristband Template
+43153	Flawless Silk Glove Template
+43154	Flawless Silk Pant Template
+43155	Flawless Silk Boot Template
+43156	Exquisite Silk Cap Template
+43157	Exquisite Silk Mask Template
+43158	Exquisite Silk Gorget Template
+43159	Exquisite Silk Tunic Template
+43160	Exquisite Silk Robe Template
+43161	Exquisite Silk Shoulderpad Template
+43162	Exquisite Silk Cloak Template
+43163	Exquisite Silk Belt Template
+43164	Exquisite Silk Sleeve Template
+43165	Exquisite Silk Wristband Template
+43166	Exquisite Silk Glove Template
+43167	Exquisite Silk Pant Template
+43168	Exquisite Silk Boot Template
+43169	Ruined Leather Skullcap Template
+43170	Ruined Leather Mask Template
+43171	Ruined Leather Gorget Template
+43172	Ruined Leather Tunic Template
+43173	Ruined Leather Shoulderpads Template
+43174	Ruined Leather Cloak Template
+43175	Ruined Leather Belt Template
+43176	Ruined Leather Sleeves Template
+43177	Ruined Leather Wristbands Template
+43178	Ruined Leather Gloves Template
+43179	Ruined Leather Leggings Template
+43180	Ruined Leather Boots Template
+43181	Mangled Leather Skullcap Template
+43182	Mangled Leather Mask Template
+43183	Mangled Leather Gorget Template
+43184	Mangled Leather Tunic Template
+43185	Mangled Leather Shoulderpads Template
+43186	Mangled Leather Cloak Template
+43187	Mangled Leather Belt Template
+43188	Mangled Leather Sleeves Template
+43189	Mangled Leather Wristbands Template
+43190	Mangled Leather Gloves Template
+43191	Mangled Leather Leggings Template
+43192	Mangled Leather Boots Template
+43193	Tattered Leather Skullcap Template
+43194	Tattered Leather Mask Template
+43195	Tattered Leather Gorget Template
+43196	Tattered Leather Tunic Template
+43197	Tattered Leather Shoulderpads Template
+43198	Tattered Leather Cloak Template
+43199	Tattered Leather Belt Template
+43200	Tattered Leather Sleeves Template
+43201	Tattered Leather Wristbands Template
+43202	Tattered Leather Gloves Template
+43203	Tattered Leather Leggings Template
+43204	Tattered Leather Boots Template
+43205	Sullied Leather Skullcap Template
+43206	Sullied Leather Mask Template
+43207	Sullied Leather Gorget Template
+43208	Sullied Leather Tunic Template
+43209	Sullied Leather Shoulderpads Template
+43210	Sullied Leather Cloak Template
+43211	Sullied Leather Belt Template
+43212	Sullied Leather Sleeves Template
+43213	Sullied Leather Wristbands Template
+43214	Sullied Leather Gloves Template
+43215	Sullied Leather Leggings Template
+43216	Sullied Leather Boots Template
+43217	Crude Leather Skullcap Template
+43218	Crude Leather Mask Template
+43219	Crude Leather Gorget Template
+43220	Crude Leather Tunic Template
+43221	Crude Leather Shoulderpads Template
+43222	Crude Leather Cloak Template
+43223	Crude Leather Belt Template
+43224	Crude Leather Sleeves Template
+43225	Crude Leather Wristbands Template
+43226	Crude Leather Gloves Template
+43227	Crude Leather Leggings Template
+43228	Crude Leather Boots Template
+43229	Rough Leather Skullcap Template
+43230	Rough Leather Mask Template
+43231	Rough Leather Gorget Template
+43232	Rough Leather Tunic Template
+43233	Rough Leather Shoulderpads Template
+43234	Rough Leather Cloak Template
+43235	Rough Leather Belt Template
+43236	Rough Leather Sleeves Template
+43237	Rough Leather Wristbands Template
+43238	Rough Leather Gloves Template
+43239	Rough Leather Leggings Template
+43240	Rough Leather Boots Template
+43241	Flawed Leather Skullcap Template
+43242	Flawed Leather Mask Template
+43243	Flawed Leather Gorget Template
+43244	Flawed Leather Tunic Template
+43245	Flawed Leather Shoulderpads Template
+43246	Flawed Leather Cloak Template
+43247	Flawed Leather Belt Template
+43248	Flawed Leather Sleeves Template
+43249	Flawed Leather Wristbands Template
+43250	Flawed Leather Gloves Template
+43251	Flawed Leather Leggings Template
+43252	Flawed Leather Boots Template
+43253	Pristine Leather Skullcap Template
+43254	Pristine Leather Mask Template
+43255	Pristine Leather Gorget Template
+43256	Pristine Leather Tunic Template
+43257	Pristine Leather Shoulderpads Template
+43258	Pristine Leather Cloak Template
+43259	Pristine Leather Belt Template
+43260	Pristine Leather Sleeves Template
+43261	Pristine Leather Wristbands Template
+43262	Pristine Leather Gloves Template
+43263	Pristine Leather Leggings Template
+43264	Pristine Leather Boots Template
+43265	Fine Leather Skullcap Template
+43266	Fine Leather Mask Template
+43267	Fine Leather Gorget Template
+43268	Fine Leather Tunic Template
+43269	Fine Leather Shoulderpads Template
+43270	Fine Leather Cloak Template
+43271	Fine Leather Belt Template
+43272	Fine Leather Sleeves Template
+43273	Fine Leather Wristbands Template
+43274	Fine Leather Gloves Template
+43275	Fine Leather Leggings Template
+43276	Fine Leather Boots Template
+43277	Excellent Leather Skullcap Template
+43278	Excellent Leather Mask Template
+43279	Excellent Leather Gorget Template
+43280	Excellent Leather Tunic Template
+43281	Excellent Leather Shoulderpads Template
+43282	Excellent Leather Cloak Template
+43283	Excellent Leather Belt Template
+43284	Excellent Leather Sleeves Template
+43285	Excellent Leather Wristbands Template
+43286	Excellent Leather Gloves Template
+43287	Excellent Leather Leggings Template
+43288	Excellent Leather Boots Template
+43289	Superb Leather Skullcap Template
+43290	Superb Leather Mask Template
+43291	Superb Leather Gorget Template
+43292	Superb Leather Tunic Template
+43293	Superb Leather Shoulderpads Template
+43294	Superb Leather Cloak Template
+43295	Superb Leather Belt Template
+43296	Superb Leather Sleeves Template
+43297	Superb Leather Wristbands Template
+43298	Superb Leather Gloves Template
+43299	Superb Leather Leggings Template
+43300	Superb Leather Boots Template
+43301	Flawless Leather Skullcap Template
+43302	Flawless Leather Mask Template
+43303	Flawless Leather Gorget Template
+43304	Flawless Leather Tunic Template
+43305	Flawless Leather Shoulderpads Template
+43306	Flawless Leather Cloak Template
+43307	Flawless Leather Belt Template
+43308	Flawless Leather Sleeves Template
+43309	Flawless Leather Wristbands Template
+43310	Flawless Leather Gloves Template
+43311	Flawless Leather Leggings Template
+43312	Flawless Leather Boots Template
+43313	Exquisite Leather Skullcap Template
+43314	Exquisite Leather Mask Template
+43315	Exquisite Leather Gorget Template
+43316	Exquisite Leather Tunic Template
+43317	Exquisite Leather Shoulderpads Template
+43318	Exquisite Leather Cloak Template
+43319	Exquisite Leather Belt Template
+43320	Exquisite Leather Sleeves Template
+43321	Exquisite Leather Wristbands Template
+43322	Exquisite Leather Gloves Template
+43323	Exquisite Leather Leggings Template
+43324	Exquisite Leather Boots Template
+45065	Blessed Sleeve Symbol of the Skeptic (Sullied Animal Pelt)
+45066	Blessed Chest Symbol of the Skeptic (Sullied Animal Pelt)
+45067	Blessed Boot Symbol of the Skeptic (Sullied Animal Pelt)
+45068	Blessed Glove Symbol of the Skeptic (Sullied Animal Pelt)
+45069	Blessed Helm Symbol of the Skeptic (Sullied Animal Pelt)
+45070	Blessed Legging Symbol of the Skeptic (Sullied Animal Pelt)
+45071	Blessed Wrist Symbol of the Skeptic (Sullied Animal Pelt)
+45072	Blessed Sleeve Symbol of Infestation (Sullied Animal Pelt)
+45073	Blessed Chest Symbol of Infestation (Sullied Animal Pelt)
+45074	Blessed Boot Symbol of Infestation (Sullied Animal Pelt)
+45075	Blessed Glove Symbol of Infestation (Sullied Animal Pelt)
+45076	Blessed Helm Symbol of Infestation (Sullied Animal Pelt)
+45077	Blessed Legging Symbol of Infestation (Sullied Animal Pelt)
+45078	Blessed Wrist Symbol of Infestation (Sullied Animal Pelt)
+45079	Blessed Sleeve Symbol of Below (Sullied Animal Pelt)
+45080	Blessed Chest Symbol of Below (Sullied Animal Pelt)
+45081	Blessed Boot Symbol of Below (Sullied Animal Pelt)
+45082	Blessed Glove Symbol of Below (Sullied Animal Pelt)
+45083	Blessed Helm Symbol of Below (Sullied Animal Pelt)
+45084	Blessed Legging Symbol of Below (Sullied Animal Pelt)
+45085	Blessed Wrist Symbol of Below (Sullied Animal Pelt)
+45086	Blessed Sleeve Symbol of Terror (Sullied Animal Pelt)
+45087	Blessed Chest Symbol of Terror (Sullied Animal Pelt)
+45088	Blessed Boot Symbol of Terror (Sullied Animal Pelt)
+45089	Blessed Glove Symbol of Terror (Sullied Animal Pelt)
+45090	Blessed Helm Symbol of Terror (Sullied Animal Pelt)
+45091	Blessed Legging Symbol of Terror (Sullied Animal Pelt)
+45092	Blessed Wrist Symbol of Terror (Sullied Animal Pelt)
+45093	Blessed Sleeve Symbol of Devotion (Sullied Animal Pelt)
+45094	Blessed Chest Symbol of Devotion (Sullied Animal Pelt)
+45095	Blessed Boot Symbol of Devotion (Sullied Animal Pelt)
+45096	Blessed Glove Symbol of Devotion (Sullied Animal Pelt)
+45097	Blessed Helm Symbol of Devotion (Sullied Animal Pelt)
+45098	Blessed Legging Symbol of Devotion (Sullied Animal Pelt)
+45099	Blessed Wrist Symbol of Devotion (Sullied Animal Pelt)
+45100	Blessed Sleeve Symbol of the Farceur (Sullied Animal Pelt)
+45101	Blessed Chest Symbol of the Farceur (Sullied Animal Pelt)
+45102	Blessed Boot Symbol of the Farceur (Sullied Animal Pelt)
+45103	Blessed Glove Symbol of the Farceur (Sullied Animal Pelt)
+45104	Blessed Helm Symbol of the Farceur (Sullied Animal Pelt)
+45105	Blessed Legging Symbol of the Farceur (Sullied Animal Pelt)
+45106	Blessed Wrist Symbol of the Farceur (Sullied Animal Pelt)
+45107	Blessed Sleeve Symbol of Hate (Sullied Animal Pelt)
+45108	Blessed Chest Symbol of Hate (Sullied Animal Pelt)
+45109	Blessed Boot Symbol of Hate (Sullied Animal Pelt)
+45110	Blessed Glove Symbol of Hate (Sullied Animal Pelt)
+45111	Blessed Helm Symbol of Hate (Sullied Animal Pelt)
+45112	Blessed Legging Symbol of Hate (Sullied Animal Pelt)
+45113	Blessed Wrist Symbol of Hate (Sullied Animal Pelt)
+45114	Blessed Sleeve Symbol of Storms (Sullied Animal Pelt)
+45115	Blessed Chest Symbol of Storms (Sullied Animal Pelt)
+45116	Blessed Boot Symbol of Storms (Sullied Animal Pelt)
+45117	Blessed Glove Symbol of Storms (Sullied Animal Pelt)
+45118	Blessed Helm Symbol of Storms (Sullied Animal Pelt)
+45119	Blessed Legging Symbol of Storms (Sullied Animal Pelt)
+45120	Blessed Wrist Symbol of Storms (Sullied Animal Pelt)
+45121	Blessed Sleeve Symbol of Integrity (Sullied Animal Pelt)
+45122	Blessed Chest Symbol of Integrity (Sullied Animal Pelt)
+45123	Blessed Boot Symbol of Integrity (Sullied Animal Pelt)
+45124	Blessed Glove Symbol of Integrity (Sullied Animal Pelt)
+45125	Blessed Helm Symbol of Integrity (Sullied Animal Pelt)
+45126	Blessed Legging Symbol of Integrity (Sullied Animal Pelt)
+45127	Blessed Wrist Symbol of Integrity (Sullied Animal Pelt)
+45128	Blessed Sleeve Symbol of the Depths (Sullied Animal Pelt)
+45129	Blessed Chest Symbol of the Depths (Sullied Animal Pelt)
+45130	Blessed Boot Symbol of the Depths (Sullied Animal Pelt)
+45131	Blessed Glove Symbol of the Depths (Sullied Animal Pelt)
+45132	Blessed Helm Symbol of the Depths (Sullied Animal Pelt)
+45133	Blessed Legging Symbol of the Depths (Sullied Animal Pelt)
+45134	Blessed Wrist Symbol of the Depths (Sullied Animal Pelt)
+45135	Blessed Sleeve Symbol of Stillness (Sullied Animal Pelt)
+45136	Blessed Chest Symbol of Stillness (Sullied Animal Pelt)
+45137	Blessed Boot Symbol of Stillness (Sullied Animal Pelt)
+45138	Blessed Glove Symbol of Stillness (Sullied Animal Pelt)
+45139	Blessed Helm Symbol of Stillness (Sullied Animal Pelt)
+45140	Blessed Legging Symbol of Stillness (Sullied Animal Pelt)
+45141	Blessed Wrist Symbol of Stillness (Sullied Animal Pelt)
+45142	Blessed Sleeve Symbol of the Warmonger (Sullied Animal Pelt)
+45143	Blessed Chest Symbol of the Warmonger (Sullied Animal Pelt)
+45144	Blessed Boot Symbol of the Warmonger (Sullied Animal Pelt)
+45145	Blessed Glove Symbol of the Warmonger (Sullied Animal Pelt)
+45146	Blessed Helm Symbol of the Warmonger (Sullied Animal Pelt)
+45147	Blessed Legging Symbol of the Warmonger (Sullied Animal Pelt)
+45148	Blessed Wrist Symbol of the Warmonger (Sullied Animal Pelt)
+45149	Blessed Sleeve Symbol of Compassion (Sullied Animal Pelt)
+45150	Blessed Chest Symbol of Compassion (Sullied Animal Pelt)
+45151	Blessed Boot Symbol of Compassion (Sullied Animal Pelt)
+45152	Blessed Glove Symbol of Compassion (Sullied Animal Pelt)
+45153	Blessed Helm Symbol of Compassion (Sullied Animal Pelt)
+45154	Blessed Legging Symbol of Compassion (Sullied Animal Pelt)
+45155	Blessed Wrist Symbol of Compassion (Sullied Animal Pelt)
+45156	Blessed Sleeve Symbol of Wildfire (Sullied Animal Pelt)
+45157	Blessed Chest Symbol of Wildfire (Sullied Animal Pelt)
+45158	Blessed Boot Symbol of Wildfire (Sullied Animal Pelt)
+45159	Blessed Glove Symbol of Wildfire (Sullied Animal Pelt)
+45160	Blessed Helm Symbol of Wildfire (Sullied Animal Pelt)
+45161	Blessed Legging Symbol of Wildfire (Sullied Animal Pelt)
+45162	Blessed Wrist Symbol of Wildfire (Sullied Animal Pelt)
+45163	Blessed Sleeve Symbol of Judgment (Sullied Animal Pelt)
+45164	Blessed Chest Symbol of Judgment (Sullied Animal Pelt)
+45165	Blessed Boot Symbol of Judgment (Sullied Animal Pelt)
+45166	Blessed Glove Symbol of Judgment (Sullied Animal Pelt)
+45167	Blessed Helm Symbol of Judgment (Sullied Animal Pelt)
+45168	Blessed Legging Symbol of Judgment (Sullied Animal Pelt)
+45169	Blessed Wrist Symbol of Judgment (Sullied Animal Pelt)
+45170	Blessed Sleeve Symbol of Growth (Sullied Animal Pelt)
+45171	Blessed Chest Symbol of Growth (Sullied Animal Pelt)
+45172	Blessed Boot Symbol of Growth (Sullied Animal Pelt)
+45173	Blessed Glove Symbol of Growth (Sullied Animal Pelt)
+45174	Blessed Helm Symbol of Growth (Sullied Animal Pelt)
+45175	Blessed Legging Symbol of Growth (Sullied Animal Pelt)
+45176	Blessed Wrist Symbol of Growth (Sullied Animal Pelt)
+45177	Blessed Sleeve Symbol of the Brood (Sullied Animal Pelt)
+45178	Blessed Chest Symbol of the Brood (Sullied Animal Pelt)
+45179	Blessed Boot Symbol of the Brood (Sullied Animal Pelt)
+45180	Blessed Glove Symbol of the Brood (Sullied Animal Pelt)
+45181	Blessed Helm Symbol of the Brood (Sullied Animal Pelt)
+45182	Blessed Legging Symbol of the Brood (Sullied Animal Pelt)
+45183	Blessed Wrist Symbol of the Brood (Sullied Animal Pelt)
+45184	Revered Sleeve Symbol of the Skeptic (Rough Animal Pelt)
+45185	Revered Chest Symbol of the Skeptic (Rough Animal Pelt)
+45186	Revered Boot Symbol of the Skeptic (Rough Animal Pelt)
+45187	Revered Glove Symbol of the Skeptic (Rough Animal Pelt)
+45188	Revered Helm Symbol of the Skeptic (Rough Animal Pelt)
+45189	Revered Legging Symbol of the Skeptic (Rough Animal Pelt)
+45190	Revered Wrist Symbol of the Skeptic (Rough Animal Pelt)
+45191	Revered Sleeve Symbol of Infestation (Rough Animal Pelt)
+45192	Revered Chest Symbol of Infestation (Rough Animal Pelt)
+45193	Revered Boot Symbol of Infestation (Rough Animal Pelt)
+45194	Revered Glove Symbol of Infestation (Rough Animal Pelt)
+45195	Revered Helm Symbol of Infestation (Rough Animal Pelt)
+45196	Revered Legging Symbol of Infestation (Rough Animal Pelt)
+45197	Revered Wrist Symbol of Infestation (Rough Animal Pelt)
+45198	Revered Sleeve Symbol of Below (Rough Animal Pelt)
+45199	Revered Chest Symbol of Below (Rough Animal Pelt)
+45200	Revered Boot Symbol of Below (Rough Animal Pelt)
+45201	Revered Glove Symbol of Below (Rough Animal Pelt)
+45202	Revered Helm Symbol of Below (Rough Animal Pelt)
+45203	Revered Legging Symbol of Below (Rough Animal Pelt)
+45204	Revered Wrist Symbol of Below (Rough Animal Pelt)
+45205	Revered Sleeve Symbol of Terror (Rough Animal Pelt)
+45206	Revered Chest Symbol of Terror (Rough Animal Pelt)
+45207	Revered Boot Symbol of Terror (Rough Animal Pelt)
+45208	Revered Glove Symbol of Terror (Rough Animal Pelt)
+45209	Revered Helm Symbol of Terror (Rough Animal Pelt)
+45210	Revered Legging Symbol of Terror (Rough Animal Pelt)
+45211	Revered Wrist Symbol of Terror (Rough Animal Pelt)
+45212	Revered Sleeve Symbol of Devotion (Rough Animal Pelt)
+45213	Revered Chest Symbol of Devotion (Rough Animal Pelt)
+45214	Revered Boot Symbol of Devotion (Rough Animal Pelt)
+45215	Revered Glove Symbol of Devotion (Rough Animal Pelt)
+45216	Revered Helm Symbol of Devotion (Rough Animal Pelt)
+45217	Revered Legging Symbol of Devotion (Rough Animal Pelt)
+45218	Revered Wrist Symbol of Devotion (Rough Animal Pelt)
+45219	Revered Sleeve Symbol of the Farceur (Rough Animal Pelt)
+45220	Revered Chest Symbol of the Farceur (Rough Animal Pelt)
+45221	Revered Boot Symbol of the Farceur (Rough Animal Pelt)
+45222	Revered Glove Symbol of the Farceur (Rough Animal Pelt)
+45223	Revered Helm Symbol of the Farceur (Rough Animal Pelt)
+45224	Revered Legging Symbol of the Farceur (Rough Animal Pelt)
+45225	Revered Wrist Symbol of the Farceur (Rough Animal Pelt)
+45226	Revered Sleeve Symbol of Hate (Rough Animal Pelt)
+45227	Revered Chest Symbol of Hate (Rough Animal Pelt)
+45228	Revered Boot Symbol of Hate (Rough Animal Pelt)
+45229	Revered Glove Symbol of Hate (Rough Animal Pelt)
+45230	Revered Helm Symbol of Hate (Rough Animal Pelt)
+45231	Revered Legging Symbol of Hate (Rough Animal Pelt)
+45232	Revered Wrist Symbol of Hate (Rough Animal Pelt)
+45233	Revered Sleeve Symbol of Storms (Rough Animal Pelt)
+45234	Revered Chest Symbol of Storms (Rough Animal Pelt)
+45235	Revered Boot Symbol of Storms (Rough Animal Pelt)
+45236	Revered Glove Symbol of Storms (Rough Animal Pelt)
+45237	Revered Helm Symbol of Storms (Rough Animal Pelt)
+45238	Revered Legging Symbol of Storms (Rough Animal Pelt)
+45239	Revered Wrist Symbol of Storms (Rough Animal Pelt)
+45240	Revered Sleeve Symbol of Integrity (Rough Animal Pelt)
+45241	Revered Chest Symbol of Integrity (Rough Animal Pelt)
+45242	Revered Boot Symbol of Integrity (Rough Animal Pelt)
+45243	Revered Glove Symbol of Integrity (Rough Animal Pelt)
+45244	Revered Helm Symbol of Integrity (Rough Animal Pelt)
+45245	Revered Legging Symbol of Integrity (Rough Animal Pelt)
+45246	Revered Wrist Symbol of Integrity (Rough Animal Pelt)
+45247	Revered Sleeve Symbol of the Depths (Rough Animal Pelt)
+45248	Revered Chest Symbol of the Depths (Rough Animal Pelt)
+45249	Revered Boot Symbol of the Depths (Rough Animal Pelt)
+45250	Revered Glove Symbol of the Depths (Rough Animal Pelt)
+45251	Revered Helm Symbol of the Depths (Rough Animal Pelt)
+45252	Revered Legging Symbol of the Depths (Rough Animal Pelt)
+45253	Revered Wrist Symbol of the Depths (Rough Animal Pelt)
+45254	Revered Sleeve Symbol of Stillness (Rough Animal Pelt)
+45255	Revered Chest Symbol of Stillness (Rough Animal Pelt)
+45256	Revered Boot Symbol of Stillness (Rough Animal Pelt)
+45257	Revered Glove Symbol of Stillness (Rough Animal Pelt)
+45258	Revered Helm Symbol of Stillness (Rough Animal Pelt)
+45259	Revered Legging Symbol of Stillness (Rough Animal Pelt)
+45260	Revered Wrist Symbol of Stillness (Rough Animal Pelt)
+45261	Revered Sleeve Symbol of the Warmonger (Rough Animal Pelt)
+45262	Revered Chest Symbol of the Warmonger (Rough Animal Pelt)
+45263	Revered Boot Symbol of the Warmonger (Rough Animal Pelt)
+45264	Revered Glove Symbol of the Warmonger (Rough Animal Pelt)
+45265	Revered Helm Symbol of the Warmonger (Rough Animal Pelt)
+45266	Revered Legging Symbol of the Warmonger (Rough Animal Pelt)
+45267	Revered Wrist Symbol of the Warmonger (Rough Animal Pelt)
+45268	Revered Sleeve Symbol of Compassion (Rough Animal Pelt)
+45269	Revered Chest Symbol of Compassion (Rough Animal Pelt)
+45270	Revered Boot Symbol of Compassion (Rough Animal Pelt)
+45271	Revered Glove Symbol of Compassion (Rough Animal Pelt)
+45272	Revered Helm Symbol of Compassion (Rough Animal Pelt)
+45273	Revered Legging Symbol of Compassion (Rough Animal Pelt)
+45274	Revered Wrist Symbol of Compassion (Rough Animal Pelt)
+45275	Revered Sleeve Symbol of Wildfire (Rough Animal Pelt)
+45276	Revered Chest Symbol of Wildfire (Rough Animal Pelt)
+45277	Revered Boot Symbol of Wildfire (Rough Animal Pelt)
+45278	Revered Glove Symbol of Wildfire (Rough Animal Pelt)
+45279	Revered Helm Symbol of Wildfire (Rough Animal Pelt)
+45280	Revered Legging Symbol of Wildfire (Rough Animal Pelt)
+45281	Revered Wrist Symbol of Wildfire (Rough Animal Pelt)
+45282	Revered Sleeve Symbol of Judgment (Rough Animal Pelt)
+45283	Revered Chest Symbol of Judgment (Rough Animal Pelt)
+45284	Revered Boot Symbol of Judgment (Rough Animal Pelt)
+45285	Revered Glove Symbol of Judgment (Rough Animal Pelt)
+45286	Revered Helm Symbol of Judgment (Rough Animal Pelt)
+45287	Revered Legging Symbol of Judgment (Rough Animal Pelt)
+45288	Revered Wrist Symbol of Judgment (Rough Animal Pelt)
+45289	Revered Sleeve Symbol of Growth (Rough Animal Pelt)
+45290	Revered Chest Symbol of Growth (Rough Animal Pelt)
+45291	Revered Boot Symbol of Growth (Rough Animal Pelt)
+45292	Revered Glove Symbol of Growth (Rough Animal Pelt)
+45293	Revered Helm Symbol of Growth (Rough Animal Pelt)
+45294	Revered Legging Symbol of Growth (Rough Animal Pelt)
+45295	Revered Wrist Symbol of Growth (Rough Animal Pelt)
+45296	Revered Sleeve Symbol of the Brood (Rough Animal Pelt)
+45297	Revered Chest Symbol of the Brood (Rough Animal Pelt)
+45298	Revered Boot Symbol of the Brood (Rough Animal Pelt)
+45299	Revered Glove Symbol of the Brood (Rough Animal Pelt)
+45300	Revered Helm Symbol of the Brood (Rough Animal Pelt)
+45301	Revered Legging Symbol of the Brood (Rough Animal Pelt)
+45302	Revered Wrist Symbol of the Brood (Rough Animal Pelt)
+45303	Sacred Sleeve Symbol of the Skeptic (Fine Animal Pelt)
+45304	Sacred Chest Symbol of the Skeptic (Fine Animal Pelt)
+45305	Sacred Boot Symbol of the Skeptic (Fine Animal Pelt)
+45306	Sacred Glove Symbol of the Skeptic (Fine Animal Pelt)
+45307	Sacred Helm Symbol of the Skeptic (Fine Animal Pelt)
+45308	Sacred Legging Symbol of the Skeptic (Fine Animal Pelt)
+45309	Sacred Wrist Symbol of the Skeptic (Fine Animal Pelt)
+45310	Sacred Sleeve Symbol of Infestation (Fine Animal Pelt)
+45311	Sacred Chest Symbol of Infestation (Fine Animal Pelt)
+45312	Sacred Boot Symbol of Infestation (Fine Animal Pelt)
+45313	Sacred Glove Symbol of Infestation (Fine Animal Pelt)
+45314	Sacred Helm Symbol of Infestation (Fine Animal Pelt)
+45315	Sacred Legging Symbol of Infestation (Fine Animal Pelt)
+45316	Sacred Wrist Symbol of Infestation (Fine Animal Pelt)
+45317	Sacred Sleeve Symbol of Below (Fine Animal Pelt)
+45318	Sacred Chest Symbol of Below (Fine Animal Pelt)
+45319	Sacred Boot Symbol of Below (Fine Animal Pelt)
+45320	Sacred Glove Symbol of Below (Fine Animal Pelt)
+45321	Sacred Helm Symbol of Below (Fine Animal Pelt)
+45322	Sacred Legging Symbol of Below (Fine Animal Pelt)
+45323	Sacred Wrist Symbol of Below (Fine Animal Pelt)
+45324	Sacred Sleeve Symbol of Terror (Fine Animal Pelt)
+45325	Sacred Chest Symbol of Terror (Fine Animal Pelt)
+45326	Sacred Boot Symbol of Terror (Fine Animal Pelt)
+45327	Sacred Glove Symbol of Terror (Fine Animal Pelt)
+45328	Sacred Helm Symbol of Terror (Fine Animal Pelt)
+45329	Sacred Legging Symbol of Terror (Fine Animal Pelt)
+45330	Sacred Wrist Symbol of Terror (Fine Animal Pelt)
+45331	Sacred Sleeve Symbol of Devotion (Fine Animal Pelt)
+45332	Sacred Chest Symbol of Devotion (Fine Animal Pelt)
+45333	Sacred Boot Symbol of Devotion (Fine Animal Pelt)
+45334	Sacred Glove Symbol of Devotion (Fine Animal Pelt)
+45335	Sacred Helm Symbol of Devotion (Fine Animal Pelt)
+45336	Sacred Legging Symbol of Devotion (Fine Animal Pelt)
+45337	Sacred Wrist Symbol of Devotion (Fine Animal Pelt)
+45338	Sacred Sleeve Symbol of the Farceur (Fine Animal Pelt)
+45339	Sacred Chest Symbol of the Farceur (Fine Animal Pelt)
+45340	Sacred Boot Symbol of the Farceur (Fine Animal Pelt)
+45341	Sacred Glove Symbol of the Farceur (Fine Animal Pelt)
+45342	Sacred Helm Symbol of the Farceur (Fine Animal Pelt)
+45343	Sacred Legging Symbol of the Farceur (Fine Animal Pelt)
+45344	Sacred Wrist Symbol of the Farceur (Fine Animal Pelt)
+45345	Sacred Sleeve Symbol of Hate (Fine Animal Pelt)
+45346	Sacred Chest Symbol of Hate (Fine Animal Pelt)
+45347	Sacred Boot Symbol of Hate (Fine Animal Pelt)
+45348	Sacred Glove Symbol of Hate (Fine Animal Pelt)
+45349	Sacred Helm Symbol of Hate (Fine Animal Pelt)
+45350	Sacred Legging Symbol of Hate (Fine Animal Pelt)
+45351	Sacred Wrist Symbol of Hate (Fine Animal Pelt)
+45352	Sacred Sleeve Symbol of Storms (Fine Animal Pelt)
+45353	Sacred Chest Symbol of Storms (Fine Animal Pelt)
+45354	Sacred Boot Symbol of Storms (Fine Animal Pelt)
+45355	Sacred Glove Symbol of Storms (Fine Animal Pelt)
+45356	Sacred Helm Symbol of Storms (Fine Animal Pelt)
+45357	Sacred Legging Symbol of Storms (Fine Animal Pelt)
+45358	Sacred Wrist Symbol of Storms (Fine Animal Pelt)
+45359	Sacred Sleeve Symbol of Integrity (Fine Animal Pelt)
+45360	Sacred Chest Symbol of Integrity (Fine Animal Pelt)
+45361	Sacred Boot Symbol of Integrity (Fine Animal Pelt)
+45362	Sacred Glove Symbol of Integrity (Fine Animal Pelt)
+45363	Sacred Helm Symbol of Integrity (Fine Animal Pelt)
+45364	Sacred Legging Symbol of Integrity (Fine Animal Pelt)
+45365	Sacred Wrist Symbol of Integrity (Fine Animal Pelt)
+45366	Sacred Sleeve Symbol of the Depths (Fine Animal Pelt)
+45367	Sacred Chest Symbol of the Depths (Fine Animal Pelt)
+45368	Sacred Boot Symbol of the Depths (Fine Animal Pelt)
+45369	Sacred Glove Symbol of the Depths (Fine Animal Pelt)
+45370	Sacred Helm Symbol of the Depths (Fine Animal Pelt)
+45371	Sacred Legging Symbol of the Depths (Fine Animal Pelt)
+45372	Sacred Wrist Symbol of the Depths (Fine Animal Pelt)
+45373	Sacred Sleeve Symbol of Stillness (Fine Animal Pelt)
+45374	Sacred Chest Symbol of Stillness (Fine Animal Pelt)
+45375	Sacred Boot Symbol of Stillness (Fine Animal Pelt)
+45376	Sacred Glove Symbol of Stillness (Fine Animal Pelt)
+45377	Sacred Helm Symbol of Stillness (Fine Animal Pelt)
+45378	Sacred Legging Symbol of Stillness (Fine Animal Pelt)
+45379	Sacred Wrist Symbol of Stillness (Fine Animal Pelt)
+45380	Sacred Sleeve Symbol of the Warmonger (Fine Animal Pelt)
+45381	Sacred Chest Symbol of the Warmonger (Fine Animal Pelt)
+45382	Sacred Boot Symbol of the Warmonger (Fine Animal Pelt)
+45383	Sacred Glove Symbol of the Warmonger (Fine Animal Pelt)
+45384	Sacred Helm Symbol of the Warmonger (Fine Animal Pelt)
+45385	Sacred Legging Symbol of the Warmonger (Fine Animal Pelt)
+45386	Sacred Wrist Symbol of the Warmonger (Fine Animal Pelt)
+45387	Sacred Sleeve Symbol of Compassion (Fine Animal Pelt)
+45388	Sacred Chest Symbol of Compassion (Fine Animal Pelt)
+45389	Sacred Boot Symbol of Compassion (Fine Animal Pelt)
+45390	Sacred Glove Symbol of Compassion (Fine Animal Pelt)
+45391	Sacred Helm Symbol of Compassion (Fine Animal Pelt)
+45392	Sacred Legging Symbol of Compassion (Fine Animal Pelt)
+45393	Sacred Wrist Symbol of Compassion (Fine Animal Pelt)
+45394	Sacred Sleeve Symbol of Wildfire (Fine Animal Pelt)
+45395	Sacred Chest Symbol of Wildfire (Fine Animal Pelt)
+45396	Sacred Boot Symbol of Wildfire (Fine Animal Pelt)
+45397	Sacred Glove Symbol of Wildfire (Fine Animal Pelt)
+45398	Sacred Helm Symbol of Wildfire (Fine Animal Pelt)
+45399	Sacred Legging Symbol of Wildfire (Fine Animal Pelt)
+45400	Sacred Wrist Symbol of Wildfire (Fine Animal Pelt)
+45401	Sacred Sleeve Symbol of Judgment (Fine Animal Pelt)
+45402	Sacred Chest Symbol of Judgment (Fine Animal Pelt)
+45403	Sacred Boot Symbol of Judgment (Fine Animal Pelt)
+45404	Sacred Glove Symbol of Judgment (Fine Animal Pelt)
+45405	Sacred Helm Symbol of Judgment (Fine Animal Pelt)
+45406	Sacred Legging Symbol of Judgment (Fine Animal Pelt)
+45407	Sacred Wrist Symbol of Judgment (Fine Animal Pelt)
+45408	Sacred Sleeve Symbol of Growth (Fine Animal Pelt)
+45409	Sacred Chest Symbol of Growth (Fine Animal Pelt)
+45410	Sacred Boot Symbol of Growth (Fine Animal Pelt)
+45411	Sacred Glove Symbol of Growth (Fine Animal Pelt)
+45412	Sacred Helm Symbol of Growth (Fine Animal Pelt)
+45413	Sacred Legging Symbol of Growth (Fine Animal Pelt)
+45414	Sacred Wrist Symbol of Growth (Fine Animal Pelt)
+45415	Sacred Sleeve Symbol of the Brood (Fine Animal Pelt)
+45416	Sacred Chest Symbol of the Brood (Fine Animal Pelt)
+45417	Sacred Boot Symbol of the Brood (Fine Animal Pelt)
+45418	Sacred Glove Symbol of the Brood (Fine Animal Pelt)
+45419	Sacred Helm Symbol of the Brood (Fine Animal Pelt)
+45420	Sacred Legging Symbol of the Brood (Fine Animal Pelt)
+45421	Sacred Wrist Symbol of the Brood (Fine Animal Pelt)
+45422	Eminent Sleeve Symbol of the Skeptic (Superb Animal Pelt)
+45423	Eminent Chest Symbol of the Skeptic (Superb Animal Pelt)
+45424	Eminent Boot Symbol of the Skeptic (Superb Animal Pelt)
+45425	Eminent Glove Symbol of the Skeptic (Superb Animal Pelt)
+45426	Eminent Helm Symbol of the Skeptic (Superb Animal Pelt)
+45427	Eminent Legging Symbol of the Skeptic (Superb Animal Pelt)
+45428	Eminent Wrist Symbol of the Skeptic (Superb Animal Pelt)
+45429	Eminent Sleeve Symbol of Infestation (Superb Animal Pelt)
+45430	Eminent Chest Symbol of Infestation (Superb Animal Pelt)
+45431	Eminent Boot Symbol of Infestation (Superb Animal Pelt)
+45432	Eminent Glove Symbol of Infestation (Superb Animal Pelt)
+45433	Eminent Helm Symbol of Infestation (Superb Animal Pelt)
+45434	Eminent Legging Symbol of Infestation (Superb Animal Pelt)
+45435	Eminent Wrist Symbol of Infestation (Superb Animal Pelt)
+45436	Eminent Sleeve Symbol of Below (Superb Animal Pelt)
+45437	Eminent Chest Symbol of Below (Superb Animal Pelt)
+45438	Eminent Boot Symbol of Below (Superb Animal Pelt)
+45439	Eminent Glove Symbol of Below (Superb Animal Pelt)
+45440	Eminent Helm Symbol of Below (Superb Animal Pelt)
+45441	Eminent Legging Symbol of Below (Superb Animal Pelt)
+45442	Eminent Wrist Symbol of Below (Superb Animal Pelt)
+45443	Eminent Sleeve Symbol of Terror (Superb Animal Pelt)
+45444	Eminent Chest Symbol of Terror (Superb Animal Pelt)
+45445	Eminent Boot Symbol of Terror (Superb Animal Pelt)
+45446	Eminent Glove Symbol of Terror (Superb Animal Pelt)
+45447	Eminent Helm Symbol of Terror (Superb Animal Pelt)
+45448	Eminent Legging Symbol of Terror (Superb Animal Pelt)
+45449	Eminent Wrist Symbol of Terror (Superb Animal Pelt)
+45450	Eminent Sleeve Symbol of Devotion (Superb Animal Pelt)
+45451	Eminent Chest Symbol of Devotion (Superb Animal Pelt)
+45452	Eminent Boot Symbol of Devotion (Superb Animal Pelt)
+45453	Eminent Glove Symbol of Devotion (Superb Animal Pelt)
+45454	Eminent Helm Symbol of Devotion (Superb Animal Pelt)
+45455	Eminent Legging Symbol of Devotion (Superb Animal Pelt)
+45456	Eminent Wrist Symbol of Devotion (Superb Animal Pelt)
+45457	Eminent Sleeve Symbol of the Farceur (Superb Animal Pelt)
+45458	Eminent Chest Symbol of the Farceur (Superb Animal Pelt)
+45459	Eminent Boot Symbol of the Farceur (Superb Animal Pelt)
+45460	Eminent Glove Symbol of the Farceur (Superb Animal Pelt)
+45461	Eminent Helm Symbol of the Farceur (Superb Animal Pelt)
+45462	Eminent Legging Symbol of the Farceur (Superb Animal Pelt)
+45463	Eminent Wrist Symbol of the Farceur (Superb Animal Pelt)
+45464	Eminent Sleeve Symbol of Hate (Superb Animal Pelt)
+45465	Eminent Chest Symbol of Hate (Superb Animal Pelt)
+45466	Eminent Boot Symbol of Hate (Superb Animal Pelt)
+45467	Eminent Glove Symbol of Hate (Superb Animal Pelt)
+45468	Eminent Helm Symbol of Hate (Superb Animal Pelt)
+45469	Eminent Legging Symbol of Hate (Superb Animal Pelt)
+45470	Eminent Wrist Symbol of Hate (Superb Animal Pelt)
+45471	Eminent Sleeve Symbol of Storms (Superb Animal Pelt)
+45472	Eminent Chest Symbol of Storms (Superb Animal Pelt)
+45473	Eminent Boot Symbol of Storms (Superb Animal Pelt)
+45474	Eminent Glove Symbol of Storms (Superb Animal Pelt)
+45475	Eminent Helm Symbol of Storms (Superb Animal Pelt)
+45476	Eminent Legging Symbol of Storms (Superb Animal Pelt)
+45477	Eminent Wrist Symbol of Storms (Superb Animal Pelt)
+45478	Eminent Sleeve Symbol of Integrity (Superb Animal Pelt)
+45479	Eminent Chest Symbol of Integrity (Superb Animal Pelt)
+45480	Eminent Boot Symbol of Integrity (Superb Animal Pelt)
+45481	Eminent Glove Symbol of Integrity (Superb Animal Pelt)
+45482	Eminent Helm Symbol of Integrity (Superb Animal Pelt)
+45483	Eminent Legging Symbol of Integrity (Superb Animal Pelt)
+45484	Eminent Wrist Symbol of Integrity (Superb Animal Pelt)
+45485	Eminent Sleeve Symbol of the Depths (Superb Animal Pelt)
+45486	Eminent Chest Symbol of the Depths (Superb Animal Pelt)
+45487	Eminent Boot Symbol of the Depths (Superb Animal Pelt)
+45488	Eminent Glove Symbol of the Depths (Superb Animal Pelt)
+45489	Eminent Helm Symbol of the Depths (Superb Animal Pelt)
+45490	Eminent Legging Symbol of the Depths (Superb Animal Pelt)
+45491	Eminent Wrist Symbol of the Depths (Superb Animal Pelt)
+45492	Eminent Sleeve Symbol of Stillness (Superb Animal Pelt)
+45493	Eminent Chest Symbol of Stillness (Superb Animal Pelt)
+45494	Eminent Boot Symbol of Stillness (Superb Animal Pelt)
+45495	Eminent Glove Symbol of Stillness (Superb Animal Pelt)
+45496	Eminent Helm Symbol of Stillness (Superb Animal Pelt)
+45497	Eminent Legging Symbol of Stillness (Superb Animal Pelt)
+45498	Eminent Wrist Symbol of Stillness (Superb Animal Pelt)
+45499	Eminent Sleeve Symbol of the Warmonger (Superb Animal Pelt)
+45500	Eminent Chest Symbol of the Warmonger (Superb Animal Pelt)
+45501	Eminent Boot Symbol of the Warmonger (Superb Animal Pelt)
+45502	Eminent Glove Symbol of the Warmonger (Superb Animal Pelt)
+45503	Eminent Helm Symbol of the Warmonger (Superb Animal Pelt)
+45504	Eminent Legging Symbol of the Warmonger (Superb Animal Pelt)
+45505	Eminent Wrist Symbol of the Warmonger (Superb Animal Pelt)
+45506	Eminent Sleeve Symbol of Compassion (Superb Animal Pelt)
+45507	Eminent Chest Symbol of Compassion (Superb Animal Pelt)
+45508	Eminent Boot Symbol of Compassion (Superb Animal Pelt)
+45509	Eminent Glove Symbol of Compassion (Superb Animal Pelt)
+45510	Eminent Helm Symbol of Compassion (Superb Animal Pelt)
+45511	Eminent Legging Symbol of Compassion (Superb Animal Pelt)
+45512	Eminent Wrist Symbol of Compassion (Superb Animal Pelt)
+45513	Eminent Sleeve Symbol of Wildfire (Superb Animal Pelt)
+45514	Eminent Chest Symbol of Wildfire (Superb Animal Pelt)
+45515	Eminent Boot Symbol of Wildfire (Superb Animal Pelt)
+45516	Eminent Glove Symbol of Wildfire (Superb Animal Pelt)
+45517	Eminent Helm Symbol of Wildfire (Superb Animal Pelt)
+45518	Eminent Legging Symbol of Wildfire (Superb Animal Pelt)
+45519	Eminent Wrist Symbol of Wildfire (Superb Animal Pelt)
+45520	Eminent Sleeve Symbol of Judgment (Superb Animal Pelt)
+45521	Eminent Chest Symbol of Judgment (Superb Animal Pelt)
+45522	Eminent Boot Symbol of Judgment (Superb Animal Pelt)
+45523	Eminent Glove Symbol of Judgment (Superb Animal Pelt)
+45524	Eminent Helm Symbol of Judgment (Superb Animal Pelt)
+45525	Eminent Legging Symbol of Judgment (Superb Animal Pelt)
+45526	Eminent Wrist Symbol of Judgment (Superb Animal Pelt)
+45527	Eminent Sleeve Symbol of Growth (Superb Animal Pelt)
+45528	Eminent Chest Symbol of Growth (Superb Animal Pelt)
+45529	Eminent Boot Symbol of Growth (Superb Animal Pelt)
+45530	Eminent Glove Symbol of Growth (Superb Animal Pelt)
+45531	Eminent Helm Symbol of Growth (Superb Animal Pelt)
+45532	Eminent Legging Symbol of Growth (Superb Animal Pelt)
+45533	Eminent Wrist Symbol of Growth (Superb Animal Pelt)
+45534	Eminent Sleeve Symbol of the Brood (Superb Animal Pelt)
+45535	Eminent Chest Symbol of the Brood (Superb Animal Pelt)
+45536	Eminent Boot Symbol of the Brood (Superb Animal Pelt)
+45537	Eminent Glove Symbol of the Brood (Superb Animal Pelt)
+45538	Eminent Helm Symbol of the Brood (Superb Animal Pelt)
+45539	Eminent Legging Symbol of the Brood (Superb Animal Pelt)
+45540	Eminent Wrist Symbol of the Brood (Superb Animal Pelt)
+45779	Blessed Sleeve Symbol of the Skeptic (Sullied Silk)
+45780	Blessed Chest Symbol of the Skeptic (Sullied Silk)
+45781	Blessed Boot Symbol of the Skeptic (Sullied Silk)
+45782	Blessed Glove Symbol of the Skeptic (Sullied Silk)
+45783	Blessed Helm Symbol of the Skeptic (Sullied Silk)
+45784	Blessed Legging Symbol of the Skeptic (Sullied Silk)
+45785	Blessed Wrist Symbol of the Skeptic (Sullied Silk)
+45786	Blessed Sleeve Symbol of Infestation (Sullied Silk)
+45787	Blessed Chest Symbol of Infestation (Sullied Silk)
+45788	Blessed Boot Symbol of Infestation (Sullied Silk)
+45789	Blessed Glove Symbol of Infestation (Sullied Silk)
+45790	Blessed Helm Symbol of Infestation (Sullied Silk)
+45791	Blessed Legging Symbol of Infestation (Sullied Silk)
+45792	Blessed Wrist Symbol of Infestation (Sullied Silk)
+45793	Blessed Sleeve Symbol of Below (Sullied Silk)
+45794	Blessed Chest Symbol of Below (Sullied Silk)
+45795	Blessed Boot Symbol of Below (Sullied Silk)
+45796	Blessed Glove Symbol of Below (Sullied Silk)
+45797	Blessed Helm Symbol of Below (Sullied Silk)
+45798	Blessed Legging Symbol of Below (Sullied Silk)
+45799	Blessed Wrist Symbol of Below (Sullied Silk)
+45800	Blessed Sleeve Symbol of Terror (Sullied Silk)
+45801	Blessed Chest Symbol of Terror (Sullied Silk)
+45802	Blessed Boot Symbol of Terror (Sullied Silk)
+45803	Blessed Glove Symbol of Terror (Sullied Silk)
+45804	Blessed Helm Symbol of Terror (Sullied Silk)
+45805	Blessed Legging Symbol of Terror (Sullied Silk)
+45806	Blessed Wrist Symbol of Terror (Sullied Silk)
+45807	Blessed Sleeve Symbol of Devotion (Sullied Silk)
+45808	Blessed Chest Symbol of Devotion (Sullied Silk)
+45809	Blessed Boot Symbol of Devotion (Sullied Silk)
+45810	Blessed Glove Symbol of Devotion (Sullied Silk)
+45811	Blessed Helm Symbol of Devotion (Sullied Silk)
+45812	Blessed Legging Symbol of Devotion (Sullied Silk)
+45813	Blessed Wrist Symbol of Devotion (Sullied Silk)
+45814	Blessed Sleeve Symbol of the Farceur (Sullied Silk)
+45815	Blessed Chest Symbol of the Farceur (Sullied Silk)
+45816	Blessed Boot Symbol of the Farceur (Sullied Silk)
+45817	Blessed Glove Symbol of the Farceur (Sullied Silk)
+45818	Blessed Helm Symbol of the Farceur (Sullied Silk)
+45819	Blessed Legging Symbol of the Farceur (Sullied Silk)
+45820	Blessed Wrist Symbol of the Farceur (Sullied Silk)
+45821	Blessed Sleeve Symbol of Hate (Sullied Silk)
+45822	Blessed Chest Symbol of Hate (Sullied Silk)
+45823	Blessed Boot Symbol of Hate (Sullied Silk)
+45824	Blessed Glove Symbol of Hate (Sullied Silk)
+45825	Blessed Helm Symbol of Hate (Sullied Silk)
+45826	Blessed Legging Symbol of Hate (Sullied Silk)
+45827	Blessed Wrist Symbol of Hate (Sullied Silk)
+45828	Blessed Sleeve Symbol of Storms (Sullied Silk)
+45829	Blessed Chest Symbol of Storms (Sullied Silk)
+45830	Blessed Boot Symbol of Storms (Sullied Silk)
+45831	Blessed Glove Symbol of Storms (Sullied Silk)
+45832	Blessed Helm Symbol of Storms (Sullied Silk)
+45833	Blessed Legging Symbol of Storms (Sullied Silk)
+45834	Blessed Wrist Symbol of Storms (Sullied Silk)
+45835	Blessed Sleeve Symbol of Integrity (Sullied Silk)
+45836	Blessed Chest Symbol of Integrity (Sullied Silk)
+45837	Blessed Boot Symbol of Integrity (Sullied Silk)
+45838	Blessed Glove Symbol of Integrity (Sullied Silk)
+45839	Blessed Helm Symbol of Integrity (Sullied Silk)
+45840	Blessed Legging Symbol of Integrity (Sullied Silk)
+45841	Blessed Wrist Symbol of Integrity (Sullied Silk)
+45842	Blessed Sleeve Symbol of the Depths (Sullied Silk)
+45843	Blessed Chest Symbol of the Depths (Sullied Silk)
+45844	Blessed Boot Symbol of the Depths (Sullied Silk)
+45845	Blessed Glove Symbol of the Depths (Sullied Silk)
+45846	Blessed Helm Symbol of the Depths (Sullied Silk)
+45847	Blessed Legging Symbol of the Depths (Sullied Silk)
+45848	Blessed Wrist Symbol of the Depths (Sullied Silk)
+45849	Blessed Sleeve Symbol of Stillness (Sullied Silk)
+45850	Blessed Chest Symbol of Stillness (Sullied Silk)
+45851	Blessed Boot Symbol of Stillness (Sullied Silk)
+45852	Blessed Glove Symbol of Stillness (Sullied Silk)
+45853	Blessed Helm Symbol of Stillness (Sullied Silk)
+45854	Blessed Legging Symbol of Stillness (Sullied Silk)
+45855	Blessed Wrist Symbol of Stillness (Sullied Silk)
+45856	Blessed Sleeve Symbol of the Warmonger (Sullied Silk)
+45857	Blessed Chest Symbol of the Warmonger (Sullied Silk)
+45858	Blessed Boot Symbol of the Warmonger (Sullied Silk)
+45859	Blessed Glove Symbol of the Warmonger (Sullied Silk)
+45860	Blessed Helm Symbol of the Warmonger (Sullied Silk)
+45861	Blessed Legging Symbol of the Warmonger (Sullied Silk)
+45862	Blessed Wrist Symbol of the Warmonger (Sullied Silk)
+45863	Blessed Sleeve Symbol of Compassion (Sullied Silk)
+45864	Blessed Chest Symbol of Compassion (Sullied Silk)
+45865	Blessed Boot Symbol of Compassion (Sullied Silk)
+45866	Blessed Glove Symbol of Compassion (Sullied Silk)
+45867	Blessed Helm Symbol of Compassion (Sullied Silk)
+45868	Blessed Legging Symbol of Compassion (Sullied Silk)
+45869	Blessed Wrist Symbol of Compassion (Sullied Silk)
+45870	Blessed Sleeve Symbol of Wildfire (Sullied Silk)
+45871	Blessed Chest Symbol of Wildfire (Sullied Silk)
+45872	Blessed Boot Symbol of Wildfire (Sullied Silk)
+45873	Blessed Glove Symbol of Wildfire (Sullied Silk)
+45874	Blessed Helm Symbol of Wildfire (Sullied Silk)
+45875	Blessed Legging Symbol of Wildfire (Sullied Silk)
+45876	Blessed Wrist Symbol of Wildfire (Sullied Silk)
+45877	Blessed Sleeve Symbol of Judgment (Sullied Silk)
+45878	Blessed Chest Symbol of Judgment (Sullied Silk)
+45879	Blessed Boot Symbol of Judgment (Sullied Silk)
+45880	Blessed Glove Symbol of Judgment (Sullied Silk)
+45881	Blessed Helm Symbol of Judgment (Sullied Silk)
+45882	Blessed Legging Symbol of Judgment (Sullied Silk)
+45883	Blessed Wrist Symbol of Judgment (Sullied Silk)
+45884	Blessed Sleeve Symbol of Growth (Sullied Silk)
+45885	Blessed Chest Symbol of Growth (Sullied Silk)
+45886	Blessed Boot Symbol of Growth (Sullied Silk)
+45887	Blessed Glove Symbol of Growth (Sullied Silk)
+45888	Blessed Helm Symbol of Growth (Sullied Silk)
+45889	Blessed Legging Symbol of Growth (Sullied Silk)
+45890	Blessed Wrist Symbol of Growth (Sullied Silk)
+45891	Blessed Sleeve Symbol of the Brood (Sullied Silk)
+45892	Blessed Chest Symbol of the Brood (Sullied Silk)
+45893	Blessed Boot Symbol of the Brood (Sullied Silk)
+45894	Blessed Glove Symbol of the Brood (Sullied Silk)
+45895	Blessed Helm Symbol of the Brood (Sullied Silk)
+45896	Blessed Legging Symbol of the Brood (Sullied Silk)
+45897	Blessed Wrist Symbol of the Brood (Sullied Silk)
+45898	Revered Sleeve Symbol of the Skeptic (Crude Silk)
+45899	Revered Chest Symbol of the Skeptic (Crude Silk)
+45900	Revered Boot Symbol of the Skeptic (Crude Silk)
+45901	Revered Glove Symbol of the Skeptic (Crude Silk)
+45902	Revered Helm Symbol of the Skeptic (Crude Silk)
+45903	Revered Legging Symbol of the Skeptic (Crude Silk)
+45904	Revered Wrist Symbol of the Skeptic (Crude Silk)
+45905	Revered Sleeve Symbol of Infestation (Crude Silk)
+45906	Revered Chest Symbol of Infestation (Crude Silk)
+45907	Revered Boot Symbol of Infestation (Crude Silk)
+45908	Revered Glove Symbol of Infestation (Crude Silk)
+45909	Revered Helm Symbol of Infestation (Crude Silk)
+45910	Revered Legging Symbol of Infestation (Crude Silk)
+45911	Revered Wrist Symbol of Infestation (Crude Silk)
+45912	Revered Sleeve Symbol of Below (Crude Silk)
+45913	Revered Chest Symbol of Below (Crude Silk)
+45914	Revered Boot Symbol of Below (Crude Silk)
+45915	Revered Glove Symbol of Below (Crude Silk)
+45916	Revered Helm Symbol of Below (Crude Silk)
+45917	Revered Legging Symbol of Below (Crude Silk)
+45918	Revered Wrist Symbol of Below (Crude Silk)
+45919	Revered Sleeve Symbol of Terror (Crude Silk)
+45920	Revered Chest Symbol of Terror (Crude Silk)
+45921	Revered Boot Symbol of Terror (Crude Silk)
+45922	Revered Glove Symbol of Terror (Crude Silk)
+45923	Revered Helm Symbol of Terror (Crude Silk)
+45924	Revered Legging Symbol of Terror (Crude Silk)
+45925	Revered Wrist Symbol of Terror (Crude Silk)
+45926	Revered Sleeve Symbol of Devotion (Crude Silk)
+45927	Revered Chest Symbol of Devotion (Crude Silk)
+45928	Revered Boot Symbol of Devotion (Crude Silk)
+45929	Revered Glove Symbol of Devotion (Crude Silk)
+45930	Revered Helm Symbol of Devotion (Crude Silk)
+45931	Revered Legging Symbol of Devotion (Crude Silk)
+45932	Revered Wrist Symbol of Devotion (Crude Silk)
+45933	Revered Sleeve Symbol of the Farceur (Crude Silk)
+45934	Revered Chest Symbol of the Farceur (Crude Silk)
+45935	Revered Boot Symbol of the Farceur (Crude Silk)
+45936	Revered Glove Symbol of the Farceur (Crude Silk)
+45937	Revered Helm Symbol of the Farceur (Crude Silk)
+45938	Revered Legging Symbol of the Farceur (Crude Silk)
+45939	Revered Wrist Symbol of the Farceur (Crude Silk)
+45940	Revered Sleeve Symbol of Hate (Crude Silk)
+45941	Revered Chest Symbol of Hate (Crude Silk)
+45942	Revered Boot Symbol of Hate (Crude Silk)
+45943	Revered Glove Symbol of Hate (Crude Silk)
+45944	Revered Helm Symbol of Hate (Crude Silk)
+45945	Revered Legging Symbol of Hate (Crude Silk)
+45946	Revered Wrist Symbol of Hate (Crude Silk)
+45947	Revered Sleeve Symbol of Storms (Crude Silk)
+45948	Revered Chest Symbol of Storms (Crude Silk)
+45949	Revered Boot Symbol of Storms (Crude Silk)
+45950	Revered Glove Symbol of Storms (Crude Silk)
+45951	Revered Helm Symbol of Storms (Crude Silk)
+45952	Revered Legging Symbol of Storms (Crude Silk)
+45953	Revered Wrist Symbol of Storms (Crude Silk)
+45954	Revered Sleeve Symbol of Integrity (Crude Silk)
+45955	Revered Chest Symbol of Integrity (Crude Silk)
+45956	Revered Boot Symbol of Integrity (Crude Silk)
+45957	Revered Glove Symbol of Integrity (Crude Silk)
+45958	Revered Helm Symbol of Integrity (Crude Silk)
+45959	Revered Legging Symbol of Integrity (Crude Silk)
+45960	Revered Wrist Symbol of Integrity (Crude Silk)
+45961	Revered Sleeve Symbol of the Depths (Crude Silk)
+45962	Revered Chest Symbol of the Depths (Crude Silk)
+45963	Revered Boot Symbol of the Depths (Crude Silk)
+45964	Revered Glove Symbol of the Depths (Crude Silk)
+45965	Revered Helm Symbol of the Depths (Crude Silk)
+45966	Revered Legging Symbol of the Depths (Crude Silk)
+45967	Revered Wrist Symbol of the Depths (Crude Silk)
+45968	Revered Sleeve Symbol of Stillness (Crude Silk)
+45969	Revered Chest Symbol of Stillness (Crude Silk)
+45970	Revered Boot Symbol of Stillness (Crude Silk)
+45971	Revered Glove Symbol of Stillness (Crude Silk)
+45972	Revered Helm Symbol of Stillness (Crude Silk)
+45973	Revered Legging Symbol of Stillness (Crude Silk)
+45974	Revered Wrist Symbol of Stillness (Crude Silk)
+45975	Revered Sleeve Symbol of the Warmonger (Crude Silk)
+45976	Revered Chest Symbol of the Warmonger (Crude Silk)
+45977	Revered Boot Symbol of the Warmonger (Crude Silk)
+45978	Revered Glove Symbol of the Warmonger (Crude Silk)
+45979	Revered Helm Symbol of the Warmonger (Crude Silk)
+45980	Revered Legging Symbol of the Warmonger (Crude Silk)
+45981	Revered Wrist Symbol of the Warmonger (Crude Silk)
+45982	Revered Sleeve Symbol of Compassion (Crude Silk)
+45983	Revered Chest Symbol of Compassion (Crude Silk)
+45984	Revered Boot Symbol of Compassion (Crude Silk)
+45985	Revered Glove Symbol of Compassion (Crude Silk)
+45986	Revered Helm Symbol of Compassion (Crude Silk)
+45987	Revered Legging Symbol of Compassion (Crude Silk)
+45988	Revered Wrist Symbol of Compassion (Crude Silk)
+45989	Revered Sleeve Symbol of Wildfire (Crude Silk)
+45990	Revered Chest Symbol of Wildfire (Crude Silk)
+45991	Revered Boot Symbol of Wildfire (Crude Silk)
+45992	Revered Glove Symbol of Wildfire (Crude Silk)
+45993	Revered Helm Symbol of Wildfire (Crude Silk)
+45994	Revered Legging Symbol of Wildfire (Crude Silk)
+45995	Revered Wrist Symbol of Wildfire (Crude Silk)
+45996	Revered Sleeve Symbol of Judgment (Crude Silk)
+45997	Revered Chest Symbol of Judgment (Crude Silk)
+45998	Revered Boot Symbol of Judgment (Crude Silk)
+45999	Revered Glove Symbol of Judgment (Crude Silk)
+46000	Revered Helm Symbol of Judgment (Crude Silk)
+46001	Revered Legging Symbol of Judgment (Crude Silk)
+46002	Revered Wrist Symbol of Judgment (Crude Silk)
+46003	Revered Sleeve Symbol of Growth (Crude Silk)
+46004	Revered Chest Symbol of Growth (Crude Silk)
+46005	Revered Boot Symbol of Growth (Crude Silk)
+46006	Revered Glove Symbol of Growth (Crude Silk)
+46007	Revered Helm Symbol of Growth (Crude Silk)
+46008	Revered Legging Symbol of Growth (Crude Silk)
+46009	Revered Wrist Symbol of Growth (Crude Silk)
+46010	Revered Sleeve Symbol of the Brood (Crude Silk)
+46011	Revered Chest Symbol of the Brood (Crude Silk)
+46012	Revered Boot Symbol of the Brood (Crude Silk)
+46013	Revered Glove Symbol of the Brood (Crude Silk)
+46014	Revered Helm Symbol of the Brood (Crude Silk)
+46015	Revered Legging Symbol of the Brood (Crude Silk)
+46016	Revered Wrist Symbol of the Brood (Crude Silk)
+46017	Sacred Sleeve Symbol of the Skeptic (Fine Silk)
+46018	Sacred Chest Symbol of the Skeptic (Fine Silk)
+46019	Sacred Boot Symbol of the Skeptic (Fine Silk)
+46020	Sacred Glove Symbol of the Skeptic (Fine Silk)
+46021	Sacred Helm Symbol of the Skeptic (Fine Silk)
+46022	Sacred Legging Symbol of the Skeptic (Fine Silk)
+46023	Sacred Wrist Symbol of the Skeptic (Fine Silk)
+46024	Sacred Sleeve Symbol of Infestation (Fine Silk)
+46025	Sacred Chest Symbol of Infestation (Fine Silk)
+46026	Sacred Boot Symbol of Infestation (Fine Silk)
+46027	Sacred Glove Symbol of Infestation (Fine Silk)
+46028	Sacred Helm Symbol of Infestation (Fine Silk)
+46029	Sacred Legging Symbol of Infestation (Fine Silk)
+46030	Sacred Wrist Symbol of Infestation (Fine Silk)
+46031	Sacred Sleeve Symbol of Below (Fine Silk)
+46032	Sacred Chest Symbol of Below (Fine Silk)
+46033	Sacred Boot Symbol of Below (Fine Silk)
+46034	Sacred Glove Symbol of Below (Fine Silk)
+46035	Sacred Helm Symbol of Below (Fine Silk)
+46036	Sacred Legging Symbol of Below (Fine Silk)
+46037	Sacred Wrist Symbol of Below (Fine Silk)
+46038	Sacred Sleeve Symbol of Terror (Fine Silk)
+46039	Sacred Chest Symbol of Terror (Fine Silk)
+46040	Sacred Boot Symbol of Terror (Fine Silk)
+46041	Sacred Glove Symbol of Terror (Fine Silk)
+46042	Sacred Helm Symbol of Terror (Fine Silk)
+46043	Sacred Legging Symbol of Terror (Fine Silk)
+46044	Sacred Wrist Symbol of Terror (Fine Silk)
+46045	Sacred Sleeve Symbol of Devotion (Fine Silk)
+46046	Sacred Chest Symbol of Devotion (Fine Silk)
+46047	Sacred Boot Symbol of Devotion (Fine Silk)
+46048	Sacred Glove Symbol of Devotion (Fine Silk)
+46049	Sacred Helm Symbol of Devotion (Fine Silk)
+46050	Sacred Legging Symbol of Devotion (Fine Silk)
+46051	Sacred Wrist Symbol of Devotion (Fine Silk)
+46052	Sacred Sleeve Symbol of the Farceur (Fine Silk)
+46053	Sacred Chest Symbol of the Farceur (Fine Silk)
+46054	Sacred Boot Symbol of the Farceur (Fine Silk)
+46055	Sacred Glove Symbol of the Farceur (Fine Silk)
+46056	Sacred Helm Symbol of the Farceur (Fine Silk)
+46057	Sacred Legging Symbol of the Farceur (Fine Silk)
+46058	Sacred Wrist Symbol of the Farceur (Fine Silk)
+46059	Sacred Sleeve Symbol of Hate (Fine Silk)
+46060	Sacred Chest Symbol of Hate (Fine Silk)
+46061	Sacred Boot Symbol of Hate (Fine Silk)
+46062	Sacred Glove Symbol of Hate (Fine Silk)
+46063	Sacred Helm Symbol of Hate (Fine Silk)
+46064	Sacred Legging Symbol of Hate (Fine Silk)
+46065	Sacred Wrist Symbol of Hate (Fine Silk)
+46066	Sacred Sleeve Symbol of Storms (Fine Silk)
+46067	Sacred Chest Symbol of Storms (Fine Silk)
+46068	Sacred Boot Symbol of Storms (Fine Silk)
+46069	Sacred Glove Symbol of Storms (Fine Silk)
+46070	Sacred Helm Symbol of Storms (Fine Silk)
+46071	Sacred Legging Symbol of Storms (Fine Silk)
+46072	Sacred Wrist Symbol of Storms (Fine Silk)
+46073	Sacred Sleeve Symbol of Integrity (Fine Silk)
+46074	Sacred Chest Symbol of Integrity (Fine Silk)
+46075	Sacred Boot Symbol of Integrity (Fine Silk)
+46076	Sacred Glove Symbol of Integrity (Fine Silk)
+46077	Sacred Helm Symbol of Integrity (Fine Silk)
+46078	Sacred Legging Symbol of Integrity (Fine Silk)
+46079	Sacred Wrist Symbol of Integrity (Fine Silk)
+46080	Sacred Sleeve Symbol of the Depths (Fine Silk)
+46081	Sacred Chest Symbol of the Depths (Fine Silk)
+46082	Sacred Boot Symbol of the Depths (Fine Silk)
+46083	Sacred Glove Symbol of the Depths (Fine Silk)
+46084	Sacred Helm Symbol of the Depths (Fine Silk)
+46085	Sacred Legging Symbol of the Depths (Fine Silk)
+46086	Sacred Wrist Symbol of the Depths (Fine Silk)
+46087	Sacred Sleeve Symbol of Stillness (Fine Silk)
+46088	Sacred Chest Symbol of Stillness (Fine Silk)
+46089	Sacred Boot Symbol of Stillness (Fine Silk)
+46090	Sacred Glove Symbol of Stillness (Fine Silk)
+46091	Sacred Helm Symbol of Stillness (Fine Silk)
+46092	Sacred Legging Symbol of Stillness (Fine Silk)
+46093	Sacred Wrist Symbol of Stillness (Fine Silk)
+46094	Sacred Sleeve Symbol of the Warmonger (Fine Silk)
+46095	Sacred Chest Symbol of the Warmonger (Fine Silk)
+46096	Sacred Boot Symbol of the Warmonger (Fine Silk)
+46097	Sacred Glove Symbol of the Warmonger (Fine Silk)
+46098	Sacred Helm Symbol of the Warmonger (Fine Silk)
+46099	Sacred Legging Symbol of the Warmonger (Fine Silk)
+46100	Sacred Wrist Symbol of the Warmonger (Fine Silk)
+46101	Sacred Sleeve Symbol of Compassion (Fine Silk)
+46102	Sacred Chest Symbol of Compassion (Fine Silk)
+46103	Sacred Boot Symbol of Compassion (Fine Silk)
+46104	Sacred Glove Symbol of Compassion (Fine Silk)
+46105	Sacred Helm Symbol of Compassion (Fine Silk)
+46106	Sacred Legging Symbol of Compassion (Fine Silk)
+46107	Sacred Wrist Symbol of Compassion (Fine Silk)
+46108	Sacred Sleeve Symbol of Wildfire (Fine Silk)
+46109	Sacred Chest Symbol of Wildfire (Fine Silk)
+46110	Sacred Boot Symbol of Wildfire (Fine Silk)
+46111	Sacred Glove Symbol of Wildfire (Fine Silk)
+46112	Sacred Helm Symbol of Wildfire (Fine Silk)
+46113	Sacred Legging Symbol of Wildfire (Fine Silk)
+46114	Sacred Wrist Symbol of Wildfire (Fine Silk)
+46115	Sacred Sleeve Symbol of Judgment (Fine Silk)
+46116	Sacred Chest Symbol of Judgment (Fine Silk)
+46117	Sacred Boot Symbol of Judgment (Fine Silk)
+46118	Sacred Glove Symbol of Judgment (Fine Silk)
+46119	Sacred Helm Symbol of Judgment (Fine Silk)
+46120	Sacred Legging Symbol of Judgment (Fine Silk)
+46121	Sacred Wrist Symbol of Judgment (Fine Silk)
+46122	Sacred Sleeve Symbol of Growth (Fine Silk)
+46123	Sacred Chest Symbol of Growth (Fine Silk)
+46124	Sacred Boot Symbol of Growth (Fine Silk)
+46125	Sacred Glove Symbol of Growth (Fine Silk)
+46126	Sacred Helm Symbol of Growth (Fine Silk)
+46127	Sacred Legging Symbol of Growth (Fine Silk)
+46128	Sacred Wrist Symbol of Growth (Fine Silk)
+46129	Sacred Sleeve Symbol of the Brood (Fine Silk)
+46130	Sacred Chest Symbol of the Brood (Fine Silk)
+46131	Sacred Boot Symbol of the Brood (Fine Silk)
+46132	Sacred Glove Symbol of the Brood (Fine Silk)
+46133	Sacred Helm Symbol of the Brood (Fine Silk)
+46134	Sacred Legging Symbol of the Brood (Fine Silk)
+46135	Sacred Wrist Symbol of the Brood (Fine Silk)
+46136	Eminent Sleeve Symbol of the Skeptic (Superb Silk)
+46137	Eminent Chest Symbol of the Skeptic (Superb Silk)
+46138	Eminent Boot Symbol of the Skeptic (Superb Silk)
+46139	Eminent Glove Symbol of the Skeptic (Superb Silk)
+46140	Eminent Helm Symbol of the Skeptic (Superb Silk)
+46141	Eminent Legging Symbol of the Skeptic (Superb Silk)
+46142	Eminent Wrist Symbol of the Skeptic (Superb Silk)
+46143	Eminent Sleeve Symbol of Infestation (Superb Silk)
+46144	Eminent Chest Symbol of Infestation (Superb Silk)
+46145	Eminent Boot Symbol of Infestation (Superb Silk)
+46146	Eminent Glove Symbol of Infestation (Superb Silk)
+46147	Eminent Helm Symbol of Infestation (Superb Silk)
+46148	Eminent Legging Symbol of Infestation (Superb Silk)
+46149	Eminent Wrist Symbol of Infestation (Superb Silk)
+46150	Eminent Sleeve Symbol of Below (Superb Silk)
+46151	Eminent Chest Symbol of Below (Superb Silk)
+46152	Eminent Boot Symbol of Below (Superb Silk)
+46153	Eminent Glove Symbol of Below (Superb Silk)
+46154	Eminent Helm Symbol of Below (Superb Silk)
+46155	Eminent Legging Symbol of Below (Superb Silk)
+46156	Eminent Wrist Symbol of Below (Superb Silk)
+46157	Eminent Sleeve Symbol of Terror (Superb Silk)
+46158	Eminent Chest Symbol of Terror (Superb Silk)
+46159	Eminent Boot Symbol of Terror (Superb Silk)
+46160	Eminent Glove Symbol of Terror (Superb Silk)
+46161	Eminent Helm Symbol of Terror (Superb Silk)
+46162	Eminent Legging Symbol of Terror (Superb Silk)
+46163	Eminent Wrist Symbol of Terror (Superb Silk)
+46164	Eminent Sleeve Symbol of Devotion (Superb Silk)
+46165	Eminent Chest Symbol of Devotion (Superb Silk)
+46166	Eminent Boot Symbol of Devotion (Superb Silk)
+46167	Eminent Glove Symbol of Devotion (Superb Silk)
+46168	Eminent Helm Symbol of Devotion (Superb Silk)
+46169	Eminent Legging Symbol of Devotion (Superb Silk)
+46170	Eminent Wrist Symbol of Devotion (Superb Silk)
+46171	Eminent Sleeve Symbol of the Farceur (Superb Silk)
+46172	Eminent Chest Symbol of the Farceur (Superb Silk)
+46173	Eminent Boot Symbol of the Farceur (Superb Silk)
+46174	Eminent Glove Symbol of the Farceur (Superb Silk)
+46175	Eminent Helm Symbol of the Farceur (Superb Silk)
+46176	Eminent Legging Symbol of the Farceur (Superb Silk)
+46177	Eminent Wrist Symbol of the Farceur (Superb Silk)
+46178	Eminent Sleeve Symbol of Hate (Superb Silk)
+46179	Eminent Chest Symbol of Hate (Superb Silk)
+46180	Eminent Boot Symbol of Hate (Superb Silk)
+46181	Eminent Glove Symbol of Hate (Superb Silk)
+46182	Eminent Helm Symbol of Hate (Superb Silk)
+46183	Eminent Legging Symbol of Hate (Superb Silk)
+46184	Eminent Wrist Symbol of Hate (Superb Silk)
+46185	Eminent Sleeve Symbol of Storms (Superb Silk)
+46186	Eminent Chest Symbol of Storms (Superb Silk)
+46187	Eminent Boot Symbol of Storms (Superb Silk)
+46188	Eminent Glove Symbol of Storms (Superb Silk)
+46189	Eminent Helm Symbol of Storms (Superb Silk)
+46190	Eminent Legging Symbol of Storms (Superb Silk)
+46191	Eminent Wrist Symbol of Storms (Superb Silk)
+46192	Eminent Sleeve Symbol of Integrity (Superb Silk)
+46193	Eminent Chest Symbol of Integrity (Superb Silk)
+46194	Eminent Boot Symbol of Integrity (Superb Silk)
+46195	Eminent Glove Symbol of Integrity (Superb Silk)
+46196	Eminent Helm Symbol of Integrity (Superb Silk)
+46197	Eminent Legging Symbol of Integrity (Superb Silk)
+46198	Eminent Wrist Symbol of Integrity (Superb Silk)
+46199	Eminent Sleeve Symbol of the Depths (Superb Silk)
+46200	Eminent Chest Symbol of the Depths (Superb Silk)
+46201	Eminent Boot Symbol of the Depths (Superb Silk)
+46202	Eminent Glove Symbol of the Depths (Superb Silk)
+46203	Eminent Helm Symbol of the Depths (Superb Silk)
+46204	Eminent Legging Symbol of the Depths (Superb Silk)
+46205	Eminent Wrist Symbol of the Depths (Superb Silk)
+46206	Eminent Sleeve Symbol of Stillness (Superb Silk)
+46207	Eminent Chest Symbol of Stillness (Superb Silk)
+46208	Eminent Boot Symbol of Stillness (Superb Silk)
+46209	Eminent Glove Symbol of Stillness (Superb Silk)
+46210	Eminent Helm Symbol of Stillness (Superb Silk)
+46211	Eminent Legging Symbol of Stillness (Superb Silk)
+46212	Eminent Wrist Symbol of Stillness (Superb Silk)
+46213	Eminent Sleeve Symbol of the Warmonger (Superb Silk)
+46214	Eminent Chest Symbol of the Warmonger (Superb Silk)
+46215	Eminent Boot Symbol of the Warmonger (Superb Silk)
+46216	Eminent Glove Symbol of the Warmonger (Superb Silk)
+46217	Eminent Helm Symbol of the Warmonger (Superb Silk)
+46218	Eminent Legging Symbol of the Warmonger (Superb Silk)
+46219	Eminent Wrist Symbol of the Warmonger (Superb Silk)
+46220	Eminent Sleeve Symbol of Compassion (Superb Silk)
+46221	Eminent Chest Symbol of Compassion (Superb Silk)
+46222	Eminent Boot Symbol of Compassion (Superb Silk)
+46223	Eminent Glove Symbol of Compassion (Superb Silk)
+46224	Eminent Helm Symbol of Compassion (Superb Silk)
+46225	Eminent Legging Symbol of Compassion (Superb Silk)
+46226	Eminent Wrist Symbol of Compassion (Superb Silk)
+46227	Eminent Sleeve Symbol of Wildfire (Superb Silk)
+46228	Eminent Chest Symbol of Wildfire (Superb Silk)
+46229	Eminent Boot Symbol of Wildfire (Superb Silk)
+46230	Eminent Glove Symbol of Wildfire (Superb Silk)
+46231	Eminent Helm Symbol of Wildfire (Superb Silk)
+46232	Eminent Legging Symbol of Wildfire (Superb Silk)
+46233	Eminent Wrist Symbol of Wildfire (Superb Silk)
+46234	Eminent Sleeve Symbol of Judgment (Superb Silk)
+46235	Eminent Chest Symbol of Judgment (Superb Silk)
+46236	Eminent Boot Symbol of Judgment (Superb Silk)
+46237	Eminent Glove Symbol of Judgment (Superb Silk)
+46238	Eminent Helm Symbol of Judgment (Superb Silk)
+46239	Eminent Legging Symbol of Judgment (Superb Silk)
+46240	Eminent Wrist Symbol of Judgment (Superb Silk)
+46241	Eminent Sleeve Symbol of Growth (Superb Silk)
+46242	Eminent Chest Symbol of Growth (Superb Silk)
+46243	Eminent Boot Symbol of Growth (Superb Silk)
+46244	Eminent Glove Symbol of Growth (Superb Silk)
+46245	Eminent Helm Symbol of Growth (Superb Silk)
+46246	Eminent Legging Symbol of Growth (Superb Silk)
+46247	Eminent Wrist Symbol of Growth (Superb Silk)
+46248	Eminent Sleeve Symbol of the Brood (Superb Silk)
+46249	Eminent Chest Symbol of the Brood (Superb Silk)
+46250	Eminent Boot Symbol of the Brood (Superb Silk)
+46251	Eminent Glove Symbol of the Brood (Superb Silk)
+46252	Eminent Helm Symbol of the Brood (Superb Silk)
+46253	Eminent Legging Symbol of the Brood (Superb Silk)
+46254	Eminent Wrist Symbol of the Brood (Superb Silk)
+49361	Befouled Hilt Wrap
+56860	Befouled Silk Cap Template
+56861	Befouled Silk Mask Template
+56862	Befouled Silk Gorget Template
+56863	Befouled Silk Tunic Template
+56864	Befouled Silk Robe Template
+56865	Befouled Silk Shoulderpad Template
+56866	Befouled Silk Cloak Template
+56867	Befouled Silk Belt Template
+56868	Befouled Silk Sleeve Template
+56869	Befouled Silk Wristband Template
+56870	Befouled Silk Glove Template
+56871	Befouled Silk Pant Template
+56872	Befouled Silk Boot Template
+56873	Befouled Leather Skullcap Template
+56874	Befouled Leather Mask Template
+56875	Befouled Leather Gorget Template
+56876	Befouled Leather Tunic Template
+56877	Befouled Leather Shoulderpads Template
+56878	Befouled Leather Cloak Template
+56879	Befouled Leather Belt Template
+56880	Befouled Leather Sleeves Template
+56881	Befouled Leather Wristbands Template
+56882	Befouled Leather Gloves Template
+56883	Befouled Leather Leggings Template
+56884	Befouled Leather Boots Template
+75100	Fantastic Silk Cap Template
+75101	Fantastic Silk Mask Template
+75102	Fantastic Silk Gorget Template
+75103	Fantastic Silk Tunic Template
+75104	Fantastic Silk Robe Template
+75105	Fantastic Silk Shoulderpad Template
+75106	Fantastic Silk Cloak Template
+75107	Fantastic Silk Belt Template
+75108	Fantastic Silk Sleeve Template
+75109	Fantastic Silk Wristband Template
+75110	Fantastic Silk Glove Template
+75111	Fantastic Silk Pant Template
+75112	Fantastic Silk Boot Template
+75113	Fantastic Leather Skullcap Template
+75114	Fantastic Leather Mask Template
+75115	Fantastic Leather Gorget Template
+75116	Fantastic Leather Tunic Template
+75117	Fantastic Leather Shoulderpads Template
+75118	Fantastic Leather Cloak Template
+75119	Fantastic Leather Belt Template
+75120	Fantastic Leather Sleeves Template
+75121	Fantastic Leather Wristbands Template
+75122	Fantastic Leather Gloves Template
+75123	Fantastic Leather Leggings Template
+75124	Fantastic Leather Boots Template
+79208	Exotic Silk Cap Template
+79209	Exotic Silk Mask Template
+79210	Exotic Silk Gorget Template
+79211	Exotic Silk Tunic Template
+79212	Exotic Silk Robe Template
+79213	Exotic Silk Shoulderpad Template
+79214	Exotic Silk Cloak Template
+79215	Exotic Silk Belt Template
+79216	Exotic Silk Sleeve Template
+79217	Exotic Silk Wristband Template
+79218	Exotic Silk Glove Template
+79219	Exotic Silk Pant Template
+79220	Exotic Silk Boot Template
+79221	Exotic Leather Skullcap Template
+79222	Exotic Leather Mask Template
+79223	Exotic Leather Gorget Template
+79224	Exotic Leather Tunic Template
+79225	Exotic Leather Shoulderpads Template
+79226	Exotic Leather Cloak Template
+79227	Exotic Leather Belt Template
+79228	Exotic Leather Sleeves Template
+79229	Exotic Leather Wristbands Template
+79230	Exotic Leather Gloves Template
+79231	Exotic Leather Leggings Template
+79232	Exotic Leather Boots Template

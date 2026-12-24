@@ -185,16 +185,80 @@ struct AppConfig {
     static std::filesystem::path DefaultPath() {
         return std::filesystem::path("eq_artisan_tracker.json");
     }
+    // The previous saved copy, kept by Save.
+    static std::filesystem::path BackupPath(const std::filesystem::path& path) {
+        std::filesystem::path backup = path;
+        backup += ".bak";
+        return backup;
+    }
+    // Where an unreadable settings file is moved, so it is never overwritten.
+    static std::filesystem::path CorruptPath(const std::filesystem::path& path) {
+        std::filesystem::path corrupt = path;
+        corrupt.replace_extension(".corrupt.json");
+        return corrupt;
+    }
 
-    bool Load(const std::filesystem::path& path) {
+    enum class LoadResult { Ok, Missing, Unreadable };
+
+    // Leaves the settings unchanged unless the whole file reads cleanly.
+    LoadResult Load(const std::filesystem::path& path) {
+        std::error_code ec;
+        if (!std::filesystem::exists(path, ec)) {
+            return LoadResult::Missing;
+        }
         std::ifstream in(path);
         if (!in) {
+            return LoadResult::Unreadable;
+        }
+        try {
+            const nlohmann::json j = nlohmann::json::parse(in, nullptr, false);
+            if (j.is_discarded() || !j.is_object()) {
+                return LoadResult::Unreadable;
+            }
+            AppConfig loaded;
+            loaded.Read(j);
+            *this = std::move(loaded);
+        } catch (const nlohmann::json::exception&) {
+            return LoadResult::Unreadable;
+        }
+        return LoadResult::Ok;
+    }
+
+    // Writes a temporary file and renames it over `path`, so a crash mid-save never leaves a
+    // half-written file. The file being replaced is kept as BackupPath(path).
+    bool Save(const std::filesystem::path& path) const {
+        std::filesystem::path temp = path;
+        temp += ".tmp";
+        std::error_code ec;
+        {
+            std::ofstream out(temp, std::ios::trunc);
+            if (!out) {
+                return false;
+            }
+            out << Serialize();
+            out.flush();
+            if (!out) {
+                out.close();
+                std::filesystem::remove(temp, ec);
+                return false;
+            }
+        }
+        if (std::filesystem::exists(path, ec)) {
+            std::filesystem::copy_file(path, BackupPath(path), std::filesystem::copy_options::overwrite_existing, ec);
+        }
+        ec.clear();
+        std::filesystem::rename(temp, path, ec);
+        if (ec) {
+            std::error_code ignored;
+            std::filesystem::remove(temp, ignored);
             return false;
         }
-        nlohmann::json j = nlohmann::json::parse(in, nullptr, false);
-        if (j.is_discarded() || !j.is_object()) {
-            return false;
-        }
+        return true;
+    }
+
+private:
+    // Throws nlohmann::json::exception when a value has the wrong type.
+    void Read(const nlohmann::json& j) {
         eqDirectory = j.value("eqDirectory", eqDirectory);
         character = j.value("character", character);
         databasePath = j.value("databasePath", databasePath);
@@ -299,18 +363,9 @@ struct AppConfig {
                 }
             }
         }
-        return true;
     }
 
-    bool Save(const std::filesystem::path& path) const {
-        std::ofstream out(path);
-        if (!out) {
-            return false;
-        }
-        out << Serialize();
-        return static_cast<bool>(out);
-    }
-
+public:
     std::string Serialize() const {
         nlohmann::json j;
         j["eqDirectory"] = eqDirectory;
@@ -378,5 +433,27 @@ struct AppConfig {
         return j.dump(2);
     }
 };
+
+// Loads `path` into `cfg`. An unreadable file is moved to AppConfig::CorruptPath and the backup
+// copy is tried instead; if that fails too, defaults are used. Returns a message for the user when
+// something had to be recovered, or an empty string.
+inline std::string LoadConfigWithRecovery(AppConfig& cfg, const std::filesystem::path& path) {
+    if (cfg.Load(path) != AppConfig::LoadResult::Unreadable) {
+        return {};
+    }
+    const std::filesystem::path corrupt = AppConfig::CorruptPath(path);
+    std::error_code ec;
+    std::filesystem::remove(corrupt, ec);
+    std::filesystem::rename(path, corrupt, ec);
+    if (ec) {
+        std::filesystem::copy_file(path, corrupt, std::filesystem::copy_options::overwrite_existing, ec);
+    }
+    const std::string kept = " The damaged file was kept as " + corrupt.filename().string() + ".";
+    cfg = AppConfig{};
+    if (cfg.Load(AppConfig::BackupPath(path)) == AppConfig::LoadResult::Ok) {
+        return "Settings file was damaged, so the previous saved copy was restored." + kept;
+    }
+    return "Settings file was damaged and no backup could be read, so default settings are in use." + kept;
+}
 
 } // namespace eq

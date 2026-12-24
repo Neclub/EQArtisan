@@ -59,6 +59,7 @@ struct Item {
     std::string farmZone;
     std::string farmMob;
     int zamItemId = 0; // Allakhazam item id, when known.
+    int eqtcItemId = 0; // EQ Traders Corner item number (not the in-game id), when known.
 };
 
 struct Vendor {

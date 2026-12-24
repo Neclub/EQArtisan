@@ -1,0 +1,761 @@
+5203	Blade of Eternal Tempering
+5204	Chronomagic Axe
+5205	Ethernere Traveler's Blade
+5206	Distortion Greatsword
+5207	Shifting Glaive
+5208	Warped Baton
+5209	Mace of Regression
+5211	Ethermasher Maul
+5214	Ethertipped Stilleto
+5215	Otherworldly Blade
+5216	Ethernere Assassin's Dagger
+5217	Trident of Tomorrow
+5222	Timesplitter Throwing Axe
+5225	Distorting Guard
+5226	Refraction Tower Shield
+5249	Temporal Soldier Helm
+5250	Temporal Soldier Sleeves
+5251	Temporal Soldier Chain Shirt
+5252	Temporal Soldier Leggings
+5253	Temporal Soldier Chain Mantle
+5254	Temporal Soldier Waistwrap
+5255	Temporal Soldier Bracer
+5256	Temporal Soldier Gauntlets
+5257	Temporal Soldier Boots
+5258	Dimensional Warrior Helmet
+5259	Dimensional Warrior Vambraces
+5260	Dimensional Warrior Breastplate
+5261	Dimensional Warrior Greaves
+5262	Dimensional Warrior Gorget
+5263	Dimensional Warrior Belt
+5264	Dimensional Warrior Wristguard
+5265	Dimensional Warrior Gauntlets
+5266	Dimensional Warrior Sabatons
+5267	Displacer Blade
+5268	Cleaver of Time
+5269	Entwined Hammer
+5271	Sorcerer's Blade
+5275	Temporal Field
+5283	Crown of Clarity
+5284	Etherlink Vest
+5285	Manalinked Gauntlets
+5286	Temporal Helmet
+5287	Armor of Guidance
+5288	Gauntlets of Finality
+6646	Osmium Barbs
+6647	Osmium Studs
+6648	Osmium Fill
+6838	Palladium Barbs
+6839	Palladium Studs
+6840	Palladium Fill
+13715	Forged Velium Shuriken
+13796	Tantalum Barbs
+23760	Simple Velium Rod
+23764	Crushed Glowing Crystallized Velium
+23766	Powdered Glowing Crystallized Velium
+23783	Powdered Velium and Platinum
+24132	Vanadium Chain Coif Template
+24133	Vanadium Chain Faceguard Template
+24134	Vanadium Chain Collar Template
+24135	Vanadium Chain Chestguard Template
+24136	Vanadium Chain Spaulders Template
+24137	Vanadium Chain Cloak Template
+24138	Vanadium Chain Belt Template
+24139	Vanadium Chain Arms Template
+24140	Vanadium Chain Bracer Template
+24141	Vanadium Chain Gloves Template
+24142	Vanadium Chain Legplates Template
+24143	Vanadium Chain Boots Template
+24144	Vanadium Plate Helm Template
+24145	Vanadium Plate Visor Template
+24146	Vanadium Plate Gorget Template
+24147	Vanadium Breastplate Template
+24148	Vanadium Plate Pauldron Template
+24149	Vanadium Plate Cloak Template
+24150	Vanadium Plate Belt Template
+24151	Vanadium Plate Vambrace Template
+24152	Vanadium Plate Bracer Template
+24153	Vanadium Plate Gauntlet Template
+24154	Vanadium Plate Greaves Template
+24155	Vanadium Plate Boot Template
+32152	Acrylia Chain Bracelet
+33546	Small Brick of High Quality Steel (Small Brick)
+33566	Steel Longflight Javelin Heads
+33574	Runic Steel Longflight Javelin
+35559	Laminator Blade
+39095	Reflective Emberquartz Sheet
+39096	Reflective Emberquartz Chainmail Links
+39102	Reflective Emberquartz Powder
+41108	Voidstone Ore Powder
+43325	Tin Chain Coif Template
+43326	Tin Chain Faceguard Template
+43327	Tin Chain Collar Template
+43328	Tin Chain Chestguard Template
+43329	Tin Chain Spaulders Template
+43330	Tin Chain Cloak Template
+43331	Tin Chain Belt Template
+43332	Tin Chain Arms Template
+43333	Tin Chain Bracer Template
+43334	Tin Chain Gloves Template
+43335	Tin Chain Legplates Template
+43336	Tin Chain Boots Template
+43337	Iron Chain Coif Template
+43338	Iron Chain Faceguard Template
+43339	Iron Chain Collar Template
+43340	Iron Chain Chestguard Template
+43341	Iron Chain Spaulders Template
+43342	Iron Chain Cloak Template
+43343	Iron Chain Belt Template
+43344	Iron Chain Arms Template
+43345	Iron Chain Bracer Template
+43346	Iron Chain Gloves Template
+43347	Iron Chain Legplates Template
+43348	Iron Chain Boots Template
+43349	Silvril Chain Coif Template
+43350	Silvril Chain Faceguard Template
+43351	Silvril Chain Collar Template
+43352	Silvril Chain Chestguard Template
+43353	Silvril Chain Spaulders Template
+43354	Silvril Chain Cloak Template
+43355	Silvril Chain Belt Template
+43356	Silvril Chain Arms Template
+43357	Silvril Chain Bracer Template
+43358	Silvril Chain Gloves Template
+43359	Silvril Chain Legplates Template
+43360	Silvril Chain Boots Template
+43361	Thalium Chain Coif Template
+43362	Thalium Chain Faceguard Template
+43363	Thalium Chain Collar Template
+43364	Thalium Chain Chestguard Template
+43365	Thalium Chain Spaulders Template
+43366	Thalium Chain Cloak Template
+43367	Thalium Chain Belt Template
+43368	Thalium Chain Arms Template
+43369	Thalium Chain Bracer Template
+43370	Thalium Chain Gloves Template
+43371	Thalium Chain Legplates Template
+43372	Thalium Chain Boots Template
+43373	Iridium Chain Coif Template
+43374	Iridium Chain Faceguard Template
+43375	Iridium Chain Collar Template
+43376	Iridium Chain Chestguard Template
+43377	Iridium Chain Spaulders Template
+43378	Iridium Chain Cloak Template
+43379	Iridium Chain Belt Template
+43380	Iridium Chain Arms Template
+43381	Iridium Chain Bracer Template
+43382	Iridium Chain Gloves Template
+43383	Iridium Chain Legplates Template
+43384	Iridium Chain Boots Template
+43385	Fulginate Chain Coif Template
+43386	Fulginate Chain Faceguard Template
+43387	Fulginate Chain Collar Template
+43388	Fulginate Chain Chestguard Template
+43389	Fulginate Chain Spaulders Template
+43390	Fulginate Chain Cloak Template
+43391	Fulginate Chain Belt Template
+43392	Fulginate Chain Arms Template
+43393	Fulginate Chain Bracer Template
+43394	Fulginate Chain Gloves Template
+43395	Fulginate Chain Legplates Template
+43396	Fulginate Chain Boots Template
+43397	Rubicite Chain Coif Template
+43398	Rubicite Chain Faceguard Template
+43399	Rubicite Chain Collar Template
+43400	Rubicite Chain Chestguard Template
+43401	Rubicite Chain Spaulders Template
+43402	Rubicite Chain Cloak Template
+43403	Rubicite Chain Belt Template
+43404	Rubicite Chain Arms Template
+43405	Rubicite Chain Bracer Template
+43406	Rubicite Chain Gloves Template
+43407	Rubicite Chain Legplates Template
+43408	Rubicite Chain Boots Template
+43409	Indium Chain Coif Template
+43410	Indium Chain Faceguard Template
+43411	Indium Chain Collar Template
+43412	Indium Chain Chestguard Template
+43413	Indium Chain Spaulders Template
+43414	Indium Chain Cloak Template
+43415	Indium Chain Belt Template
+43416	Indium Chain Arms Template
+43417	Indium Chain Bracer Template
+43418	Indium Chain Gloves Template
+43419	Indium Chain Legplates Template
+43420	Indium Chain Boots Template
+43421	Rhenium Chain Coif Template
+43422	Rhenium Chain Faceguard Template
+43423	Rhenium Chain Collar Template
+43424	Rhenium Chain Chestguard Template
+43425	Rhenium Chain Spaulders Template
+43426	Rhenium Chain Cloak Template
+43427	Rhenium Chain Belt Template
+43428	Rhenium Chain Arms Template
+43429	Rhenium Chain Bracer Template
+43430	Rhenium Chain Gloves Template
+43431	Rhenium Chain Legplates Template
+43432	Rhenium Chain Boots Template
+43433	Tungsten Chain Coif Template
+43434	Tungsten Chain Faceguard Template
+43435	Tungsten Chain Collar Template
+43436	Tungsten Chain Chestguard Template
+43437	Tungsten Chain Spaulders Template
+43438	Tungsten Chain Cloak Template
+43439	Tungsten Chain Belt Template
+43440	Tungsten Chain Arms Template
+43441	Tungsten Chain Bracer Template
+43442	Tungsten Chain Gloves Template
+43443	Tungsten Chain Legplates Template
+43444	Tungsten Chain Boots Template
+43481	Tin Plate Helm Template
+43482	Tin Plate Visor Template
+43483	Tin Plate Gorget Template
+43484	Tin Breastplate Template
+43485	Tin Plate Pauldron Template
+43486	Tin Plate Cloak Template
+43487	Tin Plate Belt Template
+43488	Tin Plate Vambrace Template
+43489	Tin Plate Bracer Template
+43490	Tin Plate Gauntlet Template
+43491	Tin Plate Greaves Template
+43492	Tin Plate Boot Template
+43493	Iron Plate Helm Template
+43494	Iron Plate Visor Template
+43495	Iron Plate Gorget Template
+43496	Iron Breastplate Template
+43497	Iron Plate Pauldron Template
+43498	Iron Plate Cloak Template
+43499	Iron Plate Belt Template
+43500	Iron Plate Vambrace Template
+43501	Iron Plate Bracer Template
+43502	Iron Plate Gauntlet Template
+43503	Iron Plate Greaves Template
+43504	Iron Plate Boot Template
+43505	Silvril Plate Helm Template
+43506	Silvril Plate Visor Template
+43507	Silvril Plate Gorget Template
+43508	Silvril Breastplate Template
+43509	Silvril Plate Pauldron Template
+43510	Silvril Plate Cloak Template
+43511	Silvril Plate Belt Template
+43512	Silvril Plate Vambrace Template
+43513	Silvril Plate Bracer Template
+43514	Silvril Plate Gauntlet Template
+43515	Silvril Plate Greaves Template
+43516	Silvril Plate Boot Template
+43517	Thalium Plate Helm Template
+43518	Thalium Plate Visor Template
+43519	Thalium Plate Gorget Template
+43520	Thalium Breastplate Template
+43521	Thalium Plate Pauldron Template
+43522	Thalium Plate Cloak Template
+43523	Thalium Plate Belt Template
+43524	Thalium Plate Vambrace Template
+43525	Thalium Plate Bracer Template
+43526	Thalium Plate Gauntlet Template
+43527	Thalium Plate Greaves Template
+43528	Thalium Plate Boot Template
+43529	Iridium Plate Helm Template
+43530	Iridium Plate Visor Template
+43531	Iridium Plate Gorget Template
+43532	Iridium Breastplate Template
+43533	Iridium Plate Pauldron Template
+43534	Iridium Plate Cloak Template
+43535	Iridium Plate Belt Template
+43536	Iridium Plate Vambrace Template
+43537	Iridium Plate Bracer Template
+43538	Iridium Plate Gauntlet Template
+43539	Iridium Plate Greaves Template
+43540	Iridium Plate Boot Template
+43541	Fulginate Plate Helm Template
+43542	Fulginate Plate Visor Template
+43543	Fulginate Plate Gorget Template
+43544	Fulginate Breastplate Template
+43545	Fulginate Plate Pauldron Template
+43546	Fulginate Plate Cloak Template
+43547	Fulginate Plate Belt Template
+43548	Fulginate Plate Vambrace Template
+43549	Fulginate Plate Bracer Template
+43550	Fulginate Plate Gauntlet Template
+43551	Fulginate Plate Greaves Template
+43552	Fulginate Plate Boot Template
+43553	Rubicite Plate Helm Template
+43554	Rubicite Plate Visor Template
+43555	Rubicite Plate Gorget Template
+43556	Rubicite Breastplate Template
+43557	Rubicite Plate Pauldron Template
+43558	Rubicite Plate Cloak Template
+43559	Rubicite Plate Belt Template
+43560	Rubicite Plate Vambrace Template
+43561	Rubicite Plate Bracer Template
+43562	Rubicite Plate Gauntlet Template
+43563	Rubicite Plate Greaves Template
+43564	Rubicite Plate Boot Template
+43565	Indium Plate Helm Template
+43566	Indium Plate Visor Template
+43567	Indium Plate Gorget Template
+43568	Indium Breastplate Template
+43569	Indium Plate Pauldron Template
+43570	Indium Plate Cloak Template
+43571	Indium Plate Belt Template
+43572	Indium Plate Vambrace Template
+43573	Indium Plate Bracer Template
+43574	Indium Plate Gauntlet Template
+43575	Indium Plate Greaves Template
+43576	Indium Plate Boot Template
+43577	Rhenium Plate Helm Template
+43578	Rhenium Plate Visor Template
+43579	Rhenium Plate Gorget Template
+43580	Rhenium Breastplate Template
+43581	Rhenium Plate Pauldron Template
+43582	Rhenium Plate Cloak Template
+43583	Rhenium Plate Belt Template
+43584	Rhenium Plate Vambrace Template
+43585	Rhenium Plate Bracer Template
+43586	Rhenium Plate Gauntlet Template
+43587	Rhenium Plate Greaves Template
+43588	Rhenium Plate Boot Template
+43589	Tungsten Plate Helm Template
+43590	Tungsten Plate Visor Template
+43591	Tungsten Plate Gorget Template
+43592	Tungsten Breastplate Template
+43593	Tungsten Plate Pauldron Template
+43594	Tungsten Plate Cloak Template
+43595	Tungsten Plate Belt Template
+43596	Tungsten Plate Vambrace Template
+43597	Tungsten Plate Bracer Template
+43598	Tungsten Plate Gauntlet Template
+43599	Tungsten Plate Greaves Template
+43600	Tungsten Plate Boot Template
+43637	Blessed Sleeve Symbol of the Skeptic
+43638	Blessed Chest Symbol of the Skeptic
+43639	Blessed Boot Symbol of the Skeptic
+43640	Blessed Glove Symbol of the Skeptic
+43641	Blessed Helm Symbol of the Skeptic
+43642	Blessed Legging Symbol of the Skeptic
+43643	Blessed Wrist Symbol of the Skeptic
+43644	Blessed Sleeve Symbol of Infestation
+43645	Blessed Chest Symbol of Infestation
+43646	Blessed Boot Symbol of Infestation
+43647	Blessed Glove Symbol of Infestation
+43648	Blessed Helm Symbol of Infestation
+43649	Blessed Legging Symbol of Infestation
+43650	Blessed Wrist Symbol of Infestation
+43651	Blessed Sleeve Symbol of Below
+43652	Blessed Chest Symbol of Below
+43653	Blessed Boot Symbol of Below
+43654	Blessed Glove Symbol of Below
+43655	Blessed Helm Symbol of Below
+43656	Blessed Legging Symbol of Below
+43657	Blessed Wrist Symbol of Below
+43658	Blessed Sleeve Symbol of Terror
+43659	Blessed Chest Symbol of Terror
+43660	Blessed Boot Symbol of Terror
+43661	Blessed Glove Symbol of Terror
+43662	Blessed Helm Symbol of Terror
+43663	Blessed Legging Symbol of Terror
+43664	Blessed Wrist Symbol of Terror
+43665	Blessed Sleeve Symbol of Devotion
+43666	Blessed Chest Symbol of Devotion
+43667	Blessed Boot Symbol of Devotion
+43668	Blessed Glove Symbol of Devotion
+43669	Blessed Helm Symbol of Devotion
+43670	Blessed Legging Symbol of Devotion
+43671	Blessed Wrist Symbol of Devotion
+43672	Blessed Sleeve Symbol of the Farceur
+43673	Blessed Chest Symbol of the Farceur
+43674	Blessed Boot Symbol of the Farceur
+43675	Blessed Glove Symbol of the Farceur
+43676	Blessed Helm Symbol of the Farceur
+43677	Blessed Legging Symbol of the Farceur
+43678	Blessed Wrist Symbol of the Farceur
+43679	Blessed Sleeve Symbol of Hate
+43680	Blessed Chest Symbol of Hate
+43681	Blessed Boot Symbol of Hate
+43682	Blessed Glove Symbol of Hate
+43683	Blessed Helm Symbol of Hate
+43684	Blessed Legging Symbol of Hate
+43685	Blessed Wrist Symbol of Hate
+43686	Blessed Sleeve Symbol of Storms
+43687	Blessed Chest Symbol of Storms
+43688	Blessed Boot Symbol of Storms
+43689	Blessed Glove Symbol of Storms
+43690	Blessed Helm Symbol of Storms
+43691	Blessed Legging Symbol of Storms
+43692	Blessed Wrist Symbol of Storms
+43693	Blessed Sleeve Symbol of Integrity
+43694	Blessed Chest Symbol of Integrity
+43695	Blessed Boot Symbol of Integrity
+43696	Blessed Glove Symbol of Integrity
+43697	Blessed Helm Symbol of Integrity
+43698	Blessed Legging Symbol of Integrity
+43699	Blessed Wrist Symbol of Integrity
+43700	Blessed Sleeve Symbol of the Depths
+43701	Blessed Chest Symbol of the Depths
+43702	Blessed Boot Symbol of the Depths
+43703	Blessed Glove Symbol of the Depths
+43704	Blessed Helm Symbol of the Depths
+43705	Blessed Legging Symbol of the Depths
+43706	Blessed Wrist Symbol of the Depths
+43707	Blessed Sleeve Symbol of Stillness
+43708	Blessed Chest Symbol of Stillness
+43709	Blessed Boot Symbol of Stillness
+43710	Blessed Glove Symbol of Stillness
+43711	Blessed Helm Symbol of Stillness
+43712	Blessed Legging Symbol of Stillness
+43713	Blessed Wrist Symbol of Stillness
+43714	Blessed Sleeve Symbol of the Warmonger
+43715	Blessed Chest Symbol of the Warmonger
+43716	Blessed Boot Symbol of the Warmonger
+43717	Blessed Glove Symbol of the Warmonger
+43718	Blessed Helm Symbol of the Warmonger
+43719	Blessed Legging Symbol of the Warmonger
+43720	Blessed Wrist Symbol of the Warmonger
+43721	Blessed Sleeve Symbol of Compassion
+43722	Blessed Chest Symbol of Compassion
+43723	Blessed Boot Symbol of Compassion
+43724	Blessed Glove Symbol of Compassion
+43725	Blessed Helm Symbol of Compassion
+43726	Blessed Legging Symbol of Compassion
+43727	Blessed Wrist Symbol of Compassion
+43728	Blessed Sleeve Symbol of Wildfire
+43729	Blessed Chest Symbol of Wildfire
+43730	Blessed Boot Symbol of Wildfire
+43731	Blessed Glove Symbol of Wildfire
+43732	Blessed Helm Symbol of Wildfire
+43733	Blessed Legging Symbol of Wildfire
+43734	Blessed Wrist Symbol of Wildfire
+43735	Blessed Sleeve Symbol of Judgment
+43736	Blessed Chest Symbol of Judgment
+43737	Blessed Boot Symbol of Judgment
+43738	Blessed Glove Symbol of Judgment
+43739	Blessed Helm Symbol of Judgment
+43740	Blessed Legging Symbol of Judgment
+43741	Blessed Wrist Symbol of Judgment
+43742	Blessed Sleeve Symbol of Growth
+43743	Blessed Chest Symbol of Growth
+43744	Blessed Boot Symbol of Growth
+43745	Blessed Glove Symbol of Growth
+43746	Blessed Helm Symbol of Growth
+43747	Blessed Legging Symbol of Growth
+43748	Blessed Wrist Symbol of Growth
+43749	Blessed Sleeve Symbol of the Brood
+43750	Blessed Chest Symbol of the Brood
+43751	Blessed Boot Symbol of the Brood
+43752	Blessed Glove Symbol of the Brood
+43753	Blessed Helm Symbol of the Brood
+43754	Blessed Legging Symbol of the Brood
+43755	Blessed Wrist Symbol of the Brood
+43756	Revered Sleeve Symbol of the Skeptic
+43757	Revered Chest Symbol of the Skeptic
+43758	Revered Boot Symbol of the Skeptic
+43759	Revered Glove Symbol of the Skeptic
+43760	Revered Helm Symbol of the Skeptic
+43761	Revered Legging Symbol of the Skeptic
+43762	Revered Wrist Symbol of the Skeptic
+43763	Revered Sleeve Symbol of Infestation
+43764	Revered Chest Symbol of Infestation
+43765	Revered Boot Symbol of Infestation
+43766	Revered Glove Symbol of Infestation
+43767	Revered Helm Symbol of Infestation
+43768	Revered Legging Symbol of Infestation
+43769	Revered Wrist Symbol of Infestation
+43770	Revered Sleeve Symbol of Below
+43771	Revered Chest Symbol of Below
+43772	Revered Boot Symbol of Below
+43773	Revered Glove Symbol of Below
+43774	Revered Helm Symbol of Below
+43775	Revered Legging Symbol of Below
+43776	Revered Wrist Symbol of Below
+43777	Revered Sleeve Symbol of Terror
+43778	Revered Chest Symbol of Terror
+43779	Revered Boot Symbol of Terror
+43780	Revered Glove Symbol of Terror
+43781	Revered Helm Symbol of Terror
+43782	Revered Legging Symbol of Terror
+43783	Revered Wrist Symbol of Terror
+43784	Revered Sleeve Symbol of Devotion
+43785	Revered Chest Symbol of Devotion
+43786	Revered Boot Symbol of Devotion
+43787	Revered Glove Symbol of Devotion
+43788	Revered Helm Symbol of Devotion
+43789	Revered Legging Symbol of Devotion
+43790	Revered Wrist Symbol of Devotion
+43791	Revered Sleeve Symbol of the Farceur
+43792	Revered Chest Symbol of the Farceur
+43793	Revered Boot Symbol of the Farceur
+43794	Revered Glove Symbol of the Farceur
+43795	Revered Helm Symbol of the Farceur
+43796	Revered Legging Symbol of the Farceur
+43797	Revered Wrist Symbol of the Farceur
+43798	Revered Sleeve Symbol of Hate
+43799	Revered Chest Symbol of Hate
+43800	Revered Boot Symbol of Hate
+43801	Revered Glove Symbol of Hate
+43802	Revered Helm Symbol of Hate
+43803	Revered Legging Symbol of Hate
+43804	Revered Wrist Symbol of Hate
+43805	Revered Sleeve Symbol of Storms
+43806	Revered Chest Symbol of Storms
+43807	Revered Boot Symbol of Storms
+43808	Revered Glove Symbol of Storms
+43809	Revered Helm Symbol of Storms
+43810	Revered Legging Symbol of Storms
+43811	Revered Wrist Symbol of Storms
+43812	Revered Sleeve Symbol of Integrity
+43813	Revered Chest Symbol of Integrity
+43814	Revered Boot Symbol of Integrity
+43815	Revered Glove Symbol of Integrity
+43816	Revered Helm Symbol of Integrity
+43817	Revered Legging Symbol of Integrity
+43818	Revered Wrist Symbol of Integrity
+43819	Revered Sleeve Symbol of the Depths
+43820	Revered Chest Symbol of the Depths
+43821	Revered Boot Symbol of the Depths
+43822	Revered Glove Symbol of the Depths
+43823	Revered Helm Symbol of the Depths
+43824	Revered Legging Symbol of the Depths
+43825	Revered Wrist Symbol of the Depths
+43826	Revered Sleeve Symbol of Stillness
+43827	Revered Chest Symbol of Stillness
+43828	Revered Boot Symbol of Stillness
+43829	Revered Glove Symbol of Stillness
+43830	Revered Helm Symbol of Stillness
+43831	Revered Legging Symbol of Stillness
+43832	Revered Wrist Symbol of Stillness
+43833	Revered Sleeve Symbol of the Warmonger
+43834	Revered Chest Symbol of the Warmonger
+43835	Revered Boot Symbol of the Warmonger
+43836	Revered Glove Symbol of the Warmonger
+43837	Revered Helm Symbol of the Warmonger
+43838	Revered Legging Symbol of the Warmonger
+43839	Revered Wrist Symbol of the Warmonger
+43840	Revered Sleeve Symbol of Compassion
+43841	Revered Chest Symbol of Compassion
+43842	Revered Boot Symbol of Compassion
+43843	Revered Glove Symbol of Compassion
+43844	Revered Helm Symbol of Compassion
+43845	Revered Legging Symbol of Compassion
+43846	Revered Wrist Symbol of Compassion
+43847	Revered Sleeve Symbol of Wildfire
+43848	Revered Chest Symbol of Wildfire
+43849	Revered Boot Symbol of Wildfire
+43850	Revered Glove Symbol of Wildfire
+43851	Revered Helm Symbol of Wildfire
+43852	Revered Legging Symbol of Wildfire
+43853	Revered Wrist Symbol of Wildfire
+43854	Revered Sleeve Symbol of Judgment
+43855	Revered Chest Symbol of Judgment
+43856	Revered Boot Symbol of Judgment
+43857	Revered Glove Symbol of Judgment
+43858	Revered Helm Symbol of Judgment
+43859	Revered Legging Symbol of Judgment
+43860	Revered Wrist Symbol of Judgment
+43861	Revered Sleeve Symbol of Growth
+43862	Revered Chest Symbol of Growth
+43863	Revered Boot Symbol of Growth
+43864	Revered Glove Symbol of Growth
+43865	Revered Helm Symbol of Growth
+43866	Revered Legging Symbol of Growth
+43867	Revered Wrist Symbol of Growth
+43868	Revered Sleeve Symbol of the Brood
+43869	Revered Chest Symbol of the Brood
+43870	Revered Boot Symbol of the Brood
+43871	Revered Glove Symbol of the Brood
+43872	Revered Helm Symbol of the Brood
+43873	Revered Legging Symbol of the Brood
+43874	Revered Wrist Symbol of the Brood
+43875	Sacred Sleeve Symbol of the Skeptic
+43876	Sacred Chest Symbol of the Skeptic
+43877	Sacred Boot Symbol of the Skeptic
+43878	Sacred Glove Symbol of the Skeptic
+43879	Sacred Helm Symbol of the Skeptic
+43880	Sacred Legging Symbol of the Skeptic
+43881	Sacred Wrist Symbol of the Skeptic
+43882	Sacred Sleeve Symbol of Infestation
+43883	Sacred Chest Symbol of Infestation
+43884	Sacred Boot Symbol of Infestation
+43885	Sacred Glove Symbol of Infestation
+43886	Sacred Helm Symbol of Infestation
+43887	Sacred Legging Symbol of Infestation
+43888	Sacred Wrist Symbol of Infestation
+43889	Sacred Sleeve Symbol of Below
+43890	Sacred Chest Symbol of Below
+43891	Sacred Boot Symbol of Below
+43892	Sacred Glove Symbol of Below
+43893	Sacred Helm Symbol of Below
+43894	Sacred Legging Symbol of Below
+43895	Sacred Wrist Symbol of Below
+43896	Sacred Sleeve Symbol of Terror
+43897	Sacred Chest Symbol of Terror
+43898	Sacred Boot Symbol of Terror
+43899	Sacred Glove Symbol of Terror
+43900	Sacred Helm Symbol of Terror
+43901	Sacred Legging Symbol of Terror
+43902	Sacred Wrist Symbol of Terror
+43903	Sacred Sleeve Symbol of Devotion
+43904	Sacred Chest Symbol of Devotion
+43905	Sacred Boot Symbol of Devotion
+43906	Sacred Glove Symbol of Devotion
+43907	Sacred Helm Symbol of Devotion
+43908	Sacred Legging Symbol of Devotion
+43909	Sacred Wrist Symbol of Devotion
+43910	Sacred Sleeve Symbol of the Farceur
+43911	Sacred Chest Symbol of the Farceur
+43912	Sacred Boot Symbol of the Farceur
+43913	Sacred Glove Symbol of the Farceur
+43914	Sacred Helm Symbol of the Farceur
+43915	Sacred Legging Symbol of the Farceur
+43916	Sacred Wrist Symbol of the Farceur
+43917	Sacred Sleeve Symbol of Hate
+43918	Sacred Chest Symbol of Hate
+43919	Sacred Boot Symbol of Hate
+43920	Sacred Glove Symbol of Hate
+43921	Sacred Helm Symbol of Hate
+43922	Sacred Legging Symbol of Hate
+43923	Sacred Wrist Symbol of Hate
+43924	Sacred Sleeve Symbol of Storms
+43925	Sacred Chest Symbol of Storms
+43926	Sacred Boot Symbol of Storms
+43927	Sacred Glove Symbol of Storms
+43928	Sacred Helm Symbol of Storms
+43929	Sacred Legging Symbol of Storms
+43930	Sacred Wrist Symbol of Storms
+43931	Sacred Sleeve Symbol of Integrity
+43932	Sacred Chest Symbol of Integrity
+43933	Sacred Boot Symbol of Integrity
+43934	Sacred Glove Symbol of Integrity
+43935	Sacred Helm Symbol of Integrity
+43936	Sacred Legging Symbol of Integrity
+43937	Sacred Wrist Symbol of Integrity
+43938	Sacred Sleeve Symbol of the Depths
+43939	Sacred Chest Symbol of the Depths
+43940	Sacred Boot Symbol of the Depths
+43941	Sacred Glove Symbol of the Depths
+43942	Sacred Helm Symbol of the Depths
+43943	Sacred Legging Symbol of the Depths
+43944	Sacred Wrist Symbol of the Depths
+43945	Sacred Sleeve Symbol of Stillness
+43946	Sacred Chest Symbol of Stillness
+43947	Sacred Boot Symbol of Stillness
+43948	Sacred Glove Symbol of Stillness
+43949	Sacred Helm Symbol of Stillness
+43950	Sacred Legging Symbol of Stillness
+43951	Sacred Wrist Symbol of Stillness
+43952	Sacred Sleeve Symbol of the Warmonger
+43953	Sacred Chest Symbol of the Warmonger
+43954	Sacred Boot Symbol of the Warmonger
+43955	Sacred Glove Symbol of the Warmonger
+43956	Sacred Helm Symbol of the Warmonger
+43957	Sacred Legging Symbol of the Warmonger
+43958	Sacred Wrist Symbol of the Warmonger
+43959	Sacred Sleeve Symbol of Compassion
+43960	Sacred Chest Symbol of Compassion
+43961	Sacred Boot Symbol of Compassion
+43962	Sacred Glove Symbol of Compassion
+43963	Sacred Helm Symbol of Compassion
+43964	Sacred Legging Symbol of Compassion
+43965	Sacred Wrist Symbol of Compassion
+43966	Sacred Sleeve Symbol of Wildfire
+43967	Sacred Chest Symbol of Wildfire
+43968	Sacred Boot Symbol of Wildfire
+43969	Sacred Glove Symbol of Wildfire
+43970	Sacred Helm Symbol of Wildfire
+43971	Sacred Legging Symbol of Wildfire
+43972	Sacred Wrist Symbol of Wildfire
+43973	Sacred Sleeve Symbol of Judgment
+43974	Sacred Chest Symbol of Judgment
+43975	Sacred Boot Symbol of Judgment
+43976	Sacred Glove Symbol of Judgment
+43977	Sacred Helm Symbol of Judgment
+43978	Sacred Legging Symbol of Judgment
+43979	Sacred Wrist Symbol of Judgment
+43980	Sacred Sleeve Symbol of Growth
+43981	Sacred Chest Symbol of Growth
+43982	Sacred Boot Symbol of Growth
+43983	Sacred Glove Symbol of Growth
+43984	Sacred Helm Symbol of Growth
+43985	Sacred Legging Symbol of Growth
+43986	Sacred Wrist Symbol of Growth
+43987	Sacred Sleeve Symbol of the Brood
+43988	Sacred Chest Symbol of the Brood
+43989	Sacred Boot Symbol of the Brood
+43990	Sacred Glove Symbol of the Brood
+43991	Sacred Helm Symbol of the Brood
+43992	Sacred Legging Symbol of the Brood
+43993	Sacred Wrist Symbol of the Brood
+49358	Scorched Barbs
+49359	Scorched Studs
+49360	Scorched Fill
+56885	Scorched Chain Coif Template
+56886	Scorched Chain Faceguard Template
+56887	Scorched Chain Collar Template
+56888	Scorched Chain Chestguard Template
+56889	Scorched Chain Spaulders Template
+56890	Scorched Chain Cloak Template
+56891	Scorched Chain Belt Template
+56892	Scorched Chain Arms Template
+56893	Scorched Chain Bracer Template
+56894	Scorched Chain Gloves Template
+56895	Scorched Chain Legplates Template
+56896	Scorched Chain Boots Template
+56897	Scorched Plate Helm Template
+56898	Scorched Plate Visor Template
+56899	Scorched Plate Gorget Template
+56900	Scorched Breastplate Template
+56901	Scorched Plate Pauldron Template
+56902	Scorched Plate Cloak Template
+56903	Scorched Plate Belt Template
+56904	Scorched Plate Vambrace Template
+56905	Scorched Plate Bracer Template
+56906	Scorched Plate Gauntlet Template
+56907	Scorched Plate Greaves Template
+56908	Scorched Plate Boot Template
+75125	Osmium Chain Coif Template
+75126	Osmium Chain Faceguard Template
+75127	Osmium Chain Collar Template
+75128	Osmium Chain Chestguard Template
+75129	Osmium Chain Spaulders Template
+75130	Osmium Chain Cloak Template
+75131	Osmium Chain Belt Template
+75132	Osmium Chain Arms Template
+75133	Osmium Chain Bracer Template
+75134	Osmium Chain Gloves Template
+75135	Osmium Chain Legplates Template
+75136	Osmium Chain Boots Template
+75137	Osmium Plate Helm Template
+75138	Osmium Plate Visor Template
+75139	Osmium Plate Gorget Template
+75140	Osmium Breastplate Template
+75141	Osmium Plate Pauldron Template
+75142	Osmium Plate Cloak Template
+75143	Osmium Plate Belt Template
+75144	Osmium Plate Vambrace Template
+75145	Osmium Plate Bracer Template
+75146	Osmium Plate Gauntlet Template
+75147	Osmium Plate Greaves Template
+75148	Osmium Plate Boot Template
+79233	Palladium Chain Coif Template
+79234	Palladium Chain Faceguard Template
+79235	Palladium Chain Collar Template
+79236	Palladium Chain Chestguard Template
+79237	Palladium Chain Spaulders Template
+79238	Palladium Chain Cloak Template
+79239	Palladium Chain Belt Template
+79240	Palladium Chain Arms Template
+79241	Palladium Chain Bracer Template
+79242	Palladium Chain Gloves Template
+79243	Palladium Chain Legplates Template
+79244	Palladium Chain Boots Template
+79245	Palladium Plate Helm Template
+79246	Palladium Plate Visor Template
+79247	Palladium Plate Gorget Template
+79248	Palladium Breastplate Template
+79249	Palladium Plate Pauldron Template
+79250	Palladium Plate Cloak Template
+79251	Palladium Plate Belt Template
+79252	Palladium Plate Vambrace Template
+79253	Palladium Plate Bracer Template
+79254	Palladium Plate Gauntlet Template
+79255	Palladium Plate Greaves Template
+79256	Palladium Plate Boot Template

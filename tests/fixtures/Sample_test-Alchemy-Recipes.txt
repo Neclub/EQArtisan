@@ -1,0 +1,10 @@
+5131	Elixir of the Seas
+5132	Lifeforce Potion
+5133	Tropical Cure-All
+5134	Ancient Hedgewizard Brew
+5135	Distilled Mana Tonic
+5136	Seafarer's Fortified Drink
+5137	Compressed Mana Mixture
+5138	Deepwater Toxin
+5139	Arx Mentis Medicine
+6157	Essence Tincture

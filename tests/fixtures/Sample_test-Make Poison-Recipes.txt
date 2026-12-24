@@ -1,0 +1,6 @@
+5290	Toxic Blue
+6202	Mana Poison
+6203	Waterlung
+6204	Island Toxin
+6205	Ancient Miasma
+6206	Arx Mentis Formula

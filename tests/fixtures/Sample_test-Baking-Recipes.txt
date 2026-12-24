@@ -1,0 +1,28 @@
+6151	Tasty Breakfast Plate
+6152	Seafood Mystery Pot
+6153	Ethernere Cake
+6213	Meat & Cheese Energizing Stew
+6214	Ensorcelled Sandwich
+6215	Feast of the Past
+6216	Mana Omelette
+6217	Island Delight
+6218	Candy Jewels
+6219	Exotic Fruit Bowl
+6220	Elegant Combine Meal
+6221	Magical Bounty
+6222	Enchanted Sugar Cake
+6223	Burning Salad
+9071	Sea Green Cookies
+18043	Wolf Fillet in Cream
+23762	Purified Velium
+23770	Blooded Backing
+23776	Purified Velium Impacted Raw Diamond
+23787	Dried Velium and Platinum
+31221	Grilled Luclin Fish Steaks (Rock Salt)
+40659	Sea Urchin Stew
+41667	Mayonnaise (Free-Range Egg)
+63616	Glazed Carp
+64019	Saltwater Crab Meat
+64021	Grilled Crab Meat
+64111	Tuna Meat
+64113	Grilled Tuna Meat

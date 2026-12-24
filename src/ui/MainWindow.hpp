@@ -121,6 +121,9 @@ private:
     void DrawRecentTable();
     void DrawToolsTable();
     void DrawRecipeListTable(const char* tableId, const std::vector<const Recipe*>& recipes);
+    // The Status chip in a recipe table. "Needs farming" is clickable and opens the farm list.
+    void DrawRecipeStatus(const Recipe& recipe, Craftability status);
+    void DrawRecipeFarmPopup();
     void FavoriteToggle(int recipeId);
     void OpenGuide(int recipeId);
     void OpenQueueGuide();
@@ -147,7 +150,7 @@ private:
     void DrawQueueTab();
     // Save as... / Load... popups for named queue files in queues/.
     void DrawQueueFileButtons();
-    std::filesystem::path QueuesDir() const { return appDir_ / "queues"; }
+    std::filesystem::path QueuesDir() const { return dataDir_ / "queues"; }
     void LoadQueueFile(const std::filesystem::path& file, bool replace);
     // The book's vendor name; clicking it copies a /waypoint when the location is known.
     void DrawBookVendor(const BookNeed& book, bool fitText);
@@ -180,7 +183,8 @@ private:
     // items bought), and open the shopping list when something must be bought.
     void MakeMax(const Recipe& recipe);
 
-    std::filesystem::path appDir_;
+    std::filesystem::path appDir_;  // The exe's folder: bundled data (database, seed).
+    std::filesystem::path dataDir_; // Settings, layout, queues and exports (see UserDataDir).
     std::filesystem::path configPath_;
     std::string iniPath_;
     std::string lastSavedConfig_;
@@ -258,6 +262,10 @@ private:
     std::string guidesKey_;
     std::vector<CraftGuide> previewGuide_;
     std::string previewGuideKey_;
+    int farmPopupRecipe_ = 0;        // Recipe whose farm list was opened from a recipe table.
+    bool farmPopupRequested_ = false; // Open the farm popup on this frame.
+    std::vector<CraftGuide> farmPopupGuide_;
+    std::string farmPopupKey_;
     MakeCountReadout makeReadout_;
     std::string makeReadoutKey_;
     std::string lookupText_;

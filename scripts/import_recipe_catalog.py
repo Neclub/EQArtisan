@@ -18,7 +18,8 @@ Usage:
     py -3 scripts/import_recipe_catalog.py --catalog "path/to/catalog.db"
         [--recipe-lists "path/to/RecipeFiles"] [--eqtraders data/eqtraders_recipes.json]
         [--expansions data/eqtraders_expansions.json] [--item-sources data/item_sources.json]
-        [--container-drops data/container_drops.json] [--out data/eq_tradeskills.db]
+        [--container-drops data/container_drops.json]
+        [--eqtc-items data/eqtc_item_ids.json] [--out data/eq_tradeskills.db]
 """
 
 from __future__ import annotations
@@ -37,6 +38,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import eqtc_fixes  # noqa: E402
 from fetch_container_drops import apply_container_drops  # noqa: E402
+from fetch_eqtc_item_ids import apply_eqtc_item_ids  # noqa: E402
 from fetch_eqtraders_expansions import apply_expansions  # noqa: E402
 from fetch_zam_sources import DEFAULT_LUCY_LIST, apply_item_sources, load_lucy_itemlist  # noqa: E402
 from seed_db import DEFAULT_DB, apply_schema, skill_id_for  # noqa: E402
@@ -866,6 +868,8 @@ def main() -> int:
                         help="JSON file written by fetch_zam_sources.py; fills blank item sources and ZAM ids")
     parser.add_argument("--container-drops", type=Path,
                         help="JSON file written by fetch_container_drops.py; maps group/raid drops to containers")
+    parser.add_argument("--eqtc-items", type=Path,
+                        help="JSON file written by fetch_eqtc_item_ids.py; sets each item's EQ Traders page number")
     parser.add_argument("--lucy-items", type=Path, default=DEFAULT_LUCY_LIST,
                         help="Lucy itemlist.txt used to mark verified Lucy item links (skipped if absent)")
     parser.add_argument("--out", type=Path, default=DEFAULT_DB, help="Database to (re)create")
@@ -888,6 +892,9 @@ def main() -> int:
         return 1
     if args.container_drops and not args.container_drops.is_file():
         print(f"Container drops file not found: {args.container_drops}")
+        return 1
+    if args.eqtc_items and not args.eqtc_items.is_file():
+        print(f"EQ Traders item ids file not found: {args.eqtc_items}")
         return 1
 
     args.out.parent.mkdir(parents=True, exist_ok=True)
@@ -938,6 +945,11 @@ def main() -> int:
             drop_entries = json.loads(args.container_drops.read_text(encoding="utf-8"))["drops"]
             drop_stats = apply_container_drops(out, drop_entries)
             print(f"  {drop_stats['mappings']} mappings, {drop_stats['drop_items_added']} drop items added")
+        if args.eqtc_items:
+            print("Setting EQ Traders item page numbers...")
+            eqtc_entries = json.loads(args.eqtc_items.read_text(encoding="utf-8"))["items"]
+            eqtc_stats = apply_eqtc_item_ids(out, eqtc_entries)
+            print(f"  {eqtc_stats['ids_set']} set, {eqtc_stats['not_listed']} not listed on EQ Traders")
         print("Applying EQ Traders data fixes...")
         fixed = eqtc_fixes.apply(out)
         print("  " + (", ".join(f"{v} {k}" for k, v in sorted(fixed.items())) or "nothing to fix"))

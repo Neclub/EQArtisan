@@ -3,6 +3,8 @@
 
 #include <chrono>
 #include <cstdio>
+#include <filesystem>
+#include <fstream>
 #include <string>
 #include <thread>
 
@@ -54,7 +56,8 @@ int main(int argc, char** argv) {
         "body": "Adds update checking.",
         "assets": [
             {"name": "notes.txt", "browser_download_url": "https://example.com/notes.txt"},
-            {"name": "EQArtisansPrizeTracker-0.2.0.MSI", "browser_download_url": "https://example.com/a.msi"}
+            {"name": "EQArtisansPrizeTracker-0.2.0.MSI", "browser_download_url": "https://example.com/a.msi",
+             "digest": "SHA256:BA7816BF8F01CFEA414140DE5DAE2223B00361A396177A9CB410FF61F20015AD"}
         ]
     })";
     const auto release = eq::ParseLatestRelease(json);
@@ -64,11 +67,32 @@ int main(int argc, char** argv) {
         Check(release->notes == "Adds update checking.", "release notes are read");
         Check(release->installerName == "EQArtisansPrizeTracker-0.2.0.MSI", "the .msi asset is found (any case)");
         Check(release->installerUrl == "https://example.com/a.msi", "the installer URL is read");
+        Check(release->installerSha256 == "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
+              "the installer's sha256 digest is read (any case)");
     }
     const auto noInstaller = eq::ParseLatestRelease(R"({"tag_name": "v0.3.0", "assets": []})");
     Check(noInstaller && noInstaller->installerUrl.empty(), "a release without an .msi has no installer URL");
     Check(!eq::ParseLatestRelease("not json"), "bad JSON is rejected");
     Check(!eq::ParseLatestRelease(R"({"message": "Not Found"})"), "a reply without a tag is rejected");
+    const auto oddDigest = eq::ParseLatestRelease(R"({"tag_name": "v0.3.0", "assets": [
+        {"name": "a.msi", "browser_download_url": "https://example.com/a.msi", "digest": "md5:abc"}]})");
+    Check(oddDigest && oddDigest->installerSha256.empty(), "a digest that is not sha256 is ignored");
+
+    // Installer hash check.
+    const auto hashFile = std::filesystem::temp_directory_path() / "eq_verify_update_hash.bin";
+    {
+        std::ofstream out(hashFile, std::ios::binary | std::ios::trunc);
+        out << "abc";
+    }
+    Check(eq::Sha256FileHex(hashFile) == "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
+          "SHA-256 of \"abc\" matches the standard test value");
+    eq::ReleaseInfo signedRelease;
+    signedRelease.installerSha256 = "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad";
+    Check(eq::InstallerDigestMatches(signedRelease, hashFile), "an installer matching the digest is accepted");
+    signedRelease.installerSha256[0] = 'c';
+    Check(!eq::InstallerDigestMatches(signedRelease, hashFile), "an installer that differs from the digest is rejected");
+    Check(eq::InstallerDigestMatches(eq::ReleaseInfo{}, hashFile), "a release with no digest is still accepted");
+    std::filesystem::remove(hashFile);
 
     if (argc > 1 && std::string(argv[1]) == "--live") {
         eq::UpdateChecker checker;

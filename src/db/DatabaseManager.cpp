@@ -33,7 +33,8 @@ CREATE TABLE IF NOT EXISTS items (
     farm_action TEXT,
     farm_zone TEXT,
     farm_mob TEXT,
-    zam_item_id INTEGER DEFAULT 0
+    zam_item_id INTEGER DEFAULT 0,
+    eqtc_item_id INTEGER DEFAULT 0
 );
 
 CREATE TABLE IF NOT EXISTS vendors (
@@ -327,15 +328,21 @@ bool DatabaseManager::InitializeSchema() {
     }
     // Upgrade databases built before zam_item_id existed on items.
     bool hasZamItemId = false;
+    bool hasEqtcItemId = false;
     {
         Statement st(db_, "PRAGMA table_info(items)");
         while (st.Ok() && st.Step()) {
             if (st.Text(1) == "zam_item_id") {
                 hasZamItemId = true;
+            } else if (st.Text(1) == "eqtc_item_id") {
+                hasEqtcItemId = true;
             }
         }
     }
     if (!hasZamItemId && !Exec("ALTER TABLE items ADD COLUMN zam_item_id INTEGER DEFAULT 0")) {
+        return false;
+    }
+    if (!hasEqtcItemId && !Exec("ALTER TABLE items ADD COLUMN eqtc_item_id INTEGER DEFAULT 0")) {
         return false;
     }
     bool hasIsFree = false;
@@ -616,7 +623,7 @@ bool DatabaseManager::LoadCatalog(Catalog& out) {
 
     {
         Statement st(db_, "SELECT item_id, name, is_vendor_sold, base_cost_cp, is_craftable, farm_action, "
-                          "farm_zone, farm_mob, COALESCE(zam_item_id, 0) FROM items");
+                          "farm_zone, farm_mob, COALESCE(zam_item_id, 0), COALESCE(eqtc_item_id, 0) FROM items");
         if (!st.Ok()) {
             return Fail("Load items failed");
         }
@@ -631,6 +638,7 @@ bool DatabaseManager::LoadCatalog(Catalog& out) {
             item.farmZone = st.Text(6);
             item.farmMob = st.Text(7);
             item.zamItemId = st.Int(8);
+            item.eqtcItemId = st.Int(9);
             out.items.emplace(item.id, std::move(item));
         }
     }

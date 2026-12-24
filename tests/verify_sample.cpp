@@ -127,6 +127,71 @@ int main(int argc, char** argv) {
     Check(readings.size() == eq::kMaxSkillReadings && readings.back().known == static_cast<int>(eq::kMaxSkillReadings) + 9,
           "Skill readings keep only the newest entries");
 
+    // Settings file: safe saving and recovery from a damaged file.
+    {
+        namespace fs = std::filesystem;
+        const fs::path cfgDir = fs::temp_directory_path() / "eq_verify_config";
+        std::error_code ec;
+        fs::remove_all(cfgDir, ec);
+        fs::create_directories(cfgDir, ec);
+        const fs::path cfgPath = cfgDir / "eq_artisan_tracker.json";
+        const auto writeText = [](const fs::path& path, const std::string& text) {
+            std::ofstream out(path, std::ios::trunc);
+            out << text;
+        };
+
+        eq::AppConfig first;
+        first.minTrivial = 42;
+        first.queuedRecipes = {1, 2};
+        eq::AppConfig missing;
+        Check(missing.Load(cfgPath) == eq::AppConfig::LoadResult::Missing && first.Save(cfgPath),
+              "Config: a missing file reports Missing; first save succeeds");
+        eq::AppConfig roundTrip;
+        Check(roundTrip.Load(cfgPath) == eq::AppConfig::LoadResult::Ok && roundTrip.minTrivial == 42 &&
+                  roundTrip.queuedRecipes.size() == 2 && !fs::exists(cfgPath.string() + ".tmp"),
+              "Config: save and load round trip, no temp file left behind");
+
+        eq::AppConfig second = first;
+        second.minTrivial = 77;
+        second.Save(cfgPath);
+        eq::AppConfig backup;
+        Check(backup.Load(eq::AppConfig::BackupPath(cfgPath)) == eq::AppConfig::LoadResult::Ok &&
+                  backup.minTrivial == 42,
+              "Config: saving keeps the previous file as .bak");
+
+        const std::string full = second.Serialize();
+        writeText(cfgPath, full.substr(0, full.size() / 2));
+        eq::AppConfig truncated;
+        truncated.minTrivial = 5;
+        Check(truncated.Load(cfgPath) == eq::AppConfig::LoadResult::Unreadable && truncated.minTrivial == 5,
+              "Config: a truncated file is Unreadable and leaves settings unchanged");
+        eq::AppConfig recovered;
+        const std::string note = eq::LoadConfigWithRecovery(recovered, cfgPath);
+        Check(!note.empty() && recovered.minTrivial == 42 && fs::exists(eq::AppConfig::CorruptPath(cfgPath)) &&
+                  !fs::exists(cfgPath),
+              "Config: a damaged file is kept as .corrupt.json and the .bak copy is restored");
+
+        writeText(cfgPath, R"({"minTrivial": "abc", "queuedRecipes": ["x"]})");
+        bool threw = false;
+        eq::AppConfig wrongType;
+        eq::AppConfig::LoadResult wrongResult = eq::AppConfig::LoadResult::Ok;
+        try {
+            wrongResult = wrongType.Load(cfgPath);
+        } catch (...) {
+            threw = true;
+        }
+        Check(!threw && wrongResult == eq::AppConfig::LoadResult::Unreadable && wrongType.minTrivial == 0,
+              "Config: a wrong-typed value does not throw and leaves settings unchanged");
+
+        fs::remove(eq::AppConfig::BackupPath(cfgPath), ec);
+        eq::AppConfig noBackup;
+        noBackup.minTrivial = 9;
+        const std::string defaultsNote = eq::LoadConfigWithRecovery(noBackup, cfgPath);
+        Check(defaultsNote.find("default") != std::string::npos && noBackup.minTrivial == 0,
+              "Config: with no usable backup, defaults are used");
+        fs::remove_all(cfgDir, ec);
+    }
+
     // Database.
     eq::DatabaseManager db;
     const bool opened = db.Open(dbPath);
@@ -1084,7 +1149,7 @@ int main(int argc, char** argv) {
         const auto tmpCfgPath = std::filesystem::temp_directory_path() / "eq_ap_test_pinned.json";
         altCfg.Save(tmpCfgPath);
         eq::AppConfig reloadedCfg;
-        const bool loadedOk = reloadedCfg.Load(tmpCfgPath);
+        const bool loadedOk = reloadedCfg.Load(tmpCfgPath) == eq::AppConfig::LoadResult::Ok;
         std::error_code rmEc;
         std::filesystem::remove(tmpCfgPath, rmEc);
         const eq::Plan pinnedPlan = altEngine.BuildPlan({300}, reloadedCfg);

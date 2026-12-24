@@ -1,0 +1,7 @@
+5289	Ethernere Portal Device
+6234	Saltwater Cannon
+6235	Saltwater Cannon Keg
+6236	Jury-Rigged Arc Worker
+6237	Magi Blaster Gauntlet
+6238	Spellshielding Generator
+6239	Self-Regulating Rebreather
