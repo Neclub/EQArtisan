@@ -9,6 +9,7 @@
 #include <imgui.h>
 #include <imgui_impl_glfw.h>
 #include <imgui_impl_opengl3.h>
+#include <imgui_internal.h>
 
 #include "ui/MainWindow.hpp"
 #include "ui/Theme.hpp"
@@ -72,18 +73,63 @@ int main() {
     io.IniFilename = app.IniPath().c_str();
     app.Initialize();
 
+    ImU32 lastEventId = 0;
+    int lastGeneration = app.DataGeneration();
+    int fastFrames = 6;
+    double keepAwakeUntil = glfwGetTime() + 0.5;
+    // Covers Dear ImGui's stationary hover-tooltip delay (~0.30s) at any monitor refresh rate.
+    constexpr double kPostInputAwakeSeconds = 0.35;
+
     while (!glfwWindowShouldClose(window)) {
-        glfwPollEvents();
-        // Keep running while minimized if another OS window (e.g. the crafting guide) is open.
+        // Sleep without spinning while minimized unless another OS window (e.g. Crafting Guide) is open.
         if (glfwGetWindowAttrib(window, GLFW_ICONIFIED) != 0 && ImGui::GetPlatformIO().Viewports.Size <= 1) {
-            ImGui_ImplGlfw_Sleep(10);
+            glfwWaitEvents();
+            fastFrames = 4;
             continue;
         }
+
+        const double waitStart = glfwGetTime();
+        const double idleWait = app.IdleWaitSeconds();
+        if (fastFrames > 0 || waitStart < keepAwakeUntil || idleWait <= 0.0) {
+            glfwPollEvents();
+            if (fastFrames > 0) {
+                --fastFrames;
+            }
+        } else {
+            glfwWaitEventsTimeout(idleWait);
+            if (glfwGetTime() - waitStart < idleWait * 0.9) {
+                fastFrames = 4;
+                keepAwakeUntil = glfwGetTime() + kPostInputAwakeSeconds;
+            }
+        }
+
+        // Catch GLFW input across all ImGui viewports (main window, Crafting Guide, Shopping List)
+        // before ImGui_ImplGlfw_NewFrame() polls cursor coordinates outside our windows.
+        ImGuiContext& g = *ImGui::GetCurrentContext();
+        if (g.InputEventsQueue.Size > 0 || g.InputEventsNextEventId != lastEventId) {
+            fastFrames = 4;
+            keepAwakeUntil = glfwGetTime() + kPostInputAwakeSeconds;
+        }
+
+        if (glfwGetWindowAttrib(window, GLFW_ICONIFIED) != 0 && ImGui::GetPlatformIO().Viewports.Size <= 1) {
+            lastEventId = g.InputEventsNextEventId;
+            continue;
+        }
+
         ImGui_ImplOpenGL3_NewFrame();
         ImGui_ImplGlfw_NewFrame();
+        lastEventId = g.InputEventsNextEventId;
         ImGui::NewFrame();
 
         app.Draw();
+        if (app.DataGeneration() != lastGeneration) {
+            lastGeneration = app.DataGeneration();
+            fastFrames = 2; // Let table/scrollbar layout settle after a reload or log update.
+        }
+        if (ImGui::IsAnyItemActive() || ImGui::IsAnyMouseDown()) {
+            fastFrames = 4;
+            keepAwakeUntil = glfwGetTime() + kPostInputAwakeSeconds;
+        }
         if (app.WantsQuit()) {
             glfwSetWindowShouldClose(window, GLFW_TRUE);
         }

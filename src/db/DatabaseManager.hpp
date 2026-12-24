@@ -23,6 +23,7 @@ struct Catalog {
     std::unordered_map<int, std::vector<ItemConversion>> conversionsByTarget;
     std::unordered_map<int, std::vector<int>> recipesByOutput;    // item id -> recipes that make it
     std::unordered_map<int, int> enchantmentByOutput;             // item id -> enchantments key (negative id)
+    std::unordered_map<int, int> enchantmentHandOffByOutput;      // item id -> hand-off-to-an-Enchanter key
     std::unordered_map<int, std::vector<int>> recipesUsingItem;   // item id -> recipes that use it
     std::unordered_map<std::string, int> recipeIdBySkillAndName;  // "<skill id>|<normalized name>"
     // Group/raid drops (e.g. Gilded Belt Buckle) and the tradeskill containers they empower.

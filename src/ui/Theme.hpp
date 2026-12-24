@@ -49,6 +49,8 @@ void Heading(const char* text, float sizeFactor = 1.15f);
 
 // Rounded, tinted label used for statuses and legends.
 void Pill(const char* text, const ImVec4& color);
+// Same look as Pill, but brightens on hover and returns true when clicked.
+bool PillButton(const char* text, const ImVec4& color);
 // Filled accent button for the main action in an area.
 bool PrimaryButton(const char* label, const ImVec2& size = ImVec2(0.0f, 0.0f));
 // Red button for destructive actions such as clearing a list.

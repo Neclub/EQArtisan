@@ -2,6 +2,7 @@
 
 #include <atomic>
 #include <filesystem>
+#include <functional>
 #include <mutex>
 #include <optional>
 #include <string>
@@ -47,6 +48,10 @@ public:
     UpdateChecker& operator=(const UpdateChecker&) = delete;
     ~UpdateChecker();
 
+    // Optional hook called from the worker thread when a check or download finishes,
+    // so a sleeping UI loop can wake up immediately.
+    void SetWakeCallback(std::function<void()> callback);
+
     // Ignored while a check or download is already running.
     void StartCheck(const std::string& currentVersion);
     // Downloads the installer of the release found by the last check into `dir`.
@@ -64,9 +69,11 @@ public:
 private:
     void Join();
     void Fail(State state, const std::string& error);
+    void Wake() const;
 
     std::thread worker_;
     mutable std::mutex mutex_;
+    std::function<void()> wake_;
     std::atomic<State> state_{State::Idle};
     std::atomic<float> progress_{0.0f};
     std::atomic<bool> cancel_{false};

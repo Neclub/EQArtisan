@@ -794,6 +794,32 @@ bool DatabaseManager::LoadCatalog(Catalog& out) {
             }
         }
     }
+    // Refined/Honed enchants also use an Enchanter-only "Ability: Enchant ..." item. A player who cannot cast
+    // makes the bar and hands it to an Enchanter, so give those enchants a twin without the Ability item.
+    {
+        constexpr int kHandOffIdOffset = 1000000; // Twin id = caster id - offset, so it never clashes.
+        constexpr const char* kAbilityPrefix = "Ability: Enchant ";
+        std::vector<Recipe> twins;
+        for (const auto& [id, caster] : out.enchantments) {
+            const auto isAbility = [&](const RecipeComponent& c) { return c.itemName.rfind(kAbilityPrefix, 0) == 0; };
+            if (!std::any_of(caster.components.begin(), caster.components.end(), isAbility)) {
+                continue;
+            }
+            Recipe twin = caster;
+            twin.id = caster.id - kHandOffIdOffset;
+            twin.enchanterHandOff = true;
+            twin.container = "Enchanter (" + caster.container + ")";
+            twin.components.erase(std::remove_if(twin.components.begin(), twin.components.end(), isAbility),
+                                  twin.components.end());
+            if (!twin.components.empty()) {
+                twins.push_back(std::move(twin));
+            }
+        }
+        for (Recipe& twin : twins) {
+            out.enchantmentHandOffByOutput[twin.outputItemId] = twin.id;
+            out.enchantments.emplace(twin.id, std::move(twin));
+        }
+    }
     {
         Statement st(db_, "SELECT drop_item_id, container_item_id FROM container_drops");
         if (st.Ok()) {

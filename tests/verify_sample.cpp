@@ -1137,6 +1137,36 @@ int main(int argc, char** argv) {
             countsUnchanged = countsUnchanged && p.catalogQualifying > 0;
         }
         Check(countsUnchanged, "Caster enchantments never alter tradeskill 350 counts or Artisan's Prize points");
+
+        // 74367 Duo Fossilized Kismet Ring needs Enchanted Refined Fossilized Kismet (172773), which is the
+        // Refined bar (172772, 74363) plus an Enchanter's cast. Non-casters hand the bar to an Enchanter.
+        const auto duoOff = cleanEngine.BuildCraftGuides({74367}, enchOff);
+        const auto duoOn = cleanEngine.BuildCraftGuides({74367}, enchOn);
+        const auto findStep = [](const std::vector<eq::CraftGuide>& guides, int recipeId) -> const eq::CraftStep* {
+            for (const auto& guide : guides) {
+                for (const auto& step : guide.steps) {
+                    if (step.recipe->id == recipeId) {
+                        return &step;
+                    }
+                }
+            }
+            return nullptr;
+        };
+        const eq::CraftStep* handOff = findStep(duoOff, -172773 - 1000000);
+        const eq::CraftStep* refinedOff = findStep(duoOff, 74363);
+        const eq::Plan duoOffPlan = cleanEngine.BuildPlan({74367}, enchOff);
+        const bool handOffOk = handOff && handOff->recipe->enchanterHandOff && handOff->recipe->components.size() == 1 &&
+                               handOff->recipe->components[0].itemId == 172772 && refinedOff &&
+                               !findStep(duoOff, -172773) &&
+                               std::none_of(duoOffPlan.missing.begin(), duoOffPlan.missing.end(),
+                                            [](const eq::MissingLine& m) { return m.itemId == 172773; });
+        const eq::CraftStep* castOn = findStep(duoOn, -172773);
+        const bool castOk = castOn && !castOn->recipe->enchanterHandOff && castOn->recipe->components.size() == 2 &&
+                            findStep(duoOn, 74363) && !findStep(duoOn, -172773 - 1000000);
+        Check(handOffOk, "Without 'I can cast enchant spells', Enchanted Refined bars plan the Refined bar plus an "
+                         "Enchanter hand-off (no Ability item)");
+        Check(castOk, "With 'I can cast enchant spells', Enchanted Refined bars plan the Refined bar and the cast "
+                      "that also uses the Ability item");
     }
 
     // Every craftable component gets a crafting step, however deep the sub-combine chain goes.

@@ -258,23 +258,28 @@ CASTER_ENCHANTMENTS = [
     (152491, "Enchanted Conflagrant Platinum", "Ability: Enchant Conflagrant Platinum (x1)", 1,
      [(152449, "Conflagrant Platinum", 1)]),
     (154779, "Enchanted Honed Reflective Emberquartz", "Ability: Enchant Honed Reflective Emberquartz (x1)", 1,
-     [(154778, "Honed Reflective Emberquartz", 1)]),
+     [(154778, "Honed Reflective Emberquartz", 1),
+      (154794, "Ability: Enchant Honed Reflective Emberquartz (1)", 1)]),
     (159723, "Enchanted Honed Spiritual Luclinite", "Ability: Enchant Honed Spiritual Luclinite (x1)", 1,
-     [(159722, "Honed Spiritual Luclinite", 1)]),
+     [(159722, "Honed Spiritual Luclinite", 1), (159738, "Ability: Enchant Honed Spiritual Luclinite (x1)", 1)]),
     (160746, "Enchanted Celestial Platinum", "Ability: Enchant Celestial Platinum (x1)", 1,
      [(16503, "Platinum Bar", 1), (160763, "Primordial Dynastic Radiance", 1)]),
+    # The Refined and Honed enchants use up the Research-made "Ability: Enchant ..." item along with the
+    # Refined/Honed bar. Anyone can make the bar; only an Enchanter casts the enchant. The app (DatabaseManager)
+    # treats an "Ability: Enchant ..." component as the Enchanter's own input and, for players who cannot cast,
+    # plans just the bar and a hand-off to an Enchanter.
     (163701, "Enchanted Refined Velium", "Ability: Enchant Refined Velium (x1)", 1,
-     [(163700, "Refined Velium", 1)]),
+     [(163700, "Refined Velium", 1), (163702, "Ability: Enchant Refined Velium (x1)", 1)]),
     (166023, "Enchanted Refined Restless Velium", "Ability: Enchant Refined Restless Velium (x1)", 1,
-     [(166022, "Refined Restless Velium", 1)]),
+     [(166022, "Refined Restless Velium", 1), (166038, "Ability: Enchant Refined Restless Velium (x1)", 1)]),
     (166210, "Enchanted Honed Bloodied Luclinite", "Ability: Enchant Honed Bloodied Luclinite (x1)", 1,
-     [(166209, "Honed Bloodied Luclinite", 1)]),
+     [(166209, "Honed Bloodied Luclinite", 1), (166225, "Ability: Enchant Honed Bloodied Luclinite (x1)", 1)]),
     (170314, "Enchanted Refined Voidstone", "Ability: Enchant Refined Voidstone (x1)", 1,
-     [(170313, "Refined Voidstone", 1)]),
+     [(170313, "Refined Voidstone", 1), (170329, "Ability: Enchant Refined Voidstone (1)", 1)]),
     (170844, "Enchanted Honed Riven Arcana", "Ability: Enchant Honed Riven Arcana (x1)", 1,
-     [(170843, "Honed Riven Arcana", 1)]),
+     [(170843, "Honed Riven Arcana", 1), (170859, "Ability: Enchant Honed Riven Arcana (1)", 1)]),
     (172773, "Enchanted Refined Fossilized Kismet", "Ability: Enchant Refined Fossilized Kismet (x1)", 1,
-     [(172772, "Refined Fossilized Kismet", 1)]),
+     [(172772, "Refined Fossilized Kismet", 1), (172788, "Ability: Enchant Refined Fossilized Kismet (1)", 1)]),
 ]
 
 

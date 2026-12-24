@@ -299,6 +299,8 @@ public:
     // Forlorn Belt of the Acrobat, ...), by name.
     std::vector<const Recipe*> ContainerRecipesForDrop(int dropItemId) const;
     std::vector<const Recipe*> AlternateSubRecipes(int itemId, const AppConfig& cfg) const;
+    // Enchantment step for itemId: the cast (canCastEnchant) or the hand-off to an Enchanter, else nullptr.
+    const Recipe* EnchantmentFor(int itemId, const AppConfig& cfg) const;
     const Recipe* ChooseSubRecipe(int itemId, const AppConfig& cfg, int preferredRecipeId = 0) const;
 
     // Exports.

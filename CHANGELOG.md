@@ -8,6 +8,23 @@ version starts with `0.`, anything may change between releases.
 
 ## [Unreleased]
 
+## [0.3.8] - 2026-12-23
+
+### Added
+
+- Crafting Guide: the orange **Needs farming** pill is now clickable. It opens a **Needs Farming** list that adds up every item you still have to farm across all of the guide's steps, with how many you need and own, where to get it (hover for the mob and the route from PoK), and a ZAM link. Click an item to look it up.
+
+### Changed
+
+- The app now sleeps while idle instead of redrawing constantly, so it uses almost no CPU in the background. It wakes at once on mouse or keyboard input, when a log or inventory change is picked up, while animations play and when an update check or download finishes. Recipe lists and guide previews are also cached instead of being rebuilt every frame.
+- The **Missing books** button now glows for 5 seconds when a character loads (or until you open it), instead of glowing until opened.
+
+### Fixed
+
+- Jewelcrafting Duo recipes: **Enchanted Refined …** (Velium, Restless Velium, Voidstone, Fossilized Kismet) and **Enchanted Honed …** (Reflective Emberquartz, Spiritual Luclinite, Bloodied Luclinite, Riven Arcana) are no longer shown as an unexplained "Spell" item. The Crafting Guide now plans the **Refined/Honed bar** first (Jewelcrafting, anyone can make it), then an enchant step.
+  - Without "I can cast enchant spells": the step reads **Have an Enchanter enchant** with a **Needs an Enchanter** pill. You make the bar and hand it to an Enchanter.
+  - With the option on: the cast also uses the Research-made **Ability: Enchant …** item, as EQ Traders lists it.
+
 ## [0.3.7] - 2026-12-23
 
 ### Added

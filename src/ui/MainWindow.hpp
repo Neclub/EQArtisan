@@ -53,6 +53,9 @@ public:
     const std::string& IniPath() const { return iniPath_; }
     // Set once the update installer has started; the app should close so it can replace the exe.
     bool WantsQuit() const { return wantsQuit_; }
+    // How long the main loop may sleep waiting for OS events (0 when animating).
+    double IdleWaitSeconds() const;
+    int DataGeneration() const { return dataGeneration_; }
 
 private:
     enum class PlanSource { Queue = 0, VisibleList = 1 };
@@ -72,6 +75,7 @@ private:
     int MadeThisSession(const Recipe& recipe) const;
     void SetStatus(const std::string& text);
     void AutoSaveConfig();
+    bool MissingBooksPulsing() const;
     std::filesystem::path DatabasePath() const;
     std::string SaveExport(const std::string& kind, const std::string& content);
     // Shopping list in its own OS window: zone > merchant (collapsible) > items, with tick boxes.
@@ -126,6 +130,8 @@ private:
     void DrawGuideBody(const CraftGuide* guide);
     void DrawGuidePager(int page);
     void DrawGuideHeader(const CraftGuide& guide, bool inQueue);
+    // Popup listing the guide's components that no vendor or owned stock covers.
+    void DrawFarmingPopup(const char* popupId, const CraftGuide& guide);
     void DrawGuideStep(const CraftStep& step, int number, int count, const std::vector<CraftStep>& steps);
     void DrawGuideTree(const CraftGuide& guide);
     void DrawGuideTreeNode(const CraftStep& step, int amount, const std::map<int, const CraftStep*>& stepsById,
@@ -205,7 +211,8 @@ private:
 
     int dataGeneration_ = 0;
     std::vector<RecipeRow> unknownRows_;
-    std::vector<ToolRow> toolRows_; // Rebuilt with unknownRows_.
+    std::vector<KnownRow> knownRows_; // Rebuilt with unknownRows_.
+    std::vector<ToolRow> toolRows_;   // Rebuilt with unknownRows_.
     bool toolsMissingOnly_ = false;
     std::string rowsKey_;
     int sortColumn_ = 1; // Trivial
@@ -233,7 +240,8 @@ private:
     bool openBookPopup_ = false;
 
     bool missingBooksOpen_ = false;
-    bool missingBooksSeen_ = false; // The button glows until the list is opened once per session.
+    bool missingBooksSeen_ = false; // The button glows briefly on load until opened.
+    double missingBooksPulseUntil_ = 5.0;
     bool missingBooksPrizeOnly_ = true; // Hide books whose recipes don't count toward Artisan's Prize.
     bool missingBooksHideOwned_ = false;
     std::vector<MissingBook> missingBooks_;
@@ -248,6 +256,8 @@ private:
     int guidePage_ = 0;
     QueueGuides guides_;
     std::string guidesKey_;
+    std::vector<CraftGuide> previewGuide_;
+    std::string previewGuideKey_;
     MakeCountReadout makeReadout_;
     std::string makeReadoutKey_;
     std::string lookupText_;

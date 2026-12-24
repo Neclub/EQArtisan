@@ -5,6 +5,8 @@
 #include <filesystem>
 #include <string>
 
+#include <imgui_internal.h>
+
 namespace eq::ui {
 
 namespace {
@@ -214,6 +216,27 @@ void Pill(const char* text, const ImVec4& color) {
     draw->AddRect(pos, max, ImGui::GetColorU32(WithAlpha(color, 0.45f)), textSize.y * 0.5f);
     draw->AddText(ImVec2(pos.x + padX, pos.y), ImGui::GetColorU32(Lighten(color, 0.15f)), text);
     ImGui::Dummy(ImVec2(max.x - pos.x, max.y - pos.y));
+}
+
+bool PillButton(const char* text, const ImVec4& color) {
+    const float padX = ImGui::GetFontSize() * 0.5f;
+    const ImVec2 textSize = ImGui::CalcTextSize(text, nullptr, true);
+    const ImVec2 pos = ImGui::GetCursorScreenPos();
+    const ImVec2 size(textSize.x + padX * 2.0f, textSize.y);
+    const bool pressed = ImGui::InvisibleButton(text, size);
+    const bool hovered = ImGui::IsItemHovered();
+    const bool held = ImGui::IsItemActive();
+    if (hovered) {
+        ImGui::SetMouseCursor(ImGuiMouseCursor_Hand);
+    }
+    const ImVec2 max(pos.x + size.x, pos.y + size.y);
+    ImDrawList* draw = ImGui::GetWindowDrawList();
+    const float fill = held ? 0.45f : hovered ? 0.32f : 0.20f;
+    draw->AddRectFilled(pos, max, ImGui::GetColorU32(WithAlpha(color, fill)), textSize.y * 0.5f);
+    draw->AddRect(pos, max, ImGui::GetColorU32(WithAlpha(color, hovered ? 0.8f : 0.45f)), textSize.y * 0.5f);
+    draw->AddText(ImVec2(pos.x + padX, pos.y), ImGui::GetColorU32(Lighten(color, hovered ? 0.35f : 0.15f)), text,
+                  ImGui::FindRenderedTextEnd(text));
+    return pressed;
 }
 
 bool PrimaryButton(const char* label, const ImVec2& size) {

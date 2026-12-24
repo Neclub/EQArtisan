@@ -331,6 +331,7 @@ void MainWindow::Initialize() {
     if (!cfg_.character.empty()) {
         LoadCharacter();
     }
+    updater_.SetWakeCallback([] { glfwPostEmptyEvent(); });
     if (cfg_.checkForUpdates) {
         updater_.StartCheck(kAppVersion);
         updatePromptPending_ = true;
@@ -391,6 +392,8 @@ void MainWindow::LoadCharacter() {
     if (booksCharacter_ != cfg_.character) {
         booksCharacter_ = cfg_.character;
         booksAnswered_.clear();
+        missingBooksSeen_ = false;
+        missingBooksPulseUntil_ = ImGui::GetTime() + 5.0;
     }
     // Alts: other characters on this server with an inventory file that are ticked in Settings.
     altCandidates_ = EQFileParser::FindAltCandidates(cfg_.eqDirectory, cfg_.character);
@@ -673,6 +676,48 @@ void MainWindow::AutoSaveConfig() {
     }
 }
 
+bool MainWindow::MissingBooksPulsing() const {
+    if (Crafting() || missingBooksSeen_ || ImGui::GetTime() >= missingBooksPulseUntil_) {
+        return false;
+    }
+    for (const MissingBook& b : missingBooks_) {
+        if (!missingBooksPrizeOnly_ || b.prizeRecipes > 0) {
+            return true;
+        }
+    }
+    return false;
+}
+
+double MainWindow::IdleWaitSeconds() const {
+    // Active animations and one-shot next-frame UI requests run at full refresh rate.
+    if (dashboardShown_ != (cfg_.showDashboard ? 1.0f : 0.0f) ||
+        resultsShown_ != (cfg_.showResults ? 1.0f : 0.0f) ||
+        lookupShown_ != (cfg_.showLookup ? 1.0f : 0.0f)) {
+        return 0.0;
+    }
+    if (MissingBooksPulsing() || updater_.GetState() == UpdateChecker::State::Downloading) {
+        return 0.0;
+    }
+    if (openBookPopup_ || (updatePromptPending_ && !updater_.Busy()) || guideFocus_ || shoppingFocus_ ||
+        shoppingSetOpen_ >= 0 || !guideStepToOpen_.empty()) {
+        return 0.0;
+    }
+
+    double wait = (characterLoaded_ && (cfg_.autoReload || cfg_.watchLog)) ? 1.0 : 3.0;
+    if (ImGui::GetIO().WantTextInput) {
+        // Keep the text cursor blinking normally while a search/input box is focused.
+        wait = std::min(wait, 0.45);
+    }
+    const double now = ImGui::GetTime();
+    for (double copiedAt : {bookWaypointCopiedAt_, shoppingCopiedAt_}) {
+        const double elapsed = now - copiedAt;
+        if (elapsed >= 0.0 && elapsed < 5.0) {
+            wait = std::min(wait, std::max(0.05, 5.0 - elapsed + 0.02));
+        }
+    }
+    return wait;
+}
+
 std::string MainWindow::SaveExport(const std::string& kind, const std::string& content) {
     const fs::path dir = appDir_ / "exports";
     std::error_code ec;
@@ -877,6 +922,7 @@ void MainWindow::RefreshRowsIfNeeded() {
         unknownRows_ = rowsFor(cfg_.selectedTradeskill);
     }
     SortRows();
+    knownRows_ = KnownRows();
     toolRows_ = engine_.Tools(cfg_.selectedTradeskill == kAllTradeskills ? 0 : cfg_.selectedTradeskill, cfg_);
 }
 
@@ -1394,7 +1440,7 @@ void MainWindow::DrawToolbar() {
         for (const MissingBook& b : missingBooks_) {
             bookCount += !missingBooksPrizeOnly_ || b.prizeRecipes > 0 ? 1 : 0;
         }
-        if (ui::BadgeButton(ui::WithIcon(Icon::Library, "Missing books").c_str(), bookCount, !missingBooksSeen_)) {
+        if (ui::BadgeButton(ui::WithIcon(Icon::Library, "Missing books").c_str(), bookCount, MissingBooksPulsing())) {
             missingBooksOpen_ = !missingBooksOpen_;
             missingBooksSeen_ = true;
         }
@@ -1544,7 +1590,8 @@ void MainWindow::DrawGeneralSettings() {
                "Tailoring). Not set: every race's recipes show, except Gnome-only ones (see Gnome).");
     OptionCheckbox("I can cast enchant spells", &cfg_.canCastEnchant,
                    "Plan Enchanter metal and clay enchantment spells/abilities (Enchant Silver, Enchant Clay, etc.)\n"
-                   "from their unenchanted bars instead of marking the enchanted bar missing. Never changes 350 counts.");
+                   "from their unenchanted bars instead of marking the enchanted bar missing. Never changes 350 counts.\n"
+                   "Not set: Enchanted Refined/Honed bars still plan the Refined/Honed bar to hand to an Enchanter.");
 }
 
 void MainWindow::DrawStorageSettings() {
@@ -1793,7 +1840,8 @@ void MainWindow::DrawEdgePanel(const char* id, const char* title, int dirValue, 
 
     // Ease toward the target at the same speed whatever the frame rate.
     const float target = open ? 1.0f : 0.0f;
-    shown += (target - shown) * std::min(1.0f, ImGui::GetIO().DeltaTime * 12.0f);
+    const float dt = std::min(ImGui::GetIO().DeltaTime, 0.05f);
+    shown += (target - shown) * std::min(1.0f, dt * 12.0f);
     if (std::abs(target - shown) < 0.002f) {
         shown = target;
     }
@@ -2376,7 +2424,8 @@ void MainWindow::DrawRecipes() {
         }
         OptionCheckbox("I can cast enchant spells", &cfg_.canCastEnchant,
                        "Plan Enchanter metal and clay enchantments (Enchant Silver, Enchant Clay, etc.) as an "
-                       "Enchant step using the plain bar. Never changes 350 skill counts.");
+                       "Enchant step using the plain bar. Never changes 350 skill counts.\n"
+                       "Not set: Enchanted Refined/Honed bars still plan the Refined/Honed bar to hand to an Enchanter.");
         OptionCheckbox("Batch reservation", &cfg_.batchReservation,
                        "An item you own is only used once across the whole plan. Turn off to check each "
                        "recipe against your full inventory.");
@@ -2412,9 +2461,8 @@ void MainWindow::DrawRecipes() {
             DrawUnknownTable();
             ImGui::EndTabItem();
         }
-        const auto knownCount = KnownRows().size();
         char knownLabel[64];
-        std::snprintf(knownLabel, sizeof(knownLabel), "Known (%zu)###known", knownCount);
+        std::snprintf(knownLabel, sizeof(knownLabel), "Known (%zu)###known", knownRows_.size());
         if (ImGui::BeginTabItem(knownLabel)) {
             DrawKnownTable();
             ImGui::EndTabItem();
@@ -2654,7 +2702,7 @@ void MainWindow::DrawUnknownTable() {
 }
 
 void MainWindow::DrawKnownTable() {
-    const auto rows = KnownRows();
+    const auto& rows = knownRows_;
     if (!characterLoaded_) {
         ImGui::TextDisabled("Select a character to see learned recipes.");
         return;
@@ -3076,10 +3124,13 @@ void MainWindow::DrawCraftGuide() {
     }
 
     const CraftGuide* guide = page >= 0 ? &pages[static_cast<size_t>(page)] : nullptr;
-    std::vector<CraftGuide> preview;
     if (!guide && catalog_.recipes.count(selectedRecipe_)) {
-        preview = engine_.BuildCraftGuides({selectedRecipe_}, cfg_);
-        guide = preview.empty() ? nullptr : &preview.front();
+        const std::string key = rowsKey_ + '|' + std::to_string(selectedRecipe_);
+        if (key != previewGuideKey_) {
+            previewGuideKey_ = key;
+            previewGuide_ = engine_.BuildCraftGuides({selectedRecipe_}, cfg_);
+        }
+        guide = previewGuide_.empty() ? nullptr : &previewGuide_.front();
     }
 
     char title[96];
@@ -3382,11 +3433,19 @@ void MainWindow::DrawGuideHeader(const CraftGuide& guide, bool inQueue) {
                         r.expansion.c_str());
 
     const bool known = engine_.IsKnown(r.id);
+    constexpr const char* kFarmPopup = "Needs Farming###needsFarming";
     if (known) {
         ui::Pill("Learned", kGreen);
+    } else if (guide.status == Craftability::NeedsFarm && guide.itemsToFarm > 0) {
+        if (ui::PillButton(CraftabilityLabel(guide.status), StatusColor(guide.status))) {
+            ImGui::OpenPopup(kFarmPopup);
+        }
+        ImGui::SetItemTooltip("Click to see the %d item%s you need to farm.", guide.itemsToFarm,
+                              guide.itemsToFarm == 1 ? "" : "s");
     } else {
         ui::Pill(CraftabilityLabel(guide.status), StatusColor(guide.status));
     }
+    DrawFarmingPopup(kFarmPopup, guide);
     if (!inQueue && !known) {
         SameLineIfFits(PillWidth("Not queued"));
         ui::Pill("Not queued", kGrey);
@@ -3535,6 +3594,97 @@ void MainWindow::DrawGuideHeader(const CraftGuide& guide, bool inQueue) {
     ImGui::SetItemTooltip("Every ingredient nested under the item it goes into, like ShareCraft.");
 }
 
+void MainWindow::DrawFarmingPopup(const char* popupId, const CraftGuide& guide) {
+    if (!ImGui::BeginPopup(popupId)) {
+        return;
+    }
+    struct FarmLine {
+        int itemId = 0;
+        std::string name;
+        long long missing = 0;
+        std::vector<std::string> usedIn;
+    };
+    // Sub-combines can need the same item, so total it per item.
+    std::vector<FarmLine> lines;
+    for (const CraftStep& step : guide.steps) {
+        for (const StepPart& part : step.parts) {
+            if (part.missing <= 0) {
+                continue;
+            }
+            const int itemId = part.component->itemId;
+            auto it = std::find_if(lines.begin(), lines.end(), [&](const FarmLine& l) { return l.itemId == itemId; });
+            if (it == lines.end()) {
+                lines.push_back(FarmLine{itemId, part.component->itemName, 0, {}});
+                it = std::prev(lines.end());
+            }
+            it->missing += part.missing;
+            if (std::find(it->usedIn.begin(), it->usedIn.end(), step.recipe->name) == it->usedIn.end()) {
+                it->usedIn.push_back(step.recipe->name);
+            }
+        }
+    }
+    std::sort(lines.begin(), lines.end(), [](const FarmLine& a, const FarmLine& b) { return a.name < b.name; });
+
+    ui::Heading("Needs Farming");
+    ImGui::TextDisabled("No vendor sells these and you don't own enough. Click an item to look it up.");
+    ImGui::Spacing();
+    const ImGuiTableFlags flags = ImGuiTableFlags_RowBg | ImGuiTableFlags_BordersOuter | ImGuiTableFlags_BordersInnerV |
+                                  ImGuiTableFlags_SizingFixedFit;
+    if (ImGui::BeginTable("farmList", 5, flags)) {
+        ImGui::TableSetupColumn("Item");
+        ImGui::TableSetupColumn("Need");
+        ImGui::TableSetupColumn("Own");
+        ImGui::TableSetupColumn("Where to get it");
+        ImGui::TableSetupColumn("##zam");
+        ImGui::TableHeadersRow();
+        for (const FarmLine& line : lines) {
+            const Item* item = catalog_.FindItem(line.itemId);
+            ImGui::PushID(line.itemId);
+            ImGui::TableNextRow();
+            ImGui::TableNextColumn();
+            if (ImGui::Selectable(line.name.c_str())) {
+                ShowInLookup(line.itemId, line.name);
+                ImGui::CloseCurrentPopup();
+            }
+            if (ImGui::BeginItemTooltip()) {
+                ImGui::TextUnformatted("Used in:");
+                for (const std::string& recipe : line.usedIn) {
+                    ImGui::BulletText("%s", recipe.c_str());
+                }
+                ImGui::EndTooltip();
+            }
+            ImGui::TableNextColumn();
+            ImGui::TextColored(kOrange, "%lld", line.missing);
+            ImGui::TableNextColumn();
+            ImGui::Text("%d", engine_.Available(line.itemId, cfg_));
+            ImGui::TableNextColumn();
+            const std::string action = item && !item->farmAction.empty() ? item->farmAction : "Find";
+            const bool hasZone = item && !item->farmZone.empty();
+            if (hasZone) {
+                ImGui::TextColored(kOrange, "%s: %s", action.c_str(), item->farmZone.c_str());
+            } else {
+                ImGui::TextColored(kOrange, "%s", action.c_str());
+            }
+            const char* route = hasZone ? FindZoneRoute(item->farmZone) : nullptr;
+            const bool hasMob = item && !item->farmMob.empty();
+            if ((route || hasMob) && ImGui::BeginItemTooltip()) {
+                if (hasMob) {
+                    ImGui::Text("%s: %s", MobTooltipLabel(action), item->farmMob.c_str());
+                }
+                if (route) {
+                    ImGui::Text("How to get there:\n%s", route);
+                }
+                ImGui::EndTooltip();
+            }
+            ImGui::TableNextColumn();
+            DrawZamItemLink(line.name, line.itemId, item ? item->zamItemId : 0);
+            ImGui::PopID();
+        }
+        ImGui::EndTable();
+    }
+    ImGui::EndPopup();
+}
+
 void MainWindow::DrawGuideStep(const CraftStep& step, int number, int count, const std::vector<CraftStep>& steps) {
     const Recipe& r = *step.recipe;
     const bool isFinal = number == count;
@@ -3572,7 +3722,8 @@ void MainWindow::DrawGuideStep(const CraftStep& step, int number, int count, con
             headPre = "Step " + std::to_string(number) + "  -  Final combine: " + r.name;
         }
     } else if (isEnchant) {
-        headPre = "Step " + std::to_string(number) + "  -  Enchant ";
+        headPre = "Step " + std::to_string(number) +
+                  (r.enchanterHandOff ? "  -  Have an Enchanter enchant " : "  -  Enchant ");
         headNum = madeText;
         headPost = " x " + r.name;
     } else {
@@ -3635,7 +3786,8 @@ void MainWindow::DrawGuideStep(const CraftStep& step, int number, int count, con
     ImGui::TextColored(kGold, "%s", r.container.empty() ? "No container listed" : r.container.c_str());
     char info[256];
     if (isEnchant) {
-        std::snprintf(info, sizeof(info), "|  Enchant  |  %d cast%s, yields %d each", step.combines,
+        std::snprintf(info, sizeof(info), "|  %s  |  %d cast%s, yields %d each",
+                      r.enchanterHandOff ? "Enchanter hand-off" : "Enchant", step.combines,
                       step.combines == 1 ? "" : "s", r.outputQuantity);
     } else {
         std::snprintf(info, sizeof(info), "|  %s  |  Trivial %s  |  %d combine%s, yields %d each",
@@ -3654,7 +3806,13 @@ void MainWindow::DrawGuideStep(const CraftStep& step, int number, int count, con
                               done);
     }
     if (!isFinal) {
-        if (isEnchant) {
+        if (isEnchant && r.enchanterHandOff) {
+            SameLineIfFits(PillWidth("Needs an Enchanter"));
+            ui::Pill("Needs an Enchanter", kOrange);
+            ImGui::SetItemTooltip("Only an Enchanter can cast this. Make the bar listed below (anyone can), give it\n"
+                                  "to an Enchanter to enchant, then use the enchanted bar in the next step.\n"
+                                  "Turn on \"I can cast enchant spells\" if you are the Enchanter.");
+        } else if (isEnchant) {
             SameLineIfFits(PillWidth("Enchant spell"));
             ui::Pill("Enchant spell", kCyan);
             ImGui::SetItemTooltip("Caster enchantment step (does not count toward tradeskill 350).");
@@ -3865,8 +4023,10 @@ void MainWindow::DrawGuideStep(const CraftStep& step, int number, int count, con
                 }
             }
             if (part.toCraft > 0) {
-                ImGui::TextColored(kCyan, "%s %lld in step %d", part.craftRecipeId < 0 ? "Enchant" : "Craft",
-                                   part.toCraft, stepOf(part.craftRecipeId));
+                const Recipe* maker = part.craftRecipeId < 0 ? catalog_.FindRecipe(part.craftRecipeId) : nullptr;
+                const char* verb = part.craftRecipeId >= 0 ? "Craft"
+                                   : (maker && maker->enchanterHandOff) ? "Enchanter enchants" : "Enchant";
+                ImGui::TextColored(kCyan, "%s %lld in step %d", verb, part.toCraft, stepOf(part.craftRecipeId));
             }
             if (part.fromLeftover > 0) {
                 ImGui::TextColored(kCyan, "Use %lld left over from an earlier combine", part.fromLeftover);

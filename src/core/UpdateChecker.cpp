@@ -265,12 +265,29 @@ fs::path UpdateChecker::InstallerPath() const {
     return installerPath_;
 }
 
+void UpdateChecker::SetWakeCallback(std::function<void()> callback) {
+    std::lock_guard lock(mutex_);
+    wake_ = std::move(callback);
+}
+
+void UpdateChecker::Wake() const {
+    std::function<void()> cb;
+    {
+        std::lock_guard lock(mutex_);
+        cb = wake_;
+    }
+    if (cb) {
+        cb();
+    }
+}
+
 void UpdateChecker::Fail(State state, const std::string& error) {
     {
         std::lock_guard lock(mutex_);
         error_ = error;
     }
     state_ = state;
+    Wake();
 }
 
 void UpdateChecker::StartCheck(const std::string& currentVersion) {
@@ -296,6 +313,7 @@ void UpdateChecker::StartCheck(const std::string& currentVersion) {
             if (status == 404) {
                 // No release has been published yet.
                 state_ = State::UpToDate;
+                Wake();
             } else {
                 Fail(State::CheckFailed, error);
             }
@@ -313,6 +331,7 @@ void UpdateChecker::StartCheck(const std::string& currentVersion) {
             error_.clear();
         }
         state_ = newer ? State::UpdateAvailable : State::UpToDate;
+        Wake();
     });
 }
 
@@ -366,6 +385,7 @@ void UpdateChecker::StartDownload(const fs::path& dir) {
             fs::remove(partial, ec);
             if (cancel_) {
                 state_ = State::UpdateAvailable;
+                Wake();
             } else {
                 Fail(State::DownloadFailed, error);
             }
@@ -383,6 +403,7 @@ void UpdateChecker::StartDownload(const fs::path& dir) {
         }
         progress_ = 1.0f;
         state_ = State::Downloaded;
+        Wake();
     });
 }
 

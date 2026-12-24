@@ -39,6 +39,9 @@ struct Recipe {
     bool isCultural = false;
     bool isSkipped = false;
     bool isBugged = false;
+    // Enchantment pseudo-recipe for players who cannot cast it: they make the Refined/Honed bar themselves and
+    // hand it to an Enchanter, so the Enchanter's own "Ability: Enchant ..." item is not in the components.
+    bool enchanterHandOff = false;
     std::string notes;
 
     std::vector<RecipeComponent> components;

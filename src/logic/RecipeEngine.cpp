@@ -469,7 +469,8 @@ bool RecipeEngine::UsesOwnedDrop(const Recipe& recipe, const AppConfig& cfg, int
 
 bool RecipeEngine::IsRecipeAllowed(const Recipe& recipe, const AppConfig& cfg) const {
     if (recipe.id < 0) {
-        return cfg.canCastEnchant;
+        // Casters cast the enchant themselves; everyone else makes the bar and hands it to an Enchanter.
+        return recipe.enchanterHandOff ? !cfg.canCastEnchant : cfg.canCastEnchant;
     }
     if (recipe.reqClass == "SHM" && !cfg.isShaman) {
         return false;
@@ -737,6 +738,21 @@ RecipeEngine::SubRecipeScore RecipeEngine::EstimateSubRecipeCost(const Recipe& r
     return score;
 }
 
+// The enchantment step that makes `itemId` for this player: the cast itself for an Enchanter, otherwise (for the
+// Refined/Honed bars) a hand-off where the player makes the bar and gives it to an Enchanter.
+const Recipe* RecipeEngine::EnchantmentFor(int itemId, const AppConfig& cfg) const {
+    if (!catalog_) {
+        return nullptr;
+    }
+    const auto& byOutput = cfg.canCastEnchant ? catalog_->enchantmentByOutput : catalog_->enchantmentHandOffByOutput;
+    const auto ench = byOutput.find(itemId);
+    if (ench == byOutput.end()) {
+        return nullptr;
+    }
+    const auto it = catalog_->enchantments.find(ench->second);
+    return it == catalog_->enchantments.end() ? nullptr : &it->second;
+}
+
 std::vector<const Recipe*> RecipeEngine::AlternateSubRecipes(int itemId, const AppConfig& cfg) const {
     std::vector<const Recipe*> out;
     if (!catalog_ || itemId <= 0) {
@@ -760,15 +776,9 @@ std::vector<const Recipe*> RecipeEngine::AlternateSubRecipes(int itemId, const A
             out.push_back(&r);
         }
     }
-    if (cfg.canCastEnchant) {
-        const auto ench = catalog_->enchantmentByOutput.find(itemId);
-        if (ench != catalog_->enchantmentByOutput.end()) {
-            const auto it = catalog_->enchantments.find(ench->second);
-            if (it != catalog_->enchantments.end() && it->second.HasComponentData() && !it->second.isBugged &&
-                !isSelfConsuming(it->second)) {
-                out.push_back(&it->second);
-            }
-        }
+    if (const Recipe* ench = EnchantmentFor(itemId, cfg);
+        ench && ench->HasComponentData() && !ench->isBugged && !isSelfConsuming(*ench)) {
+        out.push_back(ench);
     }
     std::sort(out.begin(), out.end(), [](const Recipe* a, const Recipe* b) {
         const bool aSpell = a->id < 0;
@@ -830,14 +840,9 @@ const Recipe* RecipeEngine::BestSubRecipe(int itemId, int preferredRecipeId, con
             candidates.push_back(&r);
         }
     }
-    if (cfg.canCastEnchant) {
-        if (const auto ench = catalog_->enchantmentByOutput.find(itemId); ench != catalog_->enchantmentByOutput.end()) {
-            const auto it = catalog_->enchantments.find(ench->second);
-            if (it != catalog_->enchantments.end() && it->second.HasComponentData() && !it->second.isBugged &&
-                !consumesActiveOrSelf(it->second)) {
-                candidates.push_back(&it->second);
-            }
-        }
+    if (const Recipe* ench = EnchantmentFor(itemId, cfg);
+        ench && ench->HasComponentData() && !ench->isBugged && !consumesActiveOrSelf(*ench)) {
+        candidates.push_back(ench);
     }
     if (candidates.empty()) {
         return nullptr;
