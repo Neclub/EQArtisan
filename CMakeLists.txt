@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.21)
 
-project(EQArtisan VERSION 0.3.9 LANGUAGES CXX)
+project(EQArtisan VERSION 0.4.0 LANGUAGES CXX)
 
 if(WIN32)
     enable_language(RC)

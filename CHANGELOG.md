@@ -8,9 +8,12 @@ version starts with `0.`, anything may change between releases.
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-25
+
 ### Changed
 
 - The app is now named **EQ Artisan**. The window title, installer, shortcuts and install folder use that name, and the program file is `EQArtisan.exe`. Settings from an earlier **EQ Artisan's Prize Tracker** install are copied in on first start when this copy has none yet.
+- Update checks now look at the new GitHub repository `Neclub/EQArtisan`. Install this release from [the releases page](https://github.com/Neclub/EQArtisan/releases) so later updates can find it.
 
 ## [0.3.9] - 2026-12-24
 
