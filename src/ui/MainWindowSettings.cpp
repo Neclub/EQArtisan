@@ -334,6 +334,9 @@ void MainWindow::DrawUpdatePopup() {
         ImGui::PushTextWrapPos(font * 36.0f);
         ImGui::TextDisabled("Do you want to download and install it now? The app closes while the installer runs. "
                             "Your settings, queue and layout are kept.");
+        ImGui::Spacing();
+        ImGui::TextDisabled("Windows may show a SmartScreen warning because the installer is not code-signed. "
+                            "Click More info, then Run anyway.");
         ImGui::PopTextWrapPos();
         if (ui::PrimaryButton(ui::WithIcon(Icon::Download, "Download and install").c_str())) {
             updater_.StartDownload(UpdateDownloadDir(dataDir_));

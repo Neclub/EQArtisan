@@ -92,6 +92,8 @@ private:
 
     void BuildDefaultLayout(unsigned int dockspaceId);
     void DrawToolbar();
+    // Shown until a character is loaded: folder, /outputfile, then pick a character.
+    void DrawSetupBanner();
     // Settings: categories on the left, the selected category's options on the right.
     void DrawSettingsPopup();
     void DrawGeneralSettings();

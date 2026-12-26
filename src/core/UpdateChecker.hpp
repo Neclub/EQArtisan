@@ -30,10 +30,13 @@ bool IsNewerVersion(const std::string& candidate, const std::string& current);
 // Reads the JSON returned by GitHub's "latest release" API.
 std::optional<ReleaseInfo> ParseLatestRelease(const std::string& json);
 
+// True for an HTTPS URL whose host is GitHub or a GitHubusercontent download host.
+bool IsTrustedUpdateUrl(const std::string& url);
+
 // SHA-256 of a file as lowercase hex, or an empty string if it could not be read (or off Windows).
 std::string Sha256FileHex(const std::filesystem::path& file);
 
-// True when the release gives no SHA-256 for its installer, or `file` matches it.
+// True when the release publishes a SHA-256 for its installer and `file` matches it.
 bool InstallerDigestMatches(const ReleaseInfo& release, const std::filesystem::path& file);
 
 // Checks GitHub for a newer release and downloads its installer, each on a

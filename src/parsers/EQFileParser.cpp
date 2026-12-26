@@ -187,7 +187,10 @@ std::vector<std::string> EQFileParser::FindCharacters(const fs::path& dir) {
         if (dash == std::string::npos || dash == 0) {
             continue;
         }
-        names.insert(filename.substr(0, dash));
+        const std::string name = filename.substr(0, dash);
+        if (IsSafeCharacterName(name)) {
+            names.insert(name);
+        }
     }
     return {names.begin(), names.end()};
 }
@@ -195,6 +198,9 @@ std::vector<std::string> EQFileParser::FindCharacters(const fs::path& dir) {
 std::vector<EQFileParser::RecipeDumpFile> EQFileParser::FindRecipeDumps(const fs::path& dir,
                                                                        const std::string& character) {
     std::vector<RecipeDumpFile> dumps;
+    if (!IsSafeCharacterName(character)) {
+        return dumps;
+    }
     const std::string prefix = character + "-";
     for (const auto& file : ListFiles(dir)) {
         const std::string filename = file.filename().string();
@@ -214,14 +220,23 @@ std::vector<EQFileParser::RecipeDumpFile> EQFileParser::FindRecipeDumps(const fs
 }
 
 fs::path EQFileParser::InventoryPath(const fs::path& dir, const std::string& character) {
+    if (!IsSafeCharacterName(character)) {
+        return {};
+    }
     return dir / (character + std::string(kInventorySuffix));
 }
 
 fs::path EQFileParser::RealEstatePath(const fs::path& dir, const std::string& character) {
+    if (!IsSafeCharacterName(character)) {
+        return {};
+    }
     return dir / (character + std::string(kRealEstateSuffix));
 }
 
 fs::path EQFileParser::GuildBankPath(const fs::path& dir, const std::string& character) {
+    if (!IsSafeCharacterName(character)) {
+        return {};
+    }
     return dir / (character + std::string(kGuildBankSuffix));
 }
 
@@ -456,6 +471,9 @@ std::vector<InventoryEntry> EQFileParser::ParseInventoryDump(const fs::path& pat
 CharacterState EQFileParser::LoadCharacter(const fs::path& dir, const std::string& character,
                                            const std::vector<std::string>& altCharacters) {
     CharacterState state;
+    if (!IsSafeCharacterName(character)) {
+        return state;
+    }
     state.character = character;
     for (const auto& dump : FindRecipeDumps(dir, character)) {
         auto& list = state.learnedBySkill[dump.canonicalSkillName];
@@ -622,6 +640,9 @@ std::optional<LogEvent> EQFileParser::ParseLogLine(std::string_view line) {
 }
 
 fs::path EQFileParser::LogPath(const fs::path& eqDir, const std::string& character) {
+    if (!IsSafeCharacterName(character)) {
+        return {};
+    }
     return eqDir / "Logs" / ("eqlog_" + character + ".txt");
 }
 

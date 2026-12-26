@@ -3,8 +3,10 @@
 #include <algorithm>
 #include <cctype>
 #include <cstdint>
+#include <filesystem>
 #include <fstream>
 #include <functional>
+#include <string>
 #include <vector>
 
 #include <nlohmann/json.hpp>
@@ -67,6 +69,24 @@ std::string JsonText(const nlohmann::json& object, const char* key) {
     return it != object.end() && it->is_string() ? it->get<std::string>() : std::string();
 }
 
+std::string LowerAscii(std::string text) {
+    for (char& c : text) {
+        c = static_cast<char>(std::tolower(static_cast<unsigned char>(c)));
+    }
+    return text;
+}
+
+bool HostIsTrusted(const std::string& host) {
+    const std::string lower = LowerAscii(host);
+    if (lower == "github.com" || lower == "api.github.com") {
+        return true;
+    }
+    constexpr const char* kSuffix = ".githubusercontent.com";
+    return lower.size() > std::char_traits<char>::length(kSuffix) &&
+           lower.compare(lower.size() - std::char_traits<char>::length(kSuffix),
+                         std::char_traits<char>::length(kSuffix), kSuffix) == 0;
+}
+
 // "sha256:<64 hex digits>" as lowercase hex; empty for any other algorithm or a malformed value.
 std::string Sha256FromDigest(const std::string& digest) {
     const std::string prefix = "sha256:";
@@ -126,84 +146,153 @@ std::string NetworkError(const char* what) {
     }
 }
 
-// Plain HTTPS GET. Redirects are followed. `status` is the final HTTP status code.
-bool HttpGet(const std::string& url, const wchar_t* accept, const BodySink& sink, int& status, std::string& error) {
+std::string Narrow(const std::wstring& text) {
+    if (text.empty()) {
+        return {};
+    }
+    const int size = WideCharToMultiByte(CP_UTF8, 0, text.data(), static_cast<int>(text.size()), nullptr, 0, nullptr,
+                                         nullptr);
+    std::string narrow(static_cast<size_t>(size), '\0');
+    WideCharToMultiByte(CP_UTF8, 0, text.data(), static_cast<int>(text.size()), narrow.data(), size, nullptr, nullptr);
+    return narrow;
+}
+
+std::string ResolveRedirect(const std::string& current, const std::string& location) {
+    if (location.size() >= 8 && LowerAscii(location.substr(0, 8)) == "https://") {
+        return location;
+    }
+    if (location.size() >= 7 && LowerAscii(location.substr(0, 7)) == "http://") {
+        return {};
+    }
+    const auto schemeEnd = current.find("://");
+    if (schemeEnd == std::string::npos) {
+        return {};
+    }
+    const auto hostStart = schemeEnd + 3;
+    const auto pathStart = current.find('/', hostStart);
+    const std::string origin = pathStart == std::string::npos ? current : current.substr(0, pathStart);
+    if (!location.empty() && location[0] == '/') {
+        return origin + location;
+    }
+    const auto slash = current.rfind('/');
+    if (slash == std::string::npos || slash < hostStart) {
+        return origin + "/" + location;
+    }
+    return current.substr(0, slash + 1) + location;
+}
+
+// HTTPS GET. Redirects are followed only to trusted GitHub hosts. `status` is the final HTTP status code.
+bool HttpGet(const std::string& startUrl, const wchar_t* accept, const BodySink& sink, int& status, std::string& error) {
     status = 0;
-    const std::wstring wideUrl = Widen(url);
-    URL_COMPONENTS parts{};
-    parts.dwStructSize = sizeof(parts);
-    parts.dwHostNameLength = static_cast<DWORD>(-1);
-    parts.dwUrlPathLength = static_cast<DWORD>(-1);
-    parts.dwExtraInfoLength = static_cast<DWORD>(-1);
-    if (!WinHttpCrackUrl(wideUrl.c_str(), 0, 0, &parts)) {
-        error = "Bad download address: " + url;
-        return false;
-    }
-    const std::wstring host(parts.lpszHostName, parts.dwHostNameLength);
-    std::wstring object(parts.lpszUrlPath, parts.dwUrlPathLength);
-    if (parts.lpszExtraInfo) {
-        object.append(parts.lpszExtraInfo, parts.dwExtraInfoLength);
-    }
-
-    InternetHandle session(WinHttpOpen(L"EQArtisan", WINHTTP_ACCESS_TYPE_AUTOMATIC_PROXY,
-                                       WINHTTP_NO_PROXY_NAME, WINHTTP_NO_PROXY_BYPASS, 0));
-    if (!session.handle) {
-        error = NetworkError("Starting the connection");
-        return false;
-    }
-    WinHttpSetTimeouts(session.handle, 10000, 10000, 15000, 30000);
-    InternetHandle connection(WinHttpConnect(session.handle, host.c_str(), parts.nPort, 0));
-    if (!connection.handle) {
-        error = NetworkError("Connecting");
-        return false;
-    }
-    const DWORD flags = parts.nScheme == INTERNET_SCHEME_HTTPS ? WINHTTP_FLAG_SECURE : 0;
-    InternetHandle request(WinHttpOpenRequest(connection.handle, L"GET", object.c_str(), nullptr, WINHTTP_NO_REFERER,
-                                              WINHTTP_DEFAULT_ACCEPT_TYPES, flags));
-    if (!request.handle) {
-        error = NetworkError("Opening the request");
-        return false;
-    }
-    const std::wstring headers = std::wstring(L"Accept: ") + accept + L"\r\n";
-    if (!WinHttpSendRequest(request.handle, headers.c_str(), static_cast<DWORD>(-1), WINHTTP_NO_REQUEST_DATA, 0, 0,
-                            0) ||
-        !WinHttpReceiveResponse(request.handle, nullptr)) {
-        error = NetworkError("Contacting GitHub");
-        return false;
-    }
-
-    DWORD code = 0;
-    DWORD size = sizeof(code);
-    WinHttpQueryHeaders(request.handle, WINHTTP_QUERY_STATUS_CODE | WINHTTP_QUERY_FLAG_NUMBER,
-                        WINHTTP_HEADER_NAME_BY_INDEX, &code, &size, WINHTTP_NO_HEADER_INDEX);
-    status = static_cast<int>(code);
-    if (code != 200) {
-        error = "GitHub answered with HTTP " + std::to_string(code) + ".";
-        return false;
-    }
-    DWORD length = 0;
-    size = sizeof(length);
-    std::uint64_t total = 0;
-    if (WinHttpQueryHeaders(request.handle, WINHTTP_QUERY_CONTENT_LENGTH | WINHTTP_QUERY_FLAG_NUMBER,
-                            WINHTTP_HEADER_NAME_BY_INDEX, &length, &size, WINHTTP_NO_HEADER_INDEX)) {
-        total = length;
-    }
-
-    std::vector<char> buffer(64 * 1024);
-    for (;;) {
-        DWORD read = 0;
-        if (!WinHttpReadData(request.handle, buffer.data(), static_cast<DWORD>(buffer.size()), &read)) {
-            error = NetworkError("Downloading");
+    std::string url = startUrl;
+    for (int hop = 0; hop < 8; ++hop) {
+        if (!IsTrustedUpdateUrl(url)) {
+            error = "The download address is not a GitHub HTTPS link.";
             return false;
         }
-        if (read == 0) {
-            return true;
-        }
-        if (!sink(buffer.data(), read, total)) {
-            error = "Stopped.";
+        const std::wstring wideUrl = Widen(url);
+        URL_COMPONENTS parts{};
+        parts.dwStructSize = sizeof(parts);
+        parts.dwHostNameLength = static_cast<DWORD>(-1);
+        parts.dwUrlPathLength = static_cast<DWORD>(-1);
+        parts.dwExtraInfoLength = static_cast<DWORD>(-1);
+        if (!WinHttpCrackUrl(wideUrl.c_str(), 0, 0, &parts) || parts.nScheme != INTERNET_SCHEME_HTTPS) {
+            error = "Bad download address: " + url;
             return false;
         }
+        const std::wstring host(parts.lpszHostName, parts.dwHostNameLength);
+        std::wstring object(parts.lpszUrlPath, parts.dwUrlPathLength);
+        if (parts.lpszExtraInfo) {
+            object.append(parts.lpszExtraInfo, parts.dwExtraInfoLength);
+        }
+
+        InternetHandle session(WinHttpOpen(L"EQArtisan", WINHTTP_ACCESS_TYPE_AUTOMATIC_PROXY,
+                                           WINHTTP_NO_PROXY_NAME, WINHTTP_NO_PROXY_BYPASS, 0));
+        if (!session.handle) {
+            error = NetworkError("Starting the connection");
+            return false;
+        }
+        WinHttpSetTimeouts(session.handle, 10000, 10000, 15000, 30000);
+        DWORD redirectPolicy = WINHTTP_OPTION_REDIRECT_POLICY_NEVER;
+        WinHttpSetOption(session.handle, WINHTTP_OPTION_REDIRECT_POLICY, &redirectPolicy, sizeof(redirectPolicy));
+        InternetHandle connection(WinHttpConnect(session.handle, host.c_str(), parts.nPort, 0));
+        if (!connection.handle) {
+            error = NetworkError("Connecting");
+            return false;
+        }
+        InternetHandle request(WinHttpOpenRequest(connection.handle, L"GET", object.c_str(), nullptr, WINHTTP_NO_REFERER,
+                                                  WINHTTP_DEFAULT_ACCEPT_TYPES, WINHTTP_FLAG_SECURE));
+        if (!request.handle) {
+            error = NetworkError("Opening the request");
+            return false;
+        }
+        const std::wstring headers = std::wstring(L"Accept: ") + accept + L"\r\n";
+        if (!WinHttpSendRequest(request.handle, headers.c_str(), static_cast<DWORD>(-1), WINHTTP_NO_REQUEST_DATA, 0, 0,
+                                0) ||
+            !WinHttpReceiveResponse(request.handle, nullptr)) {
+            error = NetworkError("Contacting GitHub");
+            return false;
+        }
+
+        DWORD code = 0;
+        DWORD size = sizeof(code);
+        WinHttpQueryHeaders(request.handle, WINHTTP_QUERY_STATUS_CODE | WINHTTP_QUERY_FLAG_NUMBER,
+                            WINHTTP_HEADER_NAME_BY_INDEX, &code, &size, WINHTTP_NO_HEADER_INDEX);
+        status = static_cast<int>(code);
+        if (code == 301 || code == 302 || code == 303 || code == 307 || code == 308) {
+            DWORD locationBytes = 0;
+            WinHttpQueryHeaders(request.handle, WINHTTP_QUERY_LOCATION, WINHTTP_HEADER_NAME_BY_INDEX, nullptr,
+                                &locationBytes, WINHTTP_NO_HEADER_INDEX);
+            if (GetLastError() != ERROR_INSUFFICIENT_BUFFER || locationBytes < sizeof(wchar_t)) {
+                error = "GitHub sent a redirect the app could not follow.";
+                return false;
+            }
+            std::wstring location(locationBytes / sizeof(wchar_t), L'\0');
+            if (!WinHttpQueryHeaders(request.handle, WINHTTP_QUERY_LOCATION, WINHTTP_HEADER_NAME_BY_INDEX, location.data(),
+                                     &locationBytes, WINHTTP_NO_HEADER_INDEX)) {
+                error = "GitHub sent a redirect the app could not follow.";
+                return false;
+            }
+            if (!location.empty() && location.back() == L'\0') {
+                location.pop_back();
+            }
+            url = ResolveRedirect(url, Narrow(location));
+            if (url.empty()) {
+                error = "GitHub redirected the download to an address that is not HTTPS.";
+                return false;
+            }
+            continue;
+        }
+        if (code != 200) {
+            error = "GitHub answered with HTTP " + std::to_string(code) + ".";
+            return false;
+        }
+        DWORD length = 0;
+        size = sizeof(length);
+        std::uint64_t total = 0;
+        if (WinHttpQueryHeaders(request.handle, WINHTTP_QUERY_CONTENT_LENGTH | WINHTTP_QUERY_FLAG_NUMBER,
+                                WINHTTP_HEADER_NAME_BY_INDEX, &length, &size, WINHTTP_NO_HEADER_INDEX)) {
+            total = length;
+        }
+
+        std::vector<char> buffer(64 * 1024);
+        for (;;) {
+            DWORD read = 0;
+            if (!WinHttpReadData(request.handle, buffer.data(), static_cast<DWORD>(buffer.size()), &read)) {
+                error = NetworkError("Downloading");
+                return false;
+            }
+            if (read == 0) {
+                return true;
+            }
+            if (!sink(buffer.data(), read, total)) {
+                error = "Stopped.";
+                return false;
+            }
+        }
     }
+    error = "GitHub redirected the download too many times.";
+    return false;
 }
 #else
 bool HttpGet(const std::string&, const wchar_t*, const BodySink&, int& status, std::string& error) {
@@ -214,6 +303,33 @@ bool HttpGet(const std::string&, const wchar_t*, const BodySink&, int& status, s
 #endif
 
 } // namespace
+
+bool IsTrustedUpdateUrl(const std::string& url) {
+    const std::string lower = LowerAscii(url);
+    constexpr const char* kPrefix = "https://";
+    if (lower.size() <= std::char_traits<char>::length(kPrefix) ||
+        lower.compare(0, std::char_traits<char>::length(kPrefix), kPrefix) != 0) {
+        return false;
+    }
+    const size_t hostStart = std::char_traits<char>::length(kPrefix);
+    if (lower.find('@', hostStart) != std::string::npos &&
+        (lower.find('/', hostStart) == std::string::npos || lower.find('@', hostStart) < lower.find('/', hostStart))) {
+        return false;
+    }
+    size_t hostEnd = lower.find_first_of("/?#", hostStart);
+    if (hostEnd == std::string::npos) {
+        hostEnd = lower.size();
+    }
+    std::string host = lower.substr(hostStart, hostEnd - hostStart);
+    const size_t colon = host.find(':');
+    if (colon != std::string::npos) {
+        if (host.substr(colon) != ":443") {
+            return false;
+        }
+        host.resize(colon);
+    }
+    return HostIsTrusted(host);
+}
 
 bool IsNewerVersion(const std::string& candidate, const std::string& current) {
     std::vector<long> a = VersionParts(candidate);
@@ -240,6 +356,9 @@ std::optional<ReleaseInfo> ParseLatestRelease(const std::string& json) {
     release.version = (tag[0] == 'v' || tag[0] == 'V') ? tag.substr(1) : tag;
     release.notes = JsonText(j, "body");
     release.pageUrl = JsonText(j, "html_url");
+    if (!IsTrustedUpdateUrl(release.pageUrl)) {
+        release.pageUrl.clear();
+    }
     if (const auto assets = j.find("assets"); assets != j.end() && assets->is_array()) {
         for (const auto& asset : *assets) {
             if (!asset.is_object()) {
@@ -247,8 +366,8 @@ std::optional<ReleaseInfo> ParseLatestRelease(const std::string& json) {
             }
             const std::string name = JsonText(asset, "name");
             const std::string url = JsonText(asset, "browser_download_url");
-            if (EndsWithNoCase(name, ".msi") && !url.empty()) {
-                release.installerName = name;
+            if (EndsWithNoCase(name, ".msi") && IsTrustedUpdateUrl(url)) {
+                release.installerName = fs::path(name).filename().string();
                 release.installerUrl = url;
                 release.installerSha256 = Sha256FromDigest(JsonText(asset, "digest"));
                 break;
@@ -301,7 +420,7 @@ std::string Sha256FileHex(const fs::path& file) {
 
 bool InstallerDigestMatches(const ReleaseInfo& release, const fs::path& file) {
     if (release.installerSha256.empty()) {
-        return true;
+        return false;
     }
     return Sha256FileHex(file) == release.installerSha256;
 }
@@ -414,6 +533,14 @@ void UpdateChecker::StartDownload(const fs::path& dir) {
     const ReleaseInfo release = Release();
     if (release.installerUrl.empty()) {
         Fail(State::DownloadFailed, "This release has no installer attached.");
+        return;
+    }
+    if (!IsTrustedUpdateUrl(release.installerUrl)) {
+        Fail(State::DownloadFailed, "The installer address is not a GitHub HTTPS link.");
+        return;
+    }
+    if (release.installerSha256.empty()) {
+        Fail(State::DownloadFailed, "This release has no SHA-256 fingerprint, so the installer was not downloaded.");
         return;
     }
     Join();

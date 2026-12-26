@@ -61,6 +61,13 @@ int main(int argc, char** argv) {
         return 2;
     }
 
+    Check(eq::IsSafeCharacterName("Sample_test"), "a normal character name is safe");
+    Check(eq::IsSafeCharacterName("Deflub_bristle"), "an underscore in a character name is safe");
+    Check(!eq::IsSafeCharacterName(""), "an empty character name is not safe");
+    Check(!eq::IsSafeCharacterName(".."), "a parent-folder character name is not safe");
+    Check(!eq::IsSafeCharacterName("foo/../bar"), "a character name with a slash is not safe");
+    Check(!eq::IsSafeCharacterName("foo\\bar"), "a character name with a backslash is not safe");
+
     // Currency math.
     Check(eq::FormatCopper(12345) == "12pp 3gp 4sp 5cp", "FormatCopper(12345) = 12pp 3gp 4sp 5cp");
     Check(eq::FormatCopper(0) == "0cp", "FormatCopper(0) = 0cp");
@@ -627,6 +634,8 @@ int main(int argc, char** argv) {
         Check(etching && !etching->vendors.empty() && etching->vendors.front().zoneShort == "amaranth" &&
                   !etching->vendors.front().loc.empty(),
               "Etching Tools lists the Favors of Fortune merchant in Amaranth, with a /waypoint");
+        Check(etching && etching->vendors.front().isFree,
+              "Etching Tools from the Amaranth merchant are marked Free");
 
         eq::AppConfig expCfg = cfg;
         expCfg.expansionFilter = "The Burning Lands";

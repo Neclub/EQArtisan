@@ -4,6 +4,7 @@
 
 #include <cstdio>
 #include <filesystem>
+#include <string>
 
 #include <GLFW/glfw3.h>
 #include <imgui.h>
@@ -20,19 +21,46 @@
 
 namespace {
 
+std::string gLastGlfwError;
+
 std::filesystem::path ExecutableDir() {
 #ifdef _WIN32
-    wchar_t buffer[MAX_PATH];
-    const DWORD length = GetModuleFileNameW(nullptr, buffer, MAX_PATH);
-    if (length > 0 && length < MAX_PATH) {
-        return std::filesystem::path(buffer).parent_path();
+    std::wstring buffer(MAX_PATH, L'\0');
+    for (;;) {
+        const DWORD length = GetModuleFileNameW(nullptr, buffer.data(), static_cast<DWORD>(buffer.size()));
+        if (length == 0) {
+            break;
+        }
+        if (length < buffer.size()) {
+            buffer.resize(length);
+            return std::filesystem::path(buffer).parent_path();
+        }
+        if (buffer.size() >= 32768) {
+            break;
+        }
+        buffer.resize(buffer.size() * 2);
     }
 #endif
     return std::filesystem::current_path();
 }
 
 void GlfwError(int code, const char* description) {
-    std::fprintf(stderr, "GLFW error %d: %s\n", code, description);
+    gLastGlfwError = "GLFW error " + std::to_string(code);
+    if (description && *description) {
+        gLastGlfwError += ": ";
+        gLastGlfwError += description;
+    }
+    std::fprintf(stderr, "%s\n", gLastGlfwError.c_str());
+}
+
+void ShowStartupError(const char* fallback) {
+#ifdef _WIN32
+    std::string text = gLastGlfwError.empty() ? fallback : gLastGlfwError;
+    text += "\n\nEQ Artisan needs Windows with working OpenGL 3.0 graphics drivers.";
+    MessageBoxA(nullptr, text.c_str(), "EQ Artisan", MB_OK | MB_ICONERROR);
+#else
+    std::fprintf(stderr, "%s\n", gLastGlfwError.empty() ? fallback : gLastGlfwError.c_str());
+#endif
 }
 
 } // namespace
@@ -40,12 +68,14 @@ void GlfwError(int code, const char* description) {
 int main() {
     glfwSetErrorCallback(GlfwError);
     if (!glfwInit()) {
+        ShowStartupError("Could not start the graphics system.");
         return 1;
     }
     glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 3);
     glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 0);
     GLFWwindow* window = glfwCreateWindow(1600, 960, "EQ Artisan", nullptr, nullptr);
     if (!window) {
+        ShowStartupError("Could not create the EQ Artisan window.");
         glfwTerminate();
         return 1;
     }

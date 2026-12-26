@@ -8,6 +8,23 @@
 
 namespace eq {
 
+// True when `name` is a single file-name component (no folders or wildcards).
+// Used for "Name_server" dump prefixes so a hand-edited settings file cannot
+// point the app at a path outside the EverQuest folder.
+inline bool IsSafeCharacterName(std::string_view name) {
+    if (name.empty() || name == "." || name == "..") {
+        return false;
+    }
+    for (char raw : name) {
+        const unsigned char c = static_cast<unsigned char>(raw);
+        if (c < 32 || c == '<' || c == '>' || c == ':' || c == '"' || c == '/' || c == '\\' || c == '|' ||
+            c == '?' || c == '*') {
+            return false;
+        }
+    }
+    return true;
+}
+
 inline std::string Trim(std::string_view text) {
     size_t start = 0;
     size_t end = text.size();

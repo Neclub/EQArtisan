@@ -1,8 +1,22 @@
 # EQ Artisan
 
-A Windows desktop app that helps EverQuest players earn the **Artisan's Prize** by planning the post-cap tradeskill grind (skills 300-350, Fishing 200-250).
+A Windows desktop app that helps EverQuest players plan tradeskills. **Crafting mode** plans any recipe. **AP mode** tracks the post-cap Artisan's Prize grind (skills 300-350, Fishing 200-250).
 
-Once a character has reached the tradeskill cap and bought the New Tanaan Crafting Mastery AAs, every further skill point comes from learning new recipes. The tracker reads the files EverQuest writes with `/outputfile recipes all` and `/outputfile inventory`, compares them against a bundled recipe database, and shows what to do next.
+Once a character has reached the tradeskill cap and bought the New Tanaan Crafting Mastery AAs, every further skill point comes from learning new recipes. The app reads the files EverQuest writes with `/outputfile recipes all` and `/outputfile inventory`, compares them against a bundled recipe database, and shows what to do next.
+
+This is an unofficial fan tool. It is not affiliated with or endorsed by Daybreak Game Company LLC.
+
+## Download and install
+
+1. Open the [latest release](https://github.com/Neclub/EQArtisan/releases/latest) and download `EQArtisan-<version>.msi`.
+2. Run the installer. It installs for your user account only, so it does not need administrator rights.
+3. The install folder is `%LocalAppData%\Programs\EQ Artisan`. Start Menu and Desktop shortcuts are added.
+
+Windows may show a blue **Windows protected your PC** box because the installer is not code-signed. Click **More info**, then **Run anyway**.
+
+Requires Windows 10 or later, with working OpenGL 3.0 graphics drivers.
+
+On first start, open **Settings**, choose your EverQuest folder, run `/outputfile recipes all` and `/outputfile inventory` in game, then pick your character. If the app finds exactly one character, it selects that character for you. The [wiki](https://github.com/Neclub/EQArtisan/wiki) has the full guide.
 
 ## What it does
 
@@ -18,4 +32,14 @@ Once a character has reached the tradeskill cap and bought the New Tanaan Crafti
 - **Checks its skill estimate** against the skill the game shows, so the recipe curves can be tuned.
 - **Checks for updates** on GitHub and offers to download and install new builds.
 
-For installation and a full guide to using the app, see the [wiki](https://github.com/Neclub/EQArtisan/wiki).
+## Privacy
+
+EQ Artisan stays on your PC. It only reads the `/outputfile` dumps you export and, if **Watch log** is on, your EverQuest chat log. It never changes the game client. When **Check for updates on startup** is on, it asks GitHub whether a newer version exists and does not send character or inventory data.
+
+## Credits
+
+Recipe facts, vendor data, and item notes in the bundled catalog come from community work, including EQ Traders Corner, Allakhazam / Lucy, EQResource, EQRecipes, ShareCraft, and other player catalogs. Game names, items, and rules belong to Daybreak Game Company LLC.
+
+## License
+
+EQ Artisan is released under the [MIT License](LICENSE).

@@ -10,7 +10,7 @@ void MainWindow::DrawRecipeLinks(const Recipe& recipe, bool withItemLink) {
     char url[160];
     bool any = false;
     if (recipe.eqtcItemId > 0) {
-        std::snprintf(url, sizeof(url), "http://eqtraders.com/items/show_item.php?item=%d", recipe.eqtcItemId);
+        std::snprintf(url, sizeof(url), "https://eqtraders.com/items/show_item.php?item=%d", recipe.eqtcItemId);
         ImGui::TextLinkOpenURL("EQTC", url);
         any = true;
     }

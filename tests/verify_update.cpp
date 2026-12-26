@@ -56,7 +56,8 @@ int main(int argc, char** argv) {
         "body": "Adds update checking.",
         "assets": [
             {"name": "notes.txt", "browser_download_url": "https://example.com/notes.txt"},
-            {"name": "EQArtisan-0.2.0.MSI", "browser_download_url": "https://example.com/a.msi",
+            {"name": "EQArtisan-0.2.0.MSI",
+             "browser_download_url": "https://github.com/Neclub/EQArtisan/releases/download/v0.2.0/EQArtisan-0.2.0.MSI",
              "digest": "SHA256:BA7816BF8F01CFEA414140DE5DAE2223B00361A396177A9CB410FF61F20015AD"}
         ]
     })";
@@ -66,7 +67,11 @@ int main(int argc, char** argv) {
         Check(release->version == "0.2.0", "leading v is removed from the version");
         Check(release->notes == "Adds update checking.", "release notes are read");
         Check(release->installerName == "EQArtisan-0.2.0.MSI", "the .msi asset is found (any case)");
-        Check(release->installerUrl == "https://example.com/a.msi", "the installer URL is read");
+        Check(release->installerUrl ==
+                  "https://github.com/Neclub/EQArtisan/releases/download/v0.2.0/EQArtisan-0.2.0.MSI",
+              "the installer URL is read");
+        Check(release->pageUrl == "https://github.com/Neclub/EQArtisan/releases/tag/v0.2.0",
+              "the GitHub release page URL is kept");
         Check(release->installerSha256 == "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
               "the installer's sha256 digest is read (any case)");
     }
@@ -75,8 +80,24 @@ int main(int argc, char** argv) {
     Check(!eq::ParseLatestRelease("not json"), "bad JSON is rejected");
     Check(!eq::ParseLatestRelease(R"({"message": "Not Found"})"), "a reply without a tag is rejected");
     const auto oddDigest = eq::ParseLatestRelease(R"({"tag_name": "v0.3.0", "assets": [
-        {"name": "a.msi", "browser_download_url": "https://example.com/a.msi", "digest": "md5:abc"}]})");
+        {"name": "a.msi", "browser_download_url": "https://github.com/Neclub/EQArtisan/releases/download/v0.3.0/a.msi",
+         "digest": "md5:abc"}]})");
     Check(oddDigest && oddDigest->installerSha256.empty(), "a digest that is not sha256 is ignored");
+    const auto httpInstaller = eq::ParseLatestRelease(R"({"tag_name": "v0.3.0", "assets": [
+        {"name": "a.msi", "browser_download_url": "http://github.com/Neclub/EQArtisan/releases/download/v0.3.0/a.msi",
+         "digest": "sha256:ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"}]})");
+    Check(httpInstaller && httpInstaller->installerUrl.empty(), "an HTTP installer URL is rejected");
+    const auto foreignInstaller = eq::ParseLatestRelease(R"({"tag_name": "v0.3.0", "html_url": "https://example.com/rel",
+        "assets": [{"name": "a.msi", "browser_download_url": "https://example.com/a.msi",
+         "digest": "sha256:ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad"}]})");
+    Check(foreignInstaller && foreignInstaller->installerUrl.empty() && foreignInstaller->pageUrl.empty(),
+          "a non-GitHub installer or release page URL is rejected");
+    Check(eq::IsTrustedUpdateUrl("https://github.com/Neclub/EQArtisan/releases/download/v0.4.2/EQArtisan-0.4.2.msi"),
+          "a GitHub HTTPS release URL is trusted");
+    Check(eq::IsTrustedUpdateUrl("https://objects.githubusercontent.com/github-production-release-asset/file.msi"),
+          "a GitHubusercontent HTTPS download URL is trusted");
+    Check(!eq::IsTrustedUpdateUrl("https://example.com/a.msi"), "a non-GitHub HTTPS URL is not trusted");
+    Check(!eq::IsTrustedUpdateUrl("http://github.com/Neclub/EQArtisan"), "an HTTP GitHub URL is not trusted");
 
     // Installer hash check.
     const auto hashFile = std::filesystem::temp_directory_path() / "eq_verify_update_hash.bin";
@@ -91,7 +112,7 @@ int main(int argc, char** argv) {
     Check(eq::InstallerDigestMatches(signedRelease, hashFile), "an installer matching the digest is accepted");
     signedRelease.installerSha256[0] = 'c';
     Check(!eq::InstallerDigestMatches(signedRelease, hashFile), "an installer that differs from the digest is rejected");
-    Check(eq::InstallerDigestMatches(eq::ReleaseInfo{}, hashFile), "a release with no digest is still accepted");
+    Check(!eq::InstallerDigestMatches(eq::ReleaseInfo{}, hashFile), "a release with no digest is rejected");
     std::filesystem::remove(hashFile);
 
     if (argc > 1 && std::string(argv[1]) == "--live") {

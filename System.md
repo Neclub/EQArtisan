@@ -205,7 +205,7 @@ CREATE TABLE IF NOT EXISTS container_results (
 );
 ```
 
-If `data/eq_tradeskills.db` is missing or empty on launch, the app falls back to importing `data/seed_sample.json`.
+If `data/eq_tradeskills.db` is missing or empty on launch, the app tells the player to reinstall from the official installer. `data/seed_sample.json` is only used by `scripts/seed_db.py` when building a sample catalog.
 
 ### C. Filtering & Calculation Engine (`RecipeEngine`)
 1. **Skill & Recipe Deficit Calculation:**
@@ -269,7 +269,7 @@ If `data/eq_tradeskills.db` is missing or empty on launch, the app falls back to
   - **Settings -> Updates** displays the installed version, a **User guide** link to the GitHub wiki, the **Check for updates on startup** checkbox, and a **Check now** button with inline status feedback.
 - **Download & Install Flow:**
   - When a newer release is found, opens the **Update available** modal displaying the new version, current version, release notes (`body`), and link to the GitHub release page.
-  - **Download and install** streams the attached `.msi` asset to `%TEMP%\EQArtisan\<name>.msi` (via a `.part` file) with a live progress bar and `Cancel` button, checks the file's SHA-256 (`Sha256FileHex`, Windows BCrypt) against the asset's `digest` (`"sha256:<hex>"`, `ReleaseInfo::installerSha256`) and deletes it on a mismatch (`InstallerDigestMatches`; no digest skips the check), launches `msiexec.exe /i "<path>"`, saves `eq_artisan_tracker.json`, and closes the app so the per-user MSI upgrade can replace the executable cleanly.
+  - **Download and install** streams the attached `.msi` asset to `%TEMP%\EQArtisan\<name>.msi` (via a `.part` file) with a live progress bar and `Cancel` button. The URL must be HTTPS on GitHub or GitHubusercontent, redirects are followed only to those hosts, and the file's SHA-256 (`Sha256FileHex`, Windows BCrypt) must match the asset's `digest` (`"sha256:<hex>"`, `ReleaseInfo::installerSha256`). A missing digest or a mismatch deletes the file and does not install (`InstallerDigestMatches`). On success it launches `msiexec.exe /i "<path>"`, saves `eq_artisan_tracker.json`, and closes the app so the per-user MSI upgrade can replace the executable cleanly. The update window mentions the SmartScreen warning for the unsigned installer.
   - **Not now** dismisses the prompt for the current session.
 
 ---
@@ -279,7 +279,7 @@ If `data/eq_tradeskills.db` is missing or empty on launch, the app falls back to
 ### A. Source Control & Exclusions
 - Hosted at `https://github.com/Neclub/EQArtisan` (`main` branch).
 - **Documentation Split:** `README.md` provides a concise overview of what the app does and links to the GitHub Wiki, which holds the full 15-page user guide.
-- **Ignored Paths (`.gitignore`):** `build/`, `dist/`, `exports/`, `data/*.tmp`, `data/*.before_fixes.db`, `data/eqtraders_cache/`, `data/zam_cache/`, `queues/`, `eq_artisan_tracker.json`, `imgui_layout.ini`, `__pycache__/`, and `Project Design INFO/`.
+- **Ignored Paths (`.gitignore`):** `build/`, `dist/`, `exports/`, `data/*.tmp`, `data/*.before_fixes.db`, `data/eqtraders_cache/`, `data/zam_cache/`, `queues/`, `eq_artisan_tracker.json`, `imgui_layout.ini`, `imgui_layout_v3.ini`, `__pycache__/`, and `Project Design INFO/`.
 
 ### B. Build & Verification Commands
 - **Build executable (`build\EQArtisan.exe`):**

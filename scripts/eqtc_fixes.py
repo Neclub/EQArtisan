@@ -194,6 +194,12 @@ def apply(con: sqlite3.Connection) -> dict[str, int]:
         con.execute("UPDATE recipes SET notes = ? WHERE recipe_id = ?",
                     ("; ".join(n for n in (row[0], note) if n), recipe_id))
         count("notes", 1)
+
+    # EQ Traders: Etching Tools from a melancholic merchandiser have no charge.
+    count("free_offers", con.execute(
+        "UPDATE vendor_items SET is_free = 1 WHERE item_id = 8893 AND COALESCE(price_cp, 0) = 0 "
+        "AND COALESCE(is_free, 0) = 0"
+    ).rowcount)
     return stats
 
 

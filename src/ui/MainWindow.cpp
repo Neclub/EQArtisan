@@ -113,7 +113,7 @@ void MainWindow::Initialize() {
     resultsShown_ = cfg_.showResults ? 1.0f : 0.0f;
     LoadDatabase();
     RefreshCharacterList();
-    if (!cfg_.character.empty()) {
+    if (!cfg_.character.empty() && !characterLoaded_) {
         LoadCharacter();
     }
     if (!configNote.empty()) {
@@ -143,18 +143,18 @@ void MainWindow::SetStatus(const std::string& text) {
 
 void MainWindow::LoadDatabase() {
     const fs::path path = DatabasePath();
+    std::error_code ec;
+    if (!fs::is_regular_file(path, ec)) {
+        SetStatus("The recipe database is missing. Reinstall EQ Artisan from the official installer.");
+        return;
+    }
     if (!db_.Open(path)) {
         SetStatus("Database error: " + db_.LastError());
         return;
     }
     if (db_.CountRecipes() == 0) {
-        const fs::path seed = appDir_ / "data" / "seed_sample.json";
-        if (db_.ImportSeedJson(seed)) {
-            SetStatus("Created a sample database from " + seed.filename().string() +
-                      ". Run scripts/import_recipe_catalog.py for the full catalog.");
-        } else {
-            SetStatus("Database is empty and the sample seed failed: " + db_.LastError());
-        }
+        SetStatus("The recipe database is empty. Reinstall EQ Artisan from the official installer.");
+        return;
     }
     if (!db_.LoadCatalog(catalog_)) {
         SetStatus("Could not load catalog: " + db_.LastError());
@@ -171,10 +171,14 @@ void MainWindow::LoadDatabase() {
 void MainWindow::RefreshCharacterList() {
     characters_ = EQFileParser::FindCharacters(cfg_.eqDirectory);
     altCandidates_ = EQFileParser::FindAltCandidates(cfg_.eqDirectory, cfg_.character);
+    if (cfg_.character.empty() && characters_.size() == 1) {
+        cfg_.character = characters_.front();
+        LoadCharacter();
+    }
 }
 
 void MainWindow::LoadCharacter() {
-    if (cfg_.character.empty() || cfg_.eqDirectory.empty()) {
+    if (cfg_.character.empty() || cfg_.eqDirectory.empty() || !IsSafeCharacterName(cfg_.character)) {
         return;
     }
     if (booksCharacter_ != cfg_.character) {
@@ -510,7 +514,8 @@ std::string MainWindow::SaveExport(const std::string& kind, const std::string& c
     const fs::path dir = dataDir_ / "exports";
     std::error_code ec;
     fs::create_directories(dir, ec);
-    const std::string who = cfg_.character.empty() ? std::string("character") : cfg_.character;
+    const std::string who =
+        cfg_.character.empty() || !IsSafeCharacterName(cfg_.character) ? std::string("character") : cfg_.character;
     const fs::path file = dir / (who + "-" + kind + "-" + FileStamp() + ".csv");
     std::ofstream out(file, std::ios::binary);
     out << content;
@@ -703,6 +708,7 @@ void MainWindow::Draw() {
     // Order matters: the dashboard spans the full height, results run under the
     // recipes and item lookup, and item lookup sits above results.
     DrawToolbar();
+    DrawSetupBanner();
     DrawStatusBar();
     DrawEdgePanel("dashboard", "Dashboard", ImGuiDir_Left, cfg_.showDashboard, dashboardShown_, cfg_.dashboardWidth,
                   &MainWindow::DrawDashboard);
@@ -854,6 +860,38 @@ void MainWindow::DrawToolbar() {
     }
     ImGui::SetItemTooltip("EverQuest folder, class and race, storage and shopping options.");
     DrawSettingsPopup();
+    ImGui::End();
+}
+
+void MainWindow::DrawSetupBanner() {
+    if (characterLoaded_) {
+        return;
+    }
+    const ImGuiStyle& style = ImGui::GetStyle();
+    const float wrapWidth = ImGui::GetMainViewport()->WorkSize.x - style.WindowPadding.x * 2.0f;
+    const char* line1 = "Get started";
+    const char* line2 = nullptr;
+    if (cfg_.eqDirectory.empty() || characters_.empty()) {
+        line2 = "Open Settings, choose your EverQuest folder, then in game run /outputfile recipes all and "
+                "/outputfile inventory. Pick your character from the Character box after the files appear.";
+    } else {
+        line2 = "Pick your character from the Character box on the toolbar.";
+    }
+    const float textHeight = ImGui::CalcTextSize(line2, nullptr, false, wrapWidth).y;
+    const float height = ImGui::GetTextLineHeight() + textHeight + style.WindowPadding.y * 2.0f + 8.0f;
+    ImGui::PushStyleVar(ImGuiStyleVar_WindowPadding, ImVec2(style.WindowPadding.x, 8.0f));
+    ImGui::PushStyleVar(ImGuiStyleVar_WindowBorderSize, 0.0f);
+    ImGui::PushStyleColor(ImGuiCol_WindowBg, ImGui::GetStyleColorVec4(ImGuiCol_TitleBg));
+    const bool open = ImGui::BeginViewportSideBar("##setup", ImGui::GetMainViewport(), ImGuiDir_Up, height,
+                                                  ImGuiWindowFlags_NoScrollbar | ImGuiWindowFlags_NoScrollWithMouse);
+    ImGui::PopStyleColor();
+    ImGui::PopStyleVar(2);
+    if (open) {
+        ImGui::TextColored(kGold, "%s", line1);
+        ImGui::PushTextWrapPos(0.0f);
+        ImGui::TextWrapped("%s", line2);
+        ImGui::PopTextWrapPos();
+    }
     ImGui::End();
 }
 

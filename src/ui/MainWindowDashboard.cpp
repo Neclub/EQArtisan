@@ -12,7 +12,7 @@ void MainWindow::DrawDashboard() {
     }
     DrawSkillTable();
     ImGui::Spacing();
-    ImGui::TextDisabled("Catalog: %s", catalog_.source.empty() ? "(none)" : catalog_.source.c_str());
+    ImGui::TextDisabled("%s", catalog_.recipes.empty() ? "Recipe catalog not loaded" : "Bundled recipe catalog");
 }
 
 void MainWindow::DrawPrizeSummary() {

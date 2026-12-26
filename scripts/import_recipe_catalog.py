@@ -114,7 +114,7 @@ EXTRA_VENDORS = [
 ]
 
 # Offers for EXTRA_VENDORS: (vendor name lowercase, zone_short_name, item_id, item_name, price_cp).
-# A price of 0 means the price is not known yet (EQTraders lists the item without one).
+# Etching Tools cost 0 Money (EQ Traders: "There is no charge for this item").
 EXTRA_VENDOR_OFFERS = [
     ("a melancholic merchandiser", "amaranth", 8893, "Etching Tools", 0),
 ]
@@ -150,6 +150,7 @@ FREE_VENDOR_ITEMS = {
     45168, 45169, 45170, 45171, 45172, 45173, 45174, 45175,  # Cultural sandpapers & Recurve Bow Diagram
     60757, 129602, 135406, 139647,  # Fantastic / Exotic / Befouled / August Sandpaper
     67704,  # Vaifan's Clockwork Gemcutter Tools
+    8893,   # Etching Tools (EQ Traders: no charge, vendor will not buy back)
 }
 
 # Vendor offers with finite stock per server/zone reset (verified on EQTraders show_item.php).

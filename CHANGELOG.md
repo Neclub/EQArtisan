@@ -8,6 +8,20 @@ version starts with `0.`, anything may change between releases.
 
 ## [Unreleased]
 
+### Added
+
+- First start: a setup banner explains how to choose the EverQuest folder, export `/outputfile` files, and pick a character. If the folder has exactly one character, that character is selected automatically.
+- The project is released under the MIT License.
+
+### Fixed
+
+- If the recipe database is missing or empty, the app asks you to reinstall from the official installer instead of loading a sample catalog.
+- If the window cannot start, a message box explains that OpenGL 3.0 is required.
+- Update downloads require HTTPS, a GitHub host, and a SHA-256 fingerprint. The update window mentions the SmartScreen warning.
+- Etching Tools from a melancholic merchandiser in Amaranth are marked Free (EQ Traders: no charge).
+- EQ Traders recipe links use HTTPS.
+- Character names from a hand-edited settings file are ignored when they contain a folder path or other unsafe file-name characters.
+
 ## [0.4.2] - 2026-12-26
 
 ### Added
@@ -42,7 +56,7 @@ version starts with `0.`, anything may change between releases.
 
 ### Fixed
 
-- If the app's folder can't be written to (for example, it was copied into `Program Files`), settings, window layout, saved queues and exports now go to `%AppData%\EQArtisansPrizeTracker` instead of failing to save. The normal installer setup is unchanged and keeps them next to the app.
+- If the app's folder can't be written to (for example, it was copied into `Program Files`), settings, window layout, saved queues and exports now go to `%AppData%\EQArtisan` instead of failing to save. The normal installer setup is unchanged and keeps them next to the app.
 
 - Settings are saved safely: the app writes a temporary file and swaps it in, and keeps the previous copy as `eq_artisan_tracker.json.bak`. If the settings file is damaged (for example after a crash or power cut) or has a wrong value typed in by hand, the app no longer closes or quietly resets everything. It restores the backup, keeps the damaged file as `eq_artisan_tracker.corrupt.json`, and says so in the status bar.
 

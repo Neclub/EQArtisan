@@ -12,6 +12,8 @@
 
 #include <nlohmann/json.hpp>
 
+#include "core/TextUtil.hpp"
+
 namespace eq {
 
 // Artisan's Prize rules shared by the whole app.
@@ -262,6 +264,9 @@ private:
     void Read(const nlohmann::json& j) {
         eqDirectory = j.value("eqDirectory", eqDirectory);
         character = j.value("character", character);
+        if (!character.empty() && !IsSafeCharacterName(character)) {
+            character.clear();
+        }
         databasePath = j.value("databasePath", databasePath);
         autoReload = j.value("autoReload", autoReload);
         watchLog = j.value("watchLog", watchLog);
@@ -335,7 +340,10 @@ private:
         if (j.contains("extraInventoryCharacters") && j["extraInventoryCharacters"].is_array()) {
             for (const auto& entry : j["extraInventoryCharacters"]) {
                 if (entry.is_string()) {
-                    extraInventoryCharacters.insert(entry.get<std::string>());
+                    const std::string name = entry.get<std::string>();
+                    if (IsSafeCharacterName(name)) {
+                        extraInventoryCharacters.insert(name);
+                    }
                 }
             }
         }

@@ -10,6 +10,7 @@ eq_artisan_tracker.json
 eq_artisan_tracker.json.*
 eq_artisan_tracker.corrupt.json
 imgui_layout.ini
+imgui_layout_v3.ini
 __pycache__/
 Project Design INFO/
 .wiki-rebrand/

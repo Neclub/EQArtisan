@@ -2288,7 +2288,7 @@ std::string RecipeEngine::UnknownCsv(const std::vector<RecipeRow>& rows) const {
         const Recipe& r = *row.recipe;
         const Tradeskill* skill = catalog_ ? catalog_->FindTradeskill(r.tradeskillId) : nullptr;
         const std::string eqtc =
-            r.eqtcItemId > 0 ? "http://eqtraders.com/items/show_item.php?item=" + std::to_string(r.eqtcItemId) : "";
+            r.eqtcItemId > 0 ? "https://eqtraders.com/items/show_item.php?item=" + std::to_string(r.eqtcItemId) : "";
         const std::string zam =
             r.zamRecipeId > 0 ? "https://everquest.allakhazam.com/db/recipe.html?recipe=" + std::to_string(r.zamRecipeId)
                               : "";
