@@ -2,9 +2,47 @@
 
 #include "ui/MainWindowUtil.hpp"
 
+#include <nlohmann/json.hpp>
+
 namespace eq {
 
 using namespace mwutil;
+
+namespace {
+
+std::string JsonText(const nlohmann::json& stats, const char* key) {
+    if (!stats.contains(key) || stats[key].is_null()) {
+        return {};
+    }
+    if (stats[key].is_string()) {
+        return stats[key].get<std::string>();
+    }
+    if (stats[key].is_number_integer()) {
+        return std::to_string(stats[key].get<int>());
+    }
+    if (stats[key].is_number_float()) {
+        return stats[key].dump();
+    }
+    return {};
+}
+
+int JsonIntValue(const nlohmann::json& stats, const char* key) {
+    if (!stats.contains(key) || !stats[key].is_number()) {
+        return 0;
+    }
+    return stats[key].get<int>();
+}
+
+void DrawStatPair(const char* label, const std::string& value) {
+    if (value.empty()) {
+        return;
+    }
+    ImGui::TextDisabled("%s", label);
+    ImGui::SameLine();
+    ImGui::TextUnformatted(value.c_str());
+}
+
+} // namespace
 
 void MainWindow::DrawQuantityInput(const Recipe& recipe) {
     const int step = std::max(1, recipe.outputQuantity);
@@ -433,6 +471,204 @@ void MainWindow::DrawGuidePager(int page) {
     }
 }
 
+void MainWindow::DrawContainerResultCard(const ContainerResult& result) {
+    const ImVec4 tierColor = result.tier == "Raid" ? kOrange : kCyan;
+    ui::Pill(result.tier.empty() ? "Result" : result.tier.c_str(), tierColor);
+    ImGui::SameLine();
+    ui::PushBold(1.1f);
+    ImGui::TextColored(kGold, "%s", result.resultName.c_str());
+    ui::PopBold();
+
+    nlohmann::json stats = nlohmann::json::parse(result.statsJson, nullptr, false);
+    if (stats.is_discarded() || !stats.is_object()) {
+        ImGui::TextDisabled("EQResource item %d", result.resultItemId);
+        return;
+    }
+
+    const std::string flags = JsonText(stats, "flags");
+    const std::string tierLabel = JsonText(stats, "tier_label");
+    if (!flags.empty() || !tierLabel.empty()) {
+        ImGui::TextDisabled("%s%s%s", flags.c_str(), flags.empty() || tierLabel.empty() ? "" : "  |  ",
+                            tierLabel.c_str());
+    }
+    DrawStatPair("Class:", JsonText(stats, "classes"));
+    DrawStatPair("Race:", JsonText(stats, "races"));
+    DrawStatPair("Slot:", JsonText(stats, "slots"));
+
+    const std::string skill = JsonText(stats, "skill");
+    const int damage = JsonIntValue(stats, "damage");
+    const int delay = JsonIntValue(stats, "delay");
+    if (!skill.empty() || damage > 0 || delay > 0) {
+        std::string combat;
+        if (!skill.empty()) {
+            combat += skill;
+        }
+        if (damage > 0) {
+            combat += (combat.empty() ? "" : "  ") + std::string("DMG ") + std::to_string(damage);
+        }
+        if (delay > 0) {
+            combat += (combat.empty() ? "" : "  ") + std::string("Delay ") + std::to_string(delay);
+        }
+        const int bonus = JsonIntValue(stats, "dmg_bonus");
+        if (bonus > 0) {
+            combat += "  Bonus " + std::to_string(bonus);
+        }
+        const std::string ratio = JsonText(stats, "ratio");
+        if (!ratio.empty()) {
+            combat += "  Ratio " + ratio;
+        }
+        ImGui::TextUnformatted(combat.c_str());
+    }
+
+    std::string vitals;
+    auto addVital = [&](const char* label, const char* key) {
+        const int value = JsonIntValue(stats, key);
+        if (value <= 0) {
+            return;
+        }
+        if (!vitals.empty()) {
+            vitals += "  ";
+        }
+        vitals += std::string(label) + " " + std::to_string(value);
+    };
+    addVital("AC", "ac");
+    addVital("HP", "hp");
+    addVital("Mana", "mana");
+    addVital("End", "endurance");
+    if (!vitals.empty()) {
+        ImGui::TextUnformatted(vitals.c_str());
+    }
+
+    if (stats.contains("attributes") && stats["attributes"].is_object()) {
+        constexpr const char* kAttrs[] = {"STR", "STA", "INT", "WIS", "AGI", "DEX", "CHA"};
+        bool any = false;
+        for (const char* attr : kAttrs) {
+            if (!stats["attributes"].contains(attr) || !stats["attributes"][attr].is_object()) {
+                continue;
+            }
+            const auto& pair = stats["attributes"][attr];
+            const int base = pair.value("base", 0);
+            const int heroic = pair.value("heroic", 0);
+            if (!any) {
+                any = true;
+            } else {
+                ImGui::SameLine();
+            }
+            ImGui::Text("%s %d", attr, base);
+            if (heroic > 0) {
+                ImGui::SameLine(0.0f, 0.0f);
+                ImGui::TextColored(kCyan, " +%d", heroic);
+            }
+        }
+    }
+
+    if (stats.contains("resists") && stats["resists"].is_object()) {
+        std::string resists;
+        for (const char* name : {"Magic", "Fire", "Cold", "Disease", "Poison", "Corruption"}) {
+            if (!stats["resists"].contains(name)) {
+                continue;
+            }
+            if (!resists.empty()) {
+                resists += "  ";
+            }
+            resists += std::string(name) + " " + std::to_string(stats["resists"][name].get<int>());
+        }
+        if (!resists.empty()) {
+            ImGui::TextUnformatted(resists.c_str());
+        }
+    }
+
+    std::string extras;
+    auto addExtra = [&](const char* label, const char* key) {
+        const int value = JsonIntValue(stats, key);
+        if (value <= 0) {
+            return;
+        }
+        if (!extras.empty()) {
+            extras += "  ";
+        }
+        extras += std::string(label) + " " + std::to_string(value);
+    };
+    addExtra("Attack", "attack");
+    addExtra("HP Regen", "hp_regen");
+    addExtra("Mana Regen", "mana_regen");
+    addExtra("Heal", "heal_amount");
+    addExtra("Spell Dmg", "spell_damage");
+    addExtra("Clairvoyance", "clairvoyance");
+    if (!extras.empty()) {
+        ImGui::TextUnformatted(extras.c_str());
+    }
+
+    DrawStatPair("Effect:", JsonText(stats, "effect"));
+    DrawStatPair("Focus:", JsonText(stats, "focus"));
+    DrawStatPair("Aug:", JsonText(stats, "aug_type"));
+    if (stats.contains("aug_slots") && stats["aug_slots"].is_array()) {
+        std::string slots;
+        for (const auto& slot : stats["aug_slots"]) {
+            if (!slot.is_string()) {
+                continue;
+            }
+            if (!slots.empty()) {
+                slots += ", ";
+            }
+            slots += slot.get<std::string>();
+        }
+        DrawStatPair("Aug slots:", slots);
+    }
+    const std::string size = JsonText(stats, "size");
+    const std::string weight = JsonText(stats, "weight");
+    const int req = JsonIntValue(stats, "req_level");
+    std::string footer;
+    if (!size.empty()) {
+        footer += "Size " + size;
+    }
+    if (!weight.empty()) {
+        footer += (footer.empty() ? "" : "  ") + std::string("Wt ") + weight;
+    }
+    if (req > 0) {
+        footer += (footer.empty() ? "" : "  ") + std::string("Req ") + std::to_string(req);
+    }
+    if (!footer.empty()) {
+        ImGui::TextDisabled("%s", footer.c_str());
+    }
+    const std::string info = JsonText(stats, "info");
+    if (!info.empty()) {
+        ImGui::PushTextWrapPos(ImGui::GetFontSize() * 42.0f);
+        ImGui::TextDisabled("%s", info.c_str());
+        ImGui::PopTextWrapPos();
+    }
+    ImGui::TextDisabled("EQResource item %d", result.resultItemId);
+}
+
+void MainWindow::DrawContainerResultCards(int containerItemId) {
+    const auto it = catalog_.resultsForContainer.find(containerItemId);
+    if (it == catalog_.resultsForContainer.end() || it->second.empty()) {
+        return;
+    }
+    ImGui::PushTextWrapPos(ImGui::GetFontSize() * 42.0f);
+    bool first = true;
+    for (const ContainerResult& result : it->second) {
+        if (!first) {
+            ImGui::Separator();
+        }
+        first = false;
+        DrawContainerResultCard(result);
+    }
+    ImGui::PopTextWrapPos();
+}
+
+void MainWindow::DrawContainerResultTooltip(int containerItemId) {
+    const auto it = catalog_.resultsForContainer.find(containerItemId);
+    if (it == catalog_.resultsForContainer.end() || it->second.empty()) {
+        return;
+    }
+    if (!ImGui::BeginItemTooltip()) {
+        return;
+    }
+    DrawContainerResultCards(containerItemId);
+    ImGui::EndTooltip();
+}
+
 void MainWindow::DrawGuideHeader(const CraftGuide& guide, bool inQueue) {
     const Recipe& r = *guide.recipe;
     const Tradeskill* skill = catalog_.FindTradeskill(r.tradeskillId);
@@ -440,6 +676,7 @@ void MainWindow::DrawGuideHeader(const CraftGuide& guide, bool inQueue) {
 
     ImGui::PushTextWrapPos(0.0f);
     ui::Heading(r.name.c_str(), 1.3f);
+    DrawContainerResultTooltip(r.outputItemId);
     ImGui::PopTextWrapPos();
     ImGui::TextDisabled("%s  |  Trivial %s  |  Recipe %d%s%s", skill ? skill->name.c_str() : "",
                         TrivialText(r.trivial).c_str(), r.id, r.expansion.empty() ? "" : "  |  ",
@@ -774,6 +1011,7 @@ void MainWindow::DrawGuideStep(const CraftStep& step, int number, int count, con
     }
     // Only the first step starts expanded; the rest start collapsed.
     const bool open = ImGui::CollapsingHeader(label, number == 1 ? ImGuiTreeNodeFlags_DefaultOpen : 0);
+    DrawContainerResultTooltip(r.outputItemId);
     if (isFinal) {
         ImGui::PopStyleColor();
     }
@@ -1108,7 +1346,11 @@ void MainWindow::DrawGuideTreeNode(const CraftStep& step, int amount,
                                         ImGuiTreeNodeFlags_DefaultOpen | ImGuiTreeNodeFlags_DrawLinesToNodes |
                                             ImGuiTreeNodeFlags_SpanLabelWidth,
                                         "%dx %s", amount, r.name.c_str());
-    ImGui::SetItemTooltip("%d combine%s in total", step.combines, step.combines == 1 ? "" : "s");
+    if (catalog_.resultsForContainer.count(r.outputItemId)) {
+        DrawContainerResultTooltip(r.outputItemId);
+    } else {
+        ImGui::SetItemTooltip("%d combine%s in total", step.combines, step.combines == 1 ? "" : "s");
+    }
     SameLineForText(recipeTag.c_str());
     ImGui::TextColored(kGold, "%s", recipeTag.c_str());
     if (!open) {

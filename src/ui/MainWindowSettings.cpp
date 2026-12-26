@@ -9,7 +9,7 @@ using namespace mwutil;
 void MainWindow::DrawSettingsPopup() {
     const float font = ImGui::GetFontSize();
     ImGui::SetNextWindowPos(ImGui::GetMainViewport()->GetCenter(), ImGuiCond_Appearing, ImVec2(0.5f, 0.5f));
-    ImGui::SetNextWindowSize(ImVec2(font * 50.0f, font * 24.0f));
+    ImGui::SetNextWindowSize(ImVec2(font * 50.0f, font * 30.0f));
     if (!ImGui::BeginPopup("settings")) {
         return;
     }
@@ -195,12 +195,17 @@ void MainWindow::DrawDisplaySettings() {
                    "Only show recipes whose missing components are all sold in Plane of Knowledge, and "
                    "only shop at PoK vendors. Anything else moves to the Missing tab.");
     OptionCheckbox("Hide maxed skills", &cfg_.hideMaxed, "Hide tradeskills already at 350 (250 for Fishing).");
+    OptionCheckbox("Show finished items in Recipes", &cfg_.showRecipeResults,
+                   "Hover a weapon, shield, bow, or gem-augment recipe name in the Recipes lists to see "
+                   "the finished Group and/or Raid item with stats. The Crafting Guide always shows these cards.");
 }
 
 void MainWindow::DrawUpdateSettings() {
     using State = UpdateChecker::State;
     ui::Heading("Updates");
     ImGui::TextDisabled("You have version %s.", kAppVersion);
+    ImGui::TextLinkOpenURL("User guide", "https://github.com/Neclub/EQArtisan/wiki");
+    ImGui::SetItemTooltip("Open the EQ Artisan wiki");
     ImGui::Checkbox("Check for updates on startup", &cfg_.checkForUpdates);
     ImGui::SameLine();
     ImGui::BeginDisabled(updater_.Busy());

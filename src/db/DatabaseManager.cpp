@@ -133,11 +133,23 @@ CREATE TABLE IF NOT EXISTS container_drops (
     PRIMARY KEY (drop_item_id, container_item_id)
 );
 
+CREATE TABLE IF NOT EXISTS container_results (
+    container_item_id INTEGER NOT NULL,
+    result_item_id INTEGER NOT NULL,
+    result_name TEXT NOT NULL,
+    expansion TEXT,
+    tier TEXT,
+    kind TEXT,
+    stats_json TEXT,
+    PRIMARY KEY (container_item_id, result_item_id)
+);
+
 CREATE INDEX IF NOT EXISTS idx_recipes_tradeskill ON recipes(tradeskill_id);
 CREATE INDEX IF NOT EXISTS idx_vendors_zone ON vendors(zone_short_name);
 CREATE INDEX IF NOT EXISTS idx_components_item ON recipe_components(item_id);
 CREATE INDEX IF NOT EXISTS idx_recipes_output ON recipes(output_item_id);
 CREATE INDEX IF NOT EXISTS idx_container_drops_container ON container_drops(container_item_id);
+CREATE INDEX IF NOT EXISTS idx_container_results_container ON container_results(container_item_id);
 
 INSERT OR IGNORE INTO tradeskills (id, name, base_cap, max_cap, recipes_per_point, is_restricted) VALUES
 (1, 'Fishing', 200, 250, 2, 0),
@@ -836,6 +848,24 @@ bool DatabaseManager::LoadCatalog(Catalog& out) {
                 const int containerId = st.Int(1);
                 out.containersForDrop[dropId].push_back(containerId);
                 out.dropsForContainer[containerId].push_back(dropId);
+            }
+        }
+    }
+    {
+        Statement st(db_, "SELECT container_item_id, result_item_id, result_name, expansion, tier, kind, "
+                          "stats_json FROM container_results ORDER BY CASE tier WHEN 'Group' THEN 0 ELSE 1 END, "
+                          "result_name");
+        if (st.Ok()) {
+            while (st.Step()) {
+                ContainerResult result;
+                result.containerItemId = st.Int(0);
+                result.resultItemId = st.Int(1);
+                result.resultName = st.Text(2);
+                result.expansion = st.Text(3);
+                result.tier = st.Text(4);
+                result.kind = st.Text(5);
+                result.statsJson = st.Text(6);
+                out.resultsForContainer[result.containerItemId].push_back(std::move(result));
             }
         }
     }

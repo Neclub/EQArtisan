@@ -139,11 +139,25 @@ CREATE TABLE IF NOT EXISTS container_drops (
     PRIMARY KEY (drop_item_id, container_item_id)
 );
 
+-- Finished weapon or augment a Night of Shadows to Favors of Fortune container becomes
+-- after the No Skill empowering combine. stats_json holds the EQResource item card.
+CREATE TABLE IF NOT EXISTS container_results (
+    container_item_id INTEGER NOT NULL,
+    result_item_id INTEGER NOT NULL,
+    result_name TEXT NOT NULL,
+    expansion TEXT,
+    tier TEXT,                          -- 'Group' or 'Raid'
+    kind TEXT,                          -- 'Weapon' or 'Augment'
+    stats_json TEXT,
+    PRIMARY KEY (container_item_id, result_item_id)
+);
+
 CREATE INDEX IF NOT EXISTS idx_recipes_tradeskill ON recipes(tradeskill_id);
 CREATE INDEX IF NOT EXISTS idx_vendors_zone ON vendors(zone_short_name);
 CREATE INDEX IF NOT EXISTS idx_components_item ON recipe_components(item_id);
 CREATE INDEX IF NOT EXISTS idx_recipes_output ON recipes(output_item_id);
 CREATE INDEX IF NOT EXISTS idx_container_drops_container ON container_drops(container_item_id);
+CREATE INDEX IF NOT EXISTS idx_container_results_container ON container_results(container_item_id);
 """
 
 # (id, name, base_cap, max_cap, recipes_per_point, is_restricted)

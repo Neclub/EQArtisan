@@ -150,6 +150,18 @@ CHECKS = [
     ("error", "Group/raid drop is mapped for an expansion outside Night of Shadows to Favors of Fortune",
      "SELECT drop_item_id, expansion FROM container_drops WHERE expansion NOT IN "
      "('Night of Shadows', 'Laurion''s Song', 'The Outer Brood', 'Shattering of Ro', 'Favors of Fortune')"),
+    ("error", "Finished weapon or augment is missing a real item id",
+     "SELECT container_item_id, result_item_id, result_name FROM container_results "
+     "WHERE result_item_id <= 0 OR result_item_id >= 400000"),
+    ("error", "Finished weapon or augment is missing from the items table",
+     "SELECT r.container_item_id, r.result_item_id FROM container_results r "
+     "LEFT JOIN items i ON i.item_id = r.result_item_id WHERE i.item_id IS NULL"),
+    ("error", "Weapon or augment container result has no EQResource stats",
+     "SELECT container_item_id, result_name FROM container_results "
+     "WHERE COALESCE(stats_json, '') IN ('', '{}')"),
+    ("error", "Weapon or augment container result is mapped for an expansion outside Night of Shadows to Favors of Fortune",
+     "SELECT container_item_id, expansion FROM container_results WHERE expansion NOT IN "
+     "('Night of Shadows', 'Laurion''s Song', 'The Outer Brood', 'Shattering of Ro', 'Favors of Fortune')"),
 ]
 
 # Favors of Fortune drops from the EQ Traders guide's Armor, Gear and Weapons tables.
@@ -162,6 +174,50 @@ FOF_GUIDE_DROPS = [
                  "Idol Polishing Cloth", "Mask Fastener", "Cloak Fastener", "Amice Fastener", "Belt Buckle",
                  "Essence of Finesse", "Essence of Power", "Shield Enarmes", "String Serving")
 ] + ["Mirrored Focus of Heroism", "Mirrored Focus of Fortitude"]
+
+
+WEAPON_OR_AUG_DROP = re.compile(
+    r"(Essence of (Finesse|Power)|Finesse Core|Power Core|Shield Enarmes|String Serving|"
+    r"Focus of (Heroism|Fortitude)|Heroic Focus|Fortitude Focus)",
+    re.I,
+)
+
+
+def missing_weapon_aug_results(con: sqlite3.Connection) -> list[str]:
+    """Weapon and gem containers from container_drops that have no finished-item row."""
+    needed = {}
+    for container_id, container_name, drop_name in con.execute(
+        "SELECT d.container_item_id, i.name, drop_item.name FROM container_drops d "
+        "JOIN items i ON i.item_id = d.container_item_id "
+        "JOIN items drop_item ON drop_item.item_id = d.drop_item_id"
+    ):
+        if WEAPON_OR_AUG_DROP.search(drop_name or ""):
+            needed[container_id] = container_name
+    mapped = {row[0] for row in con.execute("SELECT DISTINCT container_item_id FROM container_results")}
+    return [needed[cid] for cid in sorted(needed) if cid not in mapped]
+
+
+def sample_result_tiers(con: sqlite3.Connection) -> list[str]:
+    problems = []
+    longsword = {
+        tier
+        for (tier,) in con.execute(
+            "SELECT r.tier FROM container_results r JOIN items i ON i.item_id = r.container_item_id "
+            "WHERE i.name = 'Forlorn Longsword'"
+        )
+    }
+    if longsword != {"Group", "Raid"}:
+        problems.append(f"Forlorn Longsword tiers {sorted(longsword) or ['none']}")
+    gem = {
+        tier
+        for (tier,) in con.execute(
+            "SELECT r.tier FROM container_results r JOIN items i ON i.item_id = r.container_item_id "
+            "WHERE i.name = 'Forlorn Gem of the Balanced'"
+        )
+    }
+    if gem != {"Group"}:
+        problems.append(f"Forlorn Gem of the Balanced tiers {sorted(gem) or ['none']}")
+    return problems
 
 
 def missing_guide_drops(con: sqlite3.Connection) -> list[str]:
@@ -303,6 +359,20 @@ def main() -> int:
     for name in missing_drops[: args.show]:
         print(f"               {name}")
     errors += bool(missing_drops)
+
+    missing_results = missing_weapon_aug_results(con)
+    print(f"[{'OK  ' if not missing_results else 'ERRO'}] {len(missing_results):>6}  "
+          f"Weapon or augment container has no finished Group/Raid item")
+    for name in missing_results[: args.show]:
+        print(f"               {name}")
+    errors += bool(missing_results)
+
+    sample_tiers = sample_result_tiers(con)
+    print(f"[{'OK  ' if not sample_tiers else 'ERRO'}] {len(sample_tiers):>6}  "
+          f"Sample Forlorn weapon/aug containers list the expected Group/Raid results")
+    for name in sample_tiers[: args.show]:
+        print(f"               {name}")
+    errors += bool(sample_tiers)
 
     cycles = find_sub_combine_cycles(con)
     print(f"[{'OK  ' if not cycles else 'ERRO'}] {len(cycles):>6}  Sub-combine links form a loop")

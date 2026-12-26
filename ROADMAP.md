@@ -133,6 +133,10 @@ Both items need a character in game, so they cannot be settled from the files al
 
 One line per item. Full write-ups are in [ROADMAP-ARCHIVE.md](ROADMAP-ARCHIVE.md).
 
+### 0.4.1 (2026-12-26)
+
+- [x] Crafting Guide hover cards show the finished Group and/or Raid weapon or augment; Settings can turn the same cards on for the Recipes lists; Settings > Updates links to the wiki. (2026-12-26, 0.4.1)
+
 ### 0.4.0 (2026-12-25)
 
 - [x] Rebranded to **EQ Artisan**; update checks and releases now use `Neclub/EQArtisan`. (2026-12-25, 0.4.0)

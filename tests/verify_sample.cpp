@@ -143,13 +143,16 @@ int main(int argc, char** argv) {
         eq::AppConfig first;
         first.minTrivial = 42;
         first.queuedRecipes = {1, 2};
+        first.showRecipeResults = true;
         eq::AppConfig missing;
         Check(missing.Load(cfgPath) == eq::AppConfig::LoadResult::Missing && first.Save(cfgPath),
               "Config: a missing file reports Missing; first save succeeds");
         eq::AppConfig roundTrip;
         Check(roundTrip.Load(cfgPath) == eq::AppConfig::LoadResult::Ok && roundTrip.minTrivial == 42 &&
-                  roundTrip.queuedRecipes.size() == 2 && !fs::exists(cfgPath.string() + ".tmp"),
+                  roundTrip.queuedRecipes.size() == 2 && roundTrip.showRecipeResults &&
+                  !fs::exists(cfgPath.string() + ".tmp"),
               "Config: save and load round trip, no temp file left behind");
+        Check(!eq::AppConfig{}.showRecipeResults, "Config: Recipes finished-item cards start off");
 
         eq::AppConfig second = first;
         second.minTrivial = 77;
@@ -1414,6 +1417,41 @@ int main(int argc, char** argv) {
                   namesFor(idsFor("#" + std::to_string(gildedBuckle))) == fofBelts,
               "Item Lookup and '#id' find the containers for the Gilded Belt Buckle item");
         Check(!oldOreMapped, "Generic ores from Torment of Velious to Terror of Luclin are not mapped to containers");
+
+        auto resultTiers = [&](const char* containerName) {
+            std::set<std::string> tiers;
+            for (const auto& [id, item] : catalog.items) {
+                if (item.name != containerName) {
+                    continue;
+                }
+                const auto it = catalog.resultsForContainer.find(id);
+                if (it == catalog.resultsForContainer.end()) {
+                    continue;
+                }
+                for (const eq::ContainerResult& result : it->second) {
+                    tiers.insert(result.tier);
+                }
+            }
+            return tiers;
+        };
+        Check(resultTiers("Forlorn Longsword") == std::set<std::string>{"Group", "Raid"},
+              "Forlorn Longsword lists Group and Raid finished weapons");
+        Check(resultTiers("Forlorn Gem of the Balanced") == std::set<std::string>{"Group"},
+              "Forlorn Gem of the Balanced lists the Group augment only");
+        int mappedContainers = 0;
+        int missingStats = 0;
+        for (const auto& [containerId, results] : catalog.resultsForContainer) {
+            ++mappedContainers;
+            for (const eq::ContainerResult& result : results) {
+                if (result.resultItemId <= 0 || result.resultItemId >= 400000 || result.statsJson.empty() ||
+                    result.statsJson == "{}") {
+                    ++missingStats;
+                }
+            }
+        }
+        Check(mappedContainers > 0 && missingStats == 0,
+              "Weapon and augment containers have finished items with EQResource stats (" +
+                  std::to_string(mappedContainers) + " containers)");
     }
 
     // Item #20: vendor faction warnings.

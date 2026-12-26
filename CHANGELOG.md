@@ -8,6 +8,14 @@ version starts with `0.`, anything may change between releases.
 
 ## [Unreleased]
 
+## [0.4.1] - 2026-12-26
+
+### Added
+
+- Crafting Guide: hover a weapon, shield, bow, or gem-augment container recipe name to see the finished Group and/or Raid item with EQResource stats. For example, **Forlorn Longsword** shows Longsword of Mirrored Coins and Longsword of Gilded Thorns; **Forlorn Gem of the Balanced** shows Balanced Gem of Mirrored Coins.
+- Settings > Shopping and display: **Show finished items in Recipes** (off until you turn it on). When it is on, hovering that same recipe name in the Unknown, Known, Favorites, and Recent lists also shows the finished item cards.
+- Settings > Updates: a **User guide** link opens the wiki.
+
 ### Changed
 
 - The toolbar title now reads **EQ Artisan**, matching the window title. File Properties also shows that product name.

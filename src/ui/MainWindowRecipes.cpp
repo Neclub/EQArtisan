@@ -423,6 +423,10 @@ void MainWindow::DrawUnknownTable() {
             }
             if (ImGui::BeginItemTooltip()) {
                 DrawComponentTooltip(r);
+                if (cfg_.showRecipeResults && catalog_.resultsForContainer.count(r.outputItemId)) {
+                    ImGui::Separator();
+                    DrawContainerResultCards(r.outputItemId);
+                }
                 ImGui::EndTooltip();
             }
             if (Crafting() && engine_.IsKnown(r.id)) {
@@ -514,6 +518,11 @@ void MainWindow::DrawKnownTable() {
             ImGui::TableNextColumn();
             if (ImGui::Selectable(row.name.c_str(), row.recipe && selectedRecipe_ == row.recipe->id) && row.recipe) {
                 OpenGuide(row.recipe->id);
+            }
+            if (row.recipe && cfg_.showRecipeResults &&
+                catalog_.resultsForContainer.count(row.recipe->outputItemId) && ImGui::BeginItemTooltip()) {
+                DrawContainerResultCards(row.recipe->outputItemId);
+                ImGui::EndTooltip();
             }
             if (ImGui::TableNextColumn()) {
                 ImGui::TextUnformatted(SkillName(row.tradeskillId).c_str());
@@ -806,6 +815,10 @@ void MainWindow::DrawRecipeListTable(const char* tableId, const std::vector<cons
         }
         if (ImGui::BeginItemTooltip()) {
             DrawComponentTooltip(*r);
+            if (cfg_.showRecipeResults && catalog_.resultsForContainer.count(r->outputItemId)) {
+                ImGui::Separator();
+                DrawContainerResultCards(r->outputItemId);
+            }
             ImGui::EndTooltip();
         }
         ImGui::TableNextColumn();

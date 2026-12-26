@@ -133,6 +133,11 @@ private:
     void DrawGuideBody(const CraftGuide* guide);
     void DrawGuidePager(int page);
     void DrawGuideHeader(const CraftGuide& guide, bool inQueue);
+    // Hover card for the finished Group/Raid weapon or augment a container recipe becomes.
+    void DrawContainerResultTooltip(int containerItemId);
+    // Draws the finished-item cards inside a tooltip that is already open.
+    void DrawContainerResultCards(int containerItemId);
+    void DrawContainerResultCard(const ContainerResult& result);
     // Popup listing the guide's components that no vendor or owned stock covers.
     void DrawFarmingPopup(const char* popupId, const CraftGuide& guide);
     void DrawGuideStep(const CraftStep& step, int number, int count, const std::vector<CraftStep>& steps);

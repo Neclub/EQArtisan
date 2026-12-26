@@ -29,6 +29,8 @@ struct Catalog {
     // Group/raid drops (e.g. Gilded Belt Buckle) and the tradeskill containers they empower.
     std::unordered_map<int, std::vector<int>> containersForDrop;  // drop item id -> container item ids
     std::unordered_map<int, std::vector<int>> dropsForContainer;  // container item id -> drop item ids
+    // Weapon/augment containers -> finished Group and/or Raid items.
+    std::unordered_map<int, std::vector<ContainerResult>> resultsForContainer;
     std::string source;
 
     const Tradeskill* FindTradeskill(int id) const;

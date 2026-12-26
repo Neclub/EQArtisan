@@ -154,6 +154,7 @@ struct AppConfig {
     bool batchReservation = true;
     bool craftBookRecipes = false; // Off: recipes taught by a recipe book are scribed, not crafted.
     bool groupByContainer = false; // Queue and crafting guide ordered by station instead of by skill.
+    bool showRecipeResults = false; // Recipe lists hover the finished Group/Raid weapon or augment.
     SubCombineMode subCombineMode = SubCombineMode::Recursive; // On by default; can be turned off in Planning options.
     bool guideTreeView = false; // Crafting guide shows a nested ingredient tree instead of numbered steps.
     bool guideOnTop = false;    // Crafting guide stays above other windows, such as the game.
@@ -288,6 +289,7 @@ private:
         batchReservation = j.value("batchReservation", batchReservation);
         craftBookRecipes = j.value("craftBookRecipes", craftBookRecipes);
         groupByContainer = j.value("groupByContainer", groupByContainer);
+        showRecipeResults = j.value("showRecipeResults", showRecipeResults);
         subCombineMode = j.value("recursiveSubCombines", subCombineMode == SubCombineMode::Recursive)
                              ? SubCombineMode::Recursive
                              : SubCombineMode::Direct;
@@ -397,6 +399,7 @@ public:
         j["batchReservation"] = batchReservation;
         j["craftBookRecipes"] = craftBookRecipes;
         j["groupByContainer"] = groupByContainer;
+        j["showRecipeResults"] = showRecipeResults;
         j["recursiveSubCombines"] = subCombineMode == SubCombineMode::Recursive;
         j["guideTreeView"] = guideTreeView;
         j["guideOnTop"] = guideOnTop;
