@@ -298,6 +298,9 @@ public:
     // Tradeskill recipes for the containers a group/raid drop goes in (Gilded Belt Buckle ->
     // Forlorn Belt of the Acrobat, ...), by name.
     std::vector<const Recipe*> ContainerRecipesForDrop(int dropItemId) const;
+    // Tradeskill recipes for the container a finished Group/Raid item comes from
+    // (Longsword of Mirrored Coins -> Forlorn Longsword).
+    std::vector<const Recipe*> ContainerRecipesForResult(int resultItemId) const;
     std::vector<const Recipe*> AlternateSubRecipes(int itemId, const AppConfig& cfg) const;
     // Enchantment step for itemId: the cast (canCastEnchant) or the hand-off to an Enchanter, else nullptr.
     const Recipe* EnchantmentFor(int itemId, const AppConfig& cfg) const;

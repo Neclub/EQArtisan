@@ -139,15 +139,15 @@ CREATE TABLE IF NOT EXISTS container_drops (
     PRIMARY KEY (drop_item_id, container_item_id)
 );
 
--- Finished weapon or augment a Night of Shadows to Favors of Fortune container becomes
--- after the No Skill empowering combine. stats_json holds the EQResource item card.
+-- Finished weapon, augment, jewelry, or range idol a Night of Shadows to Favors of Fortune container
+-- becomes after the No Skill empowering combine. stats_json holds the EQResource item card.
 CREATE TABLE IF NOT EXISTS container_results (
     container_item_id INTEGER NOT NULL,
     result_item_id INTEGER NOT NULL,
     result_name TEXT NOT NULL,
     expansion TEXT,
     tier TEXT,                          -- 'Group' or 'Raid'
-    kind TEXT,                          -- 'Weapon' or 'Augment'
+    kind TEXT,                          -- Weapon, Augment, Ear, Ring, Necklace, Charm, or Range
     stats_json TEXT,
     PRIMARY KEY (container_item_id, result_item_id)
 );

@@ -1450,8 +1450,61 @@ int main(int argc, char** argv) {
             }
         }
         Check(mappedContainers > 0 && missingStats == 0,
-              "Weapon and augment containers have finished items with EQResource stats (" +
+              "Mapped containers have finished items with EQResource stats (" +
                   std::to_string(mappedContainers) + " containers)");
+        Check(resultTiers("Forlorn Earring of the Acrobat") == std::set<std::string>{"Group", "Raid"},
+              "Forlorn Earring of the Acrobat lists Group and Raid finished earrings");
+        Check(resultTiers("Forlorn Chalice") == std::set<std::string>{"Group", "Raid"},
+              "Forlorn Chalice lists Group and Raid finished range idols");
+
+        auto recipeNamesFor = [&](const std::string& text) { return namesFor(idsFor(text)); };
+        Check(recipeNamesFor("Longsword of Mirrored Coins") == std::set<std::string>{"Forlorn Longsword"},
+              "'Longsword of Mirrored Coins' finds the Forlorn Longsword container recipe");
+        Check(recipeNamesFor("Longbow of Mirrored Coins") == std::set<std::string>{"Forlorn Longbow"},
+              "'Longbow of Mirrored Coins' finds the Forlorn Longbow container recipe");
+        Check(recipeNamesFor("Balanced Gem of Mirrored Coins") ==
+                  std::set<std::string>{"Forlorn Gem of the Balanced"},
+              "'Balanced Gem of Mirrored Coins' finds the Forlorn Gem of the Balanced container recipe");
+        Check(recipeNamesFor("Acrobat's Earring of Mirrored Coins") ==
+                  std::set<std::string>{"Forlorn Earring of the Acrobat"},
+              "'Acrobat's Earring of Mirrored Coins' finds the Forlorn Earring of the Acrobat container recipe");
+        Check(recipeNamesFor("Chalice of Gilded Thorns") == std::set<std::string>{"Forlorn Chalice"},
+              "'Chalice of Gilded Thorns' finds the Forlorn Chalice container recipe");
+
+        auto itemIdByName = [&](const char* name) {
+            for (const auto& [id, item] : catalog.items) {
+                if (item.name == name) {
+                    return id;
+                }
+            }
+            return 0;
+        };
+        const int longswordResult = itemIdByName("Longsword of Mirrored Coins");
+        const int earringResult = itemIdByName("Acrobat's Earring of Mirrored Coins");
+        const int chaliceResult = itemIdByName("Chalice of Gilded Thorns");
+        Check(longswordResult != 0 &&
+                  recipeNamesFor("#" + std::to_string(longswordResult)) == std::set<std::string>{"Forlorn Longsword"},
+              "'#id' of Longsword of Mirrored Coins finds the Forlorn Longsword container recipe");
+        Check(earringResult != 0 && recipeNamesFor("#" + std::to_string(earringResult)) ==
+                                        std::set<std::string>{"Forlorn Earring of the Acrobat"},
+              "'#id' of Acrobat's Earring of Mirrored Coins finds the Forlorn Earring container recipe");
+
+        std::set<std::string> lookupLongsword;
+        for (const eq::Recipe* r : engine.ContainerRecipesForResult(longswordResult)) {
+            lookupLongsword.insert(r->name);
+        }
+        std::set<std::string> lookupEarring;
+        for (const eq::Recipe* r : engine.ContainerRecipesForResult(earringResult)) {
+            lookupEarring.insert(r->name);
+        }
+        std::set<std::string> lookupChalice;
+        for (const eq::Recipe* r : engine.ContainerRecipesForResult(chaliceResult)) {
+            lookupChalice.insert(r->name);
+        }
+        Check(lookupLongsword == std::set<std::string>{"Forlorn Longsword"} &&
+                  lookupEarring == std::set<std::string>{"Forlorn Earring of the Acrobat"} &&
+                  lookupChalice == std::set<std::string>{"Forlorn Chalice"},
+              "Item Lookup finds the container recipe for a finished weapon, earring, and idol");
     }
 
     // Item #20: vendor faction warnings.

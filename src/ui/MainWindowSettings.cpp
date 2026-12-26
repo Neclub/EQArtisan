@@ -196,8 +196,9 @@ void MainWindow::DrawDisplaySettings() {
                    "only shop at PoK vendors. Anything else moves to the Missing tab.");
     OptionCheckbox("Hide maxed skills", &cfg_.hideMaxed, "Hide tradeskills already at 350 (250 for Fishing).");
     OptionCheckbox("Show finished items in Recipes", &cfg_.showRecipeResults,
-                   "Hover a weapon, shield, bow, or gem-augment recipe name in the Recipes lists to see "
-                   "the finished Group and/or Raid item with stats. The Crafting Guide always shows these cards.");
+                   "Hover a weapon, shield, bow, gem-augment, jewelry, or range-idol recipe name in the "
+                   "Recipes lists to see the finished Group and/or Raid item with stats. The Crafting Guide "
+                   "always shows these cards.");
 }
 
 void MainWindow::DrawUpdateSettings() {

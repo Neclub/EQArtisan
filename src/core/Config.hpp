@@ -154,7 +154,7 @@ struct AppConfig {
     bool batchReservation = true;
     bool craftBookRecipes = false; // Off: recipes taught by a recipe book are scribed, not crafted.
     bool groupByContainer = false; // Queue and crafting guide ordered by station instead of by skill.
-    bool showRecipeResults = false; // Recipe lists hover the finished Group/Raid weapon or augment.
+    bool showRecipeResults = false; // Recipe lists hover the finished Group/Raid container result.
     SubCombineMode subCombineMode = SubCombineMode::Recursive; // On by default; can be turned off in Planning options.
     bool guideTreeView = false; // Crafting guide shows a nested ingredient tree instead of numbered steps.
     bool guideOnTop = false;    // Crafting guide stays above other windows, such as the game.

@@ -133,6 +133,10 @@ Both items need a character in game, so they cannot be settled from the files al
 
 One line per item. Full write-ups are in [ROADMAP-ARCHIVE.md](ROADMAP-ARCHIVE.md).
 
+### 0.4.2 (2026-12-26)
+
+- [x] Search and Item Lookup find the container recipe from a finished Night of Shadows to Favors of Fortune weapon, augment, jewelry, or range idol; hover cards cover those slots too. (2026-12-26, 0.4.2)
+
 ### 0.4.1 (2026-12-26)
 
 - [x] Crafting Guide hover cards show the finished Group and/or Raid weapon or augment; Settings can turn the same cards on for the Recipes lists; Settings > Updates links to the wiki. (2026-12-26, 0.4.1)

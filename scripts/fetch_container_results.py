@@ -1,13 +1,13 @@
-"""Map crafted weapon and augment containers to the finished items they become.
+"""Map crafted containers to the finished items they become.
 
-Night of Shadows through Favors of Fortune weapon and gem-augment containers are
-empty until a group or raid drop is combined in them. The empowering combine is
-No Skill, so it is not a recipe in the database. This script records the finished
-item for each container, with EQResource item IDs and stats, so the Crafting Guide
-can show the end result on hover.
+Night of Shadows through Favors of Fortune weapon, gem-augment, jewelry, and
+range-idol containers are empty until a group or raid drop is combined in them.
+The empowering combine is No Skill, so it is not a recipe in the database. This
+script records the finished item for each container, with EQResource item IDs
+and stats, so Search and the Crafting Guide can show the end result.
 
-Armor containers are left out: each one becomes many class-specific pieces.
-Jewelry and other non-augment gear are left out of this pass.
+Armor, belts, cloaks, masks, and shoulders are left out: this pass keeps the
+slots that become one Group and/or Raid item per container.
 
 Pages are cached in data/eqtraders_cache/ so later runs work offline. The result
 is written to data/container_results.json, which import_recipe_catalog.py applies
@@ -95,6 +95,8 @@ LABEL_TO_KEY = {
     "spell damage": "spell_damage",
     "clairvoyance": "clairvoyance",
     "end regen": "end_regen",
+    "luck": "luck",
+    "kick": "kick",
 }
 INT_KEYS = {
     "req_level", "ac", "hp", "mana", "endurance", "damage", "delay", "dmg_bonus", "range",
@@ -102,6 +104,25 @@ INT_KEYS = {
 }
 ATTR_KEYS = {"STR", "STA", "INT", "WIS", "AGI", "DEX", "CHA"}
 RESIST_SET = set(RESIST_KEYS)
+
+# EQResource and EQ Traders swap a few Outer Brood jewelry names and IDs.
+# These are the in-game names from Lucy, keyed by the real item id.
+LUCY_NAMES = {
+    173520: "Defender's Necklace of Uprising",
+    173521: "Sage's Necklace of Uprising",
+    173538: "Defender's Charm of Uprising",
+    173540: "Duelist's Charm of Uprising",
+    173920: "Defender's Necklace of Rebellion",
+    173921: "Sage's Necklace of Rebellion",
+    173938: "Duelist's Charm of Rebellion",
+    173940: "Defender's Charm of Rebellion",
+}
+KIND_CONTAINER_TOKEN = {
+    "Ear": "earring",
+    "Ring": "ring",
+    "Necklace": "necklace",
+    "Charm": "charm",
+}
 
 
 def names_match(left: str, right: str) -> bool:
@@ -192,21 +213,37 @@ def page_kind(sub: str) -> str | None:
     if "weapon" in lower:
         return "Weapon"
     if "gear" in lower:
+        return "Gear"
+    return None
+
+
+def gear_kind(drop_name: str, output_cell: str) -> str | None:
+    """Kind for a Gear-page row, or None for belts, cloaks, masks, and shoulders."""
+    if "AUGMENTATION" in output_cell.upper():
         return "Augment"
+    lower = drop_name.lower()
+    if "earring clasp" in lower:
+        return "Ear"
+    if "ring polishing cloth" in lower:
+        return "Ring"
+    if "necklace clasp" in lower:
+        return "Necklace"
+    if "charm polishing cloth" in lower:
+        return "Charm"
+    if "idol polishing cloth" in lower:
+        return "Range"
     return None
 
 
 def read_page(fetcher: Fetcher, expansion: str, article: int, sub: str) -> list[dict]:
     """Finished items from one No Skill Weapon or Gear page."""
-    kind = page_kind(sub)
-    if kind is None:
+    page = page_kind(sub)
+    if page is None:
         return []
     url = f"{BASE_URL}/recipes/recipe_page.php?article={article}&rsa=No%20Skill&sb=item&sub={sub}"
     body = fetcher.get(url, f"noskill_{article}_{sub.lower()}.html")
     rows = []
     for output_cell, recipe_cell, _trivial_cell in ROW_RE.findall(body):
-        if kind == "Augment" and "AUGMENTATION" not in output_cell.upper():
-            continue
         outputs = parse_links(output_cell)
         if not outputs:
             continue
@@ -226,6 +263,9 @@ def read_page(fetcher: Fetcher, expansion: str, article: int, sub: str) -> list[
                 break
         if drop is None:
             continue
+        kind = page if page == "Weapon" else gear_kind(drop["name"], output_cell)
+        if kind is None:
+            continue
         rows.append(
             {
                 "result_name": outputs[0]["name"],
@@ -239,6 +279,30 @@ def read_page(fetcher: Fetcher, expansion: str, article: int, sub: str) -> list[
             }
         )
     return rows
+
+
+def result_family(name: str) -> str:
+    return name.lower().split(" of ")[0].strip()
+
+
+def repair_containers(rows: list[dict]) -> None:
+    """EQ Traders sometimes lists the wrong container, such as a cloak for an earring."""
+    for row in rows:
+        token = KIND_CONTAINER_TOKEN.get(row["kind"])
+        if not token or token in row["container_name"].lower():
+            continue
+        family = result_family(row["result_name"])
+        for other in rows:
+            if (
+                other is not row
+                and other["expansion"] == row["expansion"]
+                and other["kind"] == row["kind"]
+                and result_family(other["result_name"]) == family
+                and token in other["container_name"].lower()
+            ):
+                row["container_name"] = other["container_name"]
+                row["container_eqtc_id"] = other["container_eqtc_id"]
+                break
 
 
 def eqtraders_item_id(fetcher: Fetcher, eqtc_id: int) -> int:
@@ -321,25 +385,37 @@ def fetch_eqresource_item(fetcher: Fetcher, item_id: int) -> dict | None:
     return parse_eqresource_item(page, item_id)
 
 
+def page_name_matches(fetcher: Fetcher, item_id: int, listed: str) -> bool:
+    """True when the EQResource page, or the Lucy name for a swapped id, matches."""
+    lucy = LUCY_NAMES.get(item_id, "")
+    if lucy and names_close(lucy, listed):
+        return True
+    parsed = fetch_eqresource_item(fetcher, item_id)
+    return bool(parsed and names_close(parsed["name"], listed))
+
+
 def resolve_result_id(fetcher: Fetcher, name: str, eqtc_id: int, mismatches: list[str]) -> int:
-    """EQResource id is the source of truth; EQ Traders id is a cross-check."""
+    """EQResource name search, unless the EQ Traders game id is the matching item.
+
+    A few Outer Brood pages swap names, so the game id wins when Lucy's name for
+    that id matches the combine. A truncated EQ Traders id loses to name search.
+    """
     eqtc_game_id = eqtraders_item_id(fetcher, eqtc_id)
     eqresource_id = find_on_eqresource(fetcher, name) or 0
-    if eqresource_id <= 0 and eqtc_game_id > 0:
-        parsed = fetch_eqresource_item(fetcher, eqtc_game_id)
-        if parsed and names_close(parsed["name"], name):
-            eqresource_id = eqtc_game_id
-    if eqresource_id <= 0:
+    game_ok = eqtc_game_id > 0 and fetch_eqresource_item(fetcher, eqtc_game_id) is not None
+    search_ok = eqresource_id > 0 and page_name_matches(fetcher, eqresource_id, name)
+    if game_ok and page_name_matches(fetcher, eqtc_game_id, name):
+        chosen = eqtc_game_id
+    elif search_ok:
+        chosen = eqresource_id
+    elif game_ok and not search_ok:
+        # EQ Traders mistyped the name, but the game id page is the item.
+        chosen = eqtc_game_id
+    else:
         return 0
-    parsed = fetch_eqresource_item(fetcher, eqresource_id)
-    if parsed is None:
-        return 0
-    if eqtc_game_id > 0 and eqtc_game_id != eqresource_id:
-        mismatches.append(f"{name}: EQ Traders {eqtc_game_id}, EQResource {eqresource_id}")
-    if not names_close(parsed["name"], name) and eqtc_game_id != eqresource_id:
-        # EQ Traders sometimes mistypes a name; keep the page when the game id agrees.
-        return 0
-    return eqresource_id
+    if eqtc_game_id > 0 and eqresource_id > 0 and eqtc_game_id != eqresource_id:
+        mismatches.append(f"{name}: EQ Traders {eqtc_game_id}, EQResource {eqresource_id}, kept {chosen}")
+    return chosen
 
 
 def apply_container_results(con: sqlite3.Connection, entries: list[dict]) -> Counter:
@@ -357,6 +433,14 @@ def apply_container_results(con: sqlite3.Connection, entries: list[dict]) -> Cou
             (result_id, entry["result_name"]),
         )
         stats["result_items_added"] += cursor.rowcount
+        # Finished container results are not recipe outputs. Refresh a stale name
+        # left by an earlier EQResource page that swapped two jewelry names.
+        if not con.execute("SELECT 1 FROM recipes WHERE output_item_id = ?", (result_id,)).fetchone():
+            renamed = con.execute(
+                "UPDATE items SET name = ? WHERE item_id = ? AND name != ?",
+                (entry["result_name"], result_id, entry["result_name"]),
+            )
+            stats["result_items_renamed"] += renamed.rowcount
         cursor = con.execute(
             "INSERT OR REPLACE INTO container_results "
             "(container_item_id, result_item_id, result_name, expansion, tier, kind, stats_json) "
@@ -385,17 +469,20 @@ def main() -> int:
 
     fetcher = Fetcher(args.refresh)
     print("Reading No Skill weapon and gear pages...")
+    collected: list[dict] = []
+    for expansion, article, sub in PAGES:
+        if page_kind(sub) is None:
+            continue
+        collected.extend(read_page(fetcher, expansion, article, sub))
+    repair_containers(collected)
     rows: dict[tuple[str, str, str], dict] = {}
     per_page: Counter = Counter()
-    for expansion, article, sub in PAGES:
-        kind = page_kind(sub)
-        if kind is None:
-            continue
-        for row in read_page(fetcher, expansion, article, sub):
-            key = (row["container_name"].lower(), row["result_name"].lower(), row["tier"] or "")
-            if key not in rows:
-                rows[key] = row
-                per_page[(expansion, sub, kind)] += 1
+    for row in collected:
+        key = (row["container_name"].lower(), row["result_name"].lower(), row["tier"] or "")
+        if key not in rows:
+            rows[key] = row
+            page = "Weapon" if row["kind"] == "Weapon" else "Gear"
+            per_page[(row["expansion"], page, row["kind"])] += 1
 
     print("Resolving container and result item ids...")
     db_ids = load_item_ids(args.db)
@@ -410,7 +497,11 @@ def main() -> int:
         if result_id == 0:
             unresolved.add(row["result_name"])
         stats = fetch_eqresource_item(fetcher, result_id) if result_id else None
-        result_name = stats["name"] if stats else row["result_name"]
+        result_name = LUCY_NAMES.get(result_id) or (stats["name"] if stats else row["result_name"])
+        if stats and result_name:
+            stats = dict(stats)
+            stats["name"] = result_name
+            stats["lore"] = result_name
         entries.append(
             {
                 "container_item_id": container_id,
@@ -433,7 +524,7 @@ def main() -> int:
         print(f"  {expansion:<18} {sub:<10} {kind:<8} {count:>4}")
     print(f"  {len(entries)} results, {fetcher.downloads} pages downloaded")
     if mismatches:
-        print(f"\n{len(mismatches)} EQ Traders / EQResource id mismatches (kept EQResource):")
+        print(f"\n{len(mismatches)} EQ Traders / EQResource id mismatches:")
         for line in mismatches:
             print(f"  {line}")
     if unresolved:

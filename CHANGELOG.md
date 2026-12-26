@@ -8,6 +8,12 @@ version starts with `0.`, anything may change between releases.
 
 ## [Unreleased]
 
+## [0.4.2] - 2026-12-26
+
+### Added
+
+- Search and Item Lookup: typing a finished Night of Shadows to Favors of Fortune weapon, bow, gem augment, earring, ring, necklace, charm, or range idol (for example **Longsword of Mirrored Coins** or **Acrobat's Earring of Mirrored Coins**) lists the recipe that makes the empty container. `#id` works the same way. Item Lookup shows a **Container to make** list for that finished item. Crafting Guide hover cards, and Recipes hover cards when **Show finished items in Recipes** is on, now also cover jewelry and range idols.
+
 ## [0.4.1] - 2026-12-26
 
 ### Added

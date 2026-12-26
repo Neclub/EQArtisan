@@ -823,7 +823,7 @@ void MainWindow::DrawToolbar() {
     ImGui::SameLine(0.0f, ImGui::GetFontSize() * 1.5f);
     ImGui::SetNextItemWidth(ImGui::GetFontSize() * 16.0f);
     InputString("##search", ui::WithIcon(Icon::Search, "Search recipes or components").c_str(), cfg_.searchText);
-    ImGui::SetItemTooltip("Type a recipe, component or drop name.\n"
+    ImGui::SetItemTooltip("Type a recipe, component, drop, or finished weapon, augment, or jewelry name.\n"
                           "Use a comma to match both words, ! to leave one out,\n"
                           "or OR to match either.");
     if (!Crafting()) {

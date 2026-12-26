@@ -62,14 +62,14 @@ struct Item {
     int eqtcItemId = 0; // EQ Traders Corner item number (not the in-game id), when known.
 };
 
-// Finished weapon or augment a crafted container becomes after the No Skill combine.
+// Finished item a crafted container becomes after the No Skill combine.
 struct ContainerResult {
     int containerItemId = 0;
     int resultItemId = 0;
     std::string resultName;
     std::string expansion;
     std::string tier; // "Group" or "Raid"
-    std::string kind; // "Weapon" or "Augment"
+    std::string kind; // Weapon, Augment, Ear, Ring, Necklace, Charm, or Range
     std::string statsJson; // EQResource item card fields
 };
 

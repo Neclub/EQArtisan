@@ -887,14 +887,16 @@ void MainWindow::DrawItemLookup() {
     const auto making = engine_.RecipesMaking(lookupItem_);
     const auto using_ = engine_.RecipesUsing(lookupItem_);
     const auto containers = engine_.ContainerRecipesForDrop(lookupItem_);
-    if (making.empty() && using_.empty() && containers.empty()) {
+    const auto resultContainers = engine_.ContainerRecipesForResult(lookupItem_);
+    if (making.empty() && using_.empty() && containers.empty() && resultContainers.empty()) {
         ImGui::TextWrapped("No recipe makes or uses %s.", itemName.c_str());
         ImGui::SameLine();
         DrawZamItemLink(itemName, lookupItem_, selectedItem ? selectedItem->zamItemId : 0);
         return;
     }
     // Split the remaining height between the lists that have rows.
-    const int lists = int(!making.empty()) + int(!using_.empty()) + int(!containers.empty());
+    const int lists = int(!making.empty()) + int(!using_.empty()) + int(!containers.empty()) +
+                      int(!resultContainers.empty());
     const float textRow = ImGui::GetTextLineHeightWithSpacing();
     const float listHeight =
         lists < 2 ? 0.0f
@@ -905,6 +907,14 @@ void MainWindow::DrawItemLookup() {
                               "Click a recipe to open its Crafting Guide.",
                               itemName.c_str());
         DrawLookupRecipeTable("lookupContainers", containers, listHeight);
+    }
+    if (!resultContainers.empty()) {
+        ImGui::Text("Container to make: %zu recipe%s", resultContainers.size(),
+                    resultContainers.size() == 1 ? "" : "s");
+        ImGui::SetItemTooltip("%s is made by combining a group or raid drop into this crafted container.\n"
+                              "Click a recipe to open its Crafting Guide.",
+                              itemName.c_str());
+        DrawLookupRecipeTable("lookupResultContainers", resultContainers, listHeight);
     }
     if (!making.empty()) {
         ImGui::Text("Made by %zu recipe%s", making.size(), making.size() == 1 ? "" : "s");
