@@ -57,9 +57,13 @@ target_link_libraries(EQArtisan PRIVATE eq_core imgui::imgui glfw OpenGL::GL)
 target_compile_definitions(EQArtisan PRIVATE EQ_APP_VERSION="${PROJECT_VERSION}")
 eq_set_warnings(EQArtisan)
 if(WIN32)
-    # Embed the app icon (assets/icon.ico) into the exe.
-    target_sources(EQArtisan PRIVATE src/app.rc)
-    set_source_files_properties(src/app.rc PROPERTIES OBJECT_DEPENDS
+    # Embed the app icon and File Properties strings. Version comes from project().
+    set(EQ_ICON_PATH "${CMAKE_CURRENT_SOURCE_DIR}/assets/icon.ico")
+    set(EQ_RC_FILEVERSION
+        "${PROJECT_VERSION_MAJOR},${PROJECT_VERSION_MINOR},${PROJECT_VERSION_PATCH},0")
+    configure_file(src/app.rc.in ${CMAKE_CURRENT_BINARY_DIR}/app.rc @ONLY)
+    target_sources(EQArtisan PRIVATE ${CMAKE_CURRENT_BINARY_DIR}/app.rc)
+    set_source_files_properties(${CMAKE_CURRENT_BINARY_DIR}/app.rc PROPERTIES OBJECT_DEPENDS
         ${CMAKE_CURRENT_SOURCE_DIR}/assets/icon.ico)
     set_target_properties(EQArtisan PROPERTIES WIN32_EXECUTABLE ON)
     if(MSVC)

@@ -12,16 +12,47 @@
 -->
 <Wix xmlns="http://wixtoolset.org/schemas/v4/wxs"
      xmlns:ui="http://wixtoolset.org/schemas/v4/wxs/ui">
+  <!-- UpgradeCode is fixed. WiX would otherwise derive it from Package Id, and the
+       0.4.0 rename changed that Id. Pinning keeps later EQ Artisan builds upgrading
+       0.4.0. The extra Upgrade row removes an earlier EQ Artisan's Prize Tracker. -->
   <Package Id="EQArtisan"
            Name="EQ Artisan"
            Manufacturer="EQ Artisan"
            Version="$(var.ProductVersion)"
+           UpgradeCode="D3B746A0-A2B7-57CD-8B48-830991457FAB"
            Scope="perUser"
            Language="1033">
 
     <!-- Rebuilds of the same version replace the installed copy instead of failing. -->
     <MajorUpgrade AllowSameVersionUpgrades="yes"
                   DowngradeErrorMessage="A newer version of [ProductName] is already installed." />
+    <Upgrade Id="C17FE0B4-4F89-5AE3-A5F9-0F0A6E4E0B59">
+      <UpgradeVersion Property="LEGACYPRIZETRACKERFOUND"
+                      Minimum="0.0.0"
+                      IncludeMinimum="yes" />
+    </Upgrade>
+
+    <!-- Old install keeps settings next to the exe. Copy them into the new folder
+         before RemoveExistingProducts deletes the old folder. -->
+    <Property Id="LEGACYINSTALLDIR" Secure="yes">
+      <RegistrySearch Id="LegacyInstallDirReg" Root="HKCU"
+                      Key="Software\EQArtisansPrizeTracker" Name="InstallDir" Type="raw" />
+    </Property>
+    <SetProperty Id="LEGACYINSTALLDIR"
+                 Value="[LocalAppDataFolder]Programs\EQ Artisan's Prize Tracker\"
+                 After="FindRelatedProducts"
+                 Sequence="execute"
+                 Condition="LEGACYPRIZETRACKERFOUND AND NOT LEGACYINSTALLDIR" />
+    <CustomAction Id="CopyLegacyUserData"
+                  Directory="SystemFolder"
+                  Execute="immediate"
+                  Return="ignore"
+                  ExeCommand="cmd.exe /c if not exist &quot;[INSTALLFOLDER]eq_artisan_tracker.json&quot; if exist &quot;[LEGACYINSTALLDIR]eq_artisan_tracker.json&quot; (mkdir &quot;[INSTALLFOLDER]&quot; 2&gt;nul &amp; copy /Y &quot;[LEGACYINSTALLDIR]eq_artisan_tracker.json&quot; &quot;[INSTALLFOLDER]&quot; &gt;nul &amp; if exist &quot;[LEGACYINSTALLDIR]eq_artisan_tracker.json.bak&quot; copy /Y &quot;[LEGACYINSTALLDIR]eq_artisan_tracker.json.bak&quot; &quot;[INSTALLFOLDER]&quot; &gt;nul &amp; if exist &quot;[LEGACYINSTALLDIR]imgui_layout_v3.ini&quot; copy /Y &quot;[LEGACYINSTALLDIR]imgui_layout_v3.ini&quot; &quot;[INSTALLFOLDER]&quot; &gt;nul &amp; if exist &quot;[LEGACYINSTALLDIR]queues&quot; xcopy /E /I /Y /Q &quot;[LEGACYINSTALLDIR]queues&quot; &quot;[INSTALLFOLDER]queues\&quot; &gt;nul &amp; if exist &quot;[LEGACYINSTALLDIR]exports&quot; xcopy /E /I /Y /Q &quot;[LEGACYINSTALLDIR]exports&quot; &quot;[INSTALLFOLDER]exports\&quot; &gt;nul)" />
+    <InstallExecuteSequence>
+      <Custom Action="CopyLegacyUserData"
+              Before="RemoveExistingProducts"
+              Condition="LEGACYINSTALLDIR AND NOT Installed" />
+    </InstallExecuteSequence>
     <MediaTemplate EmbedCab="yes" />
 
     <Icon Id="AppIcon.ico" SourceFile="$(var.SourceDir)\assets\icon.ico" />
@@ -29,6 +60,7 @@
     <WixVariable Id="WixUILicenseRtf" Value="$(sys.SOURCEFILEDIR)License.rtf" />
     <ui:WixUI Id="WixUI_Minimal" />
 
+    <StandardDirectory Id="SystemFolder" />
     <StandardDirectory Id="LocalAppDataFolder">
       <Directory Id="ProgramsFolder" Name="Programs">
         <Directory Id="INSTALLFOLDER" Name="EQ Artisan">

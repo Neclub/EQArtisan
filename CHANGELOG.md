@@ -8,6 +8,11 @@ version starts with `0.`, anything may change between releases.
 
 ## [Unreleased]
 
+### Changed
+
+- The toolbar title now reads **EQ Artisan**, matching the window title. File Properties also shows that product name.
+- The installer copies settings from an earlier **EQ Artisan's Prize Tracker** install, then replaces that install and its shortcuts. Later **EQ Artisan** builds keep upgrading each other.
+
 ## [0.4.0] - 2026-12-25
 
 ### Changed

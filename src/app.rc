@@ -1,4 +1,0 @@
-// Windows resources for the app. The icon is used by Explorer (exe file icon),
-// the taskbar and the window title bar. GLFW looks for a resource named
-// "GLFW_ICON" when it creates a window.
-GLFW_ICON ICON "../assets/icon.ico"

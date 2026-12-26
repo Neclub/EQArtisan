@@ -761,7 +761,7 @@ void MainWindow::DrawToolbar() {
     // Title, vertically centred against the frame-height widgets.
     ui::PushBold(1.15f);
     ImGui::AlignTextToFramePadding();
-    ImGui::TextColored(kGold, "Artisan's Prize");
+    ImGui::TextColored(kGold, "EQ Artisan");
     ui::PopBold();
     ImGui::SameLine(0.0f, ImGui::GetFontSize() * 1.5f);
 
