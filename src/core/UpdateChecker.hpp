@@ -11,13 +11,13 @@
 namespace eq {
 
 // GitHub repository that publishes the installer builds.
-inline constexpr const char* kUpdateRepo = "Neclub/EQArtisansPrizeTracker";
+inline constexpr const char* kUpdateRepo = "Neclub/EQArtisan";
 
 struct ReleaseInfo {
     std::string version;       // Tag without the leading "v", e.g. "0.2.0".
     std::string notes;         // Release description as written on GitHub.
     std::string pageUrl;       // The release page in a browser.
-    std::string installerName; // e.g. "EQArtisansPrizeTracker-0.2.0.msi". Empty if no .msi is attached.
+    std::string installerName; // e.g. "EQArtisan-0.2.0.msi". Empty if no .msi is attached.
     std::string installerUrl;
     // Lowercase hex SHA-256 from the asset's "digest" ("sha256:<hex>"). Empty if GitHub gave none.
     std::string installerSha256;

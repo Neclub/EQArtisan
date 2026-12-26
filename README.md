@@ -1,4 +1,4 @@
-# EQ Artisan's Prize Tracker
+# EQ Artisan
 
 A Windows desktop app that helps EverQuest players earn the **Artisan's Prize** by planning the post-cap tradeskill grind (skills 300-350, Fishing 200-250).
 
@@ -18,4 +18,4 @@ Once a character has reached the tradeskill cap and bought the New Tanaan Crafti
 - **Checks its skill estimate** against the skill the game shows, so the recipe curves can be tuned.
 - **Checks for updates** on GitHub and offers to download and install new builds.
 
-For installation and a full guide to using the app, see the [wiki](https://github.com/Neclub/EQArtisansPrizeTracker/wiki).
+For installation and a full guide to using the app, see the [wiki](https://github.com/Neclub/EQArtisan/wiki).

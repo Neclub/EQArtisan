@@ -1,4 +1,4 @@
-// EQ Artisan's Prize Tracker - standalone desktop planner for EverQuest
+// EQ Artisan - standalone desktop planner for EverQuest
 // tradeskills. Reads the files written by /outputfile recipes and
 // /outputfile inventory; it never touches the game client.
 
@@ -44,7 +44,7 @@ int main() {
     }
     glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 3);
     glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 0);
-    GLFWwindow* window = glfwCreateWindow(1600, 960, "EQ Artisan's Prize Tracker", nullptr, nullptr);
+    GLFWwindow* window = glfwCreateWindow(1600, 960, "EQ Artisan", nullptr, nullptr);
     if (!window) {
         glfwTerminate();
         return 1;

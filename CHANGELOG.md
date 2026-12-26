@@ -1,12 +1,16 @@
 # Changelog
 
-All notable changes to EQ Artisan's Prize Tracker are recorded here.
+All notable changes to EQ Artisan are recorded here.
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and the project uses [Semantic Versioning](https://semver.org/). While the
 version starts with `0.`, anything may change between releases.
 
 ## [Unreleased]
+
+### Changed
+
+- The app is now named **EQ Artisan**. The window title, installer, shortcuts and install folder use that name, and the program file is `EQArtisan.exe`. Settings from an earlier **EQ Artisan's Prize Tracker** install are copied in on first start when this copy has none yet.
 
 ## [0.3.9] - 2026-12-24
 

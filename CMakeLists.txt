@@ -1,6 +1,6 @@
 cmake_minimum_required(VERSION 3.21)
 
-project(EQArtisansPrizeTracker VERSION 0.3.9 LANGUAGES CXX)
+project(EQArtisan VERSION 0.3.9 LANGUAGES CXX)
 
 if(WIN32)
     enable_language(RC)
@@ -40,7 +40,7 @@ if(WIN32)
 endif()
 eq_set_warnings(eq_core)
 
-add_executable(EQArtisansPrizeTracker
+add_executable(EQArtisan
     src/main.cpp
     src/ui/MainWindow.cpp
     src/ui/MainWindowBooks.cpp
@@ -52,30 +52,30 @@ add_executable(EQArtisansPrizeTracker
     src/ui/MainWindowShopping.cpp
     src/ui/Theme.cpp
 )
-target_link_libraries(EQArtisansPrizeTracker PRIVATE eq_core imgui::imgui glfw OpenGL::GL)
+target_link_libraries(EQArtisan PRIVATE eq_core imgui::imgui glfw OpenGL::GL)
 # Compared against the GitHub release tag to find updates.
-target_compile_definitions(EQArtisansPrizeTracker PRIVATE EQ_APP_VERSION="${PROJECT_VERSION}")
-eq_set_warnings(EQArtisansPrizeTracker)
+target_compile_definitions(EQArtisan PRIVATE EQ_APP_VERSION="${PROJECT_VERSION}")
+eq_set_warnings(EQArtisan)
 if(WIN32)
     # Embed the app icon (assets/icon.ico) into the exe.
-    target_sources(EQArtisansPrizeTracker PRIVATE src/app.rc)
+    target_sources(EQArtisan PRIVATE src/app.rc)
     set_source_files_properties(src/app.rc PROPERTIES OBJECT_DEPENDS
         ${CMAKE_CURRENT_SOURCE_DIR}/assets/icon.ico)
-    set_target_properties(EQArtisansPrizeTracker PROPERTIES WIN32_EXECUTABLE ON)
+    set_target_properties(EQArtisan PROPERTIES WIN32_EXECUTABLE ON)
     if(MSVC)
-        target_link_options(EQArtisansPrizeTracker PRIVATE /ENTRY:mainCRTStartup)
+        target_link_options(EQArtisan PRIVATE /ENTRY:mainCRTStartup)
     endif()
-    target_link_libraries(EQArtisansPrizeTracker PRIVATE shell32 ole32)
+    target_link_libraries(EQArtisan PRIVATE shell32 ole32)
 endif()
 
 # Copy the database and seed JSON next to the executable on every build, so a
 # rebuilt database is picked up even when no source file changed.
 add_custom_target(copy_data ALL
-    COMMAND ${CMAKE_COMMAND} -E make_directory $<TARGET_FILE_DIR:EQArtisansPrizeTracker>/data
+    COMMAND ${CMAKE_COMMAND} -E make_directory $<TARGET_FILE_DIR:EQArtisan>/data
     COMMAND ${CMAKE_COMMAND} -E copy_if_different
             ${CMAKE_CURRENT_SOURCE_DIR}/data/eq_tradeskills.db
             ${CMAKE_CURRENT_SOURCE_DIR}/data/seed_sample.json
-            $<TARGET_FILE_DIR:EQArtisansPrizeTracker>/data/
+            $<TARGET_FILE_DIR:EQArtisan>/data/
 )
 
 # Command-line verification tool that checks parsing and planning against

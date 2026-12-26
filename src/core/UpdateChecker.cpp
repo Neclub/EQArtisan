@@ -145,7 +145,7 @@ bool HttpGet(const std::string& url, const wchar_t* accept, const BodySink& sink
         object.append(parts.lpszExtraInfo, parts.dwExtraInfoLength);
     }
 
-    InternetHandle session(WinHttpOpen(L"EQArtisansPrizeTracker", WINHTTP_ACCESS_TYPE_AUTOMATIC_PROXY,
+    InternetHandle session(WinHttpOpen(L"EQArtisan", WINHTTP_ACCESS_TYPE_AUTOMATIC_PROXY,
                                        WINHTTP_NO_PROXY_NAME, WINHTTP_NO_PROXY_BYPASS, 0));
     if (!session.handle) {
         error = NetworkError("Starting the connection");

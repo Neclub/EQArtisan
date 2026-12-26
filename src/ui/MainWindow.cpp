@@ -19,14 +19,14 @@ bool CanWriteTo(const fs::path& dir) {
 }
 
 // Next to the exe when that folder can be written to (the per-user install), otherwise
-// %AppData%\EQArtisansPrizeTracker, e.g. when the app was copied into Program Files.
+// %AppData%\EQArtisan, e.g. when the app was copied into Program Files.
 fs::path UserDataDir(const fs::path& appDir) {
     if (CanWriteTo(appDir)) {
         return appDir;
     }
 #ifdef _WIN32
     if (const wchar_t* appData = _wgetenv(L"APPDATA"); appData && *appData) {
-        const fs::path dir = fs::path(appData) / "EQArtisansPrizeTracker";
+        const fs::path dir = fs::path(appData) / "EQArtisan";
         std::error_code ec;
         fs::create_directories(dir, ec);
         if (!ec) {
@@ -35,6 +35,62 @@ fs::path UserDataDir(const fs::path& appDir) {
     }
 #endif
     return appDir;
+}
+
+void CopyIfMissing(const fs::path& from, const fs::path& to) {
+    std::error_code ec;
+    if (!fs::exists(from, ec) || fs::exists(to, ec)) {
+        return;
+    }
+    fs::create_directories(to.parent_path(), ec);
+    fs::copy(from, to, fs::copy_options::skip_existing, ec);
+}
+
+void CopyTreeIfMissing(const fs::path& from, const fs::path& to) {
+    std::error_code ec;
+    if (!fs::is_directory(from, ec)) {
+        return;
+    }
+    fs::create_directories(to, ec);
+    for (const auto& entry : fs::recursive_directory_iterator(from, ec)) {
+        const fs::path dest = to / fs::relative(entry.path(), from, ec);
+        if (entry.is_directory(ec)) {
+            fs::create_directories(dest, ec);
+        } else if (entry.is_regular_file(ec)) {
+            CopyIfMissing(entry.path(), dest);
+        }
+    }
+}
+
+// If this install has no settings yet, copy them from the previous product name.
+void MigrateLegacyUserData(const fs::path& dataDir) {
+    std::error_code ec;
+    if (fs::exists(dataDir / "eq_artisan_tracker.json", ec)) {
+        return;
+    }
+
+    fs::path sources[2];
+    int sourceCount = 0;
+#ifdef _WIN32
+    if (const wchar_t* appData = _wgetenv(L"APPDATA"); appData && *appData) {
+        sources[sourceCount++] = fs::path(appData) / "EQArtisansPrizeTracker";
+    }
+    if (const wchar_t* localAppData = _wgetenv(L"LOCALAPPDATA"); localAppData && *localAppData) {
+        sources[sourceCount++] = fs::path(localAppData) / "Programs" / "EQ Artisan's Prize Tracker";
+    }
+#endif
+    for (int i = 0; i < sourceCount; ++i) {
+        const fs::path& src = sources[i];
+        if (!fs::exists(src / "eq_artisan_tracker.json", ec)) {
+            continue;
+        }
+        CopyIfMissing(src / "eq_artisan_tracker.json", dataDir / "eq_artisan_tracker.json");
+        CopyIfMissing(src / "eq_artisan_tracker.json.bak", dataDir / "eq_artisan_tracker.json.bak");
+        CopyIfMissing(src / "imgui_layout_v3.ini", dataDir / "imgui_layout_v3.ini");
+        CopyTreeIfMissing(src / "queues", dataDir / "queues");
+        CopyTreeIfMissing(src / "exports", dataDir / "exports");
+        return;
+    }
 }
 
 } // namespace
@@ -46,6 +102,7 @@ MainWindow::MainWindow(fs::path appDir)
       iniPath_((dataDir_ / "imgui_layout_v3.ini").string()) {}
 
 void MainWindow::Initialize() {
+    MigrateLegacyUserData(dataDir_);
     const std::string configNote = LoadConfigWithRecovery(cfg_, configPath_);
     if (cfg_.eqDirectory.empty()) {
         cfg_.eqDirectory = DefaultEverQuestDir();

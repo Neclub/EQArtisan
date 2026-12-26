@@ -1,5 +1,5 @@
 @echo off
-rem Builds the app and packages it as dist\EQArtisansPrizeTracker-<version>.msi.
+rem Builds the app and packages it as dist\EQArtisan-<version>.msi.
 rem The version comes from the project() line in CMakeLists.txt.
 setlocal
 
@@ -24,7 +24,7 @@ if "%VERSION%"=="" (
 )
 
 if not exist dist mkdir dist
-set "MSI=dist\EQArtisansPrizeTracker-%VERSION%.msi"
+set "MSI=dist\EQArtisan-%VERSION%.msi"
 
 wix build installer\Package.wxs ^
     -ext WixToolset.UI.wixext/%WIX_VERSION% ^

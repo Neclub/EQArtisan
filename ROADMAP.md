@@ -1,4 +1,4 @@
-# AP Level Up — Work Tracker
+# EQ Artisan — Work Tracker
 
 What is left to do, based on a review of everything in `Project Design INFO/` (ShareCraft analysis, EQRecipes
 website, the source recipe catalog `Artisan.db`, Soulbanshee's Parsers, the old `TS-Template.xlsm`, Adetia's

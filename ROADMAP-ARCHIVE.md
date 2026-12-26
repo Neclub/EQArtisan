@@ -1,4 +1,4 @@
-# AP Level Up — Roadmap Archive
+# EQ Artisan — Roadmap Archive
 
 The full write-ups of every finished item (why, where the idea came from, approach, outcome), moved out of
 `ROADMAP.md` so that file only holds open work. Items keep their original numbers. Open items and the

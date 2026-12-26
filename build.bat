@@ -1,5 +1,5 @@
 @echo off
-rem Builds EQ Artisan's Prize Tracker with MSVC, Ninja and vcpkg.
+rem Builds EQ Artisan with MSVC, Ninja and vcpkg.
 setlocal
 
 if "%VCPKG_ROOT%"=="" set "VCPKG_ROOT=%USERPROFILE%\vcpkg"
@@ -23,5 +23,5 @@ cmake --preset release || exit /b 1
 cmake --build --preset release || exit /b 1
 
 echo.
-echo Build finished: build\EQArtisansPrizeTracker.exe
+echo Build finished: build\EQArtisan.exe
 endlocal

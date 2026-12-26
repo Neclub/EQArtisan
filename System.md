@@ -1,10 +1,10 @@
-# System Architecture & Implementation Spec: EQ Artisan's Prize Tracker (C++)
+# System Architecture & Implementation Spec: EQ Artisan (C++)
 
 ## 1. Project Overview
 Native desktop C++20 application (Windows primary, cross-platform core) built with **CMake**, **Dear ImGui** (docking + multi-viewport branch with GLFW + OpenGL3 backend), **SQLite3**, **nlohmann/json**, and **WinHTTP** (Windows update checks).
 
-- **GitHub Repository:** [https://github.com/Neclub/EQArtisansPrizeTracker](https://github.com/Neclub/EQArtisansPrizeTracker)
-- **User Guide Wiki:** [https://github.com/Neclub/EQArtisansPrizeTracker/wiki](https://github.com/Neclub/EQArtisansPrizeTracker/wiki)
+- **GitHub Repository:** [https://github.com/Neclub/EQArtisan](https://github.com/Neclub/EQArtisan)
+- **User Guide Wiki:** [https://github.com/Neclub/EQArtisan/wiki](https://github.com/Neclub/EQArtisan/wiki)
 
 The application parses a player's EverQuest `/outputfile recipes all` and `/outputfile inventory` text dumps, compares them against a bundled SQLite database of qualifying Artisan's Prize recipes, calculates exact skill progression from 300 to 350 (or 200 to 250 for Fishing), checks current inventory across bags, banks, tradeskill depot, keyring, housing crates, the guild bank, and alts' inventories, follows the EverQuest chat log for learned recipes, combines, purchases, looted/foraged/fished items and skill-ups, generates vendor shopping lists with **Plane of Knowledge (PoK)** filtering and `/waypoint` helpers, guides crafting step-by-step (optionally grouped station by station, with saved named queues), and checks GitHub Releases for new installer builds.
 
@@ -242,20 +242,20 @@ If `data/eq_tradeskills.db` is missing or empty on launch, the app falls back to
 - **Crafting Guide Max (`MainWindow::MakeMax`):** the **Max** button beside the Make amount calls `CountInventoryRuns(recipeId, cfg, maxRuns, allowVendorBuys = true)`, which forces recursive sub-combines, holds back stock reserved by the other `craftQueue` recipes (when batch reservation is on) and keeps simulating combines until something farmed/dropped runs out (`TrialJournal::hadMissing`); vendor buys do not stop it. The amount is `runs × yield`, written to the queue (or queued if not yet). `MakeCountReadout::needsVendor` opens the Shopping List window. The scan is capped at `min(1000, 100000 / yield)` combines; hitting the cap (nothing farmed limits it) leaves the amount unchanged.
 - **Saved queues:** Queue tab **Save as...** / **Load...** (`DrawQueueFileButtons`) write and read `queues/<name>.csv` next to the exe with `Runs,RecipeID,Recipe` (`RecipeEngine::QueueCsv` / `ParseQueueCsv`; header columns in any order or none, match by ID then lowest-ID name, unmatched rows reported). Loading replaces or adds to the current mode's queue; in Crafting mode the Make amount is `runs × yield`.
 - **Frame Pacing & Caching (`src/main.cpp`, `MainWindow::IdleWaitSeconds`):** The main loop sleeps via `glfwWaitEventsTimeout(app.IdleWaitSeconds())` when idle (`1.0s` while Auto-reload or Watch log is active, `3.0s` otherwise, `0.45s` while a text input has focus for cursor blink, remaining time on 5-second `"Copied"` notices, and `0.0` at full refresh rate during sliding edge panels, the 5-second Missing books glow, or update downloads) and `glfwWaitEvents()` while minimized with no secondary OS windows open. Input across all multi-viewport windows (`ImGuiContext::InputEventsQueue` / `InputEventsNextEventId`, checked before `ImGui_ImplGlfw_NewFrame` so cursor movement outside tracker windows is ignored) triggers a `0.35s` full-FPS window covering stationary hover-tooltip delays. Derived views (`unknownRows_`, `knownRows_`, `toolRows_`, `plan_`, `guides_`, unqueued `previewGuide_`, `missingBooks_`, and `makeReadout_`) are cached behind change keys.
-- **Persistence:** User preferences, queue, favorites, recent recipes, skipped recipes, and skill readings auto-save to `eq_artisan_tracker.json` (`AppConfig::Save` writes `.tmp` and renames it over the file, keeping the previous copy as `.json.bak`; on startup `LoadConfigWithRecovery` moves an unreadable or wrong-typed file to `eq_artisan_tracker.corrupt.json`, loads the `.bak` or defaults, and reports it in the status bar); ImGui dock/window geometry saves to `imgui_layout_v3.ini`; CSV exports write to `exports/`. These files and `queues/` live in `MainWindow::dataDir_`: the exe's folder when it can be written to (the per-user install), otherwise `%AppData%\EQArtisansPrizeTracker` (`UserDataDir`, e.g. a copy in `Program Files`). The database is always read from the exe's `data/` folder (`appDir_`).
+- **Persistence:** User preferences, queue, favorites, recent recipes, skipped recipes, and skill readings auto-save to `eq_artisan_tracker.json` (`AppConfig::Save` writes `.tmp` and renames it over the file, keeping the previous copy as `.json.bak`; on startup `LoadConfigWithRecovery` moves an unreadable or wrong-typed file to `eq_artisan_tracker.corrupt.json`, loads the `.bak` or defaults, and reports it in the status bar); ImGui dock/window geometry saves to `imgui_layout_v3.ini`; CSV exports write to `exports/`. These files and `queues/` live in `MainWindow::dataDir_`: the exe's folder when it can be written to (the per-user install), otherwise `%AppData%\EQArtisan` (`UserDataDir`, e.g. a copy in `Program Files`). The database is always read from the exe's `data/` folder (`appDir_`).
 
 ---
 
 ## 5. GitHub Update Checker (`src/core/UpdateChecker.hpp/.cpp`)
 
-- **Endpoint:** Queries `https://api.github.com/repos/Neclub/EQArtisansPrizeTracker/releases/latest` over HTTPS using **WinHTTP** on a background worker thread so rendering never blocks; `SetWakeCallback` posts `glfwPostEmptyEvent()` when a check or download finishes so a sleeping UI loop wakes immediately.
-- **Version Comparison:** Compares the release `tag_name` (leading `v` stripped, numeric dot segments compared) against `EQ_APP_VERSION`, which CMake injects from `project(EQArtisansPrizeTracker VERSION ...)`. HTTP `404` (no releases published yet) is treated cleanly as `UpToDate`.
+- **Endpoint:** Queries `https://api.github.com/repos/Neclub/EQArtisan/releases/latest` over HTTPS using **WinHTTP** on a background worker thread so rendering never blocks; `SetWakeCallback` posts `glfwPostEmptyEvent()` when a check or download finishes so a sleeping UI loop wakes immediately.
+- **Version Comparison:** Compares the release `tag_name` (leading `v` stripped, numeric dot segments compared) against `EQ_APP_VERSION`, which CMake injects from `project(EQArtisan VERSION ...)`. HTTP `404` (no releases published yet) is treated cleanly as `UpToDate`.
 - **Startup & Manual Trigger:**
   - Runs automatically on startup when `checkForUpdates` (`true` by default in `eq_artisan_tracker.json`) is enabled.
   - **Settings -> Updates** displays the installed version, the **Check for updates on startup** checkbox, and a **Check now** button with inline status feedback.
 - **Download & Install Flow:**
   - When a newer release is found, opens the **Update available** modal displaying the new version, current version, release notes (`body`), and link to the GitHub release page.
-  - **Download and install** streams the attached `.msi` asset to `%TEMP%\EQArtisansPrizeTracker\<name>.msi` (via a `.part` file) with a live progress bar and `Cancel` button, checks the file's SHA-256 (`Sha256FileHex`, Windows BCrypt) against the asset's `digest` (`"sha256:<hex>"`, `ReleaseInfo::installerSha256`) and deletes it on a mismatch (`InstallerDigestMatches`; no digest skips the check), launches `msiexec.exe /i "<path>"`, saves `eq_artisan_tracker.json`, and closes the app so the per-user MSI upgrade can replace the executable cleanly.
+  - **Download and install** streams the attached `.msi` asset to `%TEMP%\EQArtisan\<name>.msi` (via a `.part` file) with a live progress bar and `Cancel` button, checks the file's SHA-256 (`Sha256FileHex`, Windows BCrypt) against the asset's `digest` (`"sha256:<hex>"`, `ReleaseInfo::installerSha256`) and deletes it on a mismatch (`InstallerDigestMatches`; no digest skips the check), launches `msiexec.exe /i "<path>"`, saves `eq_artisan_tracker.json`, and closes the app so the per-user MSI upgrade can replace the executable cleanly.
   - **Not now** dismisses the prompt for the current session.
 
 ---
@@ -263,12 +263,12 @@ If `data/eq_tradeskills.db` is missing or empty on launch, the app falls back to
 ## 6. Repository Layout, Build, Packaging & Releases
 
 ### A. Source Control & Exclusions
-- Hosted at `https://github.com/Neclub/EQArtisansPrizeTracker` (`main` branch).
+- Hosted at `https://github.com/Neclub/EQArtisan` (`main` branch).
 - **Documentation Split:** `README.md` provides a concise overview of what the app does and links to the GitHub Wiki, which holds the full 15-page user guide.
 - **Ignored Paths (`.gitignore`):** `build/`, `dist/`, `exports/`, `data/*.tmp`, `data/*.before_fixes.db`, `data/eqtraders_cache/`, `data/zam_cache/`, `queues/`, `eq_artisan_tracker.json`, `imgui_layout.ini`, `__pycache__/`, and `Project Design INFO/`.
 
 ### B. Build & Verification Commands
-- **Build executable (`build\EQArtisansPrizeTracker.exe`):**
+- **Build executable (`build\EQArtisan.exe`):**
   ```bat
   build.bat
   ```
@@ -282,15 +282,15 @@ If `data/eq_tradeskills.db` is missing or empty on launch, the app falls back to
 - **Catalog checker (`verify_recipes.py`):** error/warning checks per table, sub-combine loop detection, failing sub-combines followed up to every parent recipe (any recipe-level check, loops, or "No source for <item>"), qualifying recipes per skill against the totals needed for +50, and counting recipes per skill against EQRecipes' totals (`EQRECIPES_TOTALS`; EQ Traders-only recipes with placeholder IDs `>= 800,000,000` are counted separately). When EQ Traders' saved full recipe lists exist (`Project Design INFO/EQtraders/Full Recipe list/`, or `--eqtraders-lists`), `eqtraders_lists.py` compares counting recipes by game recipe ID and warns on different yields or components (item names compared without a trailing "(...)"), placeholder IDs EQ Traders now gives a game ID, and lists EQ Traders IDs missing from the database.
 
 ### C. Installer & Release Workflow
-- **Package MSI (`dist\EQArtisansPrizeTracker-<version>.msi`):**
+- **Package MSI (`dist\EQArtisan-<version>.msi`):**
   ```bat
   package.bat
   ```
-  Builds a per-user WiX v7 installer targeting `%LocalAppData%\Programs\EQ Artisan's Prize Tracker` (no admin rights required; preserves user config, layout, and exports across upgrades).
+  Builds a per-user WiX v7 installer targeting `%LocalAppData%\Programs\EQ Artisan` (no admin rights required; preserves user config, layout, and exports across upgrades).
 - **Publishing a New Release (triggers in-app update prompt for older builds):**
   1. Bump `VERSION` in `CMakeLists.txt` (and update `CHANGELOG.md`).
-  2. Run `package.bat` to produce `dist\EQArtisansPrizeTracker-<version>.msi`.
+  2. Run `package.bat` to produce `dist\EQArtisan-<version>.msi`.
   3. Publish on GitHub with the `.msi` attached:
      ```powershell
-     gh release create v<version> dist\EQArtisansPrizeTracker-<version>.msi --title "v<version>" --notes "Release notes..."
+     gh release create v<version> dist\EQArtisan-<version>.msi --title "v<version>" --notes "Release notes..."
      ```

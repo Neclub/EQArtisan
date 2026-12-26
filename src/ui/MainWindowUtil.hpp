@@ -291,7 +291,7 @@ inline std::string BrowseForFolder(const std::string& startDir) {
 inline fs::path UpdateDownloadDir(const fs::path& appDir) {
     std::error_code ec;
     const fs::path temp = fs::temp_directory_path(ec);
-    return ec || temp.empty() ? appDir / "updates" : temp / "EQArtisansPrizeTracker";
+    return ec || temp.empty() ? appDir / "updates" : temp / "EQArtisan";
 }
 
 // Playable races by the codes the catalog uses in recipes.req_race.

@@ -52,11 +52,11 @@ int main(int argc, char** argv) {
 
     const std::string json = R"({
         "tag_name": "v0.2.0",
-        "html_url": "https://github.com/Neclub/EQArtisansPrizeTracker/releases/tag/v0.2.0",
+        "html_url": "https://github.com/Neclub/EQArtisan/releases/tag/v0.2.0",
         "body": "Adds update checking.",
         "assets": [
             {"name": "notes.txt", "browser_download_url": "https://example.com/notes.txt"},
-            {"name": "EQArtisansPrizeTracker-0.2.0.MSI", "browser_download_url": "https://example.com/a.msi",
+            {"name": "EQArtisan-0.2.0.MSI", "browser_download_url": "https://example.com/a.msi",
              "digest": "SHA256:BA7816BF8F01CFEA414140DE5DAE2223B00361A396177A9CB410FF61F20015AD"}
         ]
     })";
@@ -65,7 +65,7 @@ int main(int argc, char** argv) {
     if (release) {
         Check(release->version == "0.2.0", "leading v is removed from the version");
         Check(release->notes == "Adds update checking.", "release notes are read");
-        Check(release->installerName == "EQArtisansPrizeTracker-0.2.0.MSI", "the .msi asset is found (any case)");
+        Check(release->installerName == "EQArtisan-0.2.0.MSI", "the .msi asset is found (any case)");
         Check(release->installerUrl == "https://example.com/a.msi", "the installer URL is read");
         Check(release->installerSha256 == "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
               "the installer's sha256 digest is read (any case)");

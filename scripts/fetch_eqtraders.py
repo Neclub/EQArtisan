@@ -200,7 +200,7 @@ class Fetcher:
         path = CACHE_DIR / cache_name
         if path.is_file() and not self.refresh:
             return path.read_text(encoding="utf-8")
-        request = urllib.request.Request(url, headers={"User-Agent": "AP-Level-Up recipe importer"})
+        request = urllib.request.Request(url, headers={"User-Agent": "EQ Artisan recipe importer"})
         for attempt in range(1, RETRIES + 1):
             wait = REQUEST_DELAY_S * attempt - (time.monotonic() - self.last_request)
             if wait > 0:
