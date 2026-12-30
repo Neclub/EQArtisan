@@ -133,6 +133,10 @@ Both items need a character in game, so they cannot be settled from the files al
 
 One line per item. Full write-ups are in [ROADMAP-ARCHIVE.md](ROADMAP-ARCHIVE.md).
 
+### 0.4.3 (2026-12-29)
+
+- [x] Every Recipes column is sortable; the bottom panel is named **Materials Needed**; the search box has a clear X; the enchant-spells explanation is a `(?)` tooltip; first start shows a setup banner. (2026-12-29, 0.4.3)
+
 ### 0.4.2 (2026-12-26)
 
 - [x] Search and Item Lookup find the container recipe from a finished Night of Shadows to Favors of Fortune weapon, augment, jewelry, or range idol; hover cards cover those slots too. (2026-12-26, 0.4.2)

@@ -122,7 +122,8 @@ private:
     void DrawFavoritesTable();
     void DrawRecentTable();
     void DrawToolsTable();
-    void DrawRecipeListTable(const char* tableId, const std::vector<const Recipe*>& recipes);
+    void DrawRecipeListTable(const char* tableId, const std::vector<const Recipe*>& recipes,
+                             bool keepIncomingOrder = false);
     // The Status chip in a recipe table. "Needs farming" is clickable and opens the farm list.
     void DrawRecipeStatus(const Recipe& recipe, Craftability status);
     void DrawRecipeFarmPopup();
@@ -276,6 +277,7 @@ private:
     MakeCountReadout makeReadout_;
     std::string makeReadoutKey_;
     std::string lookupText_;
+    bool focusSearch_ = false; // Put the cursor back in the toolbar search after Clear.
     int lookupItem_ = 0;
     std::vector<const Item*> lookupResults_;
 

@@ -397,7 +397,7 @@ void MainWindow::DrawGuidePager(int page) {
         SameLineIfFits(PillWidth(pill.c_str()));
         ui::Pill(pill.c_str(), kCyan);
         ImGui::SetItemTooltip("Queued recipes taught by a recipe book are scribed, not crafted, so they get no "
-                              "page here. See the Books tab in Results.");
+                              "page here. See the Books tab in Materials Needed.");
     }
     if (!guides_.learnedInSteps.empty()) {
         const std::string pill = std::to_string(guides_.learnedInSteps.size()) + " inside other recipes";

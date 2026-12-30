@@ -8,10 +8,19 @@ version starts with `0.`, anything may change between releases.
 
 ## [Unreleased]
 
+## [0.4.3] - 2026-12-29
+
 ### Added
 
 - First start: a setup banner explains how to choose the EverQuest folder, export `/outputfile` files, and pick a character. If the folder has exactly one character, that character is selected automatically.
 - The project is released under the MIT License.
+- Recipes: every column in the Unknown, Known, Favorites, Recent, and Tools lists can be sorted by clicking its header.
+- Search: a red circle with a white X on the right of the search box clears the current search.
+
+### Changed
+
+- The bottom **Results** panel is now named **Materials Needed**.
+- The **I can cast enchant spells** explanation is now a **(?)** tooltip in Settings and Planning options.
 
 ### Fixed
 

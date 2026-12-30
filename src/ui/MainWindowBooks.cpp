@@ -83,7 +83,7 @@ void MainWindow::DrawBookPopup() {
         for (const auto& book : plan_.books) {
             booksAnswered_.insert(book.key);
         }
-        SetStatus("Book recipes left out of the plan. See the Books tab in Results.");
+        SetStatus("Book recipes left out of the plan. See the Books tab in Materials Needed.");
         ImGui::CloseCurrentPopup();
     }
     ImGui::EndPopup();

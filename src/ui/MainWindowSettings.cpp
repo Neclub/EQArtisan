@@ -129,10 +129,10 @@ void MainWindow::DrawGeneralSettings() {
     ImGui::SameLine();
     HelpMarker("Hides cultural recipes only another race can make (for example the race-only robes in\n"
                "Tailoring). Not set: every race's recipes show, except Gnome-only ones (see Gnome).");
-    OptionCheckbox("I can cast enchant spells", &cfg_.canCastEnchant,
-                   "Plan Enchanter metal and clay enchantment spells/abilities (Enchant Silver, Enchant Clay, etc.)\n"
-                   "from their unenchanted bars instead of marking the enchanted bar missing. Never changes 350 counts.\n"
-                   "Not set: Enchanted Refined/Honed bars still plan the Refined/Honed bar to hand to an Enchanter.");
+    ImGui::Checkbox("I can cast enchant spells", &cfg_.canCastEnchant);
+    HelpMarker("Plan Enchanter metal and clay enchantment spells/abilities (Enchant Silver, Enchant Clay, etc.)\n"
+               "from their unenchanted bars instead of marking the enchanted bar missing. Never changes 350 counts.\n"
+               "Not set: Enchanted Refined/Honed bars still plan the Refined/Honed bar to hand to an Enchanter.");
 }
 
 void MainWindow::DrawStorageSettings() {

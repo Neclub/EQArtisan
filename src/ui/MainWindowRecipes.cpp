@@ -6,6 +6,72 @@ namespace eq {
 
 using namespace mwutil;
 
+namespace {
+
+int CompareInt(std::int64_t a, std::int64_t b) {
+    return (a > b) - (a < b);
+}
+
+int StatusRank(Craftability c) {
+    return c == Craftability::ScribeBook ? -1 : static_cast<int>(c);
+}
+
+int LinkRank(const Recipe& recipe) {
+    return (recipe.eqtcItemId > 0 ? 1 : 0) + (recipe.zamRecipeId > 0 ? 2 : 0);
+}
+
+// Reads the table's current sort. False when the user has cleared sorting (SortTristate).
+bool CurrentTableSort(int& column, bool& ascending) {
+    ImGuiTableSortSpecs* specs = ImGui::TableGetSortSpecs();
+    if (!specs || specs->SpecsCount <= 0) {
+        return false;
+    }
+    column = static_cast<int>(specs->Specs[0].ColumnUserID);
+    ascending = specs->Specs[0].SortDirection == ImGuiSortDirection_Ascending;
+    specs->SpecsDirty = false;
+    return true;
+}
+
+int CatalogRank(const KnownRow& row) {
+    if (!row.recipe) {
+        return 0;
+    }
+    return row.recipe->isCultural ? 1 : 2;
+}
+
+std::string ToolBuyAt(const ToolRow& tool) {
+    if (!tool.vendors.empty()) {
+        return tool.vendors.front().vendorName;
+    }
+    if (tool.farmAction == "Vendor") {
+        return tool.farmZone.empty() ? std::string("Vendor") : tool.farmZone;
+    }
+    return {};
+}
+
+std::int64_t ToolPrice(const ToolRow& tool) {
+    if (tool.vendors.empty()) {
+        return -1;
+    }
+    const ShoppingLine& best = tool.vendors.front();
+    if (best.isFree) {
+        return 0;
+    }
+    return best.priceEachCp > 0 ? best.priceEachCp : -1;
+}
+
+std::string ToolMakeOrFarm(const ToolRow& tool) {
+    if (!tool.makers.empty()) {
+        return tool.makers.front()->name;
+    }
+    if (!tool.farmAction.empty() && tool.farmAction != "Vendor") {
+        return tool.farmAction + tool.farmZone;
+    }
+    return {};
+}
+
+} // namespace
+
 void MainWindow::DrawRecipeLinks(const Recipe& recipe, bool withItemLink) {
     char url[160];
     bool any = false;
@@ -157,10 +223,10 @@ void MainWindow::DrawRecipes() {
                            "ingredients are planned instead.")) {
             cfg_.subCombineMode = recursive ? SubCombineMode::Recursive : SubCombineMode::Direct;
         }
-        OptionCheckbox("I can cast enchant spells", &cfg_.canCastEnchant,
-                       "Plan Enchanter metal and clay enchantments (Enchant Silver, Enchant Clay, etc.) as an "
-                       "Enchant step using the plain bar. Never changes 350 skill counts.\n"
-                       "Not set: Enchanted Refined/Honed bars still plan the Refined/Honed bar to hand to an Enchanter.");
+        ImGui::Checkbox("I can cast enchant spells", &cfg_.canCastEnchant);
+        HelpMarker("Plan Enchanter metal and clay enchantments (Enchant Silver, Enchant Clay, etc.) as an "
+                   "Enchant step using the plain bar. Never changes 350 skill counts.\n"
+                   "Not set: Enchanted Refined/Honed bars still plan the Refined/Honed bar to hand to an Enchanter.");
         OptionCheckbox("Batch reservation", &cfg_.batchReservation,
                        "An item you own is only used once across the whole plan. Turn off to check each "
                        "recipe against your full inventory.");
@@ -371,8 +437,8 @@ void MainWindow::DrawUnknownTable() {
         return;
     }
     ImGui::TableSetupScrollFreeze(0, 1);
-    ImGui::TableSetupColumn("Q", ImGuiTableColumnFlags_NoSort | ImGuiTableColumnFlags_WidthFixed, 0.0f, 99);
-    ImGui::TableSetupColumn("Fav", ImGuiTableColumnFlags_NoSort | ImGuiTableColumnFlags_WidthFixed, 0.0f, 96);
+    ImGui::TableSetupColumn("Q", ImGuiTableColumnFlags_WidthFixed, 0.0f, 99);
+    ImGui::TableSetupColumn("Fav", ImGuiTableColumnFlags_WidthFixed, 0.0f, 96);
     ImGui::TableSetupColumn("Name", ImGuiTableColumnFlags_WidthStretch, 0.0f, 0);
     ImGui::TableSetupColumn("Skill", ImGuiTableColumnFlags_WidthFixed, 0.0f, 6);
     ImGui::TableSetupColumn("Trivial", ImGuiTableColumnFlags_WidthFixed | ImGuiTableColumnFlags_DefaultSort, 0.0f, 1);
@@ -380,8 +446,8 @@ void MainWindow::DrawUnknownTable() {
     ImGui::TableSetupColumn("Missing cost", ImGuiTableColumnFlags_WidthFixed, 0.0f, 3);
     ImGui::TableSetupColumn("Container", ImGuiTableColumnFlags_WidthFixed, 0.0f, 4);
     ImGui::TableSetupColumn("Expansion", ImGuiTableColumnFlags_WidthFixed, 0.0f, 5);
-    ImGui::TableSetupColumn("Links", ImGuiTableColumnFlags_NoSort | ImGuiTableColumnFlags_WidthFixed, 0.0f, 98);
-    ImGui::TableSetupColumn("Skip", ImGuiTableColumnFlags_NoSort | ImGuiTableColumnFlags_WidthFixed, 0.0f, 97);
+    ImGui::TableSetupColumn("Links", ImGuiTableColumnFlags_WidthFixed, 0.0f, 98);
+    ImGui::TableSetupColumn("Skip", ImGuiTableColumnFlags_WidthFixed, 0.0f, 97);
     ImGui::TableSetColumnEnabled(3, allSkills);
     ImGui::TableHeadersRow();
 
@@ -482,26 +548,52 @@ void MainWindow::DrawUnknownTable() {
 }
 
 void MainWindow::DrawKnownTable() {
-    const auto& rows = knownRows_;
     if (!characterLoaded_) {
         ImGui::TextDisabled("Select a character to see learned recipes.");
         return;
     }
-    const ImGuiTableFlags flags = ImGuiTableFlags_RowBg | ImGuiTableFlags_BordersOuter | ImGuiTableFlags_BordersV |
-                                  ImGuiTableFlags_Resizable | ImGuiTableFlags_ScrollY;
+    std::vector<KnownRow> rows = knownRows_;
+    const ImGuiTableFlags flags = ImGuiTableFlags_Sortable | ImGuiTableFlags_RowBg | ImGuiTableFlags_BordersOuter |
+                                  ImGuiTableFlags_BordersV | ImGuiTableFlags_Resizable | ImGuiTableFlags_ScrollY;
     if (!ImGui::BeginTable("known", 7, flags)) {
         return;
     }
     ImGui::TableSetupScrollFreeze(0, 1);
-    ImGui::TableSetupColumn("Fav", ImGuiTableColumnFlags_WidthFixed);
-    ImGui::TableSetupColumn("ID", ImGuiTableColumnFlags_WidthFixed);
-    ImGui::TableSetupColumn("Name", ImGuiTableColumnFlags_WidthStretch);
-    ImGui::TableSetupColumn("Skill", ImGuiTableColumnFlags_WidthFixed);
-    ImGui::TableSetupColumn("Trivial", ImGuiTableColumnFlags_WidthFixed);
-    ImGui::TableSetupColumn("Counts", ImGuiTableColumnFlags_WidthFixed);
-    ImGui::TableSetupColumn("Catalog", ImGuiTableColumnFlags_WidthFixed);
+    ImGui::TableSetupColumn("Fav", ImGuiTableColumnFlags_WidthFixed, 0.0f, 0);
+    ImGui::TableSetupColumn("ID", ImGuiTableColumnFlags_WidthFixed, 0.0f, 1);
+    ImGui::TableSetupColumn("Name", ImGuiTableColumnFlags_WidthStretch | ImGuiTableColumnFlags_DefaultSort, 0.0f, 2);
+    ImGui::TableSetupColumn("Skill", ImGuiTableColumnFlags_WidthFixed, 0.0f, 3);
+    ImGui::TableSetupColumn("Trivial", ImGuiTableColumnFlags_WidthFixed, 0.0f, 4);
+    ImGui::TableSetupColumn("Counts", ImGuiTableColumnFlags_WidthFixed, 0.0f, 5);
+    ImGui::TableSetupColumn("Catalog", ImGuiTableColumnFlags_WidthFixed, 0.0f, 6);
     ImGui::TableSetColumnEnabled(3, cfg_.selectedTradeskill == kAllTradeskills);
     ImGui::TableHeadersRow();
+    int column = 2;
+    bool ascending = true;
+    if (CurrentTableSort(column, ascending)) {
+        std::stable_sort(rows.begin(), rows.end(), [&](const KnownRow& a, const KnownRow& b) {
+            int cmp = 0;
+            switch (column) {
+            case 0:
+                cmp = static_cast<int>(a.recipe && cfg_.favoriteRecipes.count(a.recipe->id)) -
+                      static_cast<int>(b.recipe && cfg_.favoriteRecipes.count(b.recipe->id));
+                break;
+            case 1: cmp = CompareInt(a.recipeId, b.recipeId); break;
+            case 2: cmp = a.name.compare(b.name); break;
+            case 3: cmp = SkillName(a.tradeskillId).compare(SkillName(b.tradeskillId)); break;
+            case 4:
+                cmp = CompareInt(a.recipe ? a.recipe->trivial : -1, b.recipe ? b.recipe->trivial : -1);
+                break;
+            case 5: cmp = static_cast<int>(a.counts) - static_cast<int>(b.counts); break;
+            case 6: cmp = CatalogRank(a) - CatalogRank(b); break;
+            default: break;
+            }
+            if (cmp == 0) {
+                cmp = a.name.compare(b.name);
+            }
+            return ascending ? cmp < 0 : cmp > 0;
+        });
+    }
     ImGuiListClipper clipper;
     clipper.Begin(static_cast<int>(rows.size()));
     while (clipper.Step()) {
@@ -578,11 +670,6 @@ void MainWindow::DrawFavoritesTable() {
         ImGui::TextDisabled("No favorites yet. Click the star next to a recipe in the Unknown or Known list.");
         return;
     }
-    std::sort(favorites.begin(), favorites.end(), [&](const Recipe* a, const Recipe* b) {
-        const std::string sa = SkillName(a->tradeskillId);
-        const std::string sb = SkillName(b->tradeskillId);
-        return std::tie(sa, a->trivial, a->name) < std::tie(sb, b->trivial, b->name);
-    });
     DrawRecipeListTable("favorites", favorites);
 }
 
@@ -603,8 +690,8 @@ void MainWindow::DrawRecentTable() {
         return;
     }
     ImGui::SameLine();
-    ImGui::TextDisabled("Ordered by how recently and how often you opened them.");
-    DrawRecipeListTable("recent", recent);
+    ImGui::TextDisabled("Ordered by how recently and how often you opened them. Click a column to sort.");
+    DrawRecipeListTable("recent", recent, true);
 }
 
 void MainWindow::DrawToolsTable() {
@@ -625,24 +712,54 @@ void MainWindow::DrawToolsTable() {
         ImGui::TextColored(kOrange, "Select a character to see which tools you have.");
     }
 
-    const ImGuiTableFlags flags = ImGuiTableFlags_RowBg | ImGuiTableFlags_BordersOuter | ImGuiTableFlags_BordersV |
-                                  ImGuiTableFlags_Resizable | ImGuiTableFlags_ScrollY;
+    const ImGuiTableFlags flags = ImGuiTableFlags_Sortable | ImGuiTableFlags_RowBg | ImGuiTableFlags_BordersOuter |
+                                  ImGuiTableFlags_BordersV | ImGuiTableFlags_Resizable | ImGuiTableFlags_ScrollY;
     if (!ImGui::BeginTable("tools", 7, flags)) {
         return;
     }
     ImGui::TableSetupScrollFreeze(0, 1);
-    ImGui::TableSetupColumn("Tool", ImGuiTableColumnFlags_WidthStretch, 2.0f);
-    ImGui::TableSetupColumn("Used by", ImGuiTableColumnFlags_WidthFixed);
-    ImGui::TableSetupColumn("Have", ImGuiTableColumnFlags_WidthFixed);
-    ImGui::TableSetupColumn("Buy at", ImGuiTableColumnFlags_WidthStretch, 2.0f);
-    ImGui::TableSetupColumn("Price", ImGuiTableColumnFlags_WidthFixed);
-    ImGui::TableSetupColumn("Make or farm", ImGuiTableColumnFlags_WidthStretch, 2.0f);
-    ImGui::TableSetupColumn("Links", ImGuiTableColumnFlags_WidthFixed);
+    ImGui::TableSetupColumn("Tool", ImGuiTableColumnFlags_WidthStretch, 2.0f, 0);
+    ImGui::TableSetupColumn("Used by",
+                            ImGuiTableColumnFlags_WidthFixed | ImGuiTableColumnFlags_DefaultSort |
+                                ImGuiTableColumnFlags_PreferSortDescending,
+                            0.0f, 1);
+    ImGui::TableSetupColumn("Have", ImGuiTableColumnFlags_WidthFixed, 0.0f, 2);
+    ImGui::TableSetupColumn("Buy at", ImGuiTableColumnFlags_WidthStretch, 2.0f, 3);
+    ImGui::TableSetupColumn("Price", ImGuiTableColumnFlags_WidthFixed, 0.0f, 4);
+    ImGui::TableSetupColumn("Make or farm", ImGuiTableColumnFlags_WidthStretch, 2.0f, 5);
+    ImGui::TableSetupColumn("Links", ImGuiTableColumnFlags_WidthFixed, 0.0f, 6);
     ImGui::TableHeadersRow();
+    std::vector<const ToolRow*> visible;
+    visible.reserve(toolRows_.size());
     for (const ToolRow& t : toolRows_) {
         if (toolsMissingOnly_ && t.owned > 0) {
             continue;
         }
+        visible.push_back(&t);
+    }
+    int column = 1;
+    bool ascending = false;
+    if (CurrentTableSort(column, ascending)) {
+        std::stable_sort(visible.begin(), visible.end(), [&](const ToolRow* a, const ToolRow* b) {
+            int cmp = 0;
+            switch (column) {
+            case 0: cmp = a->itemName.compare(b->itemName); break;
+            case 1: cmp = CompareInt(a->recipeCount, b->recipeCount); break;
+            case 2: cmp = CompareInt(a->owned, b->owned); break;
+            case 3: cmp = ToolBuyAt(*a).compare(ToolBuyAt(*b)); break;
+            case 4: cmp = CompareInt(ToolPrice(*a), ToolPrice(*b)); break;
+            case 5: cmp = ToolMakeOrFarm(*a).compare(ToolMakeOrFarm(*b)); break;
+            case 6: cmp = CompareInt(a->zamItemId > 0, b->zamItemId > 0); break;
+            default: break;
+            }
+            if (cmp == 0) {
+                cmp = a->itemName.compare(b->itemName);
+            }
+            return ascending ? cmp < 0 : cmp > 0;
+        });
+    }
+    for (const ToolRow* tool : visible) {
+        const ToolRow& t = *tool;
         ImGui::PushID(t.itemId);
         ImGui::TableNextRow();
 
@@ -786,53 +903,105 @@ void MainWindow::DrawToolsTable() {
     ImGui::EndTable();
 }
 
-void MainWindow::DrawRecipeListTable(const char* tableId, const std::vector<const Recipe*>& recipes) {
-    const ImGuiTableFlags flags = ImGuiTableFlags_RowBg | ImGuiTableFlags_BordersOuter | ImGuiTableFlags_BordersV |
-                                  ImGuiTableFlags_Resizable | ImGuiTableFlags_ScrollY;
+void MainWindow::DrawRecipeListTable(const char* tableId, const std::vector<const Recipe*>& recipes,
+                                     bool keepIncomingOrder) {
+    std::vector<RecipeRow> rows;
+    rows.reserve(recipes.size());
+    for (const Recipe* r : recipes) {
+        rows.push_back(engine_.Evaluate(*r, cfg_));
+    }
+    ImGuiTableFlags flags = ImGuiTableFlags_Sortable | ImGuiTableFlags_RowBg | ImGuiTableFlags_BordersOuter |
+                            ImGuiTableFlags_BordersV | ImGuiTableFlags_Resizable | ImGuiTableFlags_ScrollY;
+    if (keepIncomingOrder) {
+        flags |= ImGuiTableFlags_SortTristate;
+    }
     if (!ImGui::BeginTable(tableId, 9, flags)) {
         return;
     }
     ImGui::TableSetupScrollFreeze(0, 1);
-    ImGui::TableSetupColumn("Fav", ImGuiTableColumnFlags_WidthFixed);
-    ImGui::TableSetupColumn("Name", ImGuiTableColumnFlags_WidthStretch);
-    ImGui::TableSetupColumn("Skill", ImGuiTableColumnFlags_WidthFixed);
-    ImGui::TableSetupColumn("Trivial", ImGuiTableColumnFlags_WidthFixed);
-    ImGui::TableSetupColumn("Learned", ImGuiTableColumnFlags_WidthFixed);
-    ImGui::TableSetupColumn("Status", ImGuiTableColumnFlags_WidthFixed);
-    ImGui::TableSetupColumn("Missing cost", ImGuiTableColumnFlags_WidthFixed);
-    ImGui::TableSetupColumn("Container", ImGuiTableColumnFlags_WidthFixed);
-    ImGui::TableSetupColumn("Links", ImGuiTableColumnFlags_WidthFixed);
+    ImGui::TableSetupColumn("Fav", ImGuiTableColumnFlags_WidthFixed, 0.0f, 0);
+    ImGui::TableSetupColumn("Name", ImGuiTableColumnFlags_WidthStretch, 0.0f, 1);
+    ImGui::TableSetupColumn("Skill",
+                            ImGuiTableColumnFlags_WidthFixed |
+                                (keepIncomingOrder ? 0 : ImGuiTableColumnFlags_DefaultSort),
+                            0.0f, 2);
+    ImGui::TableSetupColumn("Trivial", ImGuiTableColumnFlags_WidthFixed, 0.0f, 3);
+    ImGui::TableSetupColumn("Learned", ImGuiTableColumnFlags_WidthFixed, 0.0f, 4);
+    ImGui::TableSetupColumn("Status", ImGuiTableColumnFlags_WidthFixed, 0.0f, 5);
+    ImGui::TableSetupColumn("Missing cost", ImGuiTableColumnFlags_WidthFixed, 0.0f, 6);
+    ImGui::TableSetupColumn("Container", ImGuiTableColumnFlags_WidthFixed, 0.0f, 7);
+    ImGui::TableSetupColumn("Links", ImGuiTableColumnFlags_WidthFixed, 0.0f, 8);
     ImGui::TableHeadersRow();
-    for (const Recipe* r : recipes) {
-        const RecipeRow row = engine_.Evaluate(*r, cfg_);
-        ImGui::PushID(r->id);
+    int column = 2;
+    bool ascending = true;
+    if (CurrentTableSort(column, ascending)) {
+        std::stable_sort(rows.begin(), rows.end(), [&](const RecipeRow& a, const RecipeRow& b) {
+            const Recipe& ra = *a.recipe;
+            const Recipe& rb = *b.recipe;
+            int cmp = 0;
+            switch (column) {
+            case 0:
+                cmp = static_cast<int>(cfg_.favoriteRecipes.count(ra.id)) -
+                      static_cast<int>(cfg_.favoriteRecipes.count(rb.id));
+                break;
+            case 1: cmp = ra.name.compare(rb.name); break;
+            case 2: cmp = SkillName(ra.tradeskillId).compare(SkillName(rb.tradeskillId)); break;
+            case 3: cmp = CompareInt(ra.trivial, rb.trivial); break;
+            case 4: cmp = static_cast<int>(engine_.IsKnown(ra.id)) - static_cast<int>(engine_.IsKnown(rb.id)); break;
+            case 5: cmp = StatusRank(a.status) - StatusRank(b.status); break;
+            case 6: cmp = CompareInt(a.missingCostCp, b.missingCostCp); break;
+            case 7: cmp = ra.container.compare(rb.container); break;
+            case 8: cmp = LinkRank(ra) - LinkRank(rb); break;
+            default: break;
+            }
+            if (cmp == 0) {
+                cmp = ra.name.compare(rb.name);
+            }
+            return ascending ? cmp < 0 : cmp > 0;
+        });
+    } else if (!keepIncomingOrder) {
+        std::stable_sort(rows.begin(), rows.end(), [&](const RecipeRow& a, const RecipeRow& b) {
+            const std::string sa = SkillName(a.recipe->tradeskillId);
+            const std::string sb = SkillName(b.recipe->tradeskillId);
+            if (sa != sb) {
+                return sa < sb;
+            }
+            if (a.recipe->trivial != b.recipe->trivial) {
+                return a.recipe->trivial < b.recipe->trivial;
+            }
+            return a.recipe->name < b.recipe->name;
+        });
+    }
+    for (const RecipeRow& row : rows) {
+        const Recipe& r = *row.recipe;
+        ImGui::PushID(r.id);
         ImGui::TableNextRow();
         ImGui::TableNextColumn();
-        FavoriteToggle(r->id);
+        FavoriteToggle(r.id);
         ImGui::TableNextColumn();
-        if (ImGui::Selectable(r->name.c_str(), selectedRecipe_ == r->id)) {
-            OpenGuide(r->id);
+        if (ImGui::Selectable(r.name.c_str(), selectedRecipe_ == r.id)) {
+            OpenGuide(r.id);
         }
         if (ImGui::BeginItemTooltip()) {
-            DrawComponentTooltip(*r);
-            if (cfg_.showRecipeResults && catalog_.resultsForContainer.count(r->outputItemId)) {
+            DrawComponentTooltip(r);
+            if (cfg_.showRecipeResults && catalog_.resultsForContainer.count(r.outputItemId)) {
                 ImGui::Separator();
-                DrawContainerResultCards(r->outputItemId);
+                DrawContainerResultCards(r.outputItemId);
             }
             ImGui::EndTooltip();
         }
         ImGui::TableNextColumn();
-        ImGui::TextUnformatted(SkillName(r->tradeskillId).c_str());
+        ImGui::TextUnformatted(SkillName(r.tradeskillId).c_str());
         ImGui::TableNextColumn();
-        ImGui::TextUnformatted(TrivialText(r->trivial).c_str());
+        ImGui::TextUnformatted(TrivialText(r.trivial).c_str());
         ImGui::TableNextColumn();
-        if (engine_.IsKnown(r->id)) {
+        if (engine_.IsKnown(r.id)) {
             ImGui::TextColored(kGreen, "yes");
         } else {
             ImGui::TextDisabled("no");
         }
         ImGui::TableNextColumn();
-        DrawRecipeStatus(*r, row.status);
+        DrawRecipeStatus(r, row.status);
         ImGui::TableNextColumn();
         if (row.status == Craftability::BuyMissing || row.missingCostCp > 0) {
             ImGui::TextUnformatted(FormatCopper(row.missingCostCp).c_str());
@@ -840,9 +1009,9 @@ void MainWindow::DrawRecipeListTable(const char* tableId, const std::vector<cons
             ImGui::TextDisabled("-");
         }
         ImGui::TableNextColumn();
-        ImGui::TextUnformatted(r->container.c_str());
+        ImGui::TextUnformatted(r.container.c_str());
         ImGui::TableNextColumn();
-        DrawRecipeLinks(*r);
+        DrawRecipeLinks(r);
         ImGui::PopID();
     }
     ImGui::EndTable();

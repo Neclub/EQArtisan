@@ -610,6 +610,24 @@ void MainWindow::SortRows() {
             cmp = RecipeEngine::ExpansionRank(a.recipe->expansion) - RecipeEngine::ExpansionRank(b.recipe->expansion);
             break;
         case 6: cmp = SkillName(a.recipe->tradeskillId).compare(SkillName(b.recipe->tradeskillId)); break;
+        case 96: // Fav
+            cmp = static_cast<int>(cfg_.favoriteRecipes.count(a.recipe->id)) -
+                  static_cast<int>(cfg_.favoriteRecipes.count(b.recipe->id));
+            break;
+        case 97: // Skip
+            cmp = static_cast<int>(cfg_.userSkippedRecipes.count(a.recipe->id)) -
+                  static_cast<int>(cfg_.userSkippedRecipes.count(b.recipe->id));
+            break;
+        case 98: { // Links
+            auto linkRank = [](const Recipe& r) {
+                return (r.eqtcItemId > 0 ? 1 : 0) + (r.zamRecipeId > 0 ? 2 : 0);
+            };
+            cmp = linkRank(*a.recipe) - linkRank(*b.recipe);
+            break;
+        }
+        case 99: // Q
+            cmp = static_cast<int>(InQueue(a.recipe->id)) - static_cast<int>(InQueue(b.recipe->id));
+            break;
         default: break;
         }
         if (cmp == 0) {
@@ -712,7 +730,7 @@ void MainWindow::Draw() {
     DrawStatusBar();
     DrawEdgePanel("dashboard", "Dashboard", ImGuiDir_Left, cfg_.showDashboard, dashboardShown_, cfg_.dashboardWidth,
                   &MainWindow::DrawDashboard);
-    DrawEdgePanel("results", "Results", ImGuiDir_Down, cfg_.showResults, resultsShown_, cfg_.resultsHeight,
+    DrawEdgePanel("results", "Materials Needed", ImGuiDir_Down, cfg_.showResults, resultsShown_, cfg_.resultsHeight,
                   &MainWindow::DrawResults);
     DrawEdgePanel("lookup", "Item Lookup", ImGuiDir_Right, cfg_.showLookup, lookupShown_, cfg_.lookupWidth,
                   &MainWindow::DrawItemLookup);
@@ -827,11 +845,23 @@ void MainWindow::DrawToolbar() {
     }
 
     ImGui::SameLine(0.0f, ImGui::GetFontSize() * 1.5f);
-    ImGui::SetNextItemWidth(ImGui::GetFontSize() * 16.0f);
+    ImGui::SetNextItemWidth(ImGui::GetFontSize() * 18.0f);
+    ImGui::BeginGroup();
+    if (focusSearch_) {
+        ImGui::SetKeyboardFocusHere();
+        focusSearch_ = false;
+    }
+    ImGui::SetNextItemAllowOverlap();
     InputString("##search", ui::WithIcon(Icon::Search, "Search recipes or components").c_str(), cfg_.searchText);
+    const ImVec2 searchMin = ImGui::GetItemRectMin();
+    const ImVec2 searchMax = ImGui::GetItemRectMax();
     ImGui::SetItemTooltip("Type a recipe, component, drop, or finished weapon, augment, or jewelry name.\n"
                           "Use a comma to match both words, ! to leave one out,\n"
                           "or OR to match either.");
+    if (DrawSearchClearButton("##clearSearch", cfg_.searchText, searchMin, searchMax)) {
+        focusSearch_ = true;
+    }
+    ImGui::EndGroup();
     if (!Crafting()) {
         ImGui::SameLine();
         int bookCount = 0;

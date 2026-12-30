@@ -1,4 +1,4 @@
-// Results panel: shopping tab and window, pull tabs and the Missing tab.
+// Materials Needed panel: shopping tab and window, pull tabs and the Missing tab.
 
 #include "ui/MainWindowUtil.hpp"
 

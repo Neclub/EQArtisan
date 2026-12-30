@@ -147,6 +147,34 @@ inline bool InputString(const char* label, const char* hint, std::string& value)
     return false;
 }
 
+// Red circle with a white X, sitting on the right inside the last search box.
+// Call right after the input. Clears `value` and returns true when clicked.
+inline bool DrawSearchClearButton(const char* id, std::string& value, ImVec2 boxMin, ImVec2 boxMax) {
+    if (value.empty()) {
+        return false;
+    }
+    const float boxH = boxMax.y - boxMin.y;
+    const float size = std::max(12.0f, boxH - 8.0f);
+    const ImVec2 pos(boxMax.x - size - 4.0f, boxMin.y + (boxH - size) * 0.5f);
+    ImGui::SetCursorScreenPos(pos);
+    const bool clicked = ImGui::InvisibleButton(id, ImVec2(size, size));
+    const bool hovered = ImGui::IsItemHovered();
+    ImGui::SetItemTooltip("Clear search");
+    ImDrawList* draw = ImGui::GetWindowDrawList();
+    const ImVec2 center(pos.x + size * 0.5f, pos.y + size * 0.5f);
+    const float radius = size * 0.5f;
+    draw->AddCircleFilled(center, radius, ImGui::GetColorU32(hovered ? kRed : ImVec4(kRed.x, kRed.y, kRed.z, 0.88f)));
+    const float arm = radius * 0.42f;
+    const ImU32 white = IM_COL32(255, 255, 255, 255);
+    draw->AddLine(ImVec2(center.x - arm, center.y - arm), ImVec2(center.x + arm, center.y + arm), white, 1.6f);
+    draw->AddLine(ImVec2(center.x + arm, center.y - arm), ImVec2(center.x - arm, center.y + arm), white, 1.6f);
+    if (clicked) {
+        value.clear();
+        ImGui::ClearActiveID();
+    }
+    return clicked;
+}
+
 inline std::string NowClock() {
     const std::time_t t = std::time(nullptr);
     std::tm local{};
