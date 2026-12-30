@@ -10,6 +10,14 @@ namespace eq {
 // Shown for recipes whose expansion no source records, so they can still be filtered.
 inline constexpr const char* kExpansionNotSet = "Not set";
 
+// Catalog recipes whose game ID is still unknown use this plus an EQ Traders number.
+// Learned dumps match those recipes by name until the real ID is filled in.
+inline constexpr int kPlaceholderRecipeIdBase = 800000000;
+
+inline bool IsPlaceholderRecipeId(int recipeId) {
+    return recipeId >= kPlaceholderRecipeIdBase;
+}
+
 struct RecipeComponent {
     int itemId = 0;
     std::string itemName;
@@ -60,6 +68,7 @@ struct Item {
     std::string farmMob;
     int zamItemId = 0; // Allakhazam item id, when known.
     int eqtcItemId = 0; // EQ Traders Corner item number (not the in-game id), when known.
+    bool noTrade = false; // No Trade in game: copies on alts or in the guild bank cannot be used.
 };
 
 // Finished item a crafted container becomes after the No Skill combine.

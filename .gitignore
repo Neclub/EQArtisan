@@ -6,6 +6,7 @@ data/*.tmp
 data/*.before_fixes.db
 data/eqtraders_cache/
 data/zam_cache/
+data/eqresource_cache/
 eq_artisan_tracker.json
 eq_artisan_tracker.json.*
 eq_artisan_tracker.corrupt.json

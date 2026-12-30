@@ -133,6 +133,12 @@ Both items need a character in game, so they cannot be settled from the files al
 
 One line per item. Full write-ups are in [ROADMAP-ARCHIVE.md](ROADMAP-ARCHIVE.md).
 
+### 0.4.5 (2026-12-30)
+
+- [x] No Trade items on alts or in the guild bank no longer count as backup stock; 1,638 of 11,332 materials are marked No Trade from the EQItems dump and EQResource. (2026-12-30, 0.4.5)
+- [x] Recipe names that did not match the in-game learned name were corrected, including cookie-cutter recipes, Eminent symbols, and the swapped Buckler/Spiked Shield IDs. (2026-12-30, 0.4.5)
+- [x] AP mode matches learned recipes from the dump by recipe ID, with a name fallback only for placeholder catalog IDs. (2026-12-30, 0.4.5)
+
 ### 0.4.4 (2026-12-29)
 
 - [x] Unexpanded Tailored Transcendent bag recipes are taught by Guide to Transcendent Bags, so Improved Ethernere Seals lists only its Pottery seal recipes. (2026-12-29, 0.4.4)

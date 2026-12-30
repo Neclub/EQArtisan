@@ -1,6 +1,6 @@
 {
   "name": "eq-artisan",
-  "version-string": "0.4.4",
+  "version-string": "0.4.5",
   "description": "Standalone EverQuest tradeskill planner for the Artisan's Prize.",
   "builtin-baseline": "27c5bb0a5135fc82649f2634cf0488342fd3b058",
   "dependencies": [

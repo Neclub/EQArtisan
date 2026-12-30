@@ -79,6 +79,36 @@ COMPONENT_LIST_FIXES = {
     16249: [(44719, 1), (44906, 1), (44779, 1), (44902, 1)],  # Consigned Coarse Sealed Poison Vial, ...
 }
 
+# Recipe id -> the name EverQuest uses in /outputfile recipes and "You have learned the recipe".
+# Dump matching uses recipe ID, except for placeholder IDs. The log line still matches by name,
+# so catalog names need to stay equal to the in-game learned name.
+# Cookie-cutter recipes are learned under "Unfired Cutter (...)", not the item name. Battle Bolts from a
+# Sundered Blade is learned as Battle Cam Parts. Veiled Legging Sea and Phlogiston Censor are typos.
+RECIPE_NAME_FIXES = {
+    1011: "Unfired Cutter (Barbarian)",
+    1012: "Unfired Cutter (Gnome)",
+    1013: "Unfired Cutter (Troll)",
+    1014: "Unfired Cutter (Animal)",
+    9146: "Unfired Cutter (Vah Shir)",
+    9147: "Unfired Cutter (Shissar)",
+    9148: "Unfired Cutter (Grimling)",
+    9149: "Unfired Cutter (Sonic Wolf)",
+    35561: "Battle Cam Parts (Sundered Blade)",
+    79262: "Veiled Legging Seal",
+    116707: "Phlogiston Censer",
+}
+
+# Eminent Tailoring symbols: the catalog used a component name the game dump does not use.
+RECIPE_NAME_SUFFIX_FIXES = [
+    ("Eminent %", " (Excellent Marrow)", " (Superb Animal Pelt)"),
+    ("Eminent %", " (Superb Spinneret Fluid)", " (Superb Silk)"),
+]
+
+# These two Fletching recipes have each other's id: names, output items, components and website ids.
+RECIPE_SWAP_FIXES = [
+    (27650, 27651),  # Spiked Shield / Buckler
+]
+
 # Recipe id -> (recipe_book as 'Zone_Vendor_Title', book item id). Only filled when the recipe has none.
 BOOK_FIXES = {
     78707: ("PoK_a cultural tinkering historian_Glorious Charms", 113366),  # Glorious Charm of Derived Foundation
@@ -149,6 +179,39 @@ def apply(con: sqlite3.Connection) -> dict[str, int]:
             con.execute("UPDATE recipe_components SET recipe_id = ? WHERE recipe_id = ?", (new, old))
             con.execute("UPDATE recipe_components SET sub_recipe_id = ? WHERE sub_recipe_id = ?", (new, old))
             count("recipe_ids", 1)
+
+    for recipe_id, name in RECIPE_NAME_FIXES.items():
+        count("names", con.execute(
+            "UPDATE recipes SET name = ? WHERE recipe_id = ? AND name <> ?",
+            (name, recipe_id, name),
+        ).rowcount)
+
+    for prefix, old_suffix, new_suffix in RECIPE_NAME_SUFFIX_FIXES:
+        count("names", con.execute(
+            "UPDATE recipes SET name = REPLACE(name, ?, ?) WHERE name LIKE ? AND name LIKE ?",
+            (old_suffix, new_suffix, prefix, f"%{old_suffix}"),
+        ).rowcount)
+
+    for left, right in RECIPE_SWAP_FIXES:
+        if not recipe_exists(left) or not recipe_exists(right):
+            continue
+        left_name = con.execute("SELECT name FROM recipes WHERE recipe_id = ?", (left,)).fetchone()[0]
+        right_name = con.execute("SELECT name FROM recipes WHERE recipe_id = ?", (right,)).fetchone()[0]
+        if left_name == "Faded Bloodied Luclinite Spiked Shield" and right_name == "Faded Bloodied Luclinite Buckler":
+            continue
+        if left_name != "Faded Bloodied Luclinite Buckler" or right_name != "Faded Bloodied Luclinite Spiked Shield":
+            continue
+        con.execute("UPDATE recipes SET recipe_id = -1 WHERE recipe_id = ?", (left,))
+        con.execute("UPDATE recipes SET recipe_id = ? WHERE recipe_id = ?", (left, right))
+        con.execute("UPDATE recipes SET recipe_id = ? WHERE recipe_id = -1", (right,))
+        for old, new in ((left, -1), (right, left), (-1, right)):
+            con.execute("UPDATE recipe_components SET recipe_id = ? WHERE recipe_id = ?", (new, old))
+        con.execute(
+            "UPDATE recipe_components SET sub_recipe_id = CASE sub_recipe_id WHEN ? THEN ? WHEN ? THEN ? "
+            "ELSE sub_recipe_id END WHERE sub_recipe_id IN (?, ?)",
+            (left, right, right, left, left, right),
+        )
+        count("recipe_swaps", 1)
 
     for recipe_id, quantity in YIELD_FIXES.items():
         count("yields", con.execute(

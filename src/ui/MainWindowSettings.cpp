@@ -153,7 +153,7 @@ void MainWindow::DrawStorageSettings() {
     ImGui::SameLine();
     ImGui::Checkbox("Guild bank", &cfg_.includeGuildBank);
     ImGui::SetItemTooltip("Items in the guild bank, from /outputfile guildbank. It belongs to the guild,\n"
-                          "so it is used last, after alts. Off by default.");
+                          "so it is used last, after alts. No Trade items are not used. Off by default.");
     if (characterLoaded_) {
         std::string housing;
         for (const auto& name : character_.realEstateCharacters) {
@@ -167,7 +167,8 @@ void MainWindow::DrawStorageSettings() {
 void MainWindow::DrawAltSettings() {
     ui::Heading("Alt inventories (backup)");
     ImGui::TextDisabled("Other characters on this server. Their bags, bank and depot are only used after\n"
-                        "everything this character owns. Run /outputfile inventory on each alt.");
+                        "everything this character owns. Run /outputfile inventory on each alt.\n"
+                        "No Trade items on an alt are not used, since they cannot be handed over.");
     ImGui::Checkbox("Use alt stock as backup", &cfg_.includeAlts);
     if (altCandidates_.empty()) {
         ImGui::TextDisabled("No other characters with an inventory file were found.");

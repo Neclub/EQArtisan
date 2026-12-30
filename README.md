@@ -2,7 +2,7 @@
 
 A Windows desktop app that helps EverQuest players plan tradeskills. **Crafting mode** plans any recipe. **AP mode** tracks the post-cap Artisan's Prize grind (skills 300-350, Fishing 200-250).
 
-Once a character has reached the tradeskill cap and bought the New Tanaan Crafting Mastery AAs, every further skill point comes from learning new recipes. The app reads the files EverQuest writes with `/outputfile recipes all` and `/outputfile inventory`, compares them against a bundled recipe database, and shows what to do next.
+Once a character has reached the tradeskill cap and bought the New Tanaan Crafting Mastery AAs, every further skill point comes from learning new recipes. The app reads the files EverQuest writes with `/outputfile recipes all` and `/outputfile inventory`, compares learned recipes against a bundled recipe database by recipe ID, and shows what to do next.
 
 This is an unofficial fan tool. It is not affiliated with or endorsed by Daybreak Game Company LLC.
 
@@ -22,7 +22,7 @@ On first start, open **Settings**, choose your EverQuest folder, run `/outputfil
 
 - **Tracks progress** for every tradeskill and for the 420-point Artisan's Prize total, including how many more recipes each skill needs for its next point.
 - **Finds the recipes you still need** (filtering out class- or race-locked recipes your character cannot make) and shows which ones you can craft right now, which only need purchases, and which need farming. Click **Needs farming** to see what to farm, with where to get each item and a link to its EQ Traders page.
-- **Checks your inventory** across bags, bank, shared bank, tradeskill depot, keyring, Dragon's Hoard, housing crates, the guild bank and your alts' inventories, and reserves items so one stack is never counted for several recipes.
+- **Checks your inventory** across bags, bank, shared bank, tradeskill depot, keyring, Dragon's Hoard, housing crates, the guild bank and your alts' inventories (skipping No Trade items on alts or in the guild bank), and reserves items so one stack is never counted for several recipes.
 - **Builds a shopping list** with vendors, zones, locations, base prices and totals, in its own window with tick boxes. It can limit shopping to Plane of Knowledge vendors, copy `/waypoint` commands, show the route from PoK, and export CSV files. Items no vendor sells link to their ZAM page.
 - **Plans sub-combines** however deep the chain goes, walks you through each queued recipe in a crafting guide shown as numbered steps or a ShareCraft-style ingredient tree (optionally grouped station by station; a step folds away and the next one opens once the log shows it made; click a vendor to copy its `/waypoint`; EQTC, ZAM and EQResource links; hover a weapon, gem-augment, jewelry, or range-idol container recipe name to see the finished Group and/or Raid item with stats; Settings can turn the same hover cards on for the Recipes lists; Search finds those container recipes from the finished item name), and has a **Max** button that sets how many to make from the farmed materials you own (vendor items are bought, and the shopping list opens), and lets you save and load named queues or ShareCraft CSV craft lists.
 - **Crafting mode** (the default) plans any recipe, known or not, for as many items as you want to make. **AP mode** is one click away for hunting down the recipes you have not made yet.
@@ -38,7 +38,7 @@ EQ Artisan stays on your PC. It only reads the `/outputfile` dumps you export an
 
 ## Credits
 
-Recipe facts, vendor data, and item notes in the bundled catalog come from community work, including EQ Traders Corner, Allakhazam / Lucy, EQResource, EQRecipes, ShareCraft, and other player catalogs. Game names, items, and rules belong to Daybreak Game Company LLC.
+Recipe facts, vendor data, and item notes in the bundled catalog come from community work, including EQ Traders Corner, Allakhazam / Lucy, EQResource, EQItems, EQRecipes, ShareCraft, and other player catalogs. Game names, items, and rules belong to Daybreak Game Company LLC.
 
 ## License
 

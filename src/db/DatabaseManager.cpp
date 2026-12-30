@@ -34,7 +34,8 @@ CREATE TABLE IF NOT EXISTS items (
     farm_zone TEXT,
     farm_mob TEXT,
     zam_item_id INTEGER DEFAULT 0,
-    eqtc_item_id INTEGER DEFAULT 0
+    eqtc_item_id INTEGER DEFAULT 0,
+    no_trade INTEGER DEFAULT 0
 );
 
 CREATE TABLE IF NOT EXISTS vendors (
@@ -338,9 +339,10 @@ bool DatabaseManager::InitializeSchema() {
     if (!Exec(kSchemaSql)) {
         return false;
     }
-    // Upgrade databases built before zam_item_id existed on items.
+    // Upgrade databases built before zam_item_id, eqtc_item_id or no_trade existed on items.
     bool hasZamItemId = false;
     bool hasEqtcItemId = false;
+    bool hasNoTrade = false;
     {
         Statement st(db_, "PRAGMA table_info(items)");
         while (st.Ok() && st.Step()) {
@@ -348,6 +350,8 @@ bool DatabaseManager::InitializeSchema() {
                 hasZamItemId = true;
             } else if (st.Text(1) == "eqtc_item_id") {
                 hasEqtcItemId = true;
+            } else if (st.Text(1) == "no_trade") {
+                hasNoTrade = true;
             }
         }
     }
@@ -355,6 +359,9 @@ bool DatabaseManager::InitializeSchema() {
         return false;
     }
     if (!hasEqtcItemId && !Exec("ALTER TABLE items ADD COLUMN eqtc_item_id INTEGER DEFAULT 0")) {
+        return false;
+    }
+    if (!hasNoTrade && !Exec("ALTER TABLE items ADD COLUMN no_trade INTEGER DEFAULT 0")) {
         return false;
     }
     bool hasIsFree = false;
@@ -635,7 +642,8 @@ bool DatabaseManager::LoadCatalog(Catalog& out) {
 
     {
         Statement st(db_, "SELECT item_id, name, is_vendor_sold, base_cost_cp, is_craftable, farm_action, "
-                          "farm_zone, farm_mob, COALESCE(zam_item_id, 0), COALESCE(eqtc_item_id, 0) FROM items");
+                          "farm_zone, farm_mob, COALESCE(zam_item_id, 0), COALESCE(eqtc_item_id, 0), "
+                          "COALESCE(no_trade, 0) FROM items");
         if (!st.Ok()) {
             return Fail("Load items failed");
         }
@@ -651,6 +659,7 @@ bool DatabaseManager::LoadCatalog(Catalog& out) {
             item.farmMob = st.Text(7);
             item.zamItemId = st.Int(8);
             item.eqtcItemId = st.Int(9);
+            item.noTrade = st.Int(10) != 0;
             out.items.emplace(item.id, std::move(item));
         }
     }
@@ -726,7 +735,9 @@ bool DatabaseManager::LoadCatalog(Catalog& out) {
             if (r.outputItemId > 0) {
                 out.recipesByOutput[r.outputItemId].push_back(r.id);
             }
-            out.recipeIdBySkillAndName.emplace(Catalog::SkillNameKey(r.tradeskillId, r.name), r.id);
+            if (IsPlaceholderRecipeId(r.id)) {
+                out.placeholderRecipeIdBySkillAndName.emplace(Catalog::SkillNameKey(r.tradeskillId, r.name), r.id);
+            }
             out.recipes.emplace(r.id, std::move(r));
         }
     }

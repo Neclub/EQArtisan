@@ -25,7 +25,9 @@ struct Catalog {
     std::unordered_map<int, int> enchantmentByOutput;             // item id -> enchantments key (negative id)
     std::unordered_map<int, int> enchantmentHandOffByOutput;      // item id -> hand-off-to-an-Enchanter key
     std::unordered_map<int, std::vector<int>> recipesUsingItem;   // item id -> recipes that use it
-    std::unordered_map<std::string, int> recipeIdBySkillAndName;  // "<skill id>|<normalized name>"
+    // Placeholder catalog recipes only: dump IDs for these are still unknown, so AP mode
+    // matches them by skill and name. Real game IDs match by recipe ID.
+    std::unordered_map<std::string, int> placeholderRecipeIdBySkillAndName;
     // Group/raid drops (e.g. Gilded Belt Buckle) and the tradeskill containers they empower.
     std::unordered_map<int, std::vector<int>> containersForDrop;  // drop item id -> container item ids
     std::unordered_map<int, std::vector<int>> dropsForContainer;  // container item id -> drop item ids

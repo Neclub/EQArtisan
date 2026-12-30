@@ -246,6 +246,17 @@ int main(int argc, char** argv) {
                   bag->second.recipeBook == "PoK_Scribe Zikett_Guide to Transcendent Bags" &&
                   bag->second.scribeItemId == 135885,
               "Unexpanded Tailored Transcendent Bag is taught by Guide to Transcendent Bags");
+        const auto cutter = catalog.recipes.find(1014);
+        const auto seal = catalog.recipes.find(79262);
+        const auto shield = catalog.recipes.find(27650);
+        const auto buckler = catalog.recipes.find(27651);
+        Check(cutter != catalog.recipes.end() && cutter->second.name == "Unfired Cutter (Animal)" &&
+                  seal != catalog.recipes.end() && seal->second.name == "Veiled Legging Seal" &&
+                  shield != catalog.recipes.end() && shield->second.name == "Faded Bloodied Luclinite Spiked Shield" &&
+                  shield->second.outputItemId == 166272 &&
+                  buckler != catalog.recipes.end() && buckler->second.name == "Faded Bloodied Luclinite Buckler" &&
+                  buckler->second.outputItemId == 166273,
+              "EQ Traders fixes: learned recipe names and swapped Buckler/Spiked Shield ids");
         int sealsBookTailoring = 0;
         for (const auto& [id, recipe] : catalog.recipes) {
             if (recipe.recipeBook == "PoK_Scribe Zikett_Improved Ethernere Seals" && recipe.tradeskillId != 10) {
@@ -1030,6 +1041,25 @@ int main(int argc, char** argv) {
             Check(noBackup.alts.empty() && !noBackup.missing.empty(),
                   "Turning alt stock off leaves the shortfall on the Missing tab");
 
+            // No Trade copies on an alt cannot be handed over; the character's own copy still counts.
+            scanCat.items[1].noTrade = true;
+            scanCat.items[2].noTrade = true;
+            const eq::Plan boundPlan = altStockEngine.BuildPlan({100, 101}, cfg);
+            Check(boundPlan.alts.empty() && boundPlan.bank.size() == 1 && boundPlan.bank[0].count == 1 &&
+                      boundPlan.missing.size() == 1 && boundPlan.missing[0].itemId == 1 &&
+                      boundPlan.shopping.size() == 1 && boundPlan.shopping[0].itemId == 2,
+                  "No Trade alt stock is skipped: own stock is used and the rest goes to Missing or Shopping");
+            Check(altStockEngine.Available(1, cfg) == 1 && altStockEngine.Available(2, cfg) == 0 &&
+                      altStockEngine.Holdings(1).alt == 4 &&
+                      altStockEngine.CountInventoryRuns(100, cfg).runsFromStock == 1 &&
+                      altStockEngine.Evaluate(scanCat.recipes[102], cfg).status == eq::Craftability::BuyMissing,
+                  "Owned counts, Max and craft status ignore No Trade alt stock, which stays visible in holdings");
+            scanCat.items[2].noTrade = false;
+            const eq::Plan mixedPlan = altStockEngine.BuildPlan({100, 101}, cfg);
+            Check(mixedPlan.alts.size() == 1 && mixedPlan.alts[0].itemId == 2 && mixedPlan.shopping.empty(),
+                  "Tradeable alt stock is still used alongside a skipped No Trade item");
+            scanCat.items[1].noTrade = false;
+
             // Auto-reload must notice the alt's file changing.
             eq::DumpFileWatcher watcher;
             watcher.Watch(altDir, "Main_test", {"Mule_test"});
@@ -1100,6 +1130,14 @@ int main(int argc, char** argv) {
             Check(std::none_of(guildOff.storage.begin(), guildOff.storage.end(),
                                [](const eq::PullLine& p) { return p.bucket == eq::InventoryBucket::GuildBank; }),
                   "The guild bank is off by default");
+
+            scanCat.items[1].noTrade = true;
+            const eq::Plan boundGuild = altStockEngine.BuildPlan({100, 101}, guildOn);
+            const eq::Plan boundHoused = altStockEngine.BuildPlan({100, 101}, cfg);
+            Check(peltLines(boundGuild.storage) == 0 && !boundGuild.missing.empty() &&
+                      altStockEngine.Available(1, guildOn) == 1 && peltLines(boundHoused.storage) == 1,
+                  "No Trade guild bank stock is skipped, while No Trade items in housing crates still count");
+            scanCat.items[1].noTrade = false;
             altStockEngine.SetCharacter(nullptr);
             fs::remove_all(altDir, ec);
         }
@@ -1475,6 +1513,10 @@ int main(int argc, char** argv) {
         Check(mappedContainers > 0 && missingStats == 0,
               "Mapped containers have finished items with EQResource stats (" +
                   std::to_string(mappedContainers) + " containers)");
+        const eq::Item* sealPattern = catalog.FindItem(33439);
+        const eq::Item* tradeableFlask = catalog.FindItem(13006);
+        Check(sealPattern && sealPattern->noTrade && tradeableFlask && !tradeableFlask->noTrade,
+              "Catalog marks Seal Pattern as No Trade and Water Flask as tradeable");
         Check(resultTiers("Forlorn Earring of the Acrobat") == std::set<std::string>{"Group", "Raid"},
               "Forlorn Earring of the Acrobat lists Group and Raid finished earrings");
         Check(resultTiers("Forlorn Chalice") == std::set<std::string>{"Group", "Raid"},
@@ -1821,6 +1863,106 @@ int main(int argc, char** argv) {
             liveEngine.SetCharacter(&liveState);
             Check(liveEngine.IsKnown(target->id) && liveEngine.ResolveLearnedRecipe(target->name, {target->id}) != target->id,
                   "A recipe learned from the log counts as known and is not resolved again");
+        }
+
+        // AP dump matching uses recipe ID. A mismatched name still counts when the ID is known.
+        {
+            const eq::LearnedRecipe* learnedCatalog = nullptr;
+            const eq::Tradeskill* learnedSkill = nullptr;
+            for (const auto& skill : catalog.tradeskills) {
+                const auto it = state.learnedBySkill.find(skill.name);
+                if (it == state.learnedBySkill.end()) {
+                    continue;
+                }
+                for (const auto& learned : it->second) {
+                    if (catalog.recipes.count(learned.id) && !eq::IsPlaceholderRecipeId(learned.id)) {
+                        learnedCatalog = &learned;
+                        learnedSkill = &skill;
+                        break;
+                    }
+                }
+                if (learnedCatalog) {
+                    break;
+                }
+            }
+            Check(learnedCatalog != nullptr, "Found a learned catalog recipe for ID matching");
+            if (learnedCatalog && learnedSkill) {
+                eq::CharacterState idState = state;
+                for (auto& learned : idState.learnedBySkill[learnedSkill->name]) {
+                    if (learned.id == learnedCatalog->id) {
+                        learned.name = "Not The Catalog Name";
+                    }
+                }
+                eq::RecipeEngine idEngine;
+                idEngine.SetCatalog(&catalog);
+                idEngine.SetCharacter(&idState);
+                Check(idEngine.IsKnown(learnedCatalog->id),
+                      "A dump recipe stays known when the ID matches and the name does not");
+            }
+        }
+
+        // Placeholder catalog IDs still match a dump by name, because the dump has the real game ID.
+        {
+            const eq::Recipe* placeholder = nullptr;
+            for (const auto& [id, recipe] : catalog.recipes) {
+                if (eq::IsPlaceholderRecipeId(id) && recipe.countsToward350) {
+                    placeholder = &recipe;
+                    break;
+                }
+            }
+            Check(placeholder != nullptr, "Found a counting recipe with a placeholder ID");
+            if (placeholder) {
+                const eq::Tradeskill* skill = catalog.FindTradeskill(placeholder->tradeskillId);
+                eq::CharacterState placeholderState = state;
+                placeholderState.learnedBySkill[skill->name].push_back(
+                    eq::LearnedRecipe{123456789, placeholder->name});
+                eq::RecipeEngine placeholderEngine;
+                placeholderEngine.SetCatalog(&catalog);
+                placeholderEngine.SetCharacter(&placeholderState);
+                Check(placeholderEngine.IsKnown(placeholder->id),
+                      "A placeholder recipe matches a dump row by name");
+            }
+        }
+
+        // A real catalog ID must not be marked learned just because a dump row shares its name.
+        {
+            const eq::Recipe* unknownReal = nullptr;
+            for (const auto& [id, recipe] : catalog.recipes) {
+                if (id > 0 && !eq::IsPlaceholderRecipeId(id) && recipe.countsToward350 && !engine.IsKnown(id)) {
+                    unknownReal = &recipe;
+                    break;
+                }
+            }
+            Check(unknownReal != nullptr, "Found an unknown recipe with a real ID");
+            if (unknownReal) {
+                const eq::Tradeskill* skill = catalog.FindTradeskill(unknownReal->tradeskillId);
+                eq::CharacterState nameState = state;
+                nameState.learnedBySkill[skill->name].push_back(eq::LearnedRecipe{987654321, unknownReal->name});
+                eq::RecipeEngine nameEngine;
+                nameEngine.SetCatalog(&catalog);
+                nameEngine.SetCharacter(&nameState);
+                Check(!nameEngine.IsKnown(unknownReal->id),
+                      "A real catalog recipe stays unknown when only the dump name matches");
+            }
+        }
+
+        // Same-name recipes with different real IDs stay distinct.
+        {
+            const auto left = catalog.recipes.find(66793);
+            const auto right = catalog.recipes.find(74843);
+            Check(left != catalog.recipes.end() && right != catalog.recipes.end() &&
+                      left->second.name == right->second.name,
+                  "Poisonmaking has two Anger of the Shissar XXIII recipes");
+            if (left != catalog.recipes.end() && right != catalog.recipes.end()) {
+                eq::CharacterState poisonState = state;
+                poisonState.learnedBySkill["Poisonmaking"].push_back(
+                    eq::LearnedRecipe{left->second.id, left->second.name});
+                eq::RecipeEngine poisonEngine;
+                poisonEngine.SetCatalog(&catalog);
+                poisonEngine.SetCharacter(&poisonState);
+                Check(poisonEngine.IsKnown(left->second.id) && !poisonEngine.IsKnown(right->second.id),
+                      "Learning one same-name poison recipe does not mark the other learned");
+            }
         }
 
         // A purchase from the log goes into the bags, so the shopping list shrinks.

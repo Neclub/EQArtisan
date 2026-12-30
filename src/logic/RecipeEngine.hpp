@@ -288,6 +288,8 @@ public:
 
     // Inventory helpers.
     ItemHoldings Holdings(int itemId) const;
+    // No Trade items cannot be handed over, so alt and guild bank copies do not count.
+    bool IsNoTrade(int itemId) const;
     int Available(int itemId, const AppConfig& cfg) const;
     const VendorOffer* BestOffer(int itemId, const AppConfig& cfg) const;
 
@@ -335,6 +337,7 @@ private:
     StepPart RequireComponent(const RecipeComponent& comp, long long combines, int depth, const AppConfig& cfg,
                               Ledger& ledger) const;
     static void AddPart(StepPart& total, const StepPart& part);
+    ItemHoldings UsableHoldings(int itemId) const;
     long long TakeFromPools(int itemId, long long quantity, const AppConfig& cfg, Ledger& ledger) const;
     long long PoolAvailable(int itemId, const AppConfig& cfg, const Ledger& ledger) const;
     SubRecipeScore EstimateSubRecipeCost(const Recipe& recipe, const AppConfig& cfg,

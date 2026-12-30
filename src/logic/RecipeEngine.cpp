@@ -265,14 +265,15 @@ void RecipeEngine::RebuildKnown() {
                     row.recipeId = learned.id;
                     row.tradeskillId = skill.id;
                     row.name = learned.name;
-                    // Match by recipe id first, then by name within the same skill.
+                    // Match by recipe ID. Name is used only when the catalog still has a
+                    // placeholder ID for that recipe, because the dump then has the real game ID.
                     const auto byId = catalog_->recipes.find(learned.id);
                     if (byId != catalog_->recipes.end()) {
                         row.recipe = &byId->second;
                     } else {
-                        const auto byName =
-                            catalog_->recipeIdBySkillAndName.find(Catalog::SkillNameKey(skill.id, learned.name));
-                        if (byName != catalog_->recipeIdBySkillAndName.end()) {
+                        const auto byName = catalog_->placeholderRecipeIdBySkillAndName.find(
+                            Catalog::SkillNameKey(skill.id, learned.name));
+                        if (byName != catalog_->placeholderRecipeIdBySkillAndName.end()) {
                             row.recipe = &catalog_->recipes.at(byName->second);
                         }
                     }
@@ -578,8 +579,23 @@ ItemHoldings RecipeEngine::Holdings(int itemId) const {
     return it == character_->holdingsById.end() ? ItemHoldings{} : it->second;
 }
 
+bool RecipeEngine::IsNoTrade(int itemId) const {
+    const Item* item = catalog_ ? catalog_->FindItem(itemId) : nullptr;
+    return item && item->noTrade;
+}
+
+// Holdings without the copies another character would have to hand over when the item is No Trade.
+ItemHoldings RecipeEngine::UsableHoldings(int itemId) const {
+    ItemHoldings h = Holdings(itemId);
+    if ((h.alt > 0 || h.guildBank > 0) && IsNoTrade(itemId)) {
+        h.alt = 0;
+        h.guildBank = 0;
+    }
+    return h;
+}
+
 int RecipeEngine::Available(int itemId, const AppConfig& cfg) const {
-    const ItemHoldings h = Holdings(itemId);
+    const ItemHoldings h = UsableHoldings(itemId);
     int total = h.inventory;
     total += cfg.includeKeyring ? h.keyring : 0;
     total += cfg.includeBank ? h.bank : 0;
@@ -625,7 +641,7 @@ const VendorOffer* RecipeEngine::BestOffer(int itemId, const AppConfig& cfg) con
 }
 
 long long RecipeEngine::PoolAvailable(int itemId, const AppConfig& cfg, const Ledger& ledger) const {
-    const ItemHoldings h = Holdings(itemId);
+    const ItemHoldings h = UsableHoldings(itemId);
     ItemHoldings u;
     const auto it = ledger.used.find(itemId);
     if (it != ledger.used.end()) {
@@ -647,7 +663,7 @@ long long RecipeEngine::TakeFromPools(int itemId, long long quantity, const AppC
     if (quantity <= 0 || PoolAvailable(itemId, cfg, ledger) <= 0) {
         return 0;
     }
-    const ItemHoldings h = Holdings(itemId);
+    const ItemHoldings h = UsableHoldings(itemId);
     if (ledger.journal) {
         const auto existing = ledger.used.find(itemId);
         ledger.journal->usedUndo.emplace_back(

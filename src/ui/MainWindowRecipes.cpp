@@ -792,7 +792,11 @@ void MainWindow::DrawToolsTable() {
                     ImGui::Text("%s: %d", name, count);
                 }
             }
-            if (t.owned == 0) {
+            const bool blocked = (h.alt > 0 || h.guildBank > 0) && engine_.IsNoTrade(t.itemId);
+            if (blocked) {
+                ImGui::TextColored(kOrange, "No Trade: alt and guild bank copies cannot be moved to this character.");
+            }
+            if (t.owned == 0 && !blocked) {
                 ImGui::TextDisabled("Not in the storage counted under Settings.");
             }
             ImGui::EndTooltip();
@@ -1057,6 +1061,17 @@ void MainWindow::DrawItemLookup() {
     const auto using_ = engine_.RecipesUsing(lookupItem_);
     const auto containers = engine_.ContainerRecipesForDrop(lookupItem_);
     const auto resultContainers = engine_.ContainerRecipesForResult(lookupItem_);
+    if (selectedItem && selectedItem->noTrade) {
+        ui::Pill("No Trade", kOrange);
+        ImGui::SetItemTooltip("This item cannot be traded, so copies on alts or in the guild bank are not used.");
+        const ItemHoldings h = engine_.Holdings(lookupItem_);
+        if (h.alt > 0) {
+            ImGui::TextWrapped("Alts have %d, but they cannot be moved to this character.", h.alt);
+        }
+        if (h.guildBank > 0) {
+            ImGui::TextWrapped("The guild bank has %d, but they cannot be moved to this character.", h.guildBank);
+        }
+    }
     if (making.empty() && using_.empty() && containers.empty() && resultContainers.empty()) {
         ImGui::TextWrapped("No recipe makes or uses %s.", itemName.c_str());
         ImGui::SameLine();

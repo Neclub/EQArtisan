@@ -510,6 +510,14 @@ tracking, P6 catalog checks. P7 (research) is still open and lives in `ROADMAP.m
     not transferable), so nothing is double-counted.
   - New **Alts** results tab with `Name_server - Slot` per pull line; `DumpFileWatcher` watches alt files.
   - Tests in `tests/verify_sample.cpp`.
+- **Follow-up (2026-12-30): No Trade items.** Alt stock counted items that cannot be traded, such as Seal
+  Pattern (33439). `/outputfile` dumps carry no item flags, so `scripts/fetch_item_flags.py` looks up every
+  recipe component, conversion item, enchantment component and recipe book and saves `data/item_flags.json`.
+  The daily EQItems dump (`items.sodeq.org`, `nodrop = 0` means No Trade) covered 11,288 of 11,332 items and
+  EQResource pages 41 more; 3 placeholder ids stay unknown (treated as tradeable). 1,638 are No Trade. 79 of
+  80 spot checks matched EQResource; for the other (Aged Sebilisian Marble Bead, EQResource data from 2017)
+  Lucy agrees with the dump. Stored in `items.no_trade` / `Item::noTrade`; `RecipeEngine::UsableHoldings`
+  drops alt and guild bank copies of those items. Own storage and housing crates still count.
 
 ### - [x] 14. Guild bank inventory
 
@@ -526,6 +534,7 @@ tracking, P6 catalog checks. P7 (research) is still open and lives in `ROADMAP.m
   (43 of 8,501 units in the sample). New `GuildBank` bucket, **Guild bank** toggle (off by default, guild
   property), taken last after alts, listed on the **Housing & guild** tab as `Guild bank - Bank-015`.
   Auto-reload watches the file.
+- **Follow-up (2026-12-30):** No Trade items in the guild bank are skipped too (see #13).
 
 ### - [x] 15. Real estate inventory
 

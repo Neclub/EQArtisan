@@ -125,7 +125,8 @@ REVERSE_SEARCHES = [
     ("FOF", 79014, "Jewelcrafting"),  # Devotee's Focus of Unspoken Odds
 ]
 # Reverse-search rows without an EQ Recipe ID get this plus the eqtraders recipe number.
-# The game id is unknown, so learned recipes match them by name instead.
+# The game id is unknown, so AP mode still matches these learned recipes by name.
+# Recipes with a real game ID are matched from the /outputfile recipes dump by ID.
 EQTC_RECIPE_ID_BASE = 800_000_000
 
 # Favors of Fortune Type 18/19 "Unspoken Odds" augments not yet submitted to EQTraders / EQResource.

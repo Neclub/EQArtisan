@@ -1194,11 +1194,13 @@ void MainWindow::DrawGuideStep(const CraftStep& step, int number, int count, con
                 if (h.realEstate > 0) {
                     ImGui::Text("Housing crates %d", h.realEstate);
                 }
+                const bool noTrade = engine_.IsNoTrade(comp.itemId);
                 if (h.alt > 0) {
-                    ImGui::Text("Other characters %d (backup)", h.alt);
+                    ImGui::Text("Other characters %d (%s)", h.alt, noTrade ? "No Trade, cannot be moved here" : "backup");
                 }
                 if (h.guildBank > 0) {
-                    ImGui::Text("Guild bank %d (used last)", h.guildBank);
+                    ImGui::Text("Guild bank %d (%s)", h.guildBank,
+                                noTrade ? "No Trade, cannot be moved here" : "used last");
                 }
                 ImGui::TextDisabled("Storage turned off in Settings does not count as owned.");
                 ImGui::EndTooltip();

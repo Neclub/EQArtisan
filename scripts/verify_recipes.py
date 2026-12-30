@@ -113,6 +113,8 @@ CHECKS = [
      "SELECT t.name, r.name, r.trivial, GROUP_CONCAT(r.recipe_id) FROM recipes r "
      "JOIN tradeskills t ON t.id = r.tradeskill_id WHERE r.counts_toward_350 = 1 "
      "GROUP BY r.tradeskill_id, LOWER(r.name), r.trivial HAVING COUNT(*) > 1"),
+    ("error", "Seal Pattern is not marked No Trade (run fetch_item_flags.py --apply)",
+     "SELECT item_id, name FROM items WHERE item_id = 33439 AND COALESCE(no_trade, 0) <> 1"),
     ("warning", "Item has a placeholder name",
      "SELECT item_id, name FROM items WHERE name LIKE 'Item %' AND name GLOB 'Item [0-9]*'"),
     ("warning", "Item is marked vendor-sold but no vendor sells it",

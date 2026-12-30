@@ -20,7 +20,8 @@ Usage:
         [--expansions data/eqtraders_expansions.json] [--item-sources data/item_sources.json]
         [--container-drops data/container_drops.json]
         [--container-results data/container_results.json]
-        [--eqtc-items data/eqtc_item_ids.json] [--out data/eq_tradeskills.db]
+        [--eqtc-items data/eqtc_item_ids.json] [--item-flags data/item_flags.json]
+        [--out data/eq_tradeskills.db]
 """
 
 from __future__ import annotations
@@ -42,6 +43,7 @@ from fetch_container_drops import apply_container_drops  # noqa: E402
 from fetch_container_results import apply_container_results  # noqa: E402
 from fetch_eqtc_item_ids import apply_eqtc_item_ids  # noqa: E402
 from fetch_eqtraders_expansions import apply_expansions  # noqa: E402
+from fetch_item_flags import DEFAULT_OUT as DEFAULT_ITEM_FLAGS, apply_item_flags  # noqa: E402
 from fetch_zam_sources import DEFAULT_LUCY_LIST, apply_item_sources, load_lucy_itemlist  # noqa: E402
 from seed_db import DEFAULT_DB, apply_schema, skill_id_for  # noqa: E402
 
@@ -875,6 +877,9 @@ def main() -> int:
                         help="JSON file written by fetch_container_results.py; maps weapon/aug containers to finished items")
     parser.add_argument("--eqtc-items", type=Path,
                         help="JSON file written by fetch_eqtc_item_ids.py; sets each item's EQ Traders page number")
+    parser.add_argument("--item-flags", type=Path,
+                        help="JSON file written by fetch_item_flags.py; marks No Trade items "
+                             "(default: data/item_flags.json when present)")
     parser.add_argument("--lucy-items", type=Path, default=DEFAULT_LUCY_LIST,
                         help="Lucy itemlist.txt used to mark verified Lucy item links (skipped if absent)")
     parser.add_argument("--out", type=Path, default=DEFAULT_DB, help="Database to (re)create")
@@ -904,6 +909,11 @@ def main() -> int:
     if args.eqtc_items and not args.eqtc_items.is_file():
         print(f"EQ Traders item ids file not found: {args.eqtc_items}")
         return 1
+    if args.item_flags and not args.item_flags.is_file():
+        print(f"Item flags file not found: {args.item_flags}")
+        return 1
+    if not args.item_flags and DEFAULT_ITEM_FLAGS.is_file():
+        args.item_flags = DEFAULT_ITEM_FLAGS
 
     args.out.parent.mkdir(parents=True, exist_ok=True)
     temp_path = args.out.with_suffix(".tmp")
@@ -966,6 +976,11 @@ def main() -> int:
         print("Applying EQ Traders data fixes...")
         fixed = eqtc_fixes.apply(out)
         print("  " + (", ".join(f"{v} {k}" for k, v in sorted(fixed.items())) or "nothing to fix"))
+        if args.item_flags:
+            print("Marking No Trade items...")
+            flag_entries = json.loads(args.item_flags.read_text(encoding="utf-8"))["items"]
+            flag_stats = apply_item_flags(out, flag_entries)
+            print(f"  {flag_stats['no_trade']} No Trade, {flag_stats['tradeable']} tradeable")
         out.execute("INSERT OR REPLACE INTO catalog_info (key, value) VALUES ('source', ?)",
                     (f"catalog:{args.catalog.name}",))
         out.execute("INSERT OR REPLACE INTO catalog_info (key, value) VALUES ('imported_at', ?)",

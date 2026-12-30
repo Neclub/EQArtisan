@@ -8,6 +8,21 @@ version starts with `0.`, anything may change between releases.
 
 ## [Unreleased]
 
+## [0.4.5] - 2026-12-30
+
+### Added
+
+- New script `scripts/fetch_item_flags.py` records which materials are No Trade in `data/item_flags.json` (1,638 of 11,332), using the EQItems item dump and EQResource. `import_recipe_catalog.py` applies that file on a rebuild, and `verify_recipes.py` fails if the flags are missing.
+
+### Changed
+
+- AP mode now treats a recipe dump as learned by recipe ID. The name is used only for catalog recipes that still have a placeholder ID (`800,000,000` and up), such as the Unspoken Odds Jewelcrafting recipes whose game IDs are not known yet. The log still matches `You have learned the recipe ...` by name.
+
+### Fixed
+
+- Recipe names that did not match the in-game learned name, so AP mode could keep showing them as unlearned. Cookie-cutter recipes now use `Unfired Cutter (...)`, Eminent symbols use the dump suffixes `(Superb Animal Pelt)` and `(Superb Silk)`, recipe 35561 is `Battle Cam Parts (Sundered Blade)`, Veiled Legging Seal and Phlogiston Censer are spelled correctly, and Fletching recipes 27650/27651 have the Buckler and Spiked Shield ids the right way around. Kept in `scripts/eqtc_fixes.py` so a catalog rebuild keeps them.
+- No Trade items held by an alt or in the guild bank no longer count as available, since they cannot be handed to your character. This covers plans, craft status, **Queue all I can make**, **Max**, and owned counts. Your own copies and items in housing crates still count. Item Lookup marks No Trade items, and it and the Tools and Crafting Guide tooltips say when an alt's copies cannot be used.
+
 ## [0.4.4] - 2026-12-29
 
 ### Fixed

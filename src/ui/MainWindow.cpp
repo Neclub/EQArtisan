@@ -276,7 +276,12 @@ bool MainWindow::ApplyLearned(int recipeId) {
     auto& list = character_.learnedBySkill[skill->name];
     const std::string key = NormalizeName(recipe->second.name);
     for (const auto& learned : list) {
-        if (learned.id == recipeId || NormalizeName(learned.name) == key) {
+        if (learned.id == recipeId) {
+            return false;
+        }
+        // A dump lists the real game ID, while a log-learned placeholder still has the
+        // catalog's made-up ID. The shared name means this recipe is already counted.
+        if (IsPlaceholderRecipeId(recipeId) && NormalizeName(learned.name) == key) {
             return false;
         }
     }
