@@ -133,6 +133,10 @@ Both items need a character in game, so they cannot be settled from the files al
 
 One line per item. Full write-ups are in [ROADMAP-ARCHIVE.md](ROADMAP-ARCHIVE.md).
 
+### 0.4.4 (2026-12-29)
+
+- [x] Unexpanded Tailored Transcendent bag recipes are taught by Guide to Transcendent Bags, so Improved Ethernere Seals lists only its Pottery seal recipes. (2026-12-29, 0.4.4)
+
 ### 0.4.3 (2026-12-29)
 
 - [x] Every Recipes column is sortable; the bottom panel is named **Materials Needed**; the search box has a clear X; the enchant-spells explanation is a `(?)` tooltip; first start shows a setup banner. (2026-12-29, 0.4.3)

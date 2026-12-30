@@ -95,6 +95,20 @@ BOOK_REMOVALS = {
     13800: "PoK_Blacksmith Gerta_Stalwart Weapon Smithing",  # Vanadium Studs
 }
 
+# Recipe id -> (recipe_book as 'Zone_Vendor_Title', book item id). Overwrites a wrong book assignment.
+# The catalog listed these Tailoring bag recipes under Improved Ethernere Seals.
+BOOK_REASSIGNMENTS = {
+    7816: ("PoK_Scribe Zikett_Guide to Transcendent Bags", 135885),  # Unexpanded Tailored Transcendent Backpack
+    7813: ("PoK_Scribe Zikett_Guide to Transcendent Bags", 135885),  # Unexpanded Tailored Transcendent Bag
+    7801: ("PoK_Scribe Zikett_Guide to Transcendent Bags", 135885),  # Unexpanded Tailored Transcendent Belt Pouch
+    7810: ("PoK_Scribe Zikett_Guide to Transcendent Bags", 135885),  # Unexpanded Tailored Transcendent Haversack
+    7837: ("PoK_Scribe Zikett_Guide to Transcendent Bags", 135885),  # Unexpanded Tailored Transcendent Pack
+    7804: ("PoK_Scribe Zikett_Guide to Transcendent Bags", 135885),  # Unexpanded Tailored Transcendent Rucksack
+    7795: ("PoK_Scribe Zikett_Guide to Transcendent Bags", 135885),  # Unexpanded Tailored Transcendent Sack
+    7807: ("PoK_Scribe Zikett_Guide to Transcendent Bags", 135885),  # Unexpanded Tailored Transcendent Satchel
+    7798: ("PoK_Scribe Zikett_Guide to Transcendent Bags", 135885),  # Unexpanded Tailored Transcendent Tool Belt
+}
+
 KARANA = "Karana worshippers only (needs a Mark of Karana)"
 BROKEN_FILL = ("Experimenting is broken (it uses up the Smithy Hammer); scribe the book and pick the recipe "
                "from the recipe list")
@@ -186,6 +200,14 @@ def apply(con: sqlite3.Connection) -> dict[str, int]:
             "WHERE recipe_id = ? AND recipe_book = ?",
             (recipe_id, book),
         ).rowcount)
+
+    for recipe_id, (book, item_id) in BOOK_REASSIGNMENTS.items():
+        if item_exists(item_id):
+            count("books_reassigned", con.execute(
+                "UPDATE recipes SET recipe_book = ?, scribe_item_id = ? WHERE recipe_id = ? "
+                "AND (COALESCE(recipe_book, '') <> ? OR COALESCE(scribe_item_id, 0) <> ?)",
+                (book, item_id, recipe_id, book, item_id),
+            ).rowcount)
 
     for recipe_id, note in RECIPE_NOTE_FIXES.items():
         row = con.execute("SELECT COALESCE(notes, '') FROM recipes WHERE recipe_id = ?", (recipe_id,)).fetchone()

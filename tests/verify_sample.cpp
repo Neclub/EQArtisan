@@ -241,6 +241,20 @@ int main(int argc, char** argv) {
         const auto studs = catalog.recipes.find(13800);
         Check(studs != catalog.recipes.end() && studs->second.recipeBook.empty() && studs->second.scribeItemId == 0,
               "Vanadium Studs is not tied to the Stalwart Weapon Smithing book (the website note is wrong)");
+        const auto bag = catalog.recipes.find(7813);
+        Check(bag != catalog.recipes.end() &&
+                  bag->second.recipeBook == "PoK_Scribe Zikett_Guide to Transcendent Bags" &&
+                  bag->second.scribeItemId == 135885,
+              "Unexpanded Tailored Transcendent Bag is taught by Guide to Transcendent Bags");
+        int sealsBookTailoring = 0;
+        for (const auto& [id, recipe] : catalog.recipes) {
+            if (recipe.recipeBook == "PoK_Scribe Zikett_Improved Ethernere Seals" && recipe.tradeskillId != 10) {
+                ++sealsBookTailoring;
+            }
+        }
+        Check(sealsBookTailoring == 0,
+              "Improved Ethernere Seals lists only Pottery recipes (" + std::to_string(sealsBookTailoring) +
+                  " from other skills)");
     }
 
     // Character dumps.

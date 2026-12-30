@@ -8,6 +8,12 @@ version starts with `0.`, anything may change between releases.
 
 ## [Unreleased]
 
+## [0.4.4] - 2026-12-29
+
+### Fixed
+
+- Unexpanded Tailored Transcendent bag recipes are taught by Guide to Transcendent Bags. Improved Ethernere Seals now lists only its Pottery seal recipes. Kept in `scripts/eqtc_fixes.py` (`BOOK_REASSIGNMENTS`) so a catalog rebuild keeps it that way.
+
 ## [0.4.3] - 2026-12-29
 
 ### Added
