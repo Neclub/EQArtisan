@@ -8,6 +8,28 @@ version starts with `0.`, anything may change between releases.
 
 ## [Unreleased]
 
+### Added
+
+- Each character now keeps its own class, race, enchant setting, queues, alt inventories, and skipped recipes. An older settings file is migrated automatically, and switching characters restores that character's profile.
+- Shopping List has a **Keep on top** checkbox, matching the Crafting Guide.
+- **Clear queue** can be undone with **Undo clear** until you add to or load a queue.
+- Known, Tools, and Missing Recipe Books each have an inline filter box.
+- The first-run setup banner can copy `/outputfile recipes all` and `/outputfile inventory`.
+- The main window remembers its size and maximized state between runs.
+
+### Changed
+
+- Toolbar search waits briefly after typing before filtering, so recipe lists stay smoother while you type.
+- Catalog load now pre-parses finished-item cards and builds name and container lookup indexes.
+- Favorites, Recent, Queue, Known, and Tools reuse cached evaluations or sorts between frames.
+
+### Fixed
+
+- Hovering Make on an unqueued multi-yield recipe no longer crashes.
+- Extra sub-combine containers in the Crafting Guide now list each station after `+`.
+- In Crafting mode, a learned recipe still shows its craft status, including the clickable **Needs farming** pill.
+- Skipping a recipe now rebuilds the list even when the skipped-recipe count stays the same.
+
 ## [0.4.5] - 2026-12-30
 
 ### Added
