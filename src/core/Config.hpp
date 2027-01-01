@@ -104,6 +104,19 @@ struct SkillReading {
 
 inline constexpr size_t kMaxSkillReadings = 500;
 
+// Settings that belong to one EverQuest character rather than the whole install.
+struct CharacterProfile {
+    bool isShaman = false;
+    bool isRogue = false;
+    bool isGnome = false;
+    std::string race;
+    bool canCastEnchant = false;
+    std::set<int> queuedRecipes;
+    std::map<int, int> craftQueue;
+    std::set<std::string> extraInventoryCharacters;
+    std::set<int> userSkippedRecipes;
+};
+
 // Adds a reading. A confirmed one replaces an older confirmed one for the same character, skill
 // and recipe count; a pending one replaces older pending ones for the character and skill, since
 // only the newest can be matched to the next dump. Keeps the newest kMaxSkillReadings.
@@ -160,6 +173,7 @@ struct AppConfig {
     SubCombineMode subCombineMode = SubCombineMode::Recursive; // On by default; can be turned off in Planning options.
     bool guideTreeView = false; // Crafting guide shows a nested ingredient tree instead of numbered steps.
     bool guideOnTop = false;    // Crafting guide stays above other windows, such as the game.
+    bool shoppingOnTop = false; // Shopping list stays above other windows, such as the game.
     int minTrivial = 0;
     int maxTrivial = 1000;
     std::string expansionFilter; // Empty means all expansions.
@@ -174,6 +188,7 @@ struct AppConfig {
     std::set<std::string> extraInventoryCharacters; // Other characters ("Name_server") used as backup stock.
     std::map<int, RecentView> recentRecipes;        // Recipe id -> when/how often it was opened.
     std::vector<SkillReading> skillReadings;        // Oldest first.
+    std::map<std::string, CharacterProfile> characterProfiles; // Per-character class, race, queues, alts, skips.
 
     int selectedTradeskill = 5; // Baking
 
@@ -184,6 +199,56 @@ struct AppConfig {
     float dashboardWidth = 0.0f;
     float lookupWidth = 0.0f;
     float resultsHeight = 0.0f;
+    int windowWidth = 1600;
+    int windowHeight = 960;
+    bool windowMaximized = false;
+
+    CharacterProfile CaptureActiveProfile() const {
+        CharacterProfile profile;
+        profile.isShaman = isShaman;
+        profile.isRogue = isRogue;
+        profile.isGnome = isGnome;
+        profile.race = race;
+        profile.canCastEnchant = canCastEnchant;
+        profile.queuedRecipes = queuedRecipes;
+        profile.craftQueue = craftQueue;
+        profile.extraInventoryCharacters = extraInventoryCharacters;
+        profile.userSkippedRecipes = userSkippedRecipes;
+        return profile;
+    }
+
+    void ApplyProfile(const CharacterProfile& profile) {
+        isShaman = profile.isShaman;
+        isRogue = profile.isRogue;
+        isGnome = profile.isGnome;
+        race = profile.race;
+        canCastEnchant = profile.canCastEnchant;
+        queuedRecipes = profile.queuedRecipes;
+        craftQueue = profile.craftQueue;
+        extraInventoryCharacters = profile.extraInventoryCharacters;
+        userSkippedRecipes = profile.userSkippedRecipes;
+    }
+
+    void SaveActiveCharacterProfile() {
+        if (character.empty() || !IsSafeCharacterName(character)) {
+            return;
+        }
+        characterProfiles[character] = CaptureActiveProfile();
+    }
+
+    void SwitchCharacterProfile(const std::string& nextCharacter) {
+        if (nextCharacter.empty() || !IsSafeCharacterName(nextCharacter) || nextCharacter == character) {
+            return;
+        }
+        SaveActiveCharacterProfile();
+        character = nextCharacter;
+        const auto it = characterProfiles.find(nextCharacter);
+        if (it != characterProfiles.end()) {
+            ApplyProfile(it->second);
+        } else {
+            ApplyProfile(CharacterProfile{});
+        }
+    }
 
     static std::filesystem::path DefaultPath() {
         return std::filesystem::path("eq_artisan_tracker.json");
@@ -300,6 +365,10 @@ private:
                              : SubCombineMode::Direct;
         guideTreeView = j.value("guideTreeView", guideTreeView);
         guideOnTop = j.value("guideOnTop", guideOnTop);
+        shoppingOnTop = j.value("shoppingOnTop", shoppingOnTop);
+        windowWidth = std::max(800, j.value("windowWidth", windowWidth));
+        windowHeight = std::max(600, j.value("windowHeight", windowHeight));
+        windowMaximized = j.value("windowMaximized", windowMaximized);
         minTrivial = j.value("minTrivial", minTrivial);
         maxTrivial = j.value("maxTrivial", maxTrivial);
         expansionFilter = j.value("expansionFilter", expansionFilter);
@@ -315,13 +384,8 @@ private:
         if (j.contains("queuedRecipes") && j["queuedRecipes"].is_array()) {
             queuedRecipes = j["queuedRecipes"].get<std::set<int>>();
         }
-        if (j.contains("craftQueue") && j["craftQueue"].is_array()) {
-            for (const auto& entry : j["craftQueue"]) {
-                if (entry.is_array() && entry.size() == 2 && entry[0].is_number_integer() &&
-                    entry[1].is_number_integer()) {
-                    craftQueue[entry[0].get<int>()] = std::max(1, entry[1].get<int>());
-                }
-            }
+        if (j.contains("craftQueue")) {
+            ReadCraftQueue(j["craftQueue"], craftQueue);
         }
         if (j.contains("preferredSubRecipes") && j["preferredSubRecipes"].is_array()) {
             for (const auto& entry : j["preferredSubRecipes"]) {
@@ -373,6 +437,92 @@ private:
                 }
             }
         }
+        if (j.contains("characterProfiles") && j["characterProfiles"].is_object()) {
+            for (const auto& [name, value] : j["characterProfiles"].items()) {
+                if (!value.is_object() || !IsSafeCharacterName(name)) {
+                    continue;
+                }
+                characterProfiles[name] = ReadCharacterProfile(value);
+            }
+            const auto active = characterProfiles.find(character);
+            if (!character.empty() && active != characterProfiles.end()) {
+                ApplyProfile(active->second);
+            }
+        } else if (!character.empty()) {
+            characterProfiles[character] = CaptureActiveProfile();
+        }
+    }
+
+    static nlohmann::json WriteCraftQueue(const std::map<int, int>& queue) {
+        nlohmann::json rows = nlohmann::json::array();
+        for (const auto& [id, amount] : queue) {
+            rows.push_back({id, amount});
+        }
+        return rows;
+    }
+
+    static void ReadCraftQueue(const nlohmann::json& value, std::map<int, int>& queue) {
+        queue.clear();
+        if (value.is_array()) {
+            for (const auto& entry : value) {
+                if (entry.is_array() && entry.size() == 2 && entry[0].is_number_integer() &&
+                    entry[1].is_number_integer()) {
+                    queue[entry[0].get<int>()] = std::max(1, entry[1].get<int>());
+                }
+            }
+            return;
+        }
+        if (value.is_object()) {
+            for (const auto& [key, amount] : value.items()) {
+                const int id = ParseIntOr(key, 0);
+                if (id != 0 && amount.is_number_integer()) {
+                    queue[id] = std::max(1, amount.get<int>());
+                }
+            }
+        }
+    }
+
+    static CharacterProfile ReadCharacterProfile(const nlohmann::json& j) {
+        CharacterProfile profile;
+        profile.isShaman = j.value("isShaman", false);
+        profile.isRogue = j.value("isRogue", false);
+        profile.isGnome = j.value("isGnome", false);
+        profile.race = j.value("race", std::string());
+        profile.canCastEnchant = j.value("canCastEnchant", false);
+        if (j.contains("queuedRecipes") && j["queuedRecipes"].is_array()) {
+            profile.queuedRecipes = j["queuedRecipes"].get<std::set<int>>();
+        }
+        if (j.contains("craftQueue")) {
+            ReadCraftQueue(j["craftQueue"], profile.craftQueue);
+        }
+        if (j.contains("userSkippedRecipes") && j["userSkippedRecipes"].is_array()) {
+            profile.userSkippedRecipes = j["userSkippedRecipes"].get<std::set<int>>();
+        }
+        if (j.contains("extraInventoryCharacters") && j["extraInventoryCharacters"].is_array()) {
+            for (const auto& entry : j["extraInventoryCharacters"]) {
+                if (entry.is_string()) {
+                    const std::string name = entry.get<std::string>();
+                    if (IsSafeCharacterName(name)) {
+                        profile.extraInventoryCharacters.insert(name);
+                    }
+                }
+            }
+        }
+        return profile;
+    }
+
+    static nlohmann::json WriteCharacterProfile(const CharacterProfile& profile) {
+        nlohmann::json j;
+        j["isShaman"] = profile.isShaman;
+        j["isRogue"] = profile.isRogue;
+        j["isGnome"] = profile.isGnome;
+        j["race"] = profile.race;
+        j["canCastEnchant"] = profile.canCastEnchant;
+        j["queuedRecipes"] = profile.queuedRecipes;
+        j["craftQueue"] = WriteCraftQueue(profile.craftQueue);
+        j["userSkippedRecipes"] = profile.userSkippedRecipes;
+        j["extraInventoryCharacters"] = profile.extraInventoryCharacters;
+        return j;
     }
 
 public:
@@ -411,6 +561,7 @@ public:
         j["recursiveSubCombines"] = subCombineMode == SubCombineMode::Recursive;
         j["guideTreeView"] = guideTreeView;
         j["guideOnTop"] = guideOnTop;
+        j["shoppingOnTop"] = shoppingOnTop;
         j["minTrivial"] = minTrivial;
         j["maxTrivial"] = maxTrivial;
         j["expansionFilter"] = expansionFilter;
@@ -423,12 +574,26 @@ public:
         j["dashboardWidth"] = dashboardWidth;
         j["lookupWidth"] = lookupWidth;
         j["resultsHeight"] = resultsHeight;
+        j["windowWidth"] = windowWidth;
+        j["windowHeight"] = windowHeight;
+        j["windowMaximized"] = windowMaximized;
         j["queuedRecipes"] = queuedRecipes;
-        j["craftQueue"] = craftQueue;
+        j["craftQueue"] = WriteCraftQueue(craftQueue);
         j["preferredSubRecipes"] = preferredSubRecipes;
         j["userSkippedRecipes"] = userSkippedRecipes;
         j["favoriteRecipes"] = favoriteRecipes;
         j["extraInventoryCharacters"] = extraInventoryCharacters;
+        nlohmann::json profiles = nlohmann::json::object();
+        auto savedProfiles = characterProfiles;
+        if (!character.empty() && IsSafeCharacterName(character)) {
+            savedProfiles[character] = CaptureActiveProfile();
+        }
+        for (const auto& [name, profile] : savedProfiles) {
+            if (IsSafeCharacterName(name)) {
+                profiles[name] = WriteCharacterProfile(profile);
+            }
+        }
+        j["characterProfiles"] = profiles;
         nlohmann::json recent = nlohmann::json::array();
         for (const auto& [id, view] : recentRecipes) {
             recent.push_back({id, view.lastViewed, view.count});

@@ -102,6 +102,23 @@ MainWindow::MainWindow(fs::path appDir)
       iniPath_((dataDir_ / "imgui_layout_v3.ini").string()) {}
 
 void MainWindow::Initialize() {
+    {
+        const fs::path updates = UpdateDownloadDir(dataDir_);
+        std::error_code ec;
+        if (fs::is_directory(updates, ec)) {
+            for (const auto& entry : fs::directory_iterator(updates, ec)) {
+                if (ec || !entry.is_regular_file(ec)) {
+                    continue;
+                }
+                const std::string name = ToLower(entry.path().filename().string());
+                const bool leftover = (name.size() >= 4 && name.compare(name.size() - 4, 4, ".msi") == 0) ||
+                                      (name.size() >= 9 && name.compare(name.size() - 9, 9, ".msi.part") == 0);
+                if (leftover) {
+                    fs::remove(entry.path(), ec);
+                }
+            }
+        }
+    }
     MigrateLegacyUserData(dataDir_);
     const std::string configNote = LoadConfigWithRecovery(cfg_, configPath_);
     if (cfg_.eqDirectory.empty()) {
@@ -124,6 +141,14 @@ void MainWindow::Initialize() {
     if (cfg_.checkForUpdates) {
         updater_.StartCheck(kAppVersion);
         updatePromptPending_ = true;
+    }
+}
+
+void MainWindow::RememberWindowPlacement(int width, int height, bool maximized) {
+    cfg_.windowMaximized = maximized;
+    if (!maximized) {
+        cfg_.windowWidth = std::max(800, width);
+        cfg_.windowHeight = std::max(600, height);
     }
 }
 
@@ -173,7 +198,8 @@ void MainWindow::RefreshCharacterList() {
     characters_ = EQFileParser::FindCharacters(cfg_.eqDirectory);
     altCandidates_ = EQFileParser::FindAltCandidates(cfg_.eqDirectory, cfg_.character);
     if (cfg_.character.empty() && characters_.size() == 1) {
-        cfg_.character = characters_.front();
+        cfg_.SwitchCharacterProfile(characters_.front());
+        ++skippedRevision_;
         LoadCharacter();
     }
 }
@@ -819,9 +845,8 @@ void MainWindow::DrawToolbar() {
     ImGui::SetNextItemWidth(ImGui::GetFontSize() * 11.0f);
     if (ImGui::BeginCombo("##character", cfg_.character.empty() ? "Select..." : cfg_.character.c_str())) {
         for (const auto& name : characters_) {
-            if (ImGui::Selectable(name.c_str(), name == cfg_.character)) {
-                cfg_.character = name;
-                cfg_.queuedRecipes.clear();
+            if (ImGui::Selectable(name.c_str(), name == cfg_.character) && name != cfg_.character) {
+                cfg_.SwitchCharacterProfile(name);
                 ++skippedRevision_;
                 LoadCharacter();
             }
@@ -929,7 +954,8 @@ void MainWindow::DrawSetupBanner() {
         line2 = "Pick your character from the Character box on the toolbar.";
     }
     const float textHeight = ImGui::CalcTextSize(line2, nullptr, false, wrapWidth).y;
-    const float height = ImGui::GetTextLineHeight() + textHeight + style.WindowPadding.y * 2.0f + 8.0f;
+    const float height = ImGui::GetTextLineHeight() + textHeight + ImGui::GetFrameHeight() + style.ItemSpacing.y +
+                         style.WindowPadding.y * 2.0f + 8.0f;
     ImGui::PushStyleVar(ImGuiStyleVar_WindowPadding, ImVec2(style.WindowPadding.x, 8.0f));
     ImGui::PushStyleVar(ImGuiStyleVar_WindowBorderSize, 0.0f);
     ImGui::PushStyleColor(ImGuiCol_WindowBg, ImGui::GetStyleColorVec4(ImGuiCol_TitleBg));
@@ -942,6 +968,15 @@ void MainWindow::DrawSetupBanner() {
         ImGui::PushTextWrapPos(0.0f);
         ImGui::TextWrapped("%s", line2);
         ImGui::PopTextWrapPos();
+        if (ImGui::SmallButton("Copy /outputfile recipes all")) {
+            ImGui::SetClipboardText("/outputfile recipes all");
+            SetStatus("Copied /outputfile recipes all");
+        }
+        ImGui::SameLine();
+        if (ImGui::SmallButton("Copy /outputfile inventory")) {
+            ImGui::SetClipboardText("/outputfile inventory");
+            SetStatus("Copied /outputfile inventory");
+        }
     }
     ImGui::End();
 }

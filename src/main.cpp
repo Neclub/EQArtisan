@@ -2,6 +2,7 @@
 // tradeskills. Reads the files written by /outputfile recipes and
 // /outputfile inventory; it never touches the game client.
 
+#include <algorithm>
 #include <cstdio>
 #include <filesystem>
 #include <string>
@@ -53,6 +54,19 @@ void GlfwError(int code, const char* description) {
     std::fprintf(stderr, "%s\n", gLastGlfwError.c_str());
 }
 
+void ApplyDpiScale(float scale) {
+    const float safe = scale > 0.0f ? scale : 1.0f;
+    eq::ui::ApplyTheme();
+    ImGuiStyle& style = ImGui::GetStyle();
+    style.ScaleAllSizes(safe);
+    style.FontScaleDpi = safe;
+}
+
+void OnWindowContentScale(GLFWwindow*, float xscale, float) {
+    ApplyDpiScale(xscale);
+    glfwPostEmptyEvent();
+}
+
 void ShowStartupError(const char* fallback) {
 #ifdef _WIN32
     std::string text = gLastGlfwError.empty() ? fallback : gLastGlfwError;
@@ -73,7 +87,12 @@ int main() {
     }
     glfwWindowHint(GLFW_CONTEXT_VERSION_MAJOR, 3);
     glfwWindowHint(GLFW_CONTEXT_VERSION_MINOR, 0);
-    GLFWwindow* window = glfwCreateWindow(1600, 960, "EQ Artisan", nullptr, nullptr);
+    eq::MainWindow app(ExecutableDir());
+    eq::AppConfig startup;
+    eq::LoadConfigWithRecovery(startup, app.ConfigPath());
+    const int windowWidth = std::max(800, startup.windowWidth);
+    const int windowHeight = std::max(600, startup.windowHeight);
+    GLFWwindow* window = glfwCreateWindow(windowWidth, windowHeight, "EQ Artisan", nullptr, nullptr);
     if (!window) {
         ShowStartupError("Could not create the EQ Artisan window.");
         glfwTerminate();
@@ -81,25 +100,27 @@ int main() {
     }
     glfwMakeContextCurrent(window);
     glfwSwapInterval(1);
+    if (startup.windowMaximized) {
+        glfwMaximizeWindow(window);
+    }
 
     IMGUI_CHECKVERSION();
     ImGui::CreateContext();
     ImGuiIO& io = ImGui::GetIO();
     io.ConfigFlags |= ImGuiConfigFlags_NavEnableKeyboard | ImGuiConfigFlags_DockingEnable |
                       ImGuiConfigFlags_ViewportsEnable;
+    io.ConfigDpiScaleFonts = true;
+    io.ConfigDpiScaleViewports = true;
 
     ImGui::StyleColorsDark();
-    eq::ui::ApplyTheme();
     eq::ui::LoadFonts(17.0f);
     const float scale = ImGui_ImplGlfw_GetContentScaleForMonitor(glfwGetPrimaryMonitor());
-    ImGuiStyle& style = ImGui::GetStyle();
-    style.ScaleAllSizes(scale);
-    style.FontScaleDpi = scale;
+    ApplyDpiScale(scale);
+    glfwSetWindowContentScaleCallback(window, OnWindowContentScale);
 
     ImGui_ImplGlfw_InitForOpenGL(window, true);
     ImGui_ImplOpenGL3_Init("#version 130");
 
-    eq::MainWindow app(ExecutableDir());
     io.IniFilename = app.IniPath().c_str();
     app.Initialize();
 
@@ -181,6 +202,10 @@ int main() {
         glfwSwapBuffers(window);
     }
 
+    int width = 0;
+    int height = 0;
+    glfwGetWindowSize(window, &width, &height);
+    app.RememberWindowPlacement(width, height, glfwGetWindowAttrib(window, GLFW_MAXIMIZED) != 0);
     app.Shutdown();
     ImGui_ImplOpenGL3_Shutdown();
     ImGui_ImplGlfw_Shutdown();

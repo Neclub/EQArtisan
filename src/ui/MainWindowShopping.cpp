@@ -346,6 +346,11 @@ void MainWindow::DrawShoppingWindow() {
     ImGuiWindowClass windowClass;
     windowClass.ViewportFlagsOverrideSet = ImGuiViewportFlags_NoAutoMerge;
     windowClass.ViewportFlagsOverrideClear = ImGuiViewportFlags_NoDecoration | ImGuiViewportFlags_NoTaskBarIcon;
+    if (cfg_.shoppingOnTop) {
+        windowClass.ViewportFlagsOverrideSet |= ImGuiViewportFlags_TopMost;
+    } else {
+        windowClass.ViewportFlagsOverrideClear |= ImGuiViewportFlags_TopMost;
+    }
     ImGui::SetNextWindowClass(&windowClass);
     ImGui::PushStyleVar(ImGuiStyleVar_WindowRounding, 0.0f);
     ImGui::PushStyleVar(ImGuiStyleVar_WindowBorderSize, 0.0f);
@@ -359,6 +364,7 @@ void MainWindow::DrawShoppingWindow() {
     if (ImGui::IsWindowFocused(ImGuiFocusedFlags_RootAndChildWindows) && ImGui::IsKeyPressed(ImGuiKey_Escape, false)) {
         shoppingOpen_ = false;
     }
+    ApplyWindowOnTop(ImGui::GetCurrentWindow(), cfg_.shoppingOnTop);
 
     // Zone -> merchant -> lines, in shopping-list order.
     struct Merchant {
@@ -416,6 +422,10 @@ void MainWindow::DrawShoppingWindow() {
         shoppingBought_.clear();
     }
     ImGui::EndDisabled();
+    ImGui::SameLine();
+    ImGui::Checkbox("Keep on top", &cfg_.shoppingOnTop);
+    ImGui::SetItemTooltip("Keep this window above every other window, so it can stay over the game.\n"
+                          "Works with EverQuest in windowed mode.");
     const char* copyLabel = "Copy as text";
     SameLineRightAligned(ImGui::CalcTextSize(copyLabel).x + ImGui::GetStyle().FramePadding.x * 2.0f);
     if (ImGui::Button(copyLabel)) {

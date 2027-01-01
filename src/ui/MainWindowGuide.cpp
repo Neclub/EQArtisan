@@ -196,7 +196,7 @@ void MainWindow::DrawCraftGuide() {
     if (ImGui::IsWindowFocused(ImGuiFocusedFlags_RootAndChildWindows) && ImGui::IsKeyPressed(ImGuiKey_Escape, false)) {
         guideOpen_ = false;
     }
-    ApplyGuideOnTop(ImGui::GetCurrentWindow());
+    ApplyWindowOnTop(ImGui::GetCurrentWindow(), cfg_.guideOnTop);
 
     DrawGuidePager(page);
     ImGui::Separator();
@@ -211,24 +211,24 @@ void MainWindow::DrawCraftGuide() {
     ImGui::End();
 }
 
-void MainWindow::ApplyGuideOnTop(ImGuiWindow* guideWindow) {
+void MainWindow::ApplyWindowOnTop(ImGuiWindow* targetWindow, bool onTop) {
     // The GLFW backend only reads ImGuiViewportFlags_TopMost when it creates an OS window,
-    // so turning the option on or off while the guide is open is applied here directly.
-    auto setOnTop = [](ImGuiViewport* viewport, bool onTop) {
+    // so turning the option on or off while the window is open is applied here directly.
+    auto setOnTop = [](ImGuiViewport* viewport, bool top) {
         auto* window = static_cast<GLFWwindow*>(viewport->PlatformHandle);
         if (window && viewport != ImGui::GetMainViewport() &&
-            (glfwGetWindowAttrib(window, GLFW_FLOATING) != 0) != onTop) {
-            glfwSetWindowAttrib(window, GLFW_FLOATING, onTop ? GLFW_TRUE : GLFW_FALSE);
+            (glfwGetWindowAttrib(window, GLFW_FLOATING) != 0) != top) {
+            glfwSetWindowAttrib(window, GLFW_FLOATING, top ? GLFW_TRUE : GLFW_FALSE);
         }
     };
-    setOnTop(guideWindow->Viewport, cfg_.guideOnTop);
-    // Dropdowns that spill out of the guide get OS windows of their own; without this they
+    setOnTop(targetWindow->Viewport, onTop);
+    // Dropdowns that spill out of the window get OS windows of their own; without this they
     // would open behind it. Tooltips are already kept on top by Dear ImGui.
     for (ImGuiViewport* viewport : ImGui::GetPlatformIO().Viewports) {
         const ImGuiWindow* owner = static_cast<ImGuiViewportP*>(viewport)->Window;
-        if (owner && owner != guideWindow && owner->RootWindowPopupTree == guideWindow &&
+        if (owner && owner != targetWindow && owner->RootWindowPopupTree == targetWindow &&
             !(owner->Flags & ImGuiWindowFlags_Tooltip)) {
-            setOnTop(viewport, cfg_.guideOnTop);
+            setOnTop(viewport, onTop);
         }
     }
 }

@@ -11,6 +11,7 @@ bool MainWindow::InQueue(int recipeId) const {
 }
 
 void MainWindow::QueueAdd(int recipeId) {
+    undoQueueAvailable_ = false;
     if (!Crafting()) {
         cfg_.queuedRecipes.insert(recipeId);
         return;
@@ -23,6 +24,7 @@ void MainWindow::QueueAdd(int recipeId) {
 }
 
 void MainWindow::QueueRemove(int recipeId) {
+    undoQueueAvailable_ = false;
     if (Crafting()) {
         cfg_.craftQueue.erase(recipeId);
     } else {
@@ -31,11 +33,31 @@ void MainWindow::QueueRemove(int recipeId) {
 }
 
 void MainWindow::QueueClear() {
+    undoQueueMode_ = cfg_.appMode;
+    undoApQueue_ = cfg_.queuedRecipes;
+    undoCraftQueue_ = cfg_.craftQueue;
+    undoQueueAvailable_ = true;
     if (Crafting()) {
         cfg_.craftQueue.clear();
     } else {
         cfg_.queuedRecipes.clear();
     }
+}
+
+void MainWindow::QueueUndoClear() {
+    if (!CanUndoQueueClear()) {
+        return;
+    }
+    if (undoQueueMode_ == AppMode::Crafting) {
+        cfg_.craftQueue = undoCraftQueue_;
+    } else {
+        cfg_.queuedRecipes = undoApQueue_;
+    }
+    undoQueueAvailable_ = false;
+}
+
+bool MainWindow::CanUndoQueueClear() const {
+    return undoQueueAvailable_ && undoQueueMode_ == cfg_.appMode;
 }
 
 size_t MainWindow::QueueSize() const {
@@ -70,6 +92,7 @@ void MainWindow::LoadQueueFile(const fs::path& file, bool replace) {
     if (replace) {
         QueueClear();
     }
+    undoQueueAvailable_ = false;
     for (const auto& [id, runs] : loaded.rows) {
         if (Crafting()) {
             const Recipe* r = catalog_.FindRecipe(id);
@@ -215,6 +238,13 @@ void MainWindow::DrawQueueTab() {
         SetStatus("Queue cleared");
     }
     ImGui::EndDisabled();
+    if (CanUndoQueueClear()) {
+        ImGui::SameLine();
+        if (ImGui::Button("Undo clear")) {
+            QueueUndoClear();
+            SetStatus("Queue restored");
+        }
+    }
     ImGui::SameLine();
     DrawQueueFileButtons();
     ImGui::SameLine();

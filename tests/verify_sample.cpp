@@ -202,6 +202,52 @@ int main(int argc, char** argv) {
         const std::string defaultsNote = eq::LoadConfigWithRecovery(noBackup, cfgPath);
         Check(defaultsNote.find("default") != std::string::npos && noBackup.minTrivial == 0,
               "Config: with no usable backup, defaults are used");
+
+        writeText(cfgPath, R"({
+            "character": "Alpha_test",
+            "isShaman": true,
+            "race": "HUM",
+            "canCastEnchant": true,
+            "queuedRecipes": [11, 12],
+            "craftQueue": [[21, 4]],
+            "userSkippedRecipes": [31],
+            "extraInventoryCharacters": ["Alt_test"]
+        })");
+        eq::AppConfig migrated;
+        Check(migrated.Load(cfgPath) == eq::AppConfig::LoadResult::Ok && migrated.isShaman && migrated.race == "HUM" &&
+                  migrated.canCastEnchant && migrated.queuedRecipes == std::set<int>{11, 12} &&
+                  migrated.craftQueue[21] == 4 && migrated.userSkippedRecipes.count(31) &&
+                  migrated.extraInventoryCharacters.count("Alt_test") &&
+                  migrated.characterProfiles.count("Alpha_test") &&
+                  migrated.characterProfiles["Alpha_test"].isShaman,
+              "Config: a legacy file seeds the current character profile");
+
+        migrated.SwitchCharacterProfile("Beta_test");
+        Check(migrated.character == "Beta_test" && !migrated.isShaman && migrated.race.empty() &&
+                  migrated.queuedRecipes.empty() && migrated.craftQueue.empty() && migrated.userSkippedRecipes.empty(),
+              "Config: switching to a new character starts with an empty profile");
+        migrated.isRogue = true;
+        migrated.race = "IKS";
+        migrated.queuedRecipes = {41};
+        migrated.craftQueue[51] = 8;
+        migrated.userSkippedRecipes.insert(61);
+        migrated.extraInventoryCharacters.insert("BetaAlt_test");
+        migrated.SwitchCharacterProfile("Alpha_test");
+        Check(migrated.character == "Alpha_test" && migrated.isShaman && !migrated.isRogue && migrated.race == "HUM" &&
+                  migrated.queuedRecipes == std::set<int>{11, 12} && migrated.craftQueue[21] == 4 &&
+                  migrated.userSkippedRecipes.count(31) && migrated.extraInventoryCharacters.count("Alt_test"),
+              "Config: switching back restores the first character profile");
+        Check(migrated.Save(cfgPath), "Config: per-character profiles save");
+        eq::AppConfig reloaded;
+        Check(reloaded.Load(cfgPath) == eq::AppConfig::LoadResult::Ok && reloaded.character == "Alpha_test" &&
+                  reloaded.isShaman && reloaded.craftQueue[21] == 4 &&
+                  reloaded.characterProfiles.count("Beta_test") && reloaded.characterProfiles["Beta_test"].isRogue &&
+                  reloaded.characterProfiles["Beta_test"].craftQueue[51] == 8,
+              "Config: per-character profiles round-trip through save and load");
+        reloaded.SwitchCharacterProfile("Beta_test");
+        Check(reloaded.isRogue && reloaded.race == "IKS" && reloaded.queuedRecipes.count(41) &&
+                  reloaded.craftQueue[51] == 8 && reloaded.userSkippedRecipes.count(61),
+              "Config: a reloaded second character restores its own profile");
         fs::remove_all(cfgDir, ec);
     }
 

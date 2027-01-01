@@ -116,6 +116,11 @@ void MainWindow::DrawMissingBooks() {
         if ((missingBooksPrizeOnly_ && b.prizeRecipes == 0) || (missingBooksHideOwned_ && b.owned > 0)) {
             continue;
         }
+        if (!booksFilter_.empty() && !ContainsCaseInsensitive(b.book.title, booksFilter_) &&
+            !ContainsCaseInsensitive(b.book.vendor, booksFilter_) &&
+            !ContainsCaseInsensitive(BookZoneName(b.book.zone), booksFilter_)) {
+            continue;
+        }
         shown.push_back(&b);
         recipes += static_cast<int>(b.book.recipeIds.size());
         prizeRecipes += b.prizeRecipes;
@@ -134,6 +139,13 @@ void MainWindow::DrawMissingBooks() {
     ImGui::SameLine();
     ImGui::Checkbox("Hide books I already own", &missingBooksHideOwned_);
     ImGui::SetItemTooltip("Owned books are in your bags, bank or depot but not scribed yet.");
+    ImGui::SameLine();
+    ImGui::SetNextItemWidth(ImGui::GetFontSize() * 16.0f);
+    ImGui::SetNextItemAllowOverlap();
+    InputString("##booksFilter", ui::WithIcon(Icon::Search, "Filter books or vendors").c_str(), booksFilter_);
+    const ImVec2 booksMin = ImGui::GetItemRectMin();
+    const ImVec2 booksMax = ImGui::GetItemRectMax();
+    DrawSearchClearButton("##clearBooksFilter", booksFilter_, booksMin, booksMax);
     ImGui::SameLine();
     if (ImGui::Button(ui::WithIcon(Icon::Copy, "Copy list").c_str())) {
         std::ostringstream text;

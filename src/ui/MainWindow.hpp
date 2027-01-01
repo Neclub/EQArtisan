@@ -51,6 +51,10 @@ public:
     void Shutdown();
 
     const std::string& IniPath() const { return iniPath_; }
+    const std::filesystem::path& ConfigPath() const { return configPath_; }
+    const AppConfig& Config() const { return cfg_; }
+    // Saves the main window size and maximized state before Shutdown writes the settings file.
+    void RememberWindowPlacement(int width, int height, bool maximized);
     // Set once the update installer has started; the app should close so it can replace the exe.
     bool WantsQuit() const { return wantsQuit_; }
     // How long the main loop may sleep waiting for OS events (0 when animating).
@@ -131,8 +135,8 @@ private:
     void OpenGuide(int recipeId);
     void OpenQueueGuide();
     void DrawCraftGuide();
-    // Keeps the guide's OS window (and dropdowns opened from it) above other windows when cfg_.guideOnTop is set.
-    void ApplyGuideOnTop(ImGuiWindow* guideWindow);
+    // Keeps an OS window (and dropdowns opened from it) above other windows when onTop is set.
+    void ApplyWindowOnTop(ImGuiWindow* window, bool onTop);
     void DrawGuideBody(const CraftGuide* guide);
     void DrawGuidePager(int page);
     void DrawGuideHeader(const CraftGuide& guide, bool inQueue);
@@ -181,6 +185,8 @@ private:
     void QueueAdd(int recipeId);
     void QueueRemove(int recipeId);
     void QueueClear();
+    void QueueUndoClear();
+    bool CanUndoQueueClear() const;
     size_t QueueSize() const;
     std::vector<int> QueuedIds() const;
     // Items wanted per queued recipe; empty in Artisan's Prize mode (one combine each).
@@ -253,6 +259,13 @@ private:
     int pendingMake_ = 1;
     std::string queueFileName_;    // Name typed in the Save queue popup.
     std::string queueFileMessage_; // Result of the last queue load, shown in the Load popup.
+    bool undoQueueAvailable_ = false;
+    AppMode undoQueueMode_ = AppMode::Crafting;
+    std::set<int> undoApQueue_;
+    std::map<int, int> undoCraftQueue_;
+    std::string knownFilter_;
+    std::string toolsFilter_;
+    std::string booksFilter_;
     bool shoppingOpen_ = false;
     bool shoppingFocus_ = false;
     int shoppingSetOpen_ = -1; // Expand all (1) / collapse all (0) on the next frame.

@@ -368,6 +368,7 @@ void MainWindow::DrawUnknownTable() {
         ImGui::BeginDisabled(allSkills);
         if (ui::PrimaryButton(ui::WithIcon(Icon::Add, "+1 Skill Point").c_str())) {
             const auto picked = engine_.SelectNextSkillPoint(cfg_.selectedTradeskill, cfg_);
+            undoQueueAvailable_ = false;
             for (int id : picked) {
                 cfg_.queuedRecipes.insert(id);
             }
@@ -391,6 +392,7 @@ void MainWindow::DrawUnknownTable() {
             }
             if (ImGui::Button(label)) {
                 const auto picked = engine_.SelectCraftableSet(cfg_.selectedTradeskill, cfg_, allowVendorBuys);
+                undoQueueAvailable_ = false;
                 for (int id : picked) {
                     cfg_.queuedRecipes.insert(id);
                 }
@@ -556,6 +558,12 @@ void MainWindow::DrawKnownTable() {
         ImGui::TextDisabled("Select a character to see learned recipes.");
         return;
     }
+    ImGui::SetNextItemWidth(ImGui::GetFontSize() * 16.0f);
+    ImGui::SetNextItemAllowOverlap();
+    InputString("##knownFilter", ui::WithIcon(Icon::Search, "Filter known recipes").c_str(), knownFilter_);
+    const ImVec2 knownMin = ImGui::GetItemRectMin();
+    const ImVec2 knownMax = ImGui::GetItemRectMax();
+    DrawSearchClearButton("##clearKnownFilter", knownFilter_, knownMin, knownMax);
     const ImGuiTableFlags flags = ImGuiTableFlags_Sortable | ImGuiTableFlags_RowBg | ImGuiTableFlags_BordersOuter |
                                   ImGuiTableFlags_BordersV | ImGuiTableFlags_Resizable | ImGuiTableFlags_ScrollY;
     if (!ImGui::BeginTable("known", 7, flags)) {
@@ -571,14 +579,22 @@ void MainWindow::DrawKnownTable() {
     ImGui::TableSetupColumn("Catalog", ImGuiTableColumnFlags_WidthFixed, 0.0f, 6);
     ImGui::TableSetColumnEnabled(3, cfg_.selectedTradeskill == kAllTradeskills);
     ImGui::TableHeadersRow();
-    std::string stamp = rowsKey_;
+    std::string stamp = rowsKey_ + '|' + knownFilter_;
     for (int id : cfg_.favoriteRecipes) {
         stamp += std::to_string(id);
         stamp += ',';
     }
     ImGuiTableSortSpecs* specs = ImGui::TableGetSortSpecs();
-    if (knownSortStamp_ != stamp || (specs && specs->SpecsDirty) || knownSorted_.size() != knownRows_.size()) {
-        knownSorted_ = knownRows_;
+    if (knownSortStamp_ != stamp || (specs && specs->SpecsDirty) || knownSorted_.size() > knownRows_.size()) {
+        knownSorted_.clear();
+        knownSorted_.reserve(knownRows_.size());
+        for (const KnownRow& row : knownRows_) {
+            if (knownFilter_.empty() || ContainsCaseInsensitive(row.name, knownFilter_) ||
+                ContainsCaseInsensitive(SkillName(row.tradeskillId), knownFilter_) ||
+                ContainsCaseInsensitive(std::to_string(row.recipeId), knownFilter_)) {
+                knownSorted_.push_back(row);
+            }
+        }
         int column = 2;
         bool ascending = true;
         if (CurrentTableSort(column, ascending)) {
@@ -719,6 +735,13 @@ void MainWindow::DrawToolsTable() {
     ImGui::Checkbox("Missing only", &toolsMissingOnly_);
     ImGui::SetItemTooltip("Only show tools you don't have in the storage counted under Settings.");
     ImGui::SameLine();
+    ImGui::SetNextItemWidth(ImGui::GetFontSize() * 16.0f);
+    ImGui::SetNextItemAllowOverlap();
+    InputString("##toolsFilter", ui::WithIcon(Icon::Search, "Filter tools").c_str(), toolsFilter_);
+    const ImVec2 toolsMin = ImGui::GetItemRectMin();
+    const ImVec2 toolsMax = ImGui::GetItemRectMax();
+    DrawSearchClearButton("##clearToolsFilter", toolsFilter_, toolsMin, toolsMax);
+    ImGui::SameLine();
     ImGui::TextDisabled("%zu of %zu missing. Most used first; tools come back after each combine, so one is enough.",
                         missingCount, toolRows_.size());
     if (!characterLoaded_) {
@@ -742,13 +765,16 @@ void MainWindow::DrawToolsTable() {
     ImGui::TableSetupColumn("Make or farm", ImGuiTableColumnFlags_WidthStretch, 2.0f, 5);
     ImGui::TableSetupColumn("Links", ImGuiTableColumnFlags_WidthFixed, 0.0f, 6);
     ImGui::TableHeadersRow();
-    const std::string stamp = rowsKey_ + (toolsMissingOnly_ ? "|missing" : "|all");
+    const std::string stamp = rowsKey_ + (toolsMissingOnly_ ? "|missing|" : "|all|") + toolsFilter_;
     ImGuiTableSortSpecs* specs = ImGui::TableGetSortSpecs();
     if (toolSortStamp_ != stamp || (specs && specs->SpecsDirty)) {
         toolVisible_.clear();
         toolVisible_.reserve(toolRows_.size());
         for (const ToolRow& t : toolRows_) {
             if (toolsMissingOnly_ && t.owned > 0) {
+                continue;
+            }
+            if (!toolsFilter_.empty() && !ContainsCaseInsensitive(t.itemName, toolsFilter_)) {
                 continue;
             }
             toolVisible_.push_back(&t);
