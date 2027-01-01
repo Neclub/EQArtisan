@@ -61,6 +61,9 @@ int main(int argc, char** argv) {
         return 2;
     }
 
+    Check(eq::ContainsCaseInsensitive("Velium Bar", "velium"), "ContainsCaseInsensitive matches mixed case");
+    Check(eq::ContainsCaseInsensitive("Velium Bar", ""), "ContainsCaseInsensitive treats an empty needle as a match");
+    Check(!eq::ContainsCaseInsensitive("Velium Bar", "steel"), "ContainsCaseInsensitive rejects a missing word");
     Check(eq::IsSafeCharacterName("Sample_test"), "a normal character name is safe");
     Check(eq::IsSafeCharacterName("Deflub_bristle"), "an underscore in a character name is safe");
     Check(!eq::IsSafeCharacterName(""), "an empty character name is not safe");
@@ -1532,6 +1535,36 @@ int main(int argc, char** argv) {
         Check(mappedContainers > 0 && missingStats == 0,
               "Mapped containers have finished items with EQResource stats (" +
                   std::to_string(mappedContainers) + " containers)");
+        Check(!catalog.lowestItemIdByNormalizedName.empty() && !catalog.recipeIdsByNormalizedName.empty() &&
+                  !catalog.containersForResult.empty(),
+              "Catalog builds item-name, recipe-name, and finished-item reverse indexes");
+        int parsedStats = 0;
+        int reverseMisses = 0;
+        for (const auto& [containerId, results] : catalog.resultsForContainer) {
+            for (const eq::ContainerResult& result : results) {
+                parsedStats += result.stats.valid ? 1 : 0;
+                const auto reverse = catalog.containersForResult.find(result.resultItemId);
+                if (reverse == catalog.containersForResult.end() ||
+                    std::find(reverse->second.begin(), reverse->second.end(), containerId) == reverse->second.end()) {
+                    ++reverseMisses;
+                }
+            }
+        }
+        Check(parsedStats > 0 && reverseMisses == 0,
+              "Container results keep parsed item stats and reverse container indexes");
+        int nameIndexMisses = 0;
+        int nameIndexChecks = 0;
+        for (const auto& entry : catalog.items) {
+            if (nameIndexChecks >= 25) {
+                break;
+            }
+            const int resolved = engine.ResolveItemByName(entry.second.name);
+            ++nameIndexChecks;
+            if (resolved <= 0) {
+                ++nameIndexMisses;
+            }
+        }
+        Check(nameIndexChecks > 0 && nameIndexMisses == 0, "ResolveItemByName finds catalog items through the name index");
         const eq::Item* sealPattern = catalog.FindItem(33439);
         const eq::Item* tradeableFlask = catalog.FindItem(13006);
         Check(sealPattern && sealPattern->noTrade && tradeableFlask && !tradeableFlask->noTrade,

@@ -124,9 +124,13 @@ inline bool ContainsCaseInsensitive(std::string_view haystack, std::string_view 
     if (needle.empty()) {
         return true;
     }
-    const std::string h = ToLower(haystack);
-    const std::string n = ToLower(needle);
-    return h.find(n) != std::string::npos;
+    if (needle.size() > haystack.size()) {
+        return false;
+    }
+    const auto same = [](char left, char right) {
+        return std::tolower(static_cast<unsigned char>(left)) == std::tolower(static_cast<unsigned char>(right));
+    };
+    return std::search(haystack.begin(), haystack.end(), needle.begin(), needle.end(), same) != haystack.end();
 }
 
 // Search box syntax:

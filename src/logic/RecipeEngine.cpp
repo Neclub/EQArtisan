@@ -317,9 +317,20 @@ int RecipeEngine::ResolveLearnedRecipe(const std::string& name, const std::set<i
     }
     const std::string key = NormalizeName(name);
     std::vector<const Recipe*> candidates;
-    for (const auto& [id, recipe] : catalog_->recipes) {
-        if (id > 0 && !known_.count(id) && NormalizeName(recipe.name) == key) {
-            candidates.push_back(&recipe);
+    if (const auto indexed = catalog_->recipeIdsByNormalizedName.find(key);
+        indexed != catalog_->recipeIdsByNormalizedName.end()) {
+        for (int id : indexed->second) {
+            if (id > 0 && !known_.count(id)) {
+                if (const Recipe* recipe = catalog_->FindRecipe(id)) {
+                    candidates.push_back(recipe);
+                }
+            }
+        }
+    } else if (catalog_->recipeIdsByNormalizedName.empty()) {
+        for (const auto& [id, recipe] : catalog_->recipes) {
+            if (id > 0 && !known_.count(id) && NormalizeName(recipe.name) == key) {
+                candidates.push_back(&recipe);
+            }
         }
     }
     if (candidates.empty()) {
@@ -354,6 +365,13 @@ int RecipeEngine::ResolveItemByName(const std::string& name, const Plan* plan) c
         }
     }
     if (!catalog_) {
+        return 0;
+    }
+    if (const auto it = catalog_->lowestItemIdByNormalizedName.find(key);
+        it != catalog_->lowestItemIdByNormalizedName.end()) {
+        return it->second;
+    }
+    if (!catalog_->lowestItemIdByNormalizedName.empty()) {
         return 0;
     }
     int best = 0;
@@ -2130,13 +2148,21 @@ std::vector<const Recipe*> RecipeEngine::ContainerRecipesForResult(int resultIte
         return out;
     }
     std::unordered_set<int> seen;
-    for (const auto& [containerId, results] : catalog_->resultsForContainer) {
-        const bool match = std::any_of(results.begin(), results.end(), [&](const ContainerResult& result) {
-            return result.resultItemId == resultItemId;
-        });
-        if (!match) {
-            continue;
+    std::vector<int> containers;
+    if (const auto indexed = catalog_->containersForResult.find(resultItemId);
+        indexed != catalog_->containersForResult.end()) {
+        containers = indexed->second;
+    } else if (catalog_->containersForResult.empty()) {
+        for (const auto& [containerId, results] : catalog_->resultsForContainer) {
+            const bool match = std::any_of(results.begin(), results.end(), [&](const ContainerResult& result) {
+                return result.resultItemId == resultItemId;
+            });
+            if (match) {
+                containers.push_back(containerId);
+            }
         }
+    }
+    for (int containerId : containers) {
         for (const Recipe* r : RecipesMaking(containerId)) {
             if (seen.insert(r->id).second) {
                 out.push_back(r);

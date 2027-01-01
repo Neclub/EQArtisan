@@ -3,6 +3,7 @@
 #include <cstdint>
 #include <string>
 #include <string_view>
+#include <utility>
 #include <vector>
 
 namespace eq {
@@ -71,6 +72,46 @@ struct Item {
     bool noTrade = false; // No Trade in game: copies on alts or in the guild bank cannot be used.
 };
 
+// EQResource item-card fields parsed once from container_results.stats_json.
+struct ContainerItemStats {
+    bool valid = false;
+    std::string flags;
+    std::string tierLabel;
+    std::string classes;
+    std::string races;
+    std::string slots;
+    std::string skill;
+    int damage = 0;
+    int delay = 0;
+    int dmgBonus = 0;
+    std::string ratio;
+    int ac = 0;
+    int hp = 0;
+    int mana = 0;
+    int endurance = 0;
+    struct Attr {
+        const char* name = "";
+        int base = 0;
+        int heroic = 0;
+    };
+    std::vector<Attr> attributes;
+    std::vector<std::pair<std::string, int>> resists;
+    int attack = 0;
+    int hpRegen = 0;
+    int manaRegen = 0;
+    int healAmount = 0;
+    int spellDamage = 0;
+    int clairvoyance = 0;
+    std::string effect;
+    std::string focus;
+    std::string augType;
+    std::vector<std::string> augSlots;
+    std::string size;
+    std::string weight;
+    int reqLevel = 0;
+    std::string info;
+};
+
 // Finished item a crafted container becomes after the No Skill combine.
 struct ContainerResult {
     int containerItemId = 0;
@@ -80,6 +121,7 @@ struct ContainerResult {
     std::string tier; // "Group" or "Raid"
     std::string kind; // Weapon, Augment, Ear, Ring, Necklace, Charm, or Range
     std::string statsJson; // EQResource item card fields
+    ContainerItemStats stats;
 };
 
 struct Vendor {

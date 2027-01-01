@@ -224,12 +224,24 @@ private:
     int dataGeneration_ = 0;
     std::vector<RecipeRow> unknownRows_;
     std::vector<KnownRow> knownRows_; // Rebuilt with unknownRows_.
+    std::vector<KnownRow> knownSorted_; // Known table rows after the current column sort.
+    std::string knownSortStamp_;
     std::vector<ToolRow> toolRows_;   // Rebuilt with unknownRows_.
+    std::vector<const ToolRow*> toolVisible_; // Filtered and sorted Tools table rows.
+    std::string toolSortStamp_;
     bool toolsMissingOnly_ = false;
     std::string rowsKey_;
     int skippedRevision_ = 0; // Bumped when the skipped-recipe set changes, so the recipe lists rebuild.
     int sortColumn_ = 1; // Trivial
     bool sortAscending_ = true;
+    std::string searchDraft_;           // Toolbar search text before the debounce commits it.
+    double searchDraftChangedAt_ = 0.0; // ImGui time of the last searchDraft_ edit.
+    std::string favoritesEvalKey_;
+    std::vector<RecipeRow> favoriteRows_;
+    std::string recentEvalKey_;
+    std::vector<RecipeRow> recentRows_;
+    std::string queueEvalKey_;
+    std::map<int, Craftability> queueStatus_;
 
     PlanSource planSource_ = PlanSource::Queue;
     int planLimitIndex_ = 1;

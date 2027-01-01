@@ -2,6 +2,8 @@
 
 #include "ui/MainWindowUtil.hpp"
 
+#include <string_view>
+
 namespace eq {
 
 using namespace mwutil;
@@ -554,7 +556,6 @@ void MainWindow::DrawKnownTable() {
         ImGui::TextDisabled("Select a character to see learned recipes.");
         return;
     }
-    std::vector<KnownRow> rows = knownRows_;
     const ImGuiTableFlags flags = ImGuiTableFlags_Sortable | ImGuiTableFlags_RowBg | ImGuiTableFlags_BordersOuter |
                                   ImGuiTableFlags_BordersV | ImGuiTableFlags_Resizable | ImGuiTableFlags_ScrollY;
     if (!ImGui::BeginTable("known", 7, flags)) {
@@ -570,37 +571,47 @@ void MainWindow::DrawKnownTable() {
     ImGui::TableSetupColumn("Catalog", ImGuiTableColumnFlags_WidthFixed, 0.0f, 6);
     ImGui::TableSetColumnEnabled(3, cfg_.selectedTradeskill == kAllTradeskills);
     ImGui::TableHeadersRow();
-    int column = 2;
-    bool ascending = true;
-    if (CurrentTableSort(column, ascending)) {
-        std::stable_sort(rows.begin(), rows.end(), [&](const KnownRow& a, const KnownRow& b) {
-            int cmp = 0;
-            switch (column) {
-            case 0:
-                cmp = static_cast<int>(a.recipe && cfg_.favoriteRecipes.count(a.recipe->id)) -
-                      static_cast<int>(b.recipe && cfg_.favoriteRecipes.count(b.recipe->id));
-                break;
-            case 1: cmp = CompareInt(a.recipeId, b.recipeId); break;
-            case 2: cmp = a.name.compare(b.name); break;
-            case 3: cmp = SkillName(a.tradeskillId).compare(SkillName(b.tradeskillId)); break;
-            case 4:
-                cmp = CompareInt(a.recipe ? a.recipe->trivial : -1, b.recipe ? b.recipe->trivial : -1);
-                break;
-            case 5: cmp = static_cast<int>(a.counts) - static_cast<int>(b.counts); break;
-            case 6: cmp = CatalogRank(a) - CatalogRank(b); break;
-            default: break;
-            }
-            if (cmp == 0) {
-                cmp = a.name.compare(b.name);
-            }
-            return ascending ? cmp < 0 : cmp > 0;
-        });
+    std::string stamp = rowsKey_;
+    for (int id : cfg_.favoriteRecipes) {
+        stamp += std::to_string(id);
+        stamp += ',';
+    }
+    ImGuiTableSortSpecs* specs = ImGui::TableGetSortSpecs();
+    if (knownSortStamp_ != stamp || (specs && specs->SpecsDirty) || knownSorted_.size() != knownRows_.size()) {
+        knownSorted_ = knownRows_;
+        int column = 2;
+        bool ascending = true;
+        if (CurrentTableSort(column, ascending)) {
+            std::stable_sort(knownSorted_.begin(), knownSorted_.end(), [&](const KnownRow& a, const KnownRow& b) {
+                int cmp = 0;
+                switch (column) {
+                case 0:
+                    cmp = static_cast<int>(a.recipe && cfg_.favoriteRecipes.count(a.recipe->id)) -
+                          static_cast<int>(b.recipe && cfg_.favoriteRecipes.count(b.recipe->id));
+                    break;
+                case 1: cmp = CompareInt(a.recipeId, b.recipeId); break;
+                case 2: cmp = a.name.compare(b.name); break;
+                case 3: cmp = SkillName(a.tradeskillId).compare(SkillName(b.tradeskillId)); break;
+                case 4:
+                    cmp = CompareInt(a.recipe ? a.recipe->trivial : -1, b.recipe ? b.recipe->trivial : -1);
+                    break;
+                case 5: cmp = static_cast<int>(a.counts) - static_cast<int>(b.counts); break;
+                case 6: cmp = CatalogRank(a) - CatalogRank(b); break;
+                default: break;
+                }
+                if (cmp == 0) {
+                    cmp = a.name.compare(b.name);
+                }
+                return ascending ? cmp < 0 : cmp > 0;
+            });
+        }
+        knownSortStamp_ = stamp;
     }
     ImGuiListClipper clipper;
-    clipper.Begin(static_cast<int>(rows.size()));
+    clipper.Begin(static_cast<int>(knownSorted_.size()));
     while (clipper.Step()) {
         for (int i = clipper.DisplayStart; i < clipper.DisplayEnd; ++i) {
-            const KnownRow& row = rows[static_cast<size_t>(i)];
+            const KnownRow& row = knownSorted_[static_cast<size_t>(i)];
             ImGui::PushID(i);
             ImGui::TableNextRow();
             ImGui::TableNextColumn();
@@ -731,36 +742,41 @@ void MainWindow::DrawToolsTable() {
     ImGui::TableSetupColumn("Make or farm", ImGuiTableColumnFlags_WidthStretch, 2.0f, 5);
     ImGui::TableSetupColumn("Links", ImGuiTableColumnFlags_WidthFixed, 0.0f, 6);
     ImGui::TableHeadersRow();
-    std::vector<const ToolRow*> visible;
-    visible.reserve(toolRows_.size());
-    for (const ToolRow& t : toolRows_) {
-        if (toolsMissingOnly_ && t.owned > 0) {
-            continue;
+    const std::string stamp = rowsKey_ + (toolsMissingOnly_ ? "|missing" : "|all");
+    ImGuiTableSortSpecs* specs = ImGui::TableGetSortSpecs();
+    if (toolSortStamp_ != stamp || (specs && specs->SpecsDirty)) {
+        toolVisible_.clear();
+        toolVisible_.reserve(toolRows_.size());
+        for (const ToolRow& t : toolRows_) {
+            if (toolsMissingOnly_ && t.owned > 0) {
+                continue;
+            }
+            toolVisible_.push_back(&t);
         }
-        visible.push_back(&t);
+        int column = 1;
+        bool ascending = false;
+        if (CurrentTableSort(column, ascending)) {
+            std::stable_sort(toolVisible_.begin(), toolVisible_.end(), [&](const ToolRow* a, const ToolRow* b) {
+                int cmp = 0;
+                switch (column) {
+                case 0: cmp = a->itemName.compare(b->itemName); break;
+                case 1: cmp = CompareInt(a->recipeCount, b->recipeCount); break;
+                case 2: cmp = CompareInt(a->owned, b->owned); break;
+                case 3: cmp = ToolBuyAt(*a).compare(ToolBuyAt(*b)); break;
+                case 4: cmp = CompareInt(ToolPrice(*a), ToolPrice(*b)); break;
+                case 5: cmp = ToolMakeOrFarm(*a).compare(ToolMakeOrFarm(*b)); break;
+                case 6: cmp = CompareInt(a->zamItemId > 0, b->zamItemId > 0); break;
+                default: break;
+                }
+                if (cmp == 0) {
+                    cmp = a->itemName.compare(b->itemName);
+                }
+                return ascending ? cmp < 0 : cmp > 0;
+            });
+        }
+        toolSortStamp_ = stamp;
     }
-    int column = 1;
-    bool ascending = false;
-    if (CurrentTableSort(column, ascending)) {
-        std::stable_sort(visible.begin(), visible.end(), [&](const ToolRow* a, const ToolRow* b) {
-            int cmp = 0;
-            switch (column) {
-            case 0: cmp = a->itemName.compare(b->itemName); break;
-            case 1: cmp = CompareInt(a->recipeCount, b->recipeCount); break;
-            case 2: cmp = CompareInt(a->owned, b->owned); break;
-            case 3: cmp = ToolBuyAt(*a).compare(ToolBuyAt(*b)); break;
-            case 4: cmp = CompareInt(ToolPrice(*a), ToolPrice(*b)); break;
-            case 5: cmp = ToolMakeOrFarm(*a).compare(ToolMakeOrFarm(*b)); break;
-            case 6: cmp = CompareInt(a->zamItemId > 0, b->zamItemId > 0); break;
-            default: break;
-            }
-            if (cmp == 0) {
-                cmp = a->itemName.compare(b->itemName);
-            }
-            return ascending ? cmp < 0 : cmp > 0;
-        });
-    }
-    for (const ToolRow* tool : visible) {
+    for (const ToolRow* tool : toolVisible_) {
         const ToolRow& t = *tool;
         ImGui::PushID(t.itemId);
         ImGui::TableNextRow();
@@ -911,11 +927,36 @@ void MainWindow::DrawToolsTable() {
 
 void MainWindow::DrawRecipeListTable(const char* tableId, const std::vector<const Recipe*>& recipes,
                                      bool keepIncomingOrder) {
-    std::vector<RecipeRow> rows;
-    rows.reserve(recipes.size());
+    std::string evalKey = rowsKey_;
+    evalKey += '|';
     for (const Recipe* r : recipes) {
-        rows.push_back(engine_.Evaluate(*r, cfg_));
+        evalKey += std::to_string(r->id);
+        evalKey += ',';
     }
+    std::vector<RecipeRow>* cache = nullptr;
+    std::string* cacheKey = nullptr;
+    if (std::string_view(tableId) == "favorites") {
+        cache = &favoriteRows_;
+        cacheKey = &favoritesEvalKey_;
+    } else if (std::string_view(tableId) == "recent") {
+        cache = &recentRows_;
+        cacheKey = &recentEvalKey_;
+    }
+    std::vector<RecipeRow> local;
+    if (cache && *cacheKey != evalKey) {
+        cache->clear();
+        cache->reserve(recipes.size());
+        for (const Recipe* r : recipes) {
+            cache->push_back(engine_.Evaluate(*r, cfg_));
+        }
+        *cacheKey = evalKey;
+    } else if (!cache) {
+        local.reserve(recipes.size());
+        for (const Recipe* r : recipes) {
+            local.push_back(engine_.Evaluate(*r, cfg_));
+        }
+    }
+    std::vector<RecipeRow> rows = cache ? *cache : std::move(local);
     ImGuiTableFlags flags = ImGuiTableFlags_Sortable | ImGuiTableFlags_RowBg | ImGuiTableFlags_BordersOuter |
                             ImGuiTableFlags_BordersV | ImGuiTableFlags_Resizable | ImGuiTableFlags_ScrollY;
     if (keepIncomingOrder) {

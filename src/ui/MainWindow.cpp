@@ -108,6 +108,7 @@ void MainWindow::Initialize() {
         cfg_.eqDirectory = DefaultEverQuestDir();
     }
     lastSavedConfig_ = cfg_.Serialize();
+    searchDraft_ = cfg_.searchText;
     dashboardShown_ = cfg_.showDashboard ? 1.0f : 0.0f;
     lookupShown_ = cfg_.showLookup ? 1.0f : 0.0f;
     resultsShown_ = cfg_.showResults ? 1.0f : 0.0f;
@@ -512,6 +513,10 @@ double MainWindow::IdleWaitSeconds() const {
             wait = std::min(wait, std::max(0.05, 5.0 - elapsed + 0.02));
         }
     }
+    if (searchDraft_ != cfg_.searchText) {
+        const double remain = 0.15 - (now - searchDraftChangedAt_);
+        wait = std::min(wait, std::max(0.0, remain));
+    }
     return wait;
 }
 
@@ -858,14 +863,24 @@ void MainWindow::DrawToolbar() {
         focusSearch_ = false;
     }
     ImGui::SetNextItemAllowOverlap();
-    InputString("##search", ui::WithIcon(Icon::Search, "Search recipes or components").c_str(), cfg_.searchText);
+    const bool searchEdited =
+        InputString("##search", ui::WithIcon(Icon::Search, "Search recipes or components").c_str(), searchDraft_);
+    if (searchEdited) {
+        searchDraftChangedAt_ = ImGui::GetTime();
+    }
+    const bool searchEnter = ImGui::IsItemDeactivated() && ImGui::IsKeyPressed(ImGuiKey_Enter);
+    const bool searchDeactivated = ImGui::IsItemDeactivated();
     const ImVec2 searchMin = ImGui::GetItemRectMin();
     const ImVec2 searchMax = ImGui::GetItemRectMax();
     ImGui::SetItemTooltip("Type a recipe, component, drop, or finished weapon, augment, or jewelry name.\n"
                           "Use a comma to match both words, ! to leave one out,\n"
                           "or OR to match either.");
-    if (DrawSearchClearButton("##clearSearch", cfg_.searchText, searchMin, searchMax)) {
+    if (DrawSearchClearButton("##clearSearch", searchDraft_, searchMin, searchMax)) {
+        cfg_.searchText.clear();
         focusSearch_ = true;
+    } else if (searchDraft_ != cfg_.searchText &&
+               (searchEnter || searchDeactivated || ImGui::GetTime() - searchDraftChangedAt_ >= 0.15)) {
+        cfg_.searchText = searchDraft_;
     }
     ImGui::EndGroup();
     if (!Crafting()) {

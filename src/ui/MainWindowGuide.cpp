@@ -2,36 +2,11 @@
 
 #include "ui/MainWindowUtil.hpp"
 
-#include <nlohmann/json.hpp>
-
 namespace eq {
 
 using namespace mwutil;
 
 namespace {
-
-std::string JsonText(const nlohmann::json& stats, const char* key) {
-    if (!stats.contains(key) || stats[key].is_null()) {
-        return {};
-    }
-    if (stats[key].is_string()) {
-        return stats[key].get<std::string>();
-    }
-    if (stats[key].is_number_integer()) {
-        return std::to_string(stats[key].get<int>());
-    }
-    if (stats[key].is_number_float()) {
-        return stats[key].dump();
-    }
-    return {};
-}
-
-int JsonIntValue(const nlohmann::json& stats, const char* key) {
-    if (!stats.contains(key) || !stats[key].is_number()) {
-        return 0;
-    }
-    return stats[key].get<int>();
-}
 
 void DrawStatPair(const char* label, const std::string& value) {
     if (value.empty()) {
@@ -479,50 +454,42 @@ void MainWindow::DrawContainerResultCard(const ContainerResult& result) {
     ImGui::TextColored(kGold, "%s", result.resultName.c_str());
     ui::PopBold();
 
-    nlohmann::json stats = nlohmann::json::parse(result.statsJson, nullptr, false);
-    if (stats.is_discarded() || !stats.is_object()) {
+    const ContainerItemStats& stats = result.stats;
+    if (!stats.valid) {
         ImGui::TextDisabled("EQResource item %d", result.resultItemId);
         return;
     }
 
-    const std::string flags = JsonText(stats, "flags");
-    const std::string tierLabel = JsonText(stats, "tier_label");
-    if (!flags.empty() || !tierLabel.empty()) {
-        ImGui::TextDisabled("%s%s%s", flags.c_str(), flags.empty() || tierLabel.empty() ? "" : "  |  ",
-                            tierLabel.c_str());
+    if (!stats.flags.empty() || !stats.tierLabel.empty()) {
+        ImGui::TextDisabled("%s%s%s", stats.flags.c_str(), stats.flags.empty() || stats.tierLabel.empty() ? "" : "  |  ",
+                            stats.tierLabel.c_str());
     }
-    DrawStatPair("Class:", JsonText(stats, "classes"));
-    DrawStatPair("Race:", JsonText(stats, "races"));
-    DrawStatPair("Slot:", JsonText(stats, "slots"));
+    DrawStatPair("Class:", stats.classes);
+    DrawStatPair("Race:", stats.races);
+    DrawStatPair("Slot:", stats.slots);
 
-    const std::string skill = JsonText(stats, "skill");
-    const int damage = JsonIntValue(stats, "damage");
-    const int delay = JsonIntValue(stats, "delay");
-    if (!skill.empty() || damage > 0 || delay > 0) {
+    if (!stats.skill.empty() || stats.damage > 0 || stats.delay > 0) {
         std::string combat;
-        if (!skill.empty()) {
-            combat += skill;
+        if (!stats.skill.empty()) {
+            combat += stats.skill;
         }
-        if (damage > 0) {
-            combat += (combat.empty() ? "" : "  ") + std::string("DMG ") + std::to_string(damage);
+        if (stats.damage > 0) {
+            combat += (combat.empty() ? "" : "  ") + std::string("DMG ") + std::to_string(stats.damage);
         }
-        if (delay > 0) {
-            combat += (combat.empty() ? "" : "  ") + std::string("Delay ") + std::to_string(delay);
+        if (stats.delay > 0) {
+            combat += (combat.empty() ? "" : "  ") + std::string("Delay ") + std::to_string(stats.delay);
         }
-        const int bonus = JsonIntValue(stats, "dmg_bonus");
-        if (bonus > 0) {
-            combat += "  Bonus " + std::to_string(bonus);
+        if (stats.dmgBonus > 0) {
+            combat += "  Bonus " + std::to_string(stats.dmgBonus);
         }
-        const std::string ratio = JsonText(stats, "ratio");
-        if (!ratio.empty()) {
-            combat += "  Ratio " + ratio;
+        if (!stats.ratio.empty()) {
+            combat += "  Ratio " + stats.ratio;
         }
         ImGui::TextUnformatted(combat.c_str());
     }
 
     std::string vitals;
-    auto addVital = [&](const char* label, const char* key) {
-        const int value = JsonIntValue(stats, key);
+    auto addVital = [&](const char* label, int value) {
         if (value <= 0) {
             return;
         }
@@ -531,56 +498,41 @@ void MainWindow::DrawContainerResultCard(const ContainerResult& result) {
         }
         vitals += std::string(label) + " " + std::to_string(value);
     };
-    addVital("AC", "ac");
-    addVital("HP", "hp");
-    addVital("Mana", "mana");
-    addVital("End", "endurance");
+    addVital("AC", stats.ac);
+    addVital("HP", stats.hp);
+    addVital("Mana", stats.mana);
+    addVital("End", stats.endurance);
     if (!vitals.empty()) {
         ImGui::TextUnformatted(vitals.c_str());
     }
 
-    if (stats.contains("attributes") && stats["attributes"].is_object()) {
-        constexpr const char* kAttrs[] = {"STR", "STA", "INT", "WIS", "AGI", "DEX", "CHA"};
-        bool any = false;
-        for (const char* attr : kAttrs) {
-            if (!stats["attributes"].contains(attr) || !stats["attributes"][attr].is_object()) {
-                continue;
-            }
-            const auto& pair = stats["attributes"][attr];
-            const int base = pair.value("base", 0);
-            const int heroic = pair.value("heroic", 0);
-            if (!any) {
-                any = true;
-            } else {
-                ImGui::SameLine();
-            }
-            ImGui::Text("%s %d", attr, base);
-            if (heroic > 0) {
-                ImGui::SameLine(0.0f, 0.0f);
-                ImGui::TextColored(kCyan, " +%d", heroic);
-            }
+    bool anyAttr = false;
+    for (const auto& attr : stats.attributes) {
+        if (!anyAttr) {
+            anyAttr = true;
+        } else {
+            ImGui::SameLine();
+        }
+        ImGui::Text("%s %d", attr.name, attr.base);
+        if (attr.heroic > 0) {
+            ImGui::SameLine(0.0f, 0.0f);
+            ImGui::TextColored(kCyan, " +%d", attr.heroic);
         }
     }
 
-    if (stats.contains("resists") && stats["resists"].is_object()) {
+    if (!stats.resists.empty()) {
         std::string resists;
-        for (const char* name : {"Magic", "Fire", "Cold", "Disease", "Poison", "Corruption"}) {
-            if (!stats["resists"].contains(name)) {
-                continue;
-            }
+        for (const auto& [name, value] : stats.resists) {
             if (!resists.empty()) {
                 resists += "  ";
             }
-            resists += std::string(name) + " " + std::to_string(stats["resists"][name].get<int>());
+            resists += name + " " + std::to_string(value);
         }
-        if (!resists.empty()) {
-            ImGui::TextUnformatted(resists.c_str());
-        }
+        ImGui::TextUnformatted(resists.c_str());
     }
 
     std::string extras;
-    auto addExtra = [&](const char* label, const char* key) {
-        const int value = JsonIntValue(stats, key);
+    auto addExtra = [&](const char* label, int value) {
         if (value <= 0) {
             return;
         }
@@ -589,52 +541,45 @@ void MainWindow::DrawContainerResultCard(const ContainerResult& result) {
         }
         extras += std::string(label) + " " + std::to_string(value);
     };
-    addExtra("Attack", "attack");
-    addExtra("HP Regen", "hp_regen");
-    addExtra("Mana Regen", "mana_regen");
-    addExtra("Heal", "heal_amount");
-    addExtra("Spell Dmg", "spell_damage");
-    addExtra("Clairvoyance", "clairvoyance");
+    addExtra("Attack", stats.attack);
+    addExtra("HP Regen", stats.hpRegen);
+    addExtra("Mana Regen", stats.manaRegen);
+    addExtra("Heal", stats.healAmount);
+    addExtra("Spell Dmg", stats.spellDamage);
+    addExtra("Clairvoyance", stats.clairvoyance);
     if (!extras.empty()) {
         ImGui::TextUnformatted(extras.c_str());
     }
 
-    DrawStatPair("Effect:", JsonText(stats, "effect"));
-    DrawStatPair("Focus:", JsonText(stats, "focus"));
-    DrawStatPair("Aug:", JsonText(stats, "aug_type"));
-    if (stats.contains("aug_slots") && stats["aug_slots"].is_array()) {
+    DrawStatPair("Effect:", stats.effect);
+    DrawStatPair("Focus:", stats.focus);
+    DrawStatPair("Aug:", stats.augType);
+    if (!stats.augSlots.empty()) {
         std::string slots;
-        for (const auto& slot : stats["aug_slots"]) {
-            if (!slot.is_string()) {
-                continue;
-            }
+        for (const std::string& slot : stats.augSlots) {
             if (!slots.empty()) {
                 slots += ", ";
             }
-            slots += slot.get<std::string>();
+            slots += slot;
         }
         DrawStatPair("Aug slots:", slots);
     }
-    const std::string size = JsonText(stats, "size");
-    const std::string weight = JsonText(stats, "weight");
-    const int req = JsonIntValue(stats, "req_level");
     std::string footer;
-    if (!size.empty()) {
-        footer += "Size " + size;
+    if (!stats.size.empty()) {
+        footer += "Size " + stats.size;
     }
-    if (!weight.empty()) {
-        footer += (footer.empty() ? "" : "  ") + std::string("Wt ") + weight;
+    if (!stats.weight.empty()) {
+        footer += (footer.empty() ? "" : "  ") + std::string("Wt ") + stats.weight;
     }
-    if (req > 0) {
-        footer += (footer.empty() ? "" : "  ") + std::string("Req ") + std::to_string(req);
+    if (stats.reqLevel > 0) {
+        footer += (footer.empty() ? "" : "  ") + std::string("Req ") + std::to_string(stats.reqLevel);
     }
     if (!footer.empty()) {
         ImGui::TextDisabled("%s", footer.c_str());
     }
-    const std::string info = JsonText(stats, "info");
-    if (!info.empty()) {
+    if (!stats.info.empty()) {
         ImGui::PushTextWrapPos(ImGui::GetFontSize() * 42.0f);
-        ImGui::TextDisabled("%s", info.c_str());
+        ImGui::TextDisabled("%s", stats.info.c_str());
         ImGui::PopTextWrapPos();
     }
     ImGui::TextDisabled("EQResource item %d", result.resultItemId);

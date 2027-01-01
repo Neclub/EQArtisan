@@ -247,6 +247,26 @@ void MainWindow::DrawQueueTab() {
             rows.push_back(id);
         }
     }
+    std::string queueEvalKey = rowsKey_;
+    queueEvalKey += '|';
+    for (int id : rows) {
+        queueEvalKey += std::to_string(id);
+        queueEvalKey += ',';
+    }
+    if (queueEvalKey != queueEvalKey_) {
+        queueStatus_.clear();
+        for (int id : rows) {
+            const auto it = catalog_.recipes.find(id);
+            if (it == catalog_.recipes.end()) {
+                continue;
+            }
+            if (!Crafting() && engine_.IsKnown(id)) {
+                continue;
+            }
+            queueStatus_[id] = engine_.Evaluate(it->second, cfg_).status;
+        }
+        queueEvalKey_ = queueEvalKey;
+    }
     int removeId = 0;
     for (int id : rows) {
         const auto it = catalog_.recipes.find(id);
@@ -275,7 +295,8 @@ void MainWindow::DrawQueueTab() {
         if (!Crafting() && engine_.IsKnown(id)) {
             ui::Pill("Learned", kGreen);
         } else {
-            const Craftability status = engine_.Evaluate(r, cfg_).status;
+            const auto statusIt = queueStatus_.find(id);
+            const Craftability status = statusIt != queueStatus_.end() ? statusIt->second : engine_.Evaluate(r, cfg_).status;
             ui::Pill(CraftabilityLabel(status), StatusColor(status));
         }
         ImGui::TableNextColumn();

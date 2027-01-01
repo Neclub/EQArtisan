@@ -240,6 +240,102 @@ long long JsonInt(const nlohmann::json& j, const char* key, long long fallback) 
     return fallback;
 }
 
+std::string StatsText(const nlohmann::json& stats, const char* key) {
+    if (!stats.contains(key) || stats[key].is_null()) {
+        return {};
+    }
+    if (stats[key].is_string()) {
+        return stats[key].get<std::string>();
+    }
+    if (stats[key].is_number_integer()) {
+        return std::to_string(stats[key].get<int>());
+    }
+    if (stats[key].is_number_float()) {
+        return stats[key].dump();
+    }
+    return {};
+}
+
+int StatsInt(const nlohmann::json& stats, const char* key) {
+    if (!stats.contains(key) || !stats[key].is_number()) {
+        return 0;
+    }
+    return stats[key].is_number_integer() ? stats[key].get<int>() : static_cast<int>(stats[key].get<double>());
+}
+
+ContainerItemStats ParseContainerStats(const std::string& json) {
+    ContainerItemStats stats;
+    const nlohmann::json parsed = nlohmann::json::parse(json, nullptr, false);
+    if (parsed.is_discarded() || !parsed.is_object()) {
+        return stats;
+    }
+    stats.valid = true;
+    stats.flags = StatsText(parsed, "flags");
+    stats.tierLabel = StatsText(parsed, "tier_label");
+    stats.classes = StatsText(parsed, "classes");
+    stats.races = StatsText(parsed, "races");
+    stats.slots = StatsText(parsed, "slots");
+    stats.skill = StatsText(parsed, "skill");
+    stats.damage = StatsInt(parsed, "damage");
+    stats.delay = StatsInt(parsed, "delay");
+    stats.dmgBonus = StatsInt(parsed, "dmg_bonus");
+    stats.ratio = StatsText(parsed, "ratio");
+    stats.ac = StatsInt(parsed, "ac");
+    stats.hp = StatsInt(parsed, "hp");
+    stats.mana = StatsInt(parsed, "mana");
+    stats.endurance = StatsInt(parsed, "endurance");
+    constexpr const char* kAttrs[] = {"STR", "STA", "INT", "WIS", "AGI", "DEX", "CHA"};
+    if (parsed.contains("attributes") && parsed["attributes"].is_object()) {
+        for (const char* attr : kAttrs) {
+            if (!parsed["attributes"].contains(attr) || !parsed["attributes"][attr].is_object()) {
+                continue;
+            }
+            const auto& pair = parsed["attributes"][attr];
+            const auto pairInt = [&](const char* key) {
+                if (!pair.contains(key) || !pair[key].is_number()) {
+                    return 0;
+                }
+                return pair[key].is_number_integer() ? pair[key].get<int>()
+                                                    : static_cast<int>(pair[key].get<double>());
+            };
+            stats.attributes.push_back({attr, pairInt("base"), pairInt("heroic")});
+        }
+    }
+    constexpr const char* kResists[] = {"Magic", "Fire", "Cold", "Disease", "Poison", "Corruption"};
+    if (parsed.contains("resists") && parsed["resists"].is_object()) {
+        for (const char* name : kResists) {
+            if (!parsed["resists"].contains(name) || !parsed["resists"][name].is_number()) {
+                continue;
+            }
+            const int value = parsed["resists"][name].is_number_integer()
+                                  ? parsed["resists"][name].get<int>()
+                                  : static_cast<int>(parsed["resists"][name].get<double>());
+            stats.resists.emplace_back(name, value);
+        }
+    }
+    stats.attack = StatsInt(parsed, "attack");
+    stats.hpRegen = StatsInt(parsed, "hp_regen");
+    stats.manaRegen = StatsInt(parsed, "mana_regen");
+    stats.healAmount = StatsInt(parsed, "heal_amount");
+    stats.spellDamage = StatsInt(parsed, "spell_damage");
+    stats.clairvoyance = StatsInt(parsed, "clairvoyance");
+    stats.effect = StatsText(parsed, "effect");
+    stats.focus = StatsText(parsed, "focus");
+    stats.augType = StatsText(parsed, "aug_type");
+    if (parsed.contains("aug_slots") && parsed["aug_slots"].is_array()) {
+        for (const auto& slot : parsed["aug_slots"]) {
+            if (slot.is_string()) {
+                stats.augSlots.push_back(slot.get<std::string>());
+            }
+        }
+    }
+    stats.size = StatsText(parsed, "size");
+    stats.weight = StatsText(parsed, "weight");
+    stats.reqLevel = StatsInt(parsed, "req_level");
+    stats.info = StatsText(parsed, "info");
+    return stats;
+}
+
 } // namespace
 
 const Tradeskill* Catalog::FindTradeskill(int id) const {
@@ -876,8 +972,27 @@ bool DatabaseManager::LoadCatalog(Catalog& out) {
                 result.tier = st.Text(4);
                 result.kind = st.Text(5);
                 result.statsJson = st.Text(6);
+                result.stats = ParseContainerStats(result.statsJson);
+                out.containersForResult[result.resultItemId].push_back(result.containerItemId);
                 out.resultsForContainer[result.containerItemId].push_back(std::move(result));
             }
+        }
+    }
+    for (const auto& [id, item] : out.items) {
+        const std::string key = NormalizeName(item.name);
+        const auto it = out.lowestItemIdByNormalizedName.find(key);
+        if (it == out.lowestItemIdByNormalizedName.end() || id < it->second) {
+            out.lowestItemIdByNormalizedName[key] = id;
+        }
+    }
+    for (auto& entry : out.containersForResult) {
+        std::vector<int>& containers = entry.second;
+        std::sort(containers.begin(), containers.end());
+        containers.erase(std::unique(containers.begin(), containers.end()), containers.end());
+    }
+    for (const auto& [id, recipe] : out.recipes) {
+        if (id > 0) {
+            out.recipeIdsByNormalizedName[NormalizeName(recipe.name)].push_back(id);
         }
     }
     {

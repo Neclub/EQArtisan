@@ -33,6 +33,9 @@ struct Catalog {
     std::unordered_map<int, std::vector<int>> dropsForContainer;  // container item id -> drop item ids
     // Weapon, augment, jewelry, and range-idol containers -> finished Group and/or Raid items.
     std::unordered_map<int, std::vector<ContainerResult>> resultsForContainer;
+    std::unordered_map<int, std::vector<int>> containersForResult; // finished item id -> container item ids
+    std::unordered_map<std::string, int> lowestItemIdByNormalizedName;
+    std::unordered_map<std::string, std::vector<int>> recipeIdsByNormalizedName;
     std::string source;
 
     const Tradeskill* FindTradeskill(int id) const;
