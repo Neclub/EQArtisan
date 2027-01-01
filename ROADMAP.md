@@ -10,7 +10,7 @@ one-line entry under the right release in **Completed**, and move its full write
 [ROADMAP-ARCHIVE.md](ROADMAP-ARCHIVE.md). Each write-up lists why it matters, where the idea came from, what
 exists today, which files to touch, a suggested approach, and how to know it is done.
 
-Last reviewed: 2026-12-22 (app version 0.3.8). A second scan of `Project Design INFO/` added items 26–31.
+Last reviewed: 2027-01-01 (app version 0.4.6). A second scan of `Project Design INFO/` added items 26–31.
 
 **Status:** 29 of 31 items are done. Open: #25 and #27, both need in-game checks.
 
@@ -132,6 +132,12 @@ Both items need a character in game, so they cannot be settled from the files al
 ## Completed
 
 One line per item. Full write-ups are in [ROADMAP-ARCHIVE.md](ROADMAP-ARCHIVE.md).
+
+### 0.4.6 (2027-01-01)
+
+- [x] Each character keeps its own class, race, enchant setting, queues, alt inventories, and skipped recipes; older settings files are migrated. (2027-01-01, 0.4.6)
+- [x] Shopping List **Keep on top**, **Undo clear** for the queue, and inline filters on Known, Tools, and Missing Recipe Books. (2027-01-01, 0.4.6)
+- [x] Crafting Guide quantity crash, extra container stations, known-recipe status in Crafting mode, and skip-list rebuild. Recipe lists stay responsive from catalog, search, and table caches. (2027-01-01, 0.4.6)
 
 ### 0.4.5 (2026-12-30)
 

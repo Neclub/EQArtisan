@@ -8,6 +8,8 @@ version starts with `0.`, anything may change between releases.
 
 ## [Unreleased]
 
+## [0.4.6] - 2027-01-01
+
 ### Added
 
 - Each character now keeps its own class, race, enchant setting, queues, alt inventories, and skipped recipes. An older settings file is migrated automatically, and switching characters restores that character's profile.
