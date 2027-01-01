@@ -571,7 +571,7 @@ void MainWindow::RefreshRowsIfNeeded() {
         << cfg_.canCastEnchant
         << static_cast<int>(cfg_.subCombineMode) << static_cast<int>(cfg_.sourceFilter) << '|' << cfg_.minTrivial
         << '|' << cfg_.maxTrivial << '|' << cfg_.expansionFilter << '|' << cfg_.searchText << '|'
-        << cfg_.userSkippedRecipes.size() << '|' << cfg_.craftBookRecipes << cfg_.hideMaxed << '|'
+        << skippedRevision_ << '|' << cfg_.craftBookRecipes << cfg_.hideMaxed << '|'
         << static_cast<int>(cfg_.appMode) << '|';
     for (const auto& [outId, recId] : cfg_.preferredSubRecipes) {
         key << outId << '=' << recId << ',';
@@ -817,6 +817,7 @@ void MainWindow::DrawToolbar() {
             if (ImGui::Selectable(name.c_str(), name == cfg_.character)) {
                 cfg_.character = name;
                 cfg_.queuedRecipes.clear();
+                ++skippedRevision_;
                 LoadCharacter();
             }
         }

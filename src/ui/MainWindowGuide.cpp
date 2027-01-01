@@ -64,7 +64,7 @@ void MainWindow::DrawQuantityInput(const Recipe& recipe) {
         *value = std::clamp(*value, 1, 100000);
     }
     if (recipe.outputQuantity > 1) {
-        const long long combines = (it->second + recipe.outputQuantity - 1) / recipe.outputQuantity;
+        const long long combines = (*value + recipe.outputQuantity - 1) / recipe.outputQuantity;
         ImGui::SetItemTooltip("%lld combine%s at %d per combine makes %lld.", combines, combines == 1 ? "" : "s",
                               recipe.outputQuantity, combines * recipe.outputQuantity);
     } else {
@@ -686,14 +686,21 @@ void MainWindow::DrawGuideHeader(const CraftGuide& guide, bool inQueue) {
     constexpr const char* kFarmPopup = "Needs Farming###needsFarming";
     if (known) {
         ui::Pill("Learned", kGreen);
-    } else if (guide.status == Craftability::NeedsFarm && guide.itemsToFarm > 0) {
-        if (ui::PillButton(CraftabilityLabel(guide.status), StatusColor(guide.status))) {
-            ImGui::OpenPopup(kFarmPopup);
+    }
+    // Crafting mode still needs the material status on recipes the character already knows.
+    if (!known || Crafting()) {
+        if (known) {
+            SameLineIfFits(PillWidth(CraftabilityLabel(guide.status)));
         }
-        ImGui::SetItemTooltip("Click to see the %d item%s you need to farm.", guide.itemsToFarm,
-                              guide.itemsToFarm == 1 ? "" : "s");
-    } else {
-        ui::Pill(CraftabilityLabel(guide.status), StatusColor(guide.status));
+        if (guide.status == Craftability::NeedsFarm && guide.itemsToFarm > 0) {
+            if (ui::PillButton(CraftabilityLabel(guide.status), StatusColor(guide.status))) {
+                ImGui::OpenPopup(kFarmPopup);
+            }
+            ImGui::SetItemTooltip("Click to see the %d item%s you need to farm.", guide.itemsToFarm,
+                                  guide.itemsToFarm == 1 ? "" : "s");
+        } else {
+            ui::Pill(CraftabilityLabel(guide.status), StatusColor(guide.status));
+        }
     }
     DrawFarmingPopup(kFarmPopup, guide);
     if (!inQueue && !known) {
@@ -725,6 +732,12 @@ void MainWindow::DrawGuideHeader(const CraftGuide& guide, bool inQueue) {
     }
     if (!others.empty()) {
         std::string list;
+        for (const std::string& extra : others) {
+            if (!list.empty()) {
+                list += ", ";
+            }
+            list += extra;
+        }
         list = "+ " + list;
         SameLineForText(list.c_str());
         ImGui::TextColored(kGold, "%s", list.c_str());

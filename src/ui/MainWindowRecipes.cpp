@@ -538,11 +538,13 @@ void MainWindow::DrawUnknownTable() {
     ImGui::EndTable();
     if (skipRequest != 0) {
         cfg_.userSkippedRecipes.insert(skipRequest);
+        ++skippedRevision_;
         QueueRemove(skipRequest);
         SetStatus("Skipped recipe " + std::to_string(skipRequest) + ". Untick 'Skip skipped' to see it again.");
     }
     if (unskipRequest != 0) {
         cfg_.userSkippedRecipes.erase(unskipRequest);
+        ++skippedRevision_;
         SetStatus("Recipe " + std::to_string(unskipRequest) + " is no longer skipped.");
     }
 }

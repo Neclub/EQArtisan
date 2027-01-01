@@ -227,6 +227,7 @@ private:
     std::vector<ToolRow> toolRows_;   // Rebuilt with unknownRows_.
     bool toolsMissingOnly_ = false;
     std::string rowsKey_;
+    int skippedRevision_ = 0; // Bumped when the skipped-recipe set changes, so the recipe lists rebuild.
     int sortColumn_ = 1; // Trivial
     bool sortAscending_ = true;
 

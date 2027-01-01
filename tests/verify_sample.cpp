@@ -874,6 +874,11 @@ int main(int argc, char** argv) {
                   eq::RecipeEngine::CombinesFor(small.recipes.at(20), wanted) == 3 &&
                   eq::RecipeEngine::CombinesFor(small.recipes.at(21), wanted) == 1,
               "Crafting quantities round up to whole combines (10 sheets at 4 each = 3 combines)");
+        Check(eq::RecipeEngine::CombinesFor(small.recipes.at(10), {}) == 1 &&
+                  eq::RecipeEngine::CombinesFor(small.recipes.at(10), {{10, 1}}) == 1 &&
+                  eq::RecipeEngine::CombinesFor(small.recipes.at(10), {{10, 4}}) == 1 &&
+                  eq::RecipeEngine::CombinesFor(small.recipes.at(10), {{10, 5}}) == 2,
+              "A partial last combine still counts (5 sheets at 4 each = 2 combines; no quantity = 1 combine)");
         const eq::Plan bulk = smallEngine.BuildPlan({20, 10}, craftCfg, wanted);
         // Product: 3 sheets -> 1 sheet combine (1 spare). Sheets: 3 combines. Fiber: 1 + 3 = 4.
         Check(bulk.missing.size() == 1 && bulk.missing[0].need == 4,
@@ -1365,6 +1370,20 @@ int main(int argc, char** argv) {
         });
         Check(all.size() > unknown.size() && hasKnown && hasNonPrize,
               "Crafting mode lists known and non-prize recipes (" + std::to_string(all.size()) + " Baking recipes)");
+
+        const eq::RecipeRow* knownRow = nullptr;
+        for (const auto& row : all) {
+            if (engine.IsKnown(row.recipe->id) && row.recipe->HasComponentData()) {
+                knownRow = &row;
+                break;
+            }
+        }
+        Check(knownRow != nullptr, "Found a learned Baking recipe with components");
+        if (knownRow) {
+            const eq::RecipeRow evaluated = engine.Evaluate(*knownRow->recipe, craftCfg);
+            Check(evaluated.status != eq::Craftability::ScribeBook && evaluated.status != eq::Craftability::NoData,
+                  "Crafting mode evaluates a learned recipe's materials instead of treating it as already done");
+        }
 
         craftCfg.isShaman = craftCfg.isRogue = craftCfg.isGnome = true;
         const auto start = std::chrono::steady_clock::now();
@@ -2010,6 +2029,32 @@ int main(int argc, char** argv) {
           "Every counting recipe has component data (" + std::to_string(countingWithoutData) + " missing)");
     Check(countingWithoutOutput == 0,
           "Every counting recipe has an output item id (" + std::to_string(countingWithoutOutput) + " missing)");
+
+    {
+        const eq::Recipe* sample = nullptr;
+        for (const auto& [id, recipe] : catalog.recipes) {
+            if (recipe.HasComponentData() && bakingSkill && recipe.tradeskillId == bakingSkill->id) {
+                sample = &recipe;
+                break;
+            }
+        }
+        Check(sample != nullptr, "Found a Baking recipe to test skip filtering");
+        if (sample) {
+            eq::AppConfig skipCfg = cfg;
+            skipCfg.appMode = eq::AppMode::Crafting;
+            skipCfg.skipUserSkipped = true;
+            skipCfg.userSkippedRecipes.insert(sample->id);
+            const auto listed = engine.AllRecipes(bakingSkill->id, skipCfg);
+            const bool hidden = std::none_of(listed.begin(), listed.end(),
+                                             [&](const eq::RecipeRow& row) { return row.recipe->id == sample->id; });
+            skipCfg.userSkippedRecipes.erase(sample->id);
+            skipCfg.userSkippedRecipes.insert(sample->id + 1);
+            const auto afterSwap = engine.AllRecipes(bakingSkill->id, skipCfg);
+            const bool shownAgain = std::any_of(afterSwap.begin(), afterSwap.end(),
+                                                [&](const eq::RecipeRow& row) { return row.recipe->id == sample->id; });
+            Check(hidden && shownAgain, "Skip hides a recipe, and swapping the skipped id brings it back even when the skip count stays the same");
+        }
+    }
 
     std::printf("\n%s: %d failure(s)\n", g_failures == 0 ? "OK" : "FAILED", g_failures);
     return g_failures == 0 ? 0 : 1;
